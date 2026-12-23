@@ -59,13 +59,14 @@ later "rm -f /etc/dconf/db/gdm.d/90-pharos; dconf update"
 say "wording"
 # Better words for texts of GNOME itself. They lie in the folders of the country (tr_TR, en_US), which
 # gettext asks first; whatever is not in there still comes from the untouched files of the system.
-ours() { grep -laF 'Project-Id-Version: PharOS' /usr/share/locale/{tr_TR,en_US,ar_*}/LC_MESSAGES/*.mo 2>/dev/null; }
+# polkit-1 only exists in the languages polkit itself lacks.
+ours() { grep -laF 'Project-Id-Version: PharOS' /usr/share/locale/{{tr_TR,en_US,ar_*}/LC_MESSAGES/*,*/LC_MESSAGES/polkit-1}.mo 2>/dev/null; }
 ours | while read -r f; do rm -f "$f"; done
 for f in "$src"/locale/*/LC_MESSAGES/*.mo; do
   to=/usr/share/locale/${f#"$src"/locale/}
   if [ -e "$to" ]; then echo "left alone, belongs to the system: $to"; else install -Dm644 "$f" "$to"; fi
 done
-later "grep -laF 'Project-Id-Version: PharOS' /usr/share/locale/{tr_TR,en_US,ar_*}/LC_MESSAGES/*.mo 2>/dev/null | while read -r f; do rm -f \"\$f\"; done"
+later "grep -laF 'Project-Id-Version: PharOS' /usr/share/locale/{{tr_TR,en_US,ar_*}/LC_MESSAGES/*,*/LC_MESSAGES/polkit-1}.mo 2>/dev/null | while read -r f; do rm -f \"\$f\"; done"
 
 say "shortcuts in Settings"
 data=/usr/local/share; schemas=$data/glib-2.0/schemas; own=org.gnome.shell.extensions.pharos.gschema.xml

@@ -1,0 +1,14 @@
+# The sentence of the authorization dialog, which polkit does not have in this language.
+# Invisible marks (U+2066, U+2069) around the path and the name keep them left to right.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Authentication is needed to run `$(cmdline_short)' as the super user"
+msgstr "يلزم الاستيثاق لتشغيل «⁦$(cmdline_short)⁩» بصلاحيات المدير"
+
+msgid "Authentication is needed to run `$(cmdline_short)' as user $(user.display)"
+msgstr "يلزم الاستيثاق لتشغيل «⁦$(cmdline_short)⁩» باسم المستخدم ⁦$(user.display)⁩"
