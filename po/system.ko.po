@@ -98,32 +98,11 @@ msgstr "계정의 암호 설정, 변경 또는 제거"
 msgid "password;login;"
 msgstr "암호;비밀번호;로그인;"
 
-msgid "PharOS couldn’t be installed"
-msgstr "PharOS를 설치할 수 없음"
-
-msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
-msgstr "디스크를 읽을 수 없습니다. 추출한 다음 다시 삽입하고 처음부터 시작하십시오."
-
-msgid "Start the installation from the PharOS disc."
-msgstr "PharOS 디스크에서 설치를 시작하십시오."
-
-msgid "PharOS is installed"
-msgstr "PharOS가 설치됨"
-
 msgid "Restart your computer to finish."
 msgstr "완료하려면 컴퓨터를 재시동하십시오."
 
-msgid "PharOS was only partly installed"
-msgstr "PharOS가 일부만 설치됨"
-
 msgid "Some steps couldn’t be completed. Details: %s"
 msgstr "일부 단계를 완료할 수 없습니다. 세부사항: %s"
-
-msgid "The installation wasn’t completed"
-msgstr "설치가 완료되지 않음"
-
-msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
-msgstr "데스크탑은 준비되었지만 시스템 부분이 설치되지 않았습니다. 디스크에서 설치 프로그램을 다시 실행하십시오."
 
 msgid "Installing updates. Don’t turn off your computer."
 msgstr "업데이트 설치 중. 컴퓨터를 끄지 마십시오."
@@ -137,8 +116,8 @@ msgstr "   컴퓨터를 끄지 마십시오."
 msgid "Software Update"
 msgstr "소프트웨어 업데이트"
 
-msgid "Updates for apps and system components"
-msgstr "앱 및 시스템 구성요소 업데이트"
+msgid "Updates for apps"
+msgstr "앱 업데이트"
 
 msgid "Checking for updates…"
 msgstr "업데이트 확인 중…"
@@ -157,6 +136,9 @@ msgstr "다시 시도"
 
 msgid "PharOS %s is available"
 msgstr "PharOS %s 사용 가능"
+
+msgid "Updates are available"
+msgstr "업데이트 사용 가능"
 
 msgid "Update Now"
 msgstr "지금 업데이트"

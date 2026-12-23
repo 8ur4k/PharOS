@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds everything that is generated: styles, translations, the key daemon and the disc image.
+# Builds everything that is generated: styles, translations, the key daemon and, with a file name, the disc of an update.
 set -e; cd "$(dirname "$0")"
 # Styles and the key daemon need tools that are not everywhere. They are built only when their source has changed.
 same() { grep -qxF "$1 $(cat $2 | sha256sum | cut -c1-64)" built.txt; }
@@ -37,7 +37,6 @@ for a in po/*.desktop.in; do n=${a##*/}; msgfmt --desktop --template=$a -d "$lin
 glib-compile-schemas --strict src/desktop@pharos/schemas
 mkdir -p src/system/settings; python3 shortcuts.py src/desktop@pharos/schemas/*.gschema.xml > src/system/settings/90-pharos.xml
 find src -name .DS_Store -delete; find src -name __pycache__ -prune -exec rm -r {} +
-(cd src && rm -f contents.sha256 && find . -type f ! -name contents.sha256 -print0 | sort -z | xargs -0 sha256sum > contents.sha256)
 [ -n "$1" ] || exit 0
 # everybody may read the disc, whatever the rights are in this folder
 disc=$(mktemp -d); trap 'rm -rf "$disc"' EXIT

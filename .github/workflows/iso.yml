@@ -1,0 +1,36 @@
+# Makes the installation discs. They stay with the run for a few days; release.sh takes them from there.
+name: Installation discs
+on:
+  push:
+    branches: [main, standalone]
+    paths: [src/**, iso/**, .github/workflows/iso.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  disc:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, profile: PC}
+          - {runner: ubuntu-24.04, profile: Mac}
+          - {runner: ubuntu-24.04-arm, profile: PC}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make room
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/share/swift
+      - name: Build
+        run: >
+          docker run --rm --privileged -v /dev:/dev -v "$PWD":/pharos -v "$RUNNER_TEMP":/var/tmp -e TMPDIR=/var/tmp registry.fedoraproject.org/fedora:45 bash -c
+          'dnf -q install -y kiwi-cli kiwi-systemdeps distribution-gpg-keys && bash /pharos/iso/build.sh ${{ matrix.profile }} /pharos/out'
+      - run: ls -l out && sha256sum out/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.profile }}-${{ runner.arch }}
+          path: out/*.iso
+          compression-level: 0
+          retention-days: 5

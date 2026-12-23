@@ -98,32 +98,11 @@ msgstr "تعيين كلمة سر حسابك أو تغييرها أو إزالت�
 msgid "password;login;"
 msgstr "كلمة السر;كلمة المرور;تسجيل الدخول;"
 
-msgid "PharOS couldn’t be installed"
-msgstr "تعذر تثبيت PharOS"
-
-msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
-msgstr "تعذرت قراءة القرص. أخرجه وأدخله مرة أخرى وابدأ من جديد."
-
-msgid "Start the installation from the PharOS disc."
-msgstr "ابدأ التثبيت من قرص PharOS."
-
-msgid "PharOS is installed"
-msgstr "تم تثبيت PharOS"
-
 msgid "Restart your computer to finish."
 msgstr "أعد تشغيل الكمبيوتر للإنهاء."
 
-msgid "PharOS was only partly installed"
-msgstr "تم تثبيت PharOS جزئيًا فقط"
-
 msgid "Some steps couldn’t be completed. Details: %s"
 msgstr "تعذر إكمال بعض الخطوات. التفاصيل: %s"
-
-msgid "The installation wasn’t completed"
-msgstr "لم يكتمل التثبيت"
-
-msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
-msgstr "سطح المكتب جاهز، لكن جزء النظام غير مثبت. شغّل برنامج التثبيت من القرص مرة أخرى."
 
 msgid "Installing updates. Don’t turn off your computer."
 msgstr "جارٍ تثبيت التحديثات. لا توقف تشغيل الكمبيوتر."
@@ -137,8 +116,8 @@ msgstr "   لا توقف تشغيل الكمبيوتر."
 msgid "Software Update"
 msgstr "تحديث البرامج"
 
-msgid "Updates for apps and system components"
-msgstr "تحديثات التطبيقات ومكونات النظام"
+msgid "Updates for apps"
+msgstr "تحديثات التطبيقات"
 
 msgid "Checking for updates…"
 msgstr "جارٍ التحقق من وجود تحديثات…"
@@ -157,6 +136,9 @@ msgstr "حاول مرة أخرى"
 
 msgid "PharOS %s is available"
 msgstr "يتوفر PharOS %s"
+
+msgid "Updates are available"
+msgstr "تتوفر تحديثات"
 
 msgid "Update Now"
 msgstr "التحديث الآن"

@@ -1,4 +1,4 @@
 /* PharOS */
-@import url("pharos-solid.css");
-@import url("pharos-apps.css");
+@import url("file:///usr/share/pharos/gtk-4.0/pharos-solid.css");
+@import url("file:///usr/share/pharos/gtk-4.0/pharos-apps.css");
 @import url("file://@RUNTIME@/pharos-glass.css");

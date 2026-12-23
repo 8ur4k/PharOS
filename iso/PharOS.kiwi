@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The installation disc of PharOS, for kiwi. It follows the recipe of Fedora Workstation
+     (forge.fedoraproject.org/releng/fedora-kiwi-descriptions) and puts PharOS into it (config.sh).
+     Profiles: PC for ordinary computers and virtual machines, Mac for Intel Macs with a T2 chip. -->
+<image schemaversion="7.4" name="PharOS" displayname="PharOS">
+	<description type="system">
+		<author>PharOS</author>
+		<contact>https://github.com/8ur4k/PharOS</contact>
+		<specification>PharOS</specification>
+	</description>
+	<profiles>
+		<profile name="PC" description="Ordinary computers"/>
+		<profile name="Mac" description="Intel Macs with a T2 chip"/>
+	</profiles>
+	<preferences>
+		<version>45</version>
+		<packagemanager>dnf5</packagemanager>
+		<locale>en_US</locale>
+		<keytable>us</keytable>
+		<timezone>UTC</timezone>
+		<release-version>45</release-version>
+	</preferences>
+	<preferences arch="x86_64">
+		<type image="iso" publisher="PharOS" volid="PharOS" application_id="PharOS" primary="true"
+			flags="dmsquash" filesystem="erofs" erofscompression="lzma,level=9" fscreateoptions="-Efragments,dedupe -C 1048576"
+			mediacheck="true" firmware="uefi" efiparttable="gpt" efifatimagesize="30"
+			kernelcmdline="quiet rhgb plymouth.ignore-serial-consoles">
+			<bootloader name="grub2" grub_template="grub-x86.cfg.iso-template" console="console" timeout="5"/>
+		</type>
+	</preferences>
+	<preferences arch="aarch64">
+		<type image="iso" publisher="PharOS" volid="PharOS" application_id="PharOS" primary="true"
+			flags="dmsquash" filesystem="erofs" erofscompression="lzma,level=9" fscreateoptions="-Efragments,dedupe -C 1048576"
+			mediacheck="true" firmware="uefi" efiparttable="gpt" efifatimagesize="30"
+			kernelcmdline="quiet rhgb plymouth.ignore-serial-consoles">
+			<bootloader name="grub2" grub_template="grub-arm.cfg.iso-template" console="console" timeout="5"/>
+		</type>
+	</preferences>
+	<users>
+		<!-- config.sh takes the password away and locks the account -->
+		<user name="root" groups="root" password="linux" home="/root" pwdformat="plain"/>
+	</users>
+	<repository type="rpm-md" alias="fedora" sourcetype="metalink">
+		<source path="https://mirrors.fedoraproject.org/metalink?repo=fedora-$releasever&amp;arch=$basearch">
+			<signing key="file:///usr/share/distribution-gpg-keys/fedora/RPM-GPG-KEY-fedora-$releasever-primary"/>
+		</source>
+	</repository>
+	<repository type="rpm-md" alias="updates" sourcetype="metalink">
+		<source path="https://mirrors.fedoraproject.org/metalink?repo=updates-released-f$releasever&amp;arch=$basearch">
+			<signing key="file:///usr/share/distribution-gpg-keys/fedora/RPM-GPG-KEY-fedora-$releasever-primary"/>
+		</source>
+	</repository>
+	<!-- the kernel and the drivers of these Macs, from t2linux.org -->
+	<repository type="rpm-md" alias="copr-sharpenedblade-t2linux" sourcetype="baseurl" priority="80" profiles="Mac">
+		<source path="https://download.copr.fedorainfracloud.org/results/sharpenedblade/t2linux/fedora-$releasever-$basearch/">
+			<signing key="https://download.copr.fedorainfracloud.org/results/sharpenedblade/t2linux/pubkey.gpg"/>
+		</source>
+	</repository>
+	<packages type="bootstrap">
+		<package name="filesystem"/>
+		<package name="grubby"/>
+		<package name="fedora-release-workstation"/>
+	</packages>
+	<packages type="bootstrap" profiles="Mac">
+		<package name="t2linux-repos"/>
+	</packages>
+	<packages type="image" patternType="plusRecommended" profiles="Mac">
+		<package name="t2linux-release"/>
+	</packages>
+	<packages type="image" patternType="plusRecommended">
+		<namedCollection name="standard"/>
+		<namedCollection name="hardware-support"/>
+		<namedCollection name="fonts"/>
+		<namedCollection name="multimedia"/>
+		<namedCollection name="networkmanager-submodules"/>
+		<namedCollection name="printing"/>
+		<namedCollection name="guest-desktop-agents"/>
+		<namedCollection name="workstation-product-environment"/>
+		<package name="plymouth-plugin-script"/>
+		<!-- logos without the name of Fedora -->
+		<package name="generic-logos"/>
+		<ignore name="fedora-logos"/>
+		<!-- what a Mac does not have, see src/update.sh -->
+		<ignore name="gnome-tour"/>
+		<ignore name="gnome-boxes"/>
+		<ignore name="mediawriter"/>
+		<ignore name="gnome-shell-extension-background-logo"/>
+		<!-- the disc has to stay below the 2 GB that GitHub allows for one file -->
+		<ignore name="qemu-user-static"/>
+		<ignore name="python3-boto3"/>
+		<ignore name="gfs2-utils"/>
+		<ignore name="reiserfs-utils"/>
+		<ignore name="kernel-*debug*"/>
+		<package name="bcm283x-firmware" arch="aarch64"/>
+		<package name="grub2-efi-aa64" arch="aarch64"/>
+		<package name="grub2-efi-aa64-modules" arch="aarch64"/>
+		<package name="shim-signed-aa64" arch="aarch64"/>
+		<package name="kernel-uki-dtbloader" arch="aarch64"/>
+		<package name="grub2-efi-ia32" arch="x86_64"/>
+		<package name="grub2-efi-ia32-modules" arch="x86_64"/>
+		<package name="grub2-efi-x64" arch="x86_64"/>
+		<package name="grub2-efi-x64-modules" arch="x86_64"/>
+		<package name="grub2-pc" arch="x86_64"/>
+		<package name="grub2-pc-modules" arch="x86_64"/>
+		<package name="shim-signed-ia32" arch="x86_64"/>
+		<package name="shim-signed-x64" arch="x86_64"/>
+		<package name="kernel-core" arch="x86_64"/>
+		<package name="systemd-oomd-defaults"/>
+		<package name="systemd-resolved"/>
+	</packages>
+	<packages type="iso" patternType="plusRecommended">
+		<file name="iso-esp-excludes.yaml" target="image/exclude_files_efifatimage.yaml"/>
+		<package name="grub2-efi-aa64-cdboot" arch="aarch64"/>
+		<package name="grub2-efi-ia32-cdboot" arch="x86_64"/>
+		<package name="grub2-efi-x64-cdboot" arch="x86_64"/>
+		<namedCollection name="anaconda-tools"/>
+		<package name="anaconda-install-env-deps"/>
+		<package name="anaconda-live"/>
+		<package name="dracut-live"/>
+		<package name="glibc-all-langpacks"/>
+		<package name="isomd5sum"/>
+		<package name="kernel"/>
+		<package name="kernel-modules"/>
+		<package name="kernel-modules-extra"/>
+		<package name="livesys-scripts"/>
+		<package name="btrfs-progs"/>
+		<package name="udisks2-btrfs"/>
+		<ignore name="device-mapper-multipath"/>
+		<ignore name="fcoe-utils"/>
+	</packages>
+</image>

@@ -2,7 +2,7 @@
 # Fits the PharOS parts to the new version after a system update. Leaves at once if nothing changed.
 # Every part is prepared aside first and put in place only if it is sound.
 set -u; export PATH=/usr/sbin:/usr/bin LC_ALL=C.UTF-8; umask 022
-base=/usr/share/pharos; keep=/usr/local/share/pharos; ok=0
+base=/usr/share/pharos; ok=0
 
 # first backdrop of the login screen
 res=/usr/share/gnome-shell/gnome-shell-theme.gresource; theme=$base/theme
@@ -46,15 +46,37 @@ if [[ "$people" =~ ^[A-Za-z0-9._-]+$ ]] && [ -r "/var/lib/AccountsService/users/
   fi
 fi
 
+# the texts of the boot screen speak the same language
+lang=$(sed -nE 's/^LANG="?([A-Za-z0-9_.@-]+)"?$/\1/p' /etc/locale.conf | tail -1)
+[ "$(cat $base/bootscreen-language 2>/dev/null)" = "${lang:-C.UTF-8}" ] || [ ! -d /run/systemd/system ] || systemctl --no-block start pharos-bootscreen.service
+
+# Apps that carry the name of the distribution are listed without it, and a few get their usual Turkish name.
+from=/usr/share/applications; own=/usr/local/share/applications
+if [ ! -e $own/.stamp ] || [ $from -nt $own/.stamp ] || [ $from -ot $own/.stamp ]; then
+  grep -ls '^X-PharOS-Renamed=' $own/*.desktop | while read -r f; do rm -f "$f"; done
+  grep -lE '^Name(\[[^]]*\])?=.*Fedora|^Name\[tr\]=(Uçbirim|Çevrim İçi Hesaplar|Kablosuz|Sağlık)$' $from/*.desktop | while read -r f; do
+    sed -E -e '/^(Name|GenericName|Comment)(\[[^]]*\])?=/ s/ ?Fedora ?/ /g' -e 's/^((Name|GenericName|Comment)(\[[^]]*\])?=) +/\1/' \
+      -e '/^[A-Za-z]+\[tr\]=/ { s/Uçbirim/Terminal/g; s/uçbirim/terminal/g; s/Çevrim İçi/Çevrimiçi/g; s/çevrim içi/çevrimiçi/g; s/^Name\[tr\]=Kablosuz$/Name[tr]=Wi-Fi/; s/^Name\[tr\]=Sağlık$/Name[tr]=Dijital Denge/ }' \
+      -e '0,/^\[Desktop Entry\]/ s//[Desktop Entry]\nX-PharOS-Renamed=true/' "$f" > "$own/${f##*/}"
+  done
+  touch -r $from $own/.stamp; echo "names of apps refreshed"
+fi
+
+# A virtual machine stands still while Firefox takes the graphics card, the same reason as in "environment".
+line='pref("gfx.webrender.software", true);'
+for f in /usr/lib64/firefox/browser/defaults/preferences/{00,zz}-pharos.js; do
+  [ -e $f ] || continue
+  if systemd-detect-virt --quiet --vm; then grep -qxF "$line" $f || echo "$line" >> $f
+  else grep -vxF "$line" $f > $f.new; cmp -s $f $f.new && rm $f.new || mv $f.new $f; fi
+done
+
 # Settings > About reads the logo from a fixed file
 for f in $(grep -aoE '/usr/share/[A-Za-z0-9/_.-]*logo[A-Za-z0-9_.-]*\.(svg|png)' /usr/bin/gnome-control-center 2>/dev/null | sort -u); do
   r=$(readlink -f "$f") && [ -f "$r" ] || continue
   case "$r" in /usr/share/*) ;; *) continue ;; esac
   case "$f" in *white*|*dark*) n=pharos-logo-text-dark ;; *) n=pharos-logo-text ;; esac
   l=$base/logo/$n.${f##*.}; cmp -s "$l" "$r" && continue
-  b=$keep/backup$r; mkdir -p "${b%/*}"
-  [ -e "$b" ] || cp "$r" "$b"
   cp "$l" "$r"; chmod 644 "$r"; echo "logo refreshed: $r"
 done
-command -v restorecon >/dev/null && restorecon -R $base /etc/os-release /etc/locale.conf /usr/share/pixmaps 2>/dev/null
+command -v restorecon >/dev/null && restorecon -R $base $own /etc/os-release /etc/locale.conf /usr/share/pixmaps 2>/dev/null
 exit $ok

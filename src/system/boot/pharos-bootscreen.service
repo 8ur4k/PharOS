@@ -1,0 +1,7 @@
+[Unit]
+Description=Put the boot screen into the language of the computer
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/pharos/bootscreen
+Nice=10

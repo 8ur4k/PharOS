@@ -9,7 +9,7 @@ import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk?version=4.0';
 import Gettext from 'gettext';
 
-Gettext.bindtextdomain('pharos', GLib.build_filenamev([GLib.path_get_dirname(import.meta.url.slice(7)), 'locale']));
+Gettext.bindtextdomain('pharos', '/usr/share/pharos/locale');
 const _ = text => Gettext.dgettext('pharos', text);
 
 const NAME = 'org.freedesktop.Accounts', USER = 'org.freedesktop.Accounts.User';

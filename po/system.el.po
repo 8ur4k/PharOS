@@ -98,32 +98,11 @@ msgstr "Ορισμός, αλλαγή ή αφαίρεση του συνθηματ
 msgid "password;login;"
 msgstr "συνθηματικό;κωδικός;σύνδεση;"
 
-msgid "PharOS couldn’t be installed"
-msgstr "Δεν ήταν δυνατή η εγκατάσταση του PharOS"
-
-msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
-msgstr "Δεν ήταν δυνατή η ανάγνωση του δίσκου. Εξαγάγετέ τον, εισαγάγετέ τον ξανά και αρχίστε από την αρχή."
-
-msgid "Start the installation from the PharOS disc."
-msgstr "Ξεκινήστε την εγκατάσταση από τον δίσκο PharOS."
-
-msgid "PharOS is installed"
-msgstr "Το PharOS εγκαταστάθηκε"
-
 msgid "Restart your computer to finish."
 msgstr "Επανεκκινήστε τον υπολογιστή σας για ολοκλήρωση."
 
-msgid "PharOS was only partly installed"
-msgstr "Το PharOS εγκαταστάθηκε μόνο εν μέρει"
-
 msgid "Some steps couldn’t be completed. Details: %s"
 msgstr "Ορισμένα βήματα δεν ολοκληρώθηκαν. Λεπτομέρειες: %s"
-
-msgid "The installation wasn’t completed"
-msgstr "Η εγκατάσταση δεν ολοκληρώθηκε"
-
-msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
-msgstr "Το γραφείο εργασίας είναι έτοιμο, αλλά το μέρος του συστήματος δεν έχει εγκατασταθεί. Εκτελέστε ξανά το πρόγραμμα εγκατάστασης από τον δίσκο."
 
 msgid "Installing updates. Don’t turn off your computer."
 msgstr "Εγκατάσταση ενημερώσεων. Μην απενεργοποιήσετε τον υπολογιστή σας."
@@ -137,8 +116,8 @@ msgstr "   Μην απενεργοποιήσετε τον υπολογιστή �
 msgid "Software Update"
 msgstr "Ενημέρωση λογισμικού"
 
-msgid "Updates for apps and system components"
-msgstr "Ενημερώσεις για εφαρμογές και στοιχεία συστήματος"
+msgid "Updates for apps"
+msgstr "Ενημερώσεις εφαρμογών"
 
 msgid "Checking for updates…"
 msgstr "Έλεγχος για ενημερώσεις…"
@@ -157,6 +136,9 @@ msgstr "Δοκιμή ξανά"
 
 msgid "PharOS %s is available"
 msgstr "Διατίθεται το PharOS %s"
+
+msgid "Updates are available"
+msgstr "Υπάρχουν διαθέσιμες ενημερώσεις"
 
 msgid "Update Now"
 msgstr "Ενημέρωση τώρα"

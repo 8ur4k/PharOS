@@ -18,7 +18,7 @@ ProtectControlGroups=yes
 RestrictSUIDSGID=yes
 RestrictAddressFamilies=AF_UNIX
 ProtectSystem=strict
-ReadWritePaths=/etc /usr/share /usr/local/share/pharos
+ReadWritePaths=/etc /usr/share /usr/local/share/applications -/usr/lib64/firefox
 
 [Install]
 WantedBy=graphical.target

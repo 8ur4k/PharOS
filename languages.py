@@ -45,9 +45,9 @@ def texts():
             m = re.match(r'(Name|Comment|Keywords|GenericName)=(.+)', line)
             if m:
                 system.setdefault(m[2], f)
-    for f in ('src/install.sh', 'src/system/install-system.sh'):
-        for m in SH.findall(read(f)):
-            system.setdefault(m, f)
+    f = 'src/system/boot/bootscreen'
+    for m in SH.findall(read(f)):
+        system.setdefault(m, f)
     return {'desktop': desktop, 'system': system}
 
 

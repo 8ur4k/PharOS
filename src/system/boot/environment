@@ -4,4 +4,5 @@
 # Apps there draw on the processor instead: opening one no longer costs a single frame
 # (tools/measure.sh shows it). On a real computer nothing changes.
 systemd-detect-virt --quiet --vm && echo GSK_RENDERER=cairo
-exit 0
+# A new version of the system underneath comes only with a PharOS made for it, so Software does not offer one.
+echo GNOME_SOFTWARE_PLUGINS_BLOCKLIST=fedora-pkgdb-collections

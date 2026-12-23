@@ -1,3 +1,3 @@
 [D-BUS Service]
 Name=org.pharos.Update
-Exec=/usr/bin/gjs -m @KEEP@/update.js --gapplication-service
+Exec=/usr/bin/gjs -m /usr/share/pharos/apps/update.js --gapplication-service

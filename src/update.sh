@@ -1,8 +1,153 @@
 #!/bin/bash
-# The steps of an update. The system has checked and opened this disc (system/update/update) and
-# starts this file as root, so everything from here on is decided by the new version.
-set -eu; src="$(cd "$(dirname "$0")" && pwd)"
-IFS=: read -r user _ _ _ _ home _ < <(getent passwd "$PKEXEC_UID")
-runuser -u "$user" -- env HOME="$home" USER="$user" XDG_RUNTIME_DIR="/run/user/$PKEXEC_UID" \
-  DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$PKEXEC_UID/bus" bash "$src/install.sh" desktop
-bash "$src/system/install-system.sh" "${LANG:-C.UTF-8}"
+# Puts this version of PharOS on the computer, as root: on a new system while its installation
+# disc is made (iso/config.sh), on an installed one as an update (system/update/update).
+# Every step stands alone; if one fails, the stock version of that part keeps working.
+set -u; umask 022
+export PATH=/usr/sbin:/usr/bin LC_ALL=C.UTF-8
+src="$(cd "$(dirname "$0")" && pwd)"; sys=$src/system; lib=/usr/local/libexec/pharos; base=/usr/share/pharos
+units=/etc/systemd/system; user=/etc/systemd/user; exts=/usr/share/gnome-shell/extensions; data=/usr/local/share; log=/var/log/pharos.log
+exec > >(tee $log) 2>&1
+say() { echo "== $*"; }
+# while the disc is made nothing runs yet; the first start does the rest
+running() { [ -d /run/systemd/system ]; }
+fresh() { rm -rf "$2"; mkdir -p "${2%/*}"; cp -r "$1" "$2"; chown -R root:root "$2"; chmod -R u=rwX,go=rX "$2"; }
+unit() {      # name, folder: installs and enables a service
+  install -m644 "$sys/$2/pharos-$1.service" $units/pharos-$1.service
+  ! running || systemctl daemon-reload
+  systemctl enable -q pharos-$1.service || echo "WARNING: pharos-$1 could not be enabled"
+}
+mkdir -p $base $lib
+
+say "apps"
+# What a Mac does not have is taken off, together with what came only for its sake; never if something else needs it.
+for app in gnome-tour mediawriter gnome-boxes gnome-shell-extension-background-logo; do
+  rpm -q --quiet $app || continue
+  if ! rpm -e --test $app; then echo "left alone, something needs it: $app"
+  else dnf remove -y $app || echo "WARNING: could not be removed: $app"; fi
+done
+
+say "desktop"
+fresh "$src/desktop@pharos" $exts/desktop@pharos
+fresh "$src/icons/PharOS" /usr/share/icons/PharOS
+# opening an app is shown by its hopping icon; the pointer stays a pointer
+mkdir -p /usr/share/icons/PharOS/cursors
+for n in wait watch progress left_ptr_watch; do ln -s ../../Adwaita/cursors/default /usr/share/icons/PharOS/cursors/$n; done
+gtk-update-icon-cache -q -f /usr/share/icons/PharOS
+fresh "$src/backgrounds" /usr/share/backgrounds/pharos
+for d in gtk-3.0 gtk-4.0 firefox terminal apps locale; do fresh "$src/$d" $base/$d; done
+install -m755 "$src/account" $lib/account
+install -m755 "$src/apps/after-crash" $lib/after-crash; rm $base/apps/after-crash
+for a in Password Update; do mv $base/apps/org.pharos.$a.desktop /usr/share/applications/; done
+mv $base/apps/org.pharos.Update.service /usr/share/dbus-1/services/
+mv $base/apps/pharos-update.{service,timer} $user/; systemctl --global enable -q pharos-update.timer
+# one crash does not take PharOS away for good
+mkdir -p $user/org.gnome.Shell-disable-extensions.service.d
+printf '[Service]\nExecStart=\nExecStart=%s/after-crash\n' $lib > $user/org.gnome.Shell-disable-extensions.service.d/pharos.conf
+# after a change of language the folders keep their names, without a question at every login
+ln -sfn /dev/null $user/user-dirs-update-gtk.service
+install -Dm644 "$src/defaults" /etc/dconf/db/local.d/90-pharos
+
+say "login and lock screens"
+fresh "$sys/login@pharos" $exts/login@pharos
+if ! grep -qs '^system-db:gdm' /etc/dconf/profile/gdm && { [ -e /etc/dconf/profile/gdm ] || ! grep -qs '^system-db:gdm' /usr/share/dconf/profile/gdm; }; then
+  mkdir -p /etc/dconf/profile
+  printf 'user-db:user\nsystem-db:gdm\nfile-db:/usr/share/gdm/greeter-dconf-defaults\n' > /etc/dconf/profile/gdm
+fi
+mkdir -p /etc/dconf/db/gdm.d
+cat > /etc/dconf/db/gdm.d/90-pharos <<'K'
+[org/gnome/shell]
+enabled-extensions=['login@pharos']
+disable-user-extensions=false
+
+[org/gnome/login-screen]
+logo=''
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+accent-color='purple'
+K
+dconf update
+
+say "wording"
+# Better words for texts of GNOME itself. They lie in the folders of the country (tr_TR, en_US), which
+# gettext asks first; whatever is not in there still comes from the untouched files of the system.
+# polkit-1 only exists in the languages polkit itself lacks.
+grep -laF 'Project-Id-Version: PharOS' /usr/share/locale/{{tr_TR,en_US,ar_*}/LC_MESSAGES/*,*/LC_MESSAGES/polkit-1}.mo 2>/dev/null | while read -r f; do rm -f "$f"; done
+for f in "$sys"/locale/*/LC_MESSAGES/*.mo; do
+  to=/usr/share/locale/${f#"$sys"/locale/}
+  if [ -e "$to" ]; then echo "left alone, belongs to the system: $to"; else install -Dm644 "$f" "$to"; fi
+done
+
+say "shortcuts in Settings"
+schemas=$data/glib-2.0/schemas; own=org.gnome.shell.extensions.pharos.gschema.xml
+install -Dm644 "$sys/settings/90-pharos.xml" $data/gnome-control-center/keybindings/90-pharos.xml
+install -Dm644 "$src/desktop@pharos/schemas/$own" $schemas/$own
+glib-compile-schemas $schemas || echo "WARNING: the shortcuts are not listed in Settings"
+rm -f /usr/share/locale/*/LC_MESSAGES/pharos-desktop.mo
+for f in "$src"/desktop@pharos/locale/*/LC_MESSAGES/pharos-desktop.mo; do install -Dm644 "$f" "/usr/share/locale/${f#*/locale/}"; done
+
+say "Settings and Files"
+# both keep their own files; these start them with the arrangement of PharOS
+if [ -e "$sys/apps/pharos-apps.$(uname -m).so" ]; then
+  install -Dm755 "$sys/apps/pharos-apps.$(uname -m).so" $lib/pharos-apps.new; mv -f $lib/pharos-apps.new $lib/pharos-apps.so
+  for n in nautilus gnome-control-center; do
+    [ -x /usr/bin/$n ] && { [ ! -e /usr/local/bin/$n ] || grep -qF pharos-apps.so /usr/local/bin/$n; } || { echo "WARNING: $n keeps its own arrangement"; continue; }
+    install -Dm755 "$sys/apps/start" /usr/local/bin/$n
+    grep -lE "^Exec=(/usr/bin/)?$n( |\$)" /usr/share/dbus-1/services/*.service | while read -r f; do
+      own=$data/dbus-1/services/${f##*/}; mkdir -p "${own%/*}"
+      sed -E "s#^Exec=(/usr/bin/)?$n#Exec=/usr/local/bin/$n#; /^SystemdService=/d" "$f" > "$own"; chmod 644 "$own"
+    done
+  done
+else echo "WARNING: no arrangement of Settings and Files for $(uname -m)"; fi
+
+say "name and logo"
+for s in "" -text -text-dark; do
+  install -Dm644 "$sys/logo/pharos-logo$s.svg" /usr/share/icons/hicolor/scalable/apps/pharos-logo$s.svg
+  install -Dm644 "$sys/logo/pharos-logo$s.svg" /usr/share/pixmaps/pharos-logo$s.svg
+done
+install -Dm644 "$sys/logo/pharos-logo-symbolic.svg" /usr/share/icons/hicolor/symbolic/apps/pharos-logo-symbolic.svg
+gtk-update-icon-cache -q -f /usr/share/icons/hicolor
+
+# Parts that depend on the installed version are made by "refresh", now and at every boot
+# after an update. The ID in os-release stays: updates and apps go by it.
+mkdir -p $base/logo $data/applications; install -m644 "$sys"/logo/pharos-logo-text* $base/logo/
+install -m644 "$sys/boot/dark.png" "$sys/boot/backdrop.js" "$sys/boot/curtain.js" $base/
+for f in refresh prepare preload bridge plymouth; do install -m755 "$sys/boot/$f" $lib/$f; done
+mkdir -p $user/org.gnome.Shell@{gdm,user}.service.d
+printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/shell/theme=%s\nExecStartPre=-%s/prepare gdm\nEnvironmentFile=-%%t/pharos-curtain.env\n' $base/theme $lib > $user/org.gnome.Shell@gdm.service.d/90-pharos.conf
+printf '[Service]\nExecStartPre=-%s/account\nExecStartPre=-%s/prepare user\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib $lib > $user/org.gnome.Shell@user.service.d/90-pharos.conf
+# under two names, so that one of them is read after the file of the distribution
+for n in 00-pharos zz-pharos; do install -Dm644 "$src/firefox/pharos.js" /usr/lib64/firefox/browser/defaults/preferences/$n.js; done
+rm $base/firefox/pharos.js
+install -Dm755 "$sys/boot/environment" /etc/systemd/user-environment-generators/60-pharos
+
+say "keys"
+if [ -e "$sys/keys/pharos-keys.$(uname -m)" ]; then
+  install -m755 "$sys/keys/pharos-keys.$(uname -m)" $lib/pharos-keys.new; mv -f $lib/pharos-keys.new $lib/pharos-keys
+  unit keys keys
+else echo "WARNING: no key daemon for $(uname -m)"; fi
+
+say "updates"
+install -m755 "$sys/update/update" $lib/update; install -m644 "$sys/update/signers" $base/signers
+for u in refresh bridge preload; do unit $u boot; done
+install -m644 "$sys/boot/pharos-bootscreen.service" $units/
+
+say "boot screen"
+[ -e /usr/lib64/plymouth/script.so ] || dnf install -y plymouth-plugin-script || echo "WARNING: the boot screen plugin could not be downloaded"
+if [ -e /usr/lib64/plymouth/script.so ]; then
+  fresh "$sys/plymouth" $base/plymouth; install -m755 "$sys/boot/bootscreen" $lib/bootscreen
+  $lib/bootscreen || echo "WARNING: boot screen not installed"
+  # the light turns until the desktop has the screen
+  mkdir -p $units/gdm.service.d
+  printf '[Service]\nEnvironment=PATH=%s:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin\n' $lib > $units/gdm.service.d/90-pharos.conf
+fi
+
+# what older versions left behind
+rm -rf /usr/local/share/pharos
+# last of all: a version that was only installed in part is offered again
+install -m644 "$src/version" $base/version; $lib/refresh
+if running; then
+  restorecon -R $data /usr/local/bin /usr/share/locale $exts $base $lib $units $user /usr/share/plymouth/themes /usr/share/icons /usr/share/pixmaps /usr/share/backgrounds /usr/share/applications /usr/share/dbus-1 /etc/dconf /etc/os-release
+  systemctl daemon-reload; systemctl restart pharos-keys.service || echo "WARNING: the key daemon did not start"
+fi
+say "done"; sleep 0.2; ! grep -q "^WARNING" $log || exit 3

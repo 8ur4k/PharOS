@@ -2,7 +2,7 @@
 # GNOME calls this when the desktop has crashed soon after login. On its own it would switch
 # PharOS off for good, even when the fault was elsewhere (its sound library does that at times).
 # One crash is forgiven; a second one within ten minutes switches the extensions off as GNOME wants it.
-mark="$HOME/.local/share/pharos/last-crash"
+mark="$XDG_RUNTIME_DIR/pharos-last-crash"
 now=$(date +%s); last=$(cat "$mark" 2>/dev/null)
 case $last in ''|*[!0-9]*) last=0 ;; esac
 echo "$now" > "$mark"

@@ -98,32 +98,11 @@ msgstr "Definir, alterar ou remover a palavra-passe da sua conta"
 msgid "password;login;"
 msgstr "palavra-passe;senha;sessão;"
 
-msgid "PharOS couldn’t be installed"
-msgstr "Não foi possível instalar o PharOS"
-
-msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
-msgstr "Não foi possível ler o disco. Ejete-o, volte a inseri-lo e recomece."
-
-msgid "Start the installation from the PharOS disc."
-msgstr "Inicie a instalação a partir do disco do PharOS."
-
-msgid "PharOS is installed"
-msgstr "O PharOS está instalado"
-
 msgid "Restart your computer to finish."
 msgstr "Reinicie o computador para terminar."
 
-msgid "PharOS was only partly installed"
-msgstr "O PharOS foi instalado apenas em parte"
-
 msgid "Some steps couldn’t be completed. Details: %s"
 msgstr "Não foi possível concluir alguns passos. Detalhes: %s"
-
-msgid "The installation wasn’t completed"
-msgstr "A instalação não foi concluída"
-
-msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
-msgstr "A secretária está pronta, mas a parte do sistema não está instalada. Execute novamente o instalador a partir do disco."
 
 msgid "Installing updates. Don’t turn off your computer."
 msgstr "A instalar atualizações. Não desligue o computador."
@@ -137,8 +116,8 @@ msgstr "   Não desligue o computador."
 msgid "Software Update"
 msgstr "Atualização de software"
 
-msgid "Updates for apps and system components"
-msgstr "Atualizações de aplicações e componentes do sistema"
+msgid "Updates for apps"
+msgstr "Atualizações de aplicações"
 
 msgid "Checking for updates…"
 msgstr "A procurar atualizações…"
@@ -157,6 +136,9 @@ msgstr "Tentar novamente"
 
 msgid "PharOS %s is available"
 msgstr "O PharOS %s está disponível"
+
+msgid "Updates are available"
+msgstr "Há atualizações disponíveis"
 
 msgid "Update Now"
 msgstr "Atualizar agora"

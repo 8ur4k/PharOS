@@ -1,0 +1,40 @@
+#!/bin/bash
+# The few things of PharOS that only work from the home folder of an account. Runs before the
+# desktop starts (boot/prepare); what is in place already stays untouched.
+set -u; base=/usr/share/pharos; data=${XDG_DATA_HOME:-$HOME/.local/share}; conf=${XDG_CONFIG_HOME:-$HOME/.config}
+link() { [ "$(readlink "$2")" = "$1" ] || { mkdir -p "${2%/*}"; ln -sfn "$1" "$2"; }; }
+
+# up to 2.3 the whole desktop lay in the home folder; settings that were not changed since follow the new defaults
+old="$data/pharos"
+if [ -e "$old/applied-settings" ]; then
+  while read -r s k v; do [ "$(gsettings get "$s" "$k")" != "$v" ] || gsettings reset "$s" "$k"; done < "$old/applied-settings"
+  for k in picture-uri picture-uri-dark picture-options; do
+    case "$(gsettings get org.gnome.desktop.background $k)" in *"$old"/*|"'zoom'") gsettings reset org.gnome.desktop.background $k ;; esac
+  done
+  gsettings reset org.gnome.shell enabled-extensions
+  chmod -R u+w "$data/gnome-shell/extensions/desktop@pharos" "$data/icons/PharOS" "$old"
+  rm -rf "$data/gnome-shell/extensions/desktop@pharos" "$data/icons/PharOS" "$conf/systemd/user/org.gnome.Shell-disable-extensions.service.d"
+  rm -f "$data"/applications/org.pharos.{Password,Update}.desktop "$data/dbus-1/services/org.pharos.Update.service" \
+    "$conf"/systemd/user/pharos-update.{service,timer} "$conf/systemd/user/graphical-session.target.wants/pharos-update.timer" \
+    "$conf"/gtk-4.0/pharos-{solid,apps}.css
+  [ ! -e "$old/folder-question-off" ] || rm -f "$conf/systemd/user/user-dirs-update-gtk.service"
+  grep -ls '^X-PharOS-Renamed=' "$data"/applications/*.desktop | while read -r f; do rm -f "$f"; done
+  for v in 3.0 4.0; do rm -f "$conf/gtk-$v/gtk.css"; [ ! -e "$old/gtk-$v.css.before" ] || mv "$old/gtk-$v.css.before" "$conf/gtk-$v/gtk.css"; done
+  find "$old" -mindepth 1 -maxdepth 1 ! -name desktop.json -exec rm -rf {} +
+fi
+
+# apps read their style from here only; a style of somebody's own stays
+[ -e "$conf/gtk-4.0/gtk.css" ] || { mkdir -p "$conf/gtk-4.0"; sed "s#@RUNTIME@#$XDG_RUNTIME_DIR#" $base/gtk-4.0/gtk.css > "$conf/gtk-4.0/gtk.css"; }
+[ -e "$conf/gtk-3.0/gtk.css" ] || link $base/gtk-3.0/gtk.css "$conf/gtk-3.0/gtk.css"
+link $base/terminal/PharOS.palette "$data/org.gnome.Ptyxis/palettes/PharOS.palette"
+
+# Firefox makes its folder when it is opened for the first time, so it is dressed at the next login
+for profile in "$conf"/mozilla/firefox/*.default* "$HOME"/.mozilla/firefox/*.default*; do
+  [ -d "$profile" ] || continue
+  for pair in userChrome.css:pharos.css userContent.css:pharos-pages.css; do
+    css="$profile/chrome/${pair%%:*}"; name=${pair##*:}
+    link $base/firefox/$name "$profile/chrome/$name"
+    grep -qsF "url(\"$name\")" "$css" || { { echo "@import url(\"$name\");"; [ ! -e "$css" ] || cat "$css"; } > "$css.new" && mv -f "$css.new" "$css"; }
+  done
+done
+exit 0
