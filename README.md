@@ -28,7 +28,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 
 ## Status
 
-The current version is 2.1.2. This is a personal project at an early stage.
+The current version is 2.1.4. This is a personal project at an early stage.
 
 - It is made for **Fedora 45 with GNOME 51**. The shell extensions declare GNOME 51 only.
 - It has been used on one setup: an aarch64 virtual machine in UTM on an Apple silicon Mac. A key daemon for x86_64 is included, but PharOS has **not been tested on real hardware**.

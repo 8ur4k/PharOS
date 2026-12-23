@@ -1,0 +1,29 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "High Contrast"
+msgstr "Yüksek Kontrast"
+
+msgid "No Preference"
+msgstr "Tercih Yok"
+
+msgid "Prefer Dark"
+msgstr "Koyu Temayı Tercih Et"
+
+msgid "Prefer Light"
+msgstr "Açık Temayı Tercih Et"
+
+msgid "Preferred Accent Color"
+msgstr "Tercih Edilen Vurgu Rengi"
+
+msgid "Preferred Color Scheme"
+msgstr "Tercih Edilen Renk Şeması"
+
+msgid "Test the app at specific screen sizes to simulate a mobile environment. Open the preview directly on any supported window using Shift+Ctrl+M"
+msgstr "Mobil ortamı öykünmek için uygulamayı belirli ekran boyutlarında test et. Ön izlemeyi, desteklenen herhangi bir pencerede doğrudan açmak için Shift+Ctrl+M tuşlarını kullan"

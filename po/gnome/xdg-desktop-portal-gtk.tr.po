@@ -1,0 +1,21 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "This might be for a legitimate reason, but the application has not provided one.\n"
+"\n"
+"Note that forcing an application to quit might cause data loss."
+msgstr "Bu geçerli nedenden kaynaklanabilir ancak uygulama neden sunmadı.\n"
+"\n"
+"Uygulamayı çıkmaya zorlamak veri kaybına neden olabilir."
+
+msgid "_Cancel"
+msgstr "_Vazgeç"

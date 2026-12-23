@@ -1,0 +1,108 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Advanced Mode"
+msgstr "Gelişmiş Mod"
+
+msgid "Basic Mode"
+msgstr "Temel Mod"
+
+msgid "Button mode"
+msgstr "Düğme modu"
+
+msgid "Close All?"
+msgstr "Tümü Kapatılsın mı?"
+
+msgid "Conversion Mode"
+msgstr "Dönüşüm Modu"
+
+msgid "Conversion mode supports conversions between common units, currencies and number bases."
+msgstr "Dönüşüm modu ortak birimler, para birimleri ve sayı tabanları arasındaki dönüşümleri destekler."
+
+msgid "Financial Mode"
+msgstr "Finansal Mod"
+
+msgid "Financial mode supports several computations, including periodic interest rate, present and future value, double declining and straight line depreciation, and many others."
+msgstr "Finansal mod çeşitli hesaplamaları destekler, örneğin: dönemsel faiz oranı, mevcut ve gelecekteki değer, çift düşüş ve doğrusal düşüş ve birçok benzer hesaplama."
+
+msgid "Keyboard Mode"
+msgstr "Klavye Modu"
+
+msgid "Mode Selection"
+msgstr "Mod Seçimi"
+
+msgid "Programming Mode"
+msgstr "Programlama Modu"
+
+msgid "Programming mode supports calculations using common bases (binary, octal, decimal, and hexadecimal), bitwise operations, two’s complement, character to character code conversion, and more."
+msgstr "Programlama modu yaygın sayı tabanlarını (ikilik, sekizlik, onluk ve on altılık) kullanarak hesaplamayı, bit işlemleri, ikinin tümleyenini, karakterden karaktere kod dönüşümü ve daha fazlasını destekler."
+
+msgid "Start in given mode (basic, advanced, financial, programming, keyboard, conversion)"
+msgstr "Belirli bir modda başlat (basic [temel], advanced [gelişmiş], financial [finansal], programming [programlama], keyboard [klavye], conversion [dönüşüm])"
+
+msgid "Subscript Mode [Alt]"
+msgstr "Altsimge Modu [Alt]"
+
+msgid "Superscript Mode [Ctrl]"
+msgstr "Üstsimge Modu [Ctrl]"
+
+msgid "The button mode"
+msgstr "Düğme modu"
+
+msgid "The types of completion proposals to be shown in the auto-completion list."
+msgstr "Otomatik tamamlama listesinde gösterilecek tamamlama önerilerinin türleri."
+
+msgid "_Automatic"
+msgstr "_Otomatik"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "_Show Currencies in Auto-Completion List"
+msgstr "Para Birimlerini Otomatik Tamamlama Listesinde _Göster"
+
+msgctxt "shortcuts dialog"
+msgid "Enter Numbers in Scientific Format"
+msgstr "Sayıları Bilimsel Biçimde Gir"
+
+msgctxt "shortcuts dialog"
+msgid "Programming Mode"
+msgstr "Programlama Modu"
+
+msgctxt "shortcuts dialog"
+msgid "Switch to Advanced Mode"
+msgstr "Gelişmiş Moda Geç"
+
+msgctxt "shortcuts dialog"
+msgid "Switch to Basic Mode"
+msgstr "Temel Moda Geç"
+
+msgctxt "shortcuts dialog"
+msgid "Switch to Conversion Mode"
+msgstr "Dönüşüm Moduna Geç"
+
+msgctxt "shortcuts dialog"
+msgid "Switch to Financial Mode"
+msgstr "Finansal Moda Geç"
+
+msgctxt "shortcuts dialog"
+msgid "Switch to Keyboard Mode"
+msgstr "Klavye Moduna Geç"
+
+msgctxt "shortcuts dialog"
+msgid "Switch to Keyboard Mode (alt.)"
+msgstr "Klavye Moduna Geç (alt.)"
+
+msgctxt "shortcuts dialog"
+msgid "Switch to Programming Mode"
+msgstr "Programlama Moduna Geç"
+
+msgctxt "shortcuts dialog"
+msgid "Switching Modes"
+msgstr "Mod Değiştirme"

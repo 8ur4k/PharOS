@@ -34,6 +34,18 @@ if grep -q '^ID=' "$new" && grep -q '^VERSION_ID=' "$new" && ! cmp -s "$new" /et
   chmod 644 "$new"; mv -f "$new" /etc/os-release; echo "name refreshed"
 else rm -f "$new"; fi
 
+# With one person on this computer, the login screen speaks the language of that person.
+people=$(awk -F: '$3 >= 1000 && $3 < 60000 && $7 !~ /(nologin|false)$/ { print $1 }' /etc/passwd)
+if [[ "$people" =~ ^[A-Za-z0-9._-]+$ ]] && [ -r "/var/lib/AccountsService/users/$people" ]; then
+  lang=$(sed -nE 's/^Languages?=([A-Za-z]+_[A-Za-z]+\.[Uu][Tt][Ff]-?8).*/\1/p' "/var/lib/AccountsService/users/$people" | head -1)
+  # only a language that is really installed
+  if [ -n "$lang" ] && [ "$(LC_ALL=$lang locale charmap 2>&1)" = UTF-8 ] && ! grep -qsE "^LANG=\"?$lang\"?\$" /etc/locale.conf; then
+    new=$(mktemp /etc/.locale.conf.XXXXXX)
+    { echo "LANG=\"$lang\""; grep -vE '^(LANG|LANGUAGE|LC_MESSAGES|LC_ALL)=' /etc/locale.conf 2>/dev/null; } > "$new"
+    chmod 644 "$new"; mv -f "$new" /etc/locale.conf; echo "language refreshed: $lang"
+  fi
+fi
+
 # Settings > About reads the logo from a fixed file
 for f in $(grep -aoE '/usr/share/[A-Za-z0-9/_.-]*logo[A-Za-z0-9_.-]*\.(svg|png)' /usr/bin/gnome-control-center 2>/dev/null | sort -u); do
   r=$(readlink -f "$f") && [ -f "$r" ] || continue
@@ -44,5 +56,5 @@ for f in $(grep -aoE '/usr/share/[A-Za-z0-9/_.-]*logo[A-Za-z0-9_.-]*\.(svg|png)'
   [ -e "$b" ] || cp "$r" "$b"
   cp "$l" "$r"; chmod 644 "$r"; echo "logo refreshed: $r"
 done
-command -v restorecon >/dev/null && restorecon -R $base /etc/os-release /usr/share/pixmaps 2>/dev/null
+command -v restorecon >/dev/null && restorecon -R $base /etc/os-release /etc/locale.conf /usr/share/pixmaps 2>/dev/null
 exit $ok

@@ -1,0 +1,60 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, c-format
+msgid "%d dpi (default)"
+msgstr "%d dpi (varsayılan)"
+
+msgid "An autosaved book exists. Do you want to open it?"
+msgstr "Otomatik kaydedilen bir kitap var. Bunu açmak ister misiniz?"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Contrast of scan"
+msgstr "Tarama kontrastı"
+
+msgid "Height of paper in tenths of a mm"
+msgstr "Ondabirlik mm türünden kâğıdın yüksekliği"
+
+msgid "If you don’t save, changes will be permanently lost."
+msgstr "Eğer kaydetmezseniz değişiklikler kalıcı olarak kaybolacak."
+
+msgid "Quality value to use for JPEG compression"
+msgstr "JPEG sıkıştırması için kalite değeri"
+
+msgid "Quality value to use for JPEG compression."
+msgstr "JPEG sıkıştırması için kalite değeri."
+
+msgid "The contrast adjustment from -100 to 100 (0 being none)."
+msgstr "-100ʼden 100ʼe (0 hiçbiri) kontrast ayarlaması."
+
+msgid "The directory to save files to. Defaults to the documents directory if unset."
+msgstr "Dosyaların kaydedileceği dizin. Ayarlanmadıysa, belgeler dizini varsayılandır."
+
+msgid "The height of the paper in tenths of a mm (or 0 for automatic paper detection)."
+msgstr "Ondabirlik mm türünden kâğıdın yüksekliği (ya da otomatik kâğıt sezimi için 0)."
+
+msgid "The width of the paper in tenths of a mm (or 0 for automatic paper detection)."
+msgstr "Ondabirlik mm türünden kâğıdın genişliği (ya da otomatik kâğıt sezimi için 0)."
+
+msgid "Width of paper in tenths of a mm"
+msgstr "Ondabirlik mm türünden kâğıdın genişliği"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "_Contrast"
+msgstr "_Kontrast"
+
+msgid "_Discard Changes"
+msgstr "_Değişiklikleri Sil"

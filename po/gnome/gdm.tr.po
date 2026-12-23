@@ -1,0 +1,39 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, c-format
+msgid "Commands:\n"
+"  help         Shows this information\n"
+"  password     Configure the password authentication\n"
+"  fingerprint  Configure the fingerprint authentication\n"
+"  smartcard    Configure the smartcard authentication\n"
+"  reset        Resets the default configuration\n"
+"  show         Shows the current configuration\n"
+"\n"
+"Use “%s COMMAND --help” to get help on each command.\n"
+
+msgstr "Komutlar:\n"
+"  help         Bu bilgileri göster\n"
+"  password     Parola kimlik doğrulamasını yapılandır\n"
+"  fingerprint  Parmak izi kimlik doğrulamasını yapılandır\n"
+"  smartcard    Akıllı kart kimlik doğrulamasını yapılandır\n"
+"  reset        Varsayılan yapılandırmayı sıfırla\n"
+"  show         Geçerli yapılandırmayı göster\n"
+"\n"
+"Komutlarla ilgili yardım almak için “%s KOMUT --help” kullanın.\n"
+
+
+msgid "Sorry, auto login didn’t work. Please try again."
+msgstr "Üzgünüm, otomatik oturum açma işe yaramadı. Lütfen yeniden deneyin."
+
+msgid "The default GNOME Greeter session"
+msgstr "Varsayılan GNOME Karşılayıcı oturumu"
+
+msgid "You reached the maximum auto login attempts, please try another authentication method"
+msgstr "Azami otomatik oturum açma girişimini aştınız, lütfen başka kimlik doğrulama yöntemi deneyin"

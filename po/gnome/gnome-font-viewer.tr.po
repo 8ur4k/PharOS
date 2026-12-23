@@ -1,0 +1,24 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#
+msgid "%s %g — %g, default %g"
+msgstr "%s %g — %g, varsayılan %g"
+
+msgid "Named Styles"
+msgstr "Adlandırılmış Stiller"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Text to thumbnail (default: Aa)"
+msgstr "Örneklendirilecek metin (varsayılan: Aa)"
+
+msgid "Thumbnail size (default: 128)"
+msgstr "Küçük resim boyutu (varsayılan: 128)"

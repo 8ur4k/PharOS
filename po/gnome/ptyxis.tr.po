@@ -1,0 +1,230 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "A clickable link in the terminal that matches text patterns and opens custom URLs. Uses regex capture groups to build the final URL (e.g., $1 becomes the first matched group)."
+msgstr "Terminalde metin örüntüleriyle eşleşen ve özel URLʼler açan tıklanabilir bağlantı. Son URLʼyi inşa ederken düzenli deyim yakalama kümelerini kullanır (örneğin, $1 ilk eşleşen küme olur)."
+
+msgid "A container-oriented terminal for GNOME"
+msgstr "GNOME için konteyner odaklı terminal"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Builder Terminal"
+msgstr "Builder Terminali"
+
+msgid "Built-in color palettes provide both dark and light mode variants"
+msgstr "Yerleşik renk paletleri hem koyu hem de açık mod türevlerini sağlar"
+
+msgid "By default, when doing word-wise selection, most punctuation breaks up word boundaries. This list of exceptions will instead be treated as part of the word."
+msgstr "Sözcük bazında seçim yapılırken, varsayılan olarak çoğu noktalama imi sözcük sınırlarını böler. Bu istisna listesi, sözcüğün bir parçası olarak ele alınacaktır."
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Close Window?"
+msgstr "Pencere Kapatılsın mı?"
+
+msgid "Container-oriented terminal"
+msgstr "Konteyner odaklı terminal"
+
+msgid "Containers are automatically discovered and displayed"
+msgstr "Konteynerler otomatik olarak keşfedilir ve görüntülenir"
+
+msgid "Copy selection from terminal to clipboard"
+msgstr "Terminaldeki seçimi panoya kopyala"
+
+msgid "Copy selection from terminal to clipboard with HTML formatting"
+msgstr "Terminaldeki seçimi panoya HTML biçimlendirmesiyle kopyala"
+
+msgid "Cursor Blink Mode"
+msgstr "İmleç Yanıp Sönme Modu"
+
+msgid "Dark Style"
+msgstr "Koyu Tema"
+
+msgid "Dark style"
+msgstr "Koyu tema"
+
+msgid "Default Column Size"
+msgstr "Varsayılan Sütun Boyutu"
+
+msgid "Default Container"
+msgstr "Varsayılan Konteyner"
+
+msgid "Default Profile UUID"
+msgstr "Varsayılan Profil UUIDʼsi"
+
+msgid "Default Row Size"
+msgstr "Varsayılan Satır Boyutu"
+
+msgid "Default window size when restore-window-size is not true."
+msgstr "restore-window-size true (doğru) olmadığında varsayılan pencere boyutu."
+
+msgid "Disable Padding around Terminal Emulator"
+msgstr "Terminal Öykünücü Çevresinde Dolgulamayı Devre Dışı Bırak"
+
+msgid "Displays the new tab menu for the terminal window"
+msgstr "Terminal penceresi için yeni sekme menüsünü görüntüler"
+
+msgid "Displays the primary menu for the terminal window"
+msgstr "Terminal penceresi için birincil menüyü görüntüler"
+
+msgid "Do not pad around the terminal emulator widget. Setting to true may have significant performance impacts."
+msgstr "Terminal öykünücü parçacığı çevresini doldurma. Doğru olarak ayarlamak önemli performans etkilerine neden olabilir."
+
+msgid "Failed to create pseudo terminal device"
+msgstr "Sözde terminal aygıtı oluşturulamadı"
+
+msgid "Failed to launch terminal"
+msgstr "Terminal başlatılamadı"
+
+msgid "Follow System Style"
+msgstr "Sistem Temasını Kullan"
+
+msgid "Follow system style"
+msgstr "Sistem temasını kullan"
+
+msgid "If light or dark interface style should be used"
+msgstr "Açık veya koyu arayüz stili kullanılması gerekiyorsa"
+
+msgid "If the default system monospace font should be used"
+msgstr "Varsayılan sistem eş aralıklı yazı tipi kullanılacaksa"
+
+msgid "If the directory should be preserved for new terminals"
+msgstr "Dizin yeni terminaller için korunacaksa"
+
+msgid "Interface Style"
+msgstr "Arayüz Teması"
+
+msgid "Light Style"
+msgstr "Açık Tema"
+
+msgid "Light style"
+msgstr "Açık tema"
+
+msgid "Many behaviors of the terminal may be tweaked to user preference"
+msgstr "Terminalin birçok davranışı tercihinize göre değiştirilebilir"
+
+msgid "New Terminal"
+msgstr "Yeni Terminal"
+
+msgid "New terminal tab in active window"
+msgstr "Etkin pencerede yeni terminal sekmesi"
+
+msgid "New terminal tab in active window using the profile UUID"
+msgstr "Profil UUID kullanarak etkin pencerede yeni terminal sekmesi"
+
+msgid "New terminal window"
+msgstr "Yeni terminal penceresi"
+
+msgid "Palettes provide an integrated dark mode"
+msgstr "Paletler tümleşik koyu mod sağlar"
+
+msgid "Paste from clipboard into the terminal"
+msgstr "Panodan terminale yapıştır"
+
+msgid "Permit screen readers such as Orca to read terminal content and typed text"
+msgstr "Orca gibi ekran okuyucuların terminal içeriğini ve yazılan metni okumasına izin ver"
+
+msgid "Profiles allow for overriding a number of features such as default container"
+msgstr "Profiller, varsayılan konteyner gibi bir dizi özelliğin üzerine yazılmasına izin verir"
+
+msgid "Ptyxis is a terminal for GNOME that focuses on ease-of-use in a world of containers."
+msgstr "Ptyxis, konteyner dünyasında kullanım kolaylığına odaklanan GNOME için bir terminaldir."
+
+msgid "Reset Terminal"
+msgstr "Terminali Sıfırla"
+
+msgid "Reset Terminal and Clear History"
+msgstr "Terminali Sıfırla ve Geçmişi Temizle"
+
+msgid "Reset the terminal state and clear history for misbehaving clients"
+msgstr "Hatalı davranan istemciler için terminal durumunu sıfırla ve geçmişi temizle"
+
+msgid "Reset the terminal state for misbehaving clients"
+msgstr "Hatalı davranan istemciler için terminal durumunu sıfırla"
+
+msgid "Select a profile to apply to this terminal"
+msgstr "Bu terminale uygulanacak profil seç"
+
+msgid "Selection all text from terminal including scrollback"
+msgstr "Geri kaydırmayla birlikte terminaldeki tüm metni seç"
+
+msgid "Separate process mode for terminal-based applications"
+msgstr "Terminal tabanlı uygulamalar için ayrı süreç modu"
+
+msgid "Set as Default Terminal"
+msgstr "Varsayılan Terminal Olarak Ayarla"
+
+msgid "Shortcut to begin searching the terminal history"
+msgstr "Terminal geçmişini aramaya başlamak için kısayol"
+
+msgid "Shortcut to clear the terminal selection"
+msgstr "Terminal seçimini temizlemek için kısayol"
+
+msgid "Shortcut to select all the entire terminal scrollback"
+msgstr "Terminal geri kaydırmasının tamanını seçmek için kısayol"
+
+msgid "Shortcut to show the popup menu for the terminal"
+msgstr "Terminal için açılır menüyü gösteren kısayol"
+
+msgid "Some processes are still running."
+msgstr "Bazı süreçler çalışmaya devam ediyor."
+
+msgid "Support for transparent terminal backgrounds"
+msgstr "Saydam terminal arka planları için destek"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Terminal inspector to help when writing terminal-based applications"
+msgstr "Terminal tabanlı uygulamalar yazarken yardımcı olacak terminal denetçisi"
+
+msgid "Terminal tabs are run within separate cgroups"
+msgstr "Terminal sekmeleri ayrı cgrouplar içinde çalıştırılır"
+
+msgid "Text Blink Mode"
+msgstr "Metin Yanıp Sönme Modu"
+
+msgid "The UUID of the default profile"
+msgstr "Varsayılan profilin UUIDʼsi"
+
+msgid "The default blink mode cursor"
+msgstr "Varsayılan yanıp sönme modu imleci"
+
+msgid "The default container to run the command in"
+msgstr "Komutun çalıştırılacağı varsayılan konteyner"
+
+msgid "The default container to use with this profile"
+msgstr "Bu profille kullanılacak varsayılan konteyner"
+
+msgid "The default shape of the cursor"
+msgstr "İmlecin varsayılan biçimi"
+
+msgid "The terminal will remind you when you're root on the local system"
+msgstr "Terminal, yerel sistemde root olduğunuzu size hatırlatır"
+
+msgid "The terminal’s cell height scale"
+msgstr "Terminalin hücre yükseklik ölçeği"
+
+msgid "The terminal’s cell width scale"
+msgstr "Terminalin hücre genişliği ölçeği"
+
+msgid "View More"
+msgstr "Daha Fazla Göster"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "_Inspect Terminal"
+msgstr "Terminali İ_ncele"
+
+msgid "_Make Default"
+msgstr "Varsayılan _Yap"

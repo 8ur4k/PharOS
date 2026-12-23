@@ -1,0 +1,26 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: en_US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Dark Style"
+msgstr "Dark Mode"
+
+msgid "Dark style"
+msgstr "Dark mode"
+
+msgid "Follow System Style"
+msgstr "Follow System"
+
+msgid "Follow system style"
+msgstr "Follow system"
+
+msgid "Light Style"
+msgstr "Light Mode"
+
+msgid "Light style"
+msgstr "Light mode"

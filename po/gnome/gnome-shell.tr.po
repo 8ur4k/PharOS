@@ -1,0 +1,320 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, c-format
+msgid "%s (console)"
+msgstr "%s (terminal)"
+
+#, c-format
+msgid "%s Pinned to Dash"
+msgstr "%s Dock’a Eklendi"
+
+#, c-format
+msgid "%s Unpinned From Dash"
+msgstr "%s Dock’tan Çıkarıldı"
+
+#, c-format
+msgid "%s left in your break"
+msgid_plural "%s left in your break"
+msgstr[0] "Molanın bitmesine %s kaldı"
+
+#, c-format
+msgid "%s will be logged out automatically in %d second"
+msgid_plural "%s will be logged out automatically in %d seconds"
+msgstr[0] "%s oturumu %d saniye içinde otomatik olarak kapatılacak."
+
+msgid "Activation of network connection failed"
+msgstr "Ağ bağlantısı kurulamadı"
+
+msgid "Airplane Mode"
+msgstr "Uçak Modu"
+
+msgid "Allow users to install extensions in their home folder. If disabled, the InstallRemoteExtension D-Bus method will fail, and extensions are only loaded from system directories on startup. It does not affect extensions that are already loaded, so a change only takes full effect on the next login."
+msgstr "Kullanıcıların ana klasörlerine uzantı kurmasını sağlar. Eğer devre dışı bırakılırsa InstallRemoteExtension D-Bus yöntemi başarısız olur ve uzantılar başlangıçta yalnızca sistem klasörlerinden yüklenir. Halihazırda yüklenmiş uzantıları etkilemez, değişiklikler sonraki oturum açmada tümüyle etkinleşir."
+
+msgid "Authentication dialog was dismissed by the user"
+msgstr "Kimlik doğrulama penceresi kullanıcı tarafından kapatıldı"
+
+msgid "Auto Rotate"
+msgstr "Otomatik Döndür"
+
+msgid "Automatic location"
+msgstr "Otomatik konumlama"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+#, c-format
+msgid "Continue looking away for %s"
+msgid_plural "Continue looking away for %s"
+msgstr[0] "%s daha uzağa bakın"
+
+#, c-format
+msgid "Continue moving around for %s"
+msgid_plural "Continue moving around for %s"
+msgstr[0] "%s daha hareket edin"
+
+msgid "Dark Style"
+msgstr "Koyu Tema"
+
+msgid "Dash"
+msgstr "Dock"
+
+msgid "Dismiss"
+msgstr "Kapat"
+
+#, c-format
+msgid "Execution of “%s” failed:"
+msgstr "“%s” çalıştırılamadı:"
+
+msgid "Force Quit"
+msgstr "Çıkmaya Zorla"
+
+msgid "Force stopping will quit any running apps and processes, and could result in data loss"
+msgstr "Durmaya zorlamak, çalışan tüm uygulamaları ve süreçleri durduracağından veri kaybolabilir"
+
+msgid "GNOME Shell extensions have a UUID property; this key lists extensions which should be disabled, even if loaded as part of the current mode. You can also manipulate this list with the EnableExtension and DisableExtension D-Bus methods on org.gnome.Shell. This key takes precedence over the “enabled-extensions” setting."
+msgstr "GNOME Kabuğu uzantılarında UUID adında özellik bulunur; bu anahtar, geçerli modun parçası olarak yüklenmiş olsa bile devre dışı bırakılması gereken uzantıları listeler. Bu listeyi, org.gnome.Shell üzerindeki EnableExtension ve DisableExtension D-Bus yöntemleriyle de değiştirebilirsiniz. Bu anahtar “enabled-extensions” ayarına göre önceliklidir."
+
+msgid "Go Online for Weather Information"
+msgstr "Hava Durumu İçin İnternete Bağlanın"
+
+msgid "High Contrast"
+msgstr "Yüksek Kontrast"
+
+msgid "Hotspot Login"
+msgstr "Ağa Giriş"
+
+msgid "If you want to learn your way around, check out the tour"
+msgstr "Yeniliklere göz atmak için tura katılın"
+
+msgid "Inactive"
+msgstr "Etkin Değil"
+
+msgid "Install"
+msgstr "Yükle"
+
+#, c-format
+msgid "It’s time to take a break. Get away from the device for %s!"
+msgid_plural "It’s time to take a break. Get away from the device for %s!"
+msgstr[0] "Mola zamanı. %s ekrandan uzaklaşın."
+
+msgid "List possible modes"
+msgstr "Olası modları listele"
+
+#, c-format
+msgid "Login is not possible because a remote session is already running for %s. To login, you must log out from the remote session or force stop it."
+msgstr "%s uzak oturumu zaten çalıştığından oturum açmak mümkün değil. Oturum açmak için uzak oturumu kapatmalı ya da durmaya zorlamalısınız."
+
+#, c-format
+msgid "Login is not possible because a session is already running for %s. To login, you must log out from the session or force stop it."
+msgstr "%s oturumu zaten çalıştığından oturum açmak mümkün değil. Oturum açmak için oturumu kapatmalı ya da durmaya zorlamalısınız."
+
+msgid "Mirror"
+msgstr "Yansıt"
+
+msgid "Mode used by GDM for login screen"
+msgstr "Oturum açma ekranında GDM tarafından kullanılan mod"
+
+msgid "Movement Break Soon"
+msgstr "Hareket Molası Yakında"
+
+msgid "Movement Break in Progress"
+msgstr "Hareket Molası Sürüyor"
+
+msgid "New device has been detected and needs to be authorized by an administrator"
+msgstr "Yeni aygıt saptandı ve bir yönetici tarafından yetkilendirilmelidir"
+
+msgid "Open Wi–Fi menu"
+msgstr "Wi-Fi menüsünü aç"
+
+msgid "Pin to Dash"
+msgstr "Dock’ta Tut"
+
+msgid "Power Off Menu"
+msgstr "Sistemi Kapatma Menüsü"
+
+msgid "Power Off…"
+msgstr "Sistemi Kapat…"
+
+msgctxt "Power profile"
+msgid "Performance"
+msgstr "Performans"
+
+msgctxt "Power profile"
+msgid "Power Saver"
+msgstr "Güç Tasarrufu"
+
+msgctxt "Quick settings button title"
+msgid "Power Mode"
+msgstr "Güç Modu"
+
+msgctxt "Quick settings menu header"
+msgid "Power Mode"
+msgstr "Güç Modu"
+
+msgid "Quit"
+msgstr "Çık"
+
+#, c-format
+msgid "Remote login is not possible because a local session is already running for %s. To login remotely, you must log out from the local session or force stop it."
+msgstr "%s yerel oturumu zaten çalıştığından uzaktan oturum açmak mümkün değil. Uzaktan oturum açmak için yerel oturumu kapatmalı ya da durmaya zorlamalısınız."
+
+#, c-format
+msgid "Remote login is not possible because a remote session is already running for %s. To login remotely, you must log out from the remote session or force stop it."
+msgstr "%s uzak oturumu zaten çalıştığından uzaktan oturum açmak mümkün değil. Uzaktan oturum açmak için uzak oturumu kapatmalı ya da durmaya zorlamalısınız."
+
+msgid "Restore"
+msgstr "Eski Boyutuna Getir"
+
+msgid "Screencast Recorded"
+msgstr "Ekran Kaydı Tamamlandı"
+
+#, c-format
+msgid "Settings changes will revert in %d second"
+msgid_plural "Settings changes will revert in %d seconds"
+msgstr[0] "Ayarlar %d saniye içinde eski hâline dönecek"
+
+msgid "Some applications are busy or have unsaved work"
+msgstr "Bazı uygulamalar meşgul ya da kaydedilmemiş çalışmalar var"
+
+msgid "Some systems support more than two power profiles. In order to still support toggling between two profiles, this key records the last selected non-default profile."
+msgstr "Bazı sistemler ikiden çok güç profilini destekler. İki profil arasında geçişi destekleyebilmek için bu anahtar, en son seçilen varsayılan olmayan profili kaydeder."
+
+msgid "Sorry, that didn’t work. Please try again."
+msgstr "Olmadı. Lütfen yeniden deneyin."
+
+msgid "Suspend"
+msgstr "Uyku"
+
+msgid "System was put in unsafe mode"
+msgstr "Sistem güvensiz moda sokuldu"
+
+msgid "Take"
+msgstr "Çek"
+
+msgid "Take Tour"
+msgstr "Tura Katıl"
+
+msgid "The application icon mode."
+msgstr "Uygulama simge modu."
+
+msgid "The last selected non-default power profile"
+msgstr "En son seçilen varsayılan olmayan güç profili"
+
+msgid "The shell will request a password when an encrypted device or a remote filesystem is mounted. If the password can be saved for future use a “Remember Password” checkbox will be present. This key sets the default state of the checkbox."
+msgstr "Kabuk, şifreli aygıt ya da uzak dosya sistemi bağlandığında parola isteyecek. Eğer parola gelecekte kullanılmak üzere kaydedilebiliyorsa, “Parolayı Anımsa” onay kutusu sunulacak. Bu anahtar, onay kutusunun varsayılan durumunu belirler."
+
+#, c-format
+msgid "The system will automatically restart and install updates in %d second"
+msgid_plural "The system will automatically restart and install updates in %d seconds"
+msgstr[0] "Bilgisayar %d saniye içinde yeniden başlayacak ve güncellemeleri yükleyecek."
+
+#, c-format
+msgid "The system will power off automatically in %d second"
+msgid_plural "The system will power off automatically in %d seconds"
+msgstr[0] "Bilgisayar %d saniye içinde otomatik olarak kapanacak."
+
+#, c-format
+msgid "The system will restart automatically in %d second"
+msgid_plural "The system will restart automatically in %d seconds"
+msgstr[0] "Bilgisayar %d saniye içinde otomatik olarak yeniden başlayacak."
+
+msgid "The user-visible name of the new extension"
+msgstr "Yeni uzantının kullanıcı tarafından görülebilir adı"
+
+#, c-format
+msgid "There is %s remaining in your break"
+msgid_plural "There are %s remaining in your break"
+msgstr[0] "Molanın bitmesine %s kaldı"
+
+msgid "This key overrides the automatic hiding of the “Log out” action in the system menu for logged-in situations where there is a single, local, non-system user and only a single available session type (e.g. GNOME on Wayland)."
+msgstr "Bu ayar; tek, yerel, sistem kullanıcısı olmayan ve yalnızca tek uygun oturum türünde (örn. Wayland üzerinde GNOME) oturum açıldığında sistem menüsündeki “Oturumu Kapat” eyleminin otomatik gizlenmesini önler."
+
+msgid "Time for a Movement Break"
+msgstr "Hareket Molası Zamanı"
+
+msgid "Top Bar"
+msgstr "Menü Çubuğu"
+
+msgid "Unlock"
+msgstr "Kilidi Aç"
+
+msgid "Unpin"
+msgstr "Dock’tan Çıkar"
+
+msgid "Use a specific mode, e.g. “gdm” for login screen"
+msgstr "Oturum açma ekranı için -“gdm” gibi- özel mod kullan"
+
+msgid "Uses Keyfiles"
+msgstr "Anahtar Dosyası Kullanıyor"
+
+msgid "Wired Settings"
+msgstr "Kablolu Ağ Ayarları"
+
+msgid "Wi–Fi"
+msgstr "Wi-Fi"
+
+msgid "You may choose to wait a short while for it to continue or force the app to quit entirely"
+msgstr "Biraz bekleyebilir ya da uygulamayı çıkmaya zorlayabilirsiniz."
+
+#, c-format
+msgid "You will be logged out automatically in %d second"
+msgid_plural "You will be logged out automatically in %d seconds"
+msgstr[0] "Oturumunuz %d saniye içinde otomatik olarak kapatılacak."
+
+msgid "Your connection to this hotspot login is not secure. Passwords or other information you enter on this page can be viewed by people nearby."
+msgstr "Bu erişim noktası girişine olan bağlantınız güvenli değil. Bu sayfaya girdiğiniz parolalar ya da diğer bilgiler yakındaki kişiler tarafından görüntülenebilir."
+
+msgctxt "button"
+msgid "Install & Power Off"
+msgstr "Yükle ve Kapat"
+
+msgctxt "button"
+msgid "Power Off"
+msgstr "Sistemi Kapat"
+
+msgctxt "button"
+msgid "Restart & Install"
+msgstr "Yeniden Başlat ve Yükle"
+
+msgctxt "checkbox"
+msgid "Install pending software updates"
+msgstr "Bekleyen yazılım güncellemelerini yükle"
+
+msgctxt "checkbox"
+msgid "Power off after updates are installed"
+msgstr "Güncellemeler yüklendikten sonra sistemi kapat"
+
+msgid "power off;poweroff;shutdown;halt;stop"
+msgstr "sistemi kapat;gücü kapat;bilgisayarı kapat;kapat;durdur;shutdown"
+
+msgctxt "search-result"
+msgid "Power Off"
+msgstr "Sistemi Kapat"
+
+msgctxt "search-result"
+msgid "Suspend"
+msgstr "Uyku"
+
+msgctxt "title"
+msgid "Install Updates & Power Off"
+msgstr "Güncellemeleri Yükle ve Kapat"
+
+msgctxt "title"
+msgid "Install Updates & Restart"
+msgstr "Güncellemeleri Yükle ve Yeniden Başlat"
+
+msgctxt "title"
+msgid "Power Off"
+msgstr "Sistemi Kapat"
+
+msgctxt "title"
+msgid "Restart & Install Updates"
+msgstr "Yeniden Başlat ve Güncellemeleri Yükle"

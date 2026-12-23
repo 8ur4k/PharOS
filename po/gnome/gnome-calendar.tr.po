@@ -1,0 +1,41 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Automatic Location"
+msgstr "Konumu Otomatik Sapta"
+
+msgid "Connect to an Online Calendar"
+msgstr "Çevrimiçi Takvime Bağlan"
+
+msgid "Could not import some files: Not ICS files"
+msgstr "Bazı dosyalar içe aktarılamadı: ICS dosyası değil"
+
+msgid "HTTPS, CalDAV, or Webcal URLs are supported. Online calendars that can only be updated by the provider will be added as read-only."
+msgstr "HTTPS, CalDAV ya da Webcal URL’leri desteklenir. Yalnızca sağlayıcı tarafından güncellenebilen çevrimiçi takvimler salt okunur olarak eklenecektir."
+
+msgid "If the calendar belongs to one of your online accounts, you can add it through the <a href=\"GOA\">online account settings</a>."
+msgstr "Eğer takvim çevrimiçi hesaplarınızdan birininse, <a href=\"GOA\">çevrimiçi hesap ayarları</a>ndan ekleyebilirsiniz."
+
+msgid "Integrating the latest GNOME technologies and design best practices, GNOME Calendar builds on top of the mature Evolution data server to manage large quantities of events and to provide integration with other applications. You can add calendars from various online calendaring services (like NextCloud, Google Calendar, and CalDAV / WebDAV servers), enabling you to synchronize your events across multiple devices and platforms. GNOME Calendar also supports local and offline calendaring, so you can use it anywhere and anytime while travelling (or after civilization's collapse.)"
+msgstr "Güncel GNOME teknolojilerini ve kanıtlanmış tasarım uygulamalarını tümleştiren GNOME Takvim, büyük miktardaki olayları yönetmek ve diğer uygulamalarla tümleşimi sağlamak için Evolution veri sunucusu üzerine inşa edilmiştir. Türlü çevrimiçi takvim hizmetlerinden (NextCloud, Google Takvim ve CalDAV / WebDAV sunucuları gibi) takvim ekleyebilir, olaylarınızı birden çok aygıt ve platform arasında eşzamanlayabilirsiniz. GNOME Takvim, yerel ve çevrimdışı takvim kullanımını da destekler, böylece yolculuk ederken (uygarlığın çöküşünden sonra bile) her yerde ve her zaman kullanabilirsiniz."
+
+msgid "Modify Multiple Events?"
+msgstr "Birden Çok Olay Düzenlensin mi?"
+
+msgid "Type of the active window view, default value is: monthly view"
+msgstr "Etkin pencere görünümü türü, varsayılan değer: aylık görünüm"
+
+msgid "Whether weather reports are shown, automatic locations are used and a location-name"
+msgstr "Hava durumu bildirilerinin gösterilmesi, otomatik saptanmış konumlar kullanılır ve bir konum adı"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "_Online Accounts…"
+msgstr "Çevrimiçi _Hesaplar…"

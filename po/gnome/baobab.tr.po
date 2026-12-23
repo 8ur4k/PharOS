@@ -1,0 +1,11 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Disk Usage Analyzer can scan specific folders, storage devices and online accounts. It provides both a tree and a graphical representation showing the size of each folder, making it easy to identify where disk space is wasted."
+msgstr "Disk Kullanımı İnceleyici belirli klasörleri, depolama aygıtlarını ve çevrimiçi hesapları tarayabilir. Ayrıca, her klasör boyutunun ağaç ve grafik gösterimini sunar, disk alanının nerede boşa harcandığını saptamayı kolaylaştırır."

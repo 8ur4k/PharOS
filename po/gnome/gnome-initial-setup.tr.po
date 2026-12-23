@@ -1,0 +1,51 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Automatic Problem Reporting"
+msgstr "Otomatik Sorun Bildirimi"
+
+msgid "Be careful not to lose your password."
+msgstr "Parolanızı kaybetmemeye çalışın."
+
+msgid "Cannot automatically join this type of domain"
+msgstr "Bu etki alanı türüne otomatik olarak katılınamaz"
+
+msgid "Connecting to the internet helps you get new apps, information, and other upgrades. It also helps set the time and your location automatically."
+msgstr "İnternete bağlanarak yeni uygulamalar, bilgi ve diğer yükseltmeleri edinebilirsiniz. Saati ve konumu otomatik olarak belirlemenize de yarar."
+
+msgid "Force OEM mode"
+msgstr "OEM moduna zorla"
+
+msgid "Force existing user mode"
+msgstr "Var olan kullanıcı moduna zorla"
+
+msgid "Force live user mode"
+msgstr "Canlı kullanıcı moduna zorla"
+
+msgid "Go online to set up Enterprise Login."
+msgstr "Kurumsal Giriş için internete bağlanın."
+
+msgid "More…"
+msgstr "Daha Fazla…"
+
+msgid "The time zone will be set automatically if your location can be found. You can also search for a city to set it yourself."
+msgstr "Eğer konumunuz bulunabilirse saat dilimi otomatik olarak ayarlanacak. Ayrıca kendiniz ayarlamak için şehir arayabilirsiniz."
+
+#, c-format
+msgid "Third-party repositories provide access to additional software from selected <a href='%s'>external sources</a>, including popular apps and drivers that are important for some devices. Some proprietary software is included."
+msgstr "Üçüncü taraf depolar seçili <a href='%s'>dış kaynaklardan</a> ek yazılımlara erişimi sağlar. Gözde uygulamaları, bazı aygıtlar için önemli sürücüleri ve bazı sahipli yazılımları da içerirler."
+
+msgid "Third-party repositories provide access to additional software from selected external sources, including popular apps and drivers that are important for some devices. Some proprietary software is included."
+msgstr "Üçüncü taraf depolar, seçili dış kaynaklardan ek yazılımlara erişimi sağlar. Gözde uygulamaları, bazı aygıtlar için önemli donanım yazılımlarını ve bazı sahipli yazılımları içerirler."
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"

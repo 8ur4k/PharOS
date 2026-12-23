@@ -1,0 +1,37 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Capture mode"
+msgstr "Yakalama modu"
+
+msgid "Default window height"
+msgstr "Varsayılan pencere yüksekliği"
+
+msgid "Default window maximized behaviour"
+msgstr "Varsayılan pencere büyütülme davranışı"
+
+msgid "Default window width"
+msgstr "Varsayılan pencere genişliği"
+
+msgid "Picture Mode"
+msgstr "Resim Modu"
+
+msgid "QR Code Scanning Mode"
+msgstr "QR Kod Tarama Modu"
+
+msgid "Recording Mode"
+msgstr "Kayıt Modu"
+
+msgctxt "shortcut window"
+msgid "Picture Mode"
+msgstr "Resim Modu"
+
+msgctxt "shortcut window"
+msgid "Recording Mode"
+msgstr "Kayıt Modu"

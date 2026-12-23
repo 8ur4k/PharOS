@@ -14,6 +14,7 @@ import {Desktop} from './desktop.js';
 import {Dock} from './dock.js';
 import {Genie} from './genie.js';
 import {Glass} from './glass.js';
+import {Language} from './language.js';
 import {Launcher} from './launcher.js';
 import {LOOKS} from './looks.js';
 import {MenuBar} from './menubar.js';
@@ -144,6 +145,7 @@ export default class PharosDesktop extends Extension {
             Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP, () => this._spotlight.toggle());
         this._corner();
         this._trace = new Trace();
+        this._language = new Language();
 
         // Quick settings dims itself behind a submenu. At stock strength that turns
         // light glass grey, so the light style uses a gentler step.
@@ -217,6 +219,8 @@ export default class PharosDesktop extends Extension {
         this._corner(false);
         this._trace.destroy();
         this._trace = null;
+        this._language.destroy();
+        this._language = null;
         dropKeyboard();
         for (const {glass} of this._launcherGlass)
             glass.destroy();

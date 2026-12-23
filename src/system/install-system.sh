@@ -46,6 +46,17 @@ K
 chmod 644 /etc/dconf/db/gdm.d/90-pharos; dconf update
 later "rm -f /etc/dconf/db/gdm.d/90-pharos; dconf update"
 
+say "wording"
+# Better words for texts of GNOME itself. They lie in the folders of the country (tr_TR, en_US), which
+# gettext asks first; whatever is not in there still comes from the untouched files of the system.
+ours() { grep -laF 'Project-Id-Version: PharOS' /usr/share/locale/{tr_TR,en_US}/LC_MESSAGES/*.mo 2>/dev/null; }
+ours | while read -r f; do rm -f "$f"; done
+for f in "$src"/locale/*/LC_MESSAGES/*.mo; do
+  to=/usr/share/locale/${f#"$src"/locale/}
+  if [ -e "$to" ]; then echo "left alone, belongs to the system: $to"; else install -Dm644 "$f" "$to"; fi
+done
+later "grep -laF 'Project-Id-Version: PharOS' /usr/share/locale/{tr_TR,en_US}/LC_MESSAGES/*.mo 2>/dev/null | while read -r f; do rm -f \"\$f\"; done"
+
 say "name and logo"
 for s in "" -text -text-dark; do
   install -Dm644 "$src/logo/pharos-logo$s.svg" /usr/share/icons/hicolor/scalable/apps/pharos-logo$s.svg
@@ -101,7 +112,7 @@ script() { ls /usr/lib64/plymouth/script.so /usr/lib/*/plymouth/script.so 2>/dev
 if [ -n "$(script)" ]; then
   old=$(plymouth-set-default-theme 2>/dev/null); case "$old" in ""|pharos) ;; *) [ -e $keep/backup/plymouth ] || echo "$old" > $keep/backup/plymouth ;; esac
   th=/usr/share/plymouth/themes/pharos; rm -rf $th; mkdir -p $th; cp "$src"/plymouth/* $th/; chown -R root:root $th; chmod 755 $th; chmod 644 $th/*
-  sed -i -e "s|@UPDATING@|$(t 'Updating. Do not turn off the computer.')|" -e "s|@UPDATING_PERCENT@|$(t 'Updating  %')|" -e "s|@KEEP_ON@|$(t '   Do not turn off the computer.')|" $th/pharos.script
+  sed -i -e "s|@UPDATING@|$(t 'Installing updates. Don’t turn off your computer.')|" -e "s|@UPDATING_PERCENT@|$(t 'Installing updates  %')|" -e "s|@KEEP_ON@|$(t '   Don’t turn off your computer.')|" $th/pharos.script
   plymouth-set-default-theme pharos && dracut -f && echo "boot screen is ready" || { echo "WARNING: boot screen not installed, going back"; plymouth-set-default-theme "${old:-bgrt}"; dracut -f; }
   # the light turns until the desktop has the screen
   mkdir -p $units/gdm.service.d
@@ -121,7 +132,7 @@ if [ -n "$(script)" ]; then
   fi
   later "plymouth-set-default-theme \$(cat $keep/backup/plymouth 2>/dev/null || echo bgrt); rm -rf $th; dracut -f"
 fi
-command -v restorecon >/dev/null && restorecon -R $ext $base $lib $units $shell /usr/share/plymouth/themes /usr/share/icons/hicolor /usr/share/pixmaps /etc/dconf /etc/os-release $keep 2>/dev/null
+command -v restorecon >/dev/null && restorecon -R $ext $base $lib $units $shell /usr/share/plymouth/themes /usr/share/icons/hicolor /usr/share/pixmaps /usr/share/locale/tr_TR /usr/share/locale/en_US /etc/dconf /etc/os-release $keep 2>/dev/null
 systemctl daemon-reload; systemctl restart pharos-keys.service || echo "WARNING: the key daemon did not start"
 say "done"; sleep 0.2; ! grep -q "^WARNING" $keep/install.log || exit 3
 exit 0

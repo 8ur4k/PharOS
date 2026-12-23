@@ -1,0 +1,706 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "2G (Preferred), 3G"
+msgstr "2G (Tercih Edilen), 3G"
+
+msgid "2G (Preferred), 3G, 4G"
+msgstr "2G (Tercih Edilen), 3G, 4G"
+
+msgid "2G (Preferred), 3G, 4G, 5G"
+msgstr "2G (Tercih Edilen), 3G, 4G, 5G"
+
+msgid "2G (Preferred), 3G, 5G"
+msgstr "2G (Tercih Edilen), 3G, 5G"
+
+msgid "2G (Preferred), 4G"
+msgstr "2G (Tercih Edilen), 4G"
+
+msgid "2G (Preferred), 4G, 5G"
+msgstr "2G (Tercih Edilen), 4G, 5G"
+
+msgid "2G (Preferred), 5G"
+msgstr "2G (Tercih Edilen), 5G"
+
+msgid "2G, 3G (Preferred)"
+msgstr "2G, 3G (Tercih Edilen)"
+
+msgid "2G, 3G (Preferred), 4G"
+msgstr "2G, 3G (Tercih Edilen), 4G"
+
+msgid "2G, 3G (Preferred), 4G, 5G"
+msgstr "2G, 3G (Tercih Edilen), 4G, 5G"
+
+msgid "2G, 3G (Preferred), 5G"
+msgstr "2G, 3G (Tercih Edilen), 5G"
+
+msgid "2G, 3G, 4G (Preferred)"
+msgstr "2G, 3G, 4G (Tercih Edilen)"
+
+msgid "2G, 3G, 4G (Preferred), 5G"
+msgstr "2G, 3G, 4G (Tercih Edilen), 5G"
+
+msgid "2G, 3G, 4G, 5G (Preferred)"
+msgstr "2G, 3G, 4G, 5G (Tercih Edilen)"
+
+msgid "2G, 3G, 5G (Preferred)"
+msgstr "2G, 3G, 5G (Tercih Edilen)"
+
+msgid "2G, 4G (Preferred)"
+msgstr "2G, 4G (Tercih Edilen)"
+
+msgid "2G, 4G (Preferred), 5G"
+msgstr "2G, 4G (Tercih Edilen), 5G"
+
+msgid "2G, 4G, 5G (Preferred)"
+msgstr "2G, 4G, 5G (Tercih Edilen)"
+
+msgid "2G, 5G (Preferred)"
+msgstr "2G, 5G (Tercih Edilen)"
+
+msgid "3G (Preferred), 4G"
+msgstr "3G (Tercih Edilen), 4G"
+
+msgid "3G (Preferred), 4G, 5G"
+msgstr "3G (Tercih Edilen), 4G, 5G"
+
+msgid "3G (Preferred), 5G"
+msgstr "3G (Tercih Edilen), 5G"
+
+msgid "3G, 4G (Preferred)"
+msgstr "3G, 4G (Tercih Edilen)"
+
+msgid "3G, 4G (Preferred), 5G"
+msgstr "3G, 4G (Tercih Edilen), 5G"
+
+msgid "3G, 4G, 5G (Preferred)"
+msgstr "3G, 4G, 5G (Tercih Edilen)"
+
+msgid "3G, 5G (Preferred)"
+msgstr "3G, 5G (Tercih Edilen)"
+
+msgid "4G (Preferred), 5G"
+msgstr "4G (Tercih Edilen), 5G"
+
+msgid "4G, 5G (Preferred)"
+msgstr "4G, 5G (Tercih Edilen)"
+
+msgid "A port to listen on. If set to 'automatic', the port will be chosen randomly when the interface comes up."
+msgstr "Dinlenecek bağlantı noktası. Eğer 'automatic' (otomatik) belirlenirse, arayüz açıldığında bağlantı noktası rastgele seçilecek."
+
+msgid "A_utomatic Login"
+msgstr "_Otomatik Giriş"
+
+msgid "A_utomatic Screen Brightness"
+msgstr "_Otomatik Ekran Parlaklığı"
+
+msgid "About Device Security"
+msgstr "Aygıt Güvenliği Hakkında"
+
+msgid "Access files in your home folder"
+msgstr "Ana klasörünüzdeki dosyalara erişim"
+
+msgid "Airplane Mode"
+msgstr "Uçak Modu"
+
+msgid "Airplane Mode On"
+msgstr "Uçak Modu Açık"
+
+msgid "Airplane Mode is On"
+msgstr "Uçak Modu Açık"
+
+msgid "All changes to keyboard shortcuts will be lost"
+msgstr "Tüm klavye kısayolu değişiklikleri kaybolacak"
+
+msgid "All items in the Trash will be permanently deleted."
+msgstr "Çöp Sepeti’ndeki tüm ögeler kalıcı olarak silinecek."
+
+msgid "Allow apps to access online services by connecting your cloud accounts"
+msgstr "Bulut hesaplarınızı bağlayarak uygulamaların çevrimiçi hizmetlere erişmesine izin verin"
+
+#, no-c-format
+msgid "Allow volume to exceed 100%, with reduced sound quality"
+msgstr "Ses düzeyi %100’ü geçebilsin. Ses kalitesi düşebilir"
+
+msgid "An error has occurred and Wi-Fi cannot be used.\n"
+"Error details: NetworkManager not running."
+msgstr "Hata oluştu ve Wi-Fi kullanılamıyor.\n"
+"Hata ayrıntıları: NetworkManager çalışmıyor."
+
+msgid "Apply Changes?"
+msgstr "Değişiklikler Uygulansın mı?"
+
+msgid "Auto Select"
+msgstr "Otomatik Seç"
+
+msgid "Autogenerate Password"
+msgstr "Otomatik Parola Oluştur"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Automatic (DHCP)"
+msgstr "Otomatik (DHCP)"
+
+msgid "Automatic DNS"
+msgstr "Otomatik DNS"
+
+msgid "Automatic DNS is enabled. Did you intend to disable Automatic DNS?"
+msgstr "Otomatik DNS etkin. Otomatik DNS’yi devre dışı bırakmayı mı denediniz?"
+
+msgid "Automatic Deletion _Period"
+msgstr "Otomatik _Silme Sıklığı"
+
+msgid "Automatic Power _Saver"
+msgstr "Otomatik Güç _Tasarrufu"
+
+msgid "Automatic Routes"
+msgstr "Otomatik Rota"
+
+msgid "Automatic Screen _Blank"
+msgstr "Ekranı Otomatik K_arart"
+
+msgid "Automatic Screen _Lock"
+msgstr "Otomatik Ekran Ki_lidi"
+
+msgid "Automatic Suspend"
+msgstr "Otomatik Uyku"
+
+msgid "Automatic Time _Zone"
+msgstr "Otomatik Saat _Dilimi"
+
+msgid "Automatic _Date &amp; Time"
+msgstr "Otomatik _Tarih ve Saat"
+
+msgid "Automatic _Screen Lock Delay"
+msgstr "Otomatik _Ekran Kilidi Gecikmesi"
+
+msgid "Automatic configuration"
+msgstr "Otomatik yapılandır"
+
+msgid "Automatic login opens the user account when the device starts, without requiring authentication. Authentication is still required at other times, such as when unlocking the screen."
+msgstr "Otomatik giriş, aygıt başladığında kimlik doğrulamaksızın kullanıcı hesabını açar. Yine de kimlik doğrulama ekran kilidini kaldırma gibi diğer zamanlarda gerekir."
+
+msgid "Automatic problem reporting"
+msgstr "Otomatik sorun bildirimi"
+
+msgid "Automatic screen lock"
+msgstr "Otomatik ekran kilidi"
+
+msgid "Automatic, DHCP only"
+msgstr "Otomatik, yalnızca DHCP"
+
+msgid "Automatically Delete Temporary _Files"
+msgstr "Geçici _Dosyaları Otomatik Olarak Sil"
+
+msgid "Automatically Empty _Trash"
+msgstr "_Çöp Sepeti’ni Otomatik Olarak Boşalt"
+
+msgctxt "Automatically generated profile"
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "Automatically locking the screen prevents others from accessing the device while you're away"
+msgstr "Ekranı otomatik olarak kilitlemek, siz uzaktayken aygıtınıza erişilmesini önler"
+
+msgid "Automatically removes empty workspaces"
+msgstr "Boş çalışma alanlarını otomatik olarak kaldırır"
+
+msgid "Bluetooth is disabled when airplane mode is on"
+msgstr "Uçak modu açıldığında Bluetooth devre dışı kalır"
+
+msgid "Calibration Quality"
+msgstr "Kalibrasyon Kalitesi"
+
+msgid "Calibration will produce a profile that you can use to color manage your screen. The longer you spend on calibration, the better the quality of the color profile."
+msgstr "Kalibrasyon, ekran renk ayarlarınızı yönetebileceğiniz profil üretecektir. Kalibrasyon için ne kadar vakit harcarsanız, renk profiliniz o denli kaliteli olacaktır."
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Cannot automatically join this type of domain"
+msgstr "Bu türde etki alanına otomatik olarak girilemiyor"
+
+msgid "Change _Wallpaper"
+msgstr "_Duvar Kâğıdını Değiştir"
+
+msgid "Change the desktop wallpaper"
+msgstr "Masaüstü duvar kâğıdını değiştir"
+
+msgid "Clear All Active Jobs?"
+msgstr "Tüm Etkin İşler Temizlensin mi?"
+
+msgid "Clear File History?"
+msgstr "Dosya Geçmişi Temizlensin mi?"
+
+msgid "Co_ntrast"
+msgstr "_Kontrast"
+
+msgctxt "Colorspace fallback"
+msgid "Default CMYK"
+msgstr "Varsayılan CMYK"
+
+msgctxt "Colorspace fallback"
+msgid "Default Gray"
+msgstr "Varsayılan Gri"
+
+msgctxt "Colorspace fallback"
+msgid "Default RGB"
+msgstr "Varsayılan RGB"
+
+msgid "Connect _automatically"
+msgstr "_Otomatik olarak bağlan"
+
+msgid "Connect to your online accounts and decide what to use them for"
+msgstr "Çevrimiçi hesaplarınıza bağlanın ve ne için kullanacağınızı belirleyin"
+
+msgid "Connection disappeared"
+msgstr "Bağlantı kesildi"
+
+msgid "Control how you connect to Wi-Fi networks"
+msgstr "Wi-Fi ağlarına nasıl bağlandığınızı denetleyin"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Default Apps"
+msgstr "Varsayılan Uygulamalar"
+
+msgid "Default Locations"
+msgstr "Varsayılan Konumlar"
+
+msgid "Default Route"
+msgstr "Varsayılan Rota"
+
+msgid "Default: "
+msgstr "Varsayılan: "
+
+msgid "Disables Wi-Fi, Bluetooth and mobile broadband"
+msgstr "Wi-Fi, Bluetooth ve mobil geniş bantı devre dışı bırakır"
+
+msgid "Disabling automatic suspend will result in higher power consumption. It is recommended to keep automatic suspend enabled."
+msgstr "Otomatik uykunun devre dışı bırakılması daha yüksek güç tüketimine neden olur. Otomatik uyku özelliğinin etkin tutulması önerilir."
+
+msgid "Empty all items from Trash?"
+msgstr "Çöp Sepeti’ndeki tüm ögeler boşaltılsın mı?"
+
+msgid "Enable verbose mode. Specify multiple times to increase verbosity"
+msgstr "Ayrıntılı modu etkinleştir. Ayrıntı düzeyini artırmak için birden çok defa kullanın"
+
+#, c-format
+msgid "Error switching direct mode: %s"
+msgstr "Doğrudan moda geçilirken hata: %s"
+
+msgid "Error — some settings cannot be unlocked"
+msgstr "Hata: Bazı ayarların kilidi açılamadı"
+
+msgid "File History & Trash"
+msgstr "Dosya Geçmişi ve Çöp Sepeti"
+
+msgid "File and link types that are opened by the app"
+msgstr "Uygulamanın açtığı dosya ve bağlantı türleri"
+
+msgid "Forget Connection?"
+msgstr "Bağlantı Unutulsun mu?"
+
+msgid "Free and open-source VPN solution designed for ease of use, high speed performance and low attack surface."
+msgstr "Kolay kullanım, yüksek hız performansı, düşük saldırı yüzeyi için tasarlanmış özgür ve açık kaynaklı VPN çözümü."
+
+msgid "GNOME needs your help. Please donate today."
+msgstr "GNOME’un desteğinize ihtiyacı var. Bugün bağış yapabilirsiniz."
+
+msgid "Great password!"
+msgstr "Çok iyi bir parola!"
+
+msgid "Hardware Airplane Mode is On"
+msgstr "Donanımsal Uçak Modu Açık"
+
+msgid "High contrast on or off"
+msgstr "Yüksek kontrast açık ya da kapalı"
+
+msgid "High performance and power usage"
+msgstr "Yüksek performans ve güç kullanımı"
+
+msgid "Home"
+msgstr "Ana Klasör"
+
+msgid "Home folder"
+msgstr "Ana klasör"
+
+msgid "Lap detected: performance mode temporarily unavailable. Move the device to a stable surface to restore."
+msgstr "Diz saptandı: performans modu geçici olarak kullanılamıyor. Düzeltmek için aygıtı sabit yüzeye taşıyın."
+
+msgid "Launch calculator"
+msgstr "Hesap makinesini aç"
+
+msgid "Launch email client"
+msgstr "E-posta uygulamasını aç"
+
+msgid "Launch help browser"
+msgstr "Yardımı aç"
+
+msgid "Launch media player"
+msgstr "Medya oynatıcıyı aç"
+
+msgid "Launch web browser"
+msgstr "Web tarayıcıyı aç"
+
+msgid "Layout Default"
+msgstr "Düzen Varsayılanı"
+
+msgid "Locale Default"
+msgstr "Varsayılan Yerel"
+
+msgid "Lock screen"
+msgstr "Ekranı kilitle"
+
+msgid "Low on paper"
+msgstr "Kâğıt az"
+
+msgid "Make sure you have a Wi-Fi adapter plugged and turned on"
+msgstr "Wi-Fi bağdaştırıcınızın takılı ve açık olduğundan emin olun"
+
+msgid "Med_ia Autostart"
+msgstr "_Medyayı Otomatik Başlat"
+
+msgid "Media player"
+msgstr "Medya oynatıcı"
+
+msgid "More Information"
+msgstr "Daha Fazla Bilgi"
+
+msgid "More…"
+msgstr "Daha Fazla…"
+
+msgid "Motion Threshold"
+msgstr "Hareket Eşiği"
+
+msgid "Mute"
+msgstr "Sesi Kapat"
+
+msgid "Network Mode"
+msgstr "Ağ Modu"
+
+msgid "No Wi-Fi Adapter Found"
+msgstr "Wi-Fi Bağdaştırıcısı Bulunamadı"
+
+msgid "Offline"
+msgstr "Çevrimdışı"
+
+msgid "Offline — unable to connect accounts"
+msgstr "Çevrimdışı: hesaplara bağlanılamıyor"
+
+msgid "Online Accounts"
+msgstr "Çevrimiçi Hesaplar"
+
+msgid "Operating System Build"
+msgstr "İşletim Sistemi Yapımı"
+
+msgid "Out of paper"
+msgstr "Kâğıt tükendi"
+
+msgid "Paper"
+msgstr "Kâğıt"
+
+msgid "Paper Source"
+msgstr "Kâğıt Kaynağı"
+
+msgid "Paper Type"
+msgstr "Kâğıt Türü"
+
+msgid "Password could not be changed"
+msgstr "Parola değiştirilemedi"
+
+msgctxt "Password mode"
+msgid "None"
+msgstr "Yok"
+
+#, c-format
+msgid "Performance mode activated by “%s”"
+msgstr "“%s”, Performans modunu etkinleştirdi"
+
+msgid "Performance mode temporarily disabled"
+msgstr "Performans modu geçici olarak devre dışı bırakıldı"
+
+msgid "Performance mode temporarily disabled due to high operating temperature"
+msgstr "Performans modu, yüksek çalışma sıcaklığı nedeniyle geçici olarak devre dışı bırakıldı"
+
+msgid "Power Mode"
+msgstr "Güç Modu"
+
+msgid "Power Off"
+msgstr "Sistemi Kapat"
+
+#, c-format
+msgid "Power Saver mode activated by “%s”"
+msgstr "“%s”, Güç Tasarrufu modunu etkinleştirdi"
+
+msgid "Power Saving"
+msgstr "Güç Tasarrufu"
+
+msgid "Power off"
+msgstr "Sistemi kapat"
+
+msgctxt "Power profile"
+msgid "P_erformance"
+msgstr "_Performans"
+
+msgctxt "Power profile"
+msgid "P_ower Saver"
+msgstr "_Güç Tasarrufu"
+
+msgid "Power saver enabled due to low battery. Previous mode will be restored when battery is charged."
+msgstr "Güç tasarrufu, düşük pil nedeniyle etkinleştirildi. Pil yeterince dolduğunda önceki moda dönülecek."
+
+msgid "Printer Default"
+msgstr "Yazıcı Varsayılanı"
+
+msgctxt "Printer Option Group"
+msgid "Image Quality"
+msgstr "Görüntü Kalitesi"
+
+msgid "Reduced performance and power usage"
+msgstr "Düşük performans ve güç kullanımı"
+
+msgid "Remove All Shortcuts?"
+msgstr "Tüm Kısayollar Kaldırılsın mı?"
+
+msgid "Reset All Shortcuts?"
+msgstr "Tüm Kısayollar Sıfırlansın mı?"
+
+msgid "Saved Wi-Fi Networks"
+msgstr "Kayıtlı Wi-Fi Ağları"
+
+msgid "Saved Wi-Fi networks will appear here"
+msgstr "Kayıtlı Wi-Fi ağları burada görünecek"
+
+msgid "Scan with another device to connect to the hotspot.\n"
+"Turn off the hotspot to use Wi-Fi with this device."
+msgstr "Erişim noktasına bağlanmak için başka aygıtla tarayın.\n"
+"Bu aygıtla Wi-Fi kullanmak için erişim noktasını kapatın."
+
+msgid "Screen Edges"
+msgstr "Ekran Kenarları"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Searching for preferred drivers…"
+msgstr "Tercih edilen sürücüler aranıyor…"
+
+msgid "Slate"
+msgstr "Arduvaz"
+
+msgid "Software updates and other large downloads will not be started automatically."
+msgstr "Yazılım güncellemeleri ve diğer büyük indirmeler otomatik olarak başlamayacaktır."
+
+msgid "Some settings are being managed by the Parental Controls app"
+msgstr "Bazı ayarları Ebeveyn Denetimleri uygulaması yönetiyor"
+
+msgid "Some settings are locked"
+msgstr "Bazı ayarlar kilitli"
+
+msgid "Standard performance and power usage"
+msgstr "Temel performans ve güç kullanımı"
+
+msgid "Style"
+msgstr "Tema"
+
+msgid "Suspend"
+msgstr "Uyku"
+
+msgid "Teal"
+msgstr "Turkuaz"
+
+msgid "Test Mouse & Touchpad"
+msgstr "Fare ve Dokunmatik Yüzeyi Test Et"
+
+msgid "Test Page"
+msgstr "Test Sayfası"
+
+msgid "Test Profile"
+msgstr "Test Profili"
+
+msgid "Test Speakers"
+msgstr "Hoparlörleri Test Et"
+
+msgid "Test _Settings"
+msgstr "_Ayarları Test Et"
+
+msgid "Test page"
+msgstr "Test sayfası"
+
+msgid "Test profile: "
+msgstr "Test profili: "
+
+msgid "This device passes current security tests. It is protected against the majority of hardware security threats."
+msgstr "Bu aygıt şu anki güvenlik testlerini geçiyor. Donanımı, çoğu güvenlik tehditlerine karşı korunmaktadır."
+
+msgid "Toggle reduced motion animations throughout the user interface"
+msgstr "Kullanıcı arayüzü genelinde azaltılmış hareket canlandırmalarını aç ya da kapat"
+
+msgid "Trash &amp; Temporary Files"
+msgstr "Çöp Sepeti ve Geçici Dosyalar"
+
+msgid "Trash and temporary files can sometimes include personal or sensitive information. Automatically deleting them can help to protect privacy."
+msgstr "Çöp Sepeti ve geçici dosyalar kişisel veya hassas bilgiler içerebilir. Bunları otomatik olarak silmek gizliliğin korunmasına yardımcı olabilir."
+
+msgid "Turn Off Hotspot?"
+msgstr "Kablosuz Erişim Noktası Kapatılsın mı?"
+
+msgid "Turn On Wi-Fi Hotspot?"
+msgstr "Wi-Fi Erişim Noktası Açılsın mı?"
+
+msgid "Turn off the Airplane mode switch to enable Bluetooth"
+msgstr "Bluetooth’u etkinleştirmek için Uçak modunu kapat"
+
+msgid "Turn off to use Wi-Fi"
+msgstr "Wi-Fi kullanmak için kapatın"
+
+msgid "Turn on power saver mode when battery power is low"
+msgstr "Pil düşükken güç tasarrufu modunu aç"
+
+msgid "Turn on to use Wi-Fi"
+msgstr "Wi-Fi kullanmak için açın"
+
+msgid "Turning mouse acceleration off can allow faster and more precise movements, but can also make the mouse more difficult to use."
+msgstr "Fare hızlandırmasını kapatmak daha hızlı ve kusursuz hareket sağlar ancak fare kullanımını zorlaştırır."
+
+#, c-format
+msgid "Turning on the hotspot will disconnect from %s, and it will not be possible to access the internet through Wi-Fi."
+msgstr "Erişim noktasını açmak %s bağlantısını kesecek ve internete Wi-Fi üzerinden erişilemeyecek."
+
+msgid "Turning pointing stick acceleration off can allow faster and more precise movements, but can also make the pointing stick more difficult to use."
+msgstr "İmleme çubuğu hızlandırmasını kapatmak daha hızlı ve kusursuz hareket sağlar ancak imleme çubuğu kullanımını zorlaştırır."
+
+msgid "Use Printer by Default"
+msgstr "Yazıcıyı Varsayılan Olarak Kullan"
+
+msgid "Use hardware-generated random numbers"
+msgstr "Donanım tarafından oluşturulan rastgele sayıları kullan"
+
+msgid "Vendor supplied factory calibration data"
+msgstr "Üretici tarafından sağlanan fabrika kalibrasyon verisi"
+
+msgid "View More"
+msgstr "Daha Fazla Göster"
+
+msgid "Web Proxy Autodiscovery is used when a Configuration URL is not provided. This is not recommended for untrusted public networks."
+msgstr "Yapılandırma URL’si verilmediğinde Vekil Sunucuyu Otomatik Bulma kullanılır. Bu, güvenilmeyen genel ağlar için önerilmez."
+
+msgid "Wellbeing"
+msgstr "Dijital Denge"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wi-Fi Hotspot Active"
+msgstr "Wi-Fi Erişim Noktası Etkin"
+
+msgid "Wi-Fi Off"
+msgstr "Wi-Fi Kapalı"
+
+msgid "Wi-Fi Unavailable"
+msgstr "Wi-Fi Kullanılamıyor"
+
+msgid "Wi-Fi hotspot allows others to share your internet connection, by creating a Wi-Fi network that they can connect to. To do this, you must have an internet connection through a source other than Wi-Fi."
+msgstr "Wi-Fi erişim noktası, başkasının bağlanabileceği Wi-Fi ağı oluşturarak internet bağlantınızı paylaşmanızı sağlar. Bunun için Wi-Fi dışındaki kaynaktan internet bağlantınız olmalıdır."
+
+msgid "Wireless Wan is disabled when airplane mode is on"
+msgstr "Uçak modu açıldığında Kablosuz Wan devre dışı kalır"
+
+msgid "Wireless device does not support Hotspot mode"
+msgstr "Kablosuz aygıt Erişim Noktası modunu desteklememektedir"
+
+msgid "_Automatic"
+msgstr "_Otomatik"
+
+msgid "_Automatic Device Location"
+msgstr "_Otomatik Aygıt Konumu"
+
+msgid "_Automatic Problem Reporting"
+msgstr "_Otomatik Sorun Bildirimi"
+
+msgid "_Blank Screen Delay"
+msgstr "Ekran Karartma _Gecikmesi"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "_Default"
+msgstr "_Varsayılan"
+
+msgid "_Default Apps"
+msgstr "_Varsayılan Uygulamalar"
+
+msgid "_Empty Trash"
+msgstr "Çöp Sepeti’ni _Boşalt"
+
+msgid "_Empty Trash…"
+msgstr "Çöp Sepeti’ni _Boşalt…"
+
+msgid "_Extend Outside Screen Edges"
+msgstr "Ekran Kenarlarının Dışına _Taşır"
+
+msgid "_File History &amp; Trash"
+msgstr "_Dosya Geçmişi ve Çöp Sepeti"
+
+msgid "_High Contrast"
+msgstr "_Yüksek Kontrast"
+
+msgid "_Network Mode"
+msgstr "_Ağ Modu"
+
+msgid "_Power Saving"
+msgstr "_Güç Tasarrufu"
+
+msgid "_Reduced Motion"
+msgstr "Hareketi _Azalt"
+
+msgid "_Tablet Mode"
+msgstr "_Tablet Modu"
+
+msgid "_Test Entry"
+msgstr "_Test Girdisi"
+
+msgid "_Test Flash"
+msgstr "Flaşı _Test Et"
+
+msgid "_Test Page"
+msgstr "_Test Sayfası"
+
+msgid "_Test…"
+msgstr "_Test Et…"
+
+msgid "_Turn Off Airplane Mode"
+msgstr "Uçak Modunu _Kapat"
+
+msgid "_Turn On Wi-Fi Hotspot…"
+msgstr "Wi-Fi Erişim Nok_tasını Aç…"
+
+msgctxt "abbreviated weekday name for Thursday"
+msgid "T"
+msgstr "Pe"
+
+msgid "automatic"
+msgstr "otomatik"
+
+msgctxt "cursor size"
+msgid "Default"
+msgstr "Varsayılan"
+
+msgctxt "display setting"
+msgid "_Auto Rotate"
+msgstr "_Otomatik Döndür"
+
+msgid "learn more"
+msgstr "daha fazla bilgi"
+
+msgid "the device is already claimed by another process"
+msgstr "aygıt, başka işlem tarafından önceden elde edildi"

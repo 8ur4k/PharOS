@@ -1,0 +1,191 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "\n"
+"• Game mode is active"
+msgstr "\n"
+"• Oyun modu etkin"
+
+msgid "\n"
+"• Power saver mode is active"
+msgstr "\n"
+"• Güç tasarrufu modu etkin"
+
+msgid "Automatic Update _Notifications"
+msgstr "Otomatik Güncelleme _Bildirimleri"
+
+msgid "Automatic software updates have been paused for the following reasons:\n"
+
+msgstr "Otomatik yazılım güncellemeleri şu nedenlerle duraklatıldı:\n"
+
+
+msgid "Automatically check for and download updates"
+msgstr "Güncellemeleri otomatik olarak denetle ve indir"
+
+msgid "Automatically download and install updates"
+msgstr "Güncellemeleri otomatik olarak indir ve kur"
+
+msgid "Can access some specific files"
+msgstr "Bazı belirli dosyalara erişebilir"
+
+msgid "Can access some specific non-portal services"
+msgstr "Bazı belirli kapı dışı hizmetlere erişebilir"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Checking for and downloading updates uses data and power. Automatic update features are therefore paused when on metered network connections and when power saver is on."
+msgstr "Güncellemelerin denetlenmesi ve indirilmesi veri ve güç kullanır. Bu nedenle, otomatik güncelleme özellikleri ölçülen ağ bağlantılarında ve güç tasarrufu açıkken duraklatılır."
+
+msgid "Disable Repository?"
+msgstr "Depo Devre Dışı Bırakılsın mı?"
+
+msgid "Download Unsigned Software?"
+msgstr "İmzasız Yazılım İndirilsin mi?"
+
+msgid "Enable Software Repository?"
+msgstr "Yazılım Deposu Etkinleştirilsin mi?"
+
+msgid "Enable Third Party Software Repositories?"
+msgstr "Üçüncü Taraf Yazılım Depoları Etkinleştirilsin mi?"
+
+msgid "Enable Third-Party Software Repository?"
+msgstr "Üçüncü Taraf Yazılım Deposu Etkinleştirilsin mi?"
+
+msgid "Filter applications based on the default branch set for the remote"
+msgstr "Uygulamaları uzak depo için varsayılan dala göre süz"
+
+msgid "Game mode is active — software updates paused"
+msgstr "Oyun modu etkin — yazılım güncellemeleri duraklatıldı"
+
+msgid "General system updates, such as security or bug fixes, and performance improvements."
+msgstr "Güvenlik veya hata giderimleri gibi genel sistem güncellemeleri ve performans geliştirmeleri."
+
+msgid "Go online to check for updates"
+msgstr "Güncellemeleri denetlemek için internete bağlanın"
+
+msgid "Home Folder Read Access"
+msgstr "Ana Klasör Okuma Erişimi"
+
+msgid "Home Folder Read/Write Access"
+msgstr "Ana Klasör Okuma/Yazma Erişimi"
+
+msgid "Home folder"
+msgstr "Ana klasör"
+
+msgid "If disabled, GNOME Software will hide the updates panel, not perform any automatic updates actions or prompt for upgrades."
+msgstr "Devre dışı bırakıldıysa; GNOME Yazılımlar, güncellemeler bölmesini gizleyecek, herhangi bir otomatik güncelleme eylemi gerçekleştirmeyecek veya yükseltmeler için istemde bulunmayacak."
+
+msgid "If enabled, GNOME Software automatically downloads software updates in the background, also installing ones that do not require a reboot."
+msgstr "Etkinleştirildiyse; GNOME Yazılımlar, güncellemeleri arka planda otomatik olarak indirir, ayrıca yeniden başlatma gerektirmeyenleri kurar."
+
+msgid "Install Software?"
+msgstr "Yazılım Kurulsun mu?"
+
+msgid "Install Third-Party Software?"
+msgstr "Üçüncü Taraf Yazılım Kurulsun mu?"
+
+msgid "Install Unsigned Software?"
+msgstr "İmzasız Yazılım Kurulsun mu?"
+
+#, c-format
+msgid "Installed software is incompatible with %s, and will be automatically removed during upgrade."
+msgstr "Kurulu yazılım %s ile uyumsuz ve yükseltme sırasında otomatik olarak kaldırılacak."
+
+#, c-format
+msgid "It will not be possible to use %s after removal. This may mean some media files will no longer be playable."
+msgstr "Kaldırdıktan sonra %s kullanılamayacak. Bu, bazı ortam dosyalarının oynatılamayacağı anlamına da gelebilir."
+
+msgid "MODE"
+msgstr "MOD"
+
+msgid "More Information"
+msgstr "Daha Fazla Bilgi"
+
+msgid "Notify when updates have been automatically installed"
+msgstr "Güncellemeler otomatik olarak kurulduğunda bildir"
+
+msgid "Once reported, a review will be hidden until it has been checked by an administrator."
+msgstr "İnceleme bildirildikten sonra bir yönetici tarafından denetlenene dek gizlenecektir."
+
+msgid "Power saver mode is active — software updates paused"
+msgstr "Güç tasarrufu modu etkin — yazılım güncellemeleri duraklatıldı"
+
+msgid "Prefer local file sources to AppStream"
+msgstr "AppStream yerine yerel dosya kaynaklarını tercih et"
+
+msgid "Priority order of packaging formats to prefer, with more important formats listed first. An empty array means the default order. Omitted formats are assumed to be listed last. Example packaging formats are: deb, flatpak, rpm, snap. The formats can be optionally specified with an origin name, divided by a colon, for example 'flatpak:flathub'."
+msgstr "Daha önemli biçimin önce listelendiği, tercih edilen paketleme biçimlerinin öncelik sıralaması. Boş dizi varsayılan sıralama anlamına gelir. Atlanan biçimlerin en son listelendiği varsayılılır. Örnek paketleme biçimleri: deb, flatpak, rpm, snap. Biçimler isteğe bağlı olarak, iki nokta üst üste ile bölünen kaynak adıyla belirtilebilir, örneğin 'flatpak:flathub'."
+
+msgid "Remove Repository?"
+msgstr "Depo Kaldırılsın mı?"
+
+msgid "Remove Review?"
+msgstr "İnceleme Kaldırılsın mı?"
+
+msgid "Report Review?"
+msgstr "İnceleme Bildirilsin mi?"
+
+msgid "Shared system components required by this app"
+msgstr "Bu uygulama tarafından gereksinilen paylaşımlı sistem bileşenleri"
+
+#, c-format
+msgid "Software could not load the URL ‘%s’, as it’s not in a format supported by this system."
+msgstr "Yazılımlar ‘%s’ URLʼsini yükleyemedi, sistem tarafından desteklenen biçimde değil."
+
+#, c-format
+msgid "Software could not load the file ‘%s’, as it’s not in a format supported by this system."
+msgstr "Yazılımlar ‘%s’ dosyasını yükleyemedi, sistem tarafından desteklenen biçimde değil."
+
+msgid "Software showcases featured and popular apps with useful descriptions and multiple screenshots per app. Apps can be found either through browsing the list of categories or by searching. It also allows you to update your system using an offline update."
+msgstr "Yazılımlar; seçkin ve gözde uygulamaları, her uygulama için anlaşılır açıklama ve çoklu ekran görüntüleriyle beğeninize sunar. Uygulamalar, kategori listesinde gezinerek ya da aranarak bulunabilir. Ayrıca çevrimdışı güncelleme kullanarak sisteminizi güncellemenizi sağlar."
+
+msgid "Start up mode: either ‘updates’, ‘updated’, ‘installed’ or ‘overview’"
+msgstr "Başlangıç modu: ‘updates’ (güncellemeler), ‘updated’ (güncellendi), ‘installed’ (kuruldu) ya da ‘overview’ (genel görünüm)"
+
+msgid "Test DKMS key in Shim UEFI"
+msgstr "Shim UEFI’deki DKMS anahtarını test et"
+
+msgid "Test akmods key in Shim UEFI"
+msgstr "Shim UEFI’deki akmods anahtarını test et"
+
+#, c-format
+msgid "These repositories supplement the default software provided by %s."
+msgstr "Bu depolar %s tarafından sağlanan varsayılan yazılımı tamamlar."
+
+msgid "This program can only be used by the root user"
+msgstr "Bu program yalnızca kök kullanıcı tarafından kullanılabilir"
+
+#, c-format
+msgid "Uninstall %s?"
+msgstr "%s Kaldırılsın mı?"
+
+msgid "Update Unsigned Software?"
+msgstr "İmzasız Yazılım Güncellensin mi?"
+
+msgid "Updates are automatically managed"
+msgstr "Güncellemeler otomatik olarak yönetilir"
+
+msgid "Updates may have been paused due to being on a metered network, power saver mode, or game mode"
+msgstr "Güncellemeler ölçülen ağda, güç tasarrufu ya da oyun modunda olunduğundan duraklatılmış olabilir"
+
+msgid "Upgrade for the latest features, performance and stability improvements."
+msgstr "En son özellikler, performans ve kararlılık iyileştirmeleri için yükselt."
+
+msgid "Use Mobile Data?"
+msgstr "Mobil Veri Kullanılsın mı?"
+
+msgid "Whether to automatically refresh when on a metered connection"
+msgstr "Ölçülen bağlantıda otomatik olarak yenilemenin olup olmadığı"
+
+msgid "_Automatic"
+msgstr "_Otomatik"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"

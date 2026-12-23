@@ -1,0 +1,71 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Default graph disk read color"
+msgstr "Varsayılan disk okuma grafik rengi"
+
+msgid "Default graph disk write color"
+msgstr "Varsayılan disk yazma grafik rengi"
+
+msgid "Default graph incoming network traffic color"
+msgstr "Varsayılan gelen ağ trafiği grafik rengi"
+
+msgid "Default graph memory color"
+msgstr "Bellek grafiği varsayılan rengi"
+
+msgid "Default graph outgoing network traffic color"
+msgstr "Varsayılan giden ağ trafiği grafik rengi"
+
+msgid "Default graph swap color"
+msgstr "Varsayılan takas grafik rengi"
+
+#, c-format
+msgid "End %s?"
+msgstr "%s Sonlandırılsın mı?"
+
+#, c-format
+msgid "End Selected Process?"
+msgid_plural "End %d Selected Processes?"
+msgstr[0] "%d Süreç Sonlandırılsın mı?"
+
+msgid "Ending processes can result in data loss, crashes, and system failures"
+msgstr "Süreçlerin sonlandırılması veri kaybına, çökmeye ve sistem hatalarına neden olabilir"
+
+#, c-format
+msgid "Force Stop %s?"
+msgstr "%s Durmaya Zorlansın mı?"
+
+#, c-format
+msgid "Force Stop Selected Process?"
+msgid_plural "Force Stop %d Selected Processes?"
+msgstr[0] "Seçili %d Süreç Durmaya Zorlansın mı?"
+
+msgid "Force stopping processes can result in data loss, crashes, and system failures"
+msgstr "Süreçleri durmaya zorlamak veri kaybına, çökmeye ve sistem hatalarına neden olabilir"
+
+msgid "If TRUE, system-monitor operates in “Solaris mode” where a task’s CPU usage is divided by the total number of CPUs. Otherwise, it operates in “Irix mode”."
+msgstr "Eğer TRUE yapılırsa sistem gözlemcisi bir görevin mib kullanımı toplam MİB sayısına bölündüğü “Solaris modunda” işlem yapar. Diğer şekilde “Irix modunda” işlem yapar."
+
+msgid "Solaris mode for CPU percentage"
+msgstr "MİB yüzdesi için Solaris modu"
+
+msgid "Stopping (pausing) processes can result in data loss, crashes, and system failures"
+msgstr "Süreçlerin durdurulması (duraklatılması) veri kaybına, çökmeye ve sistem hatalarına neden olabilir"
+
+#, c-format
+msgid "Temporarily Stop %s?"
+msgstr "%s Geçici Olarak Durdurulsun mu?"
+
+#, c-format
+msgid "Temporarily Stop Selected Process?"
+msgid_plural "Temporarily Stop %d Selected Processes?"
+msgstr[0] "Seçili %d Süreç Geçici Olarak Durdurulsun mu?"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"

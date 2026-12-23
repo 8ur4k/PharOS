@@ -1,0 +1,52 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "After deleting the image “{}” it will be permanently lost."
+msgstr "“{}” resmi silindikten sonra kalıcı olarak kaybolacak."
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Discard"
+msgstr "Değişiklikleri Sil"
+
+msgid "Failed to move image to trash"
+msgstr "Resim Çöp Sepeti’ne taşınamadı"
+
+msgid "Failed to restore image from trash"
+msgstr "Resim Çöp Sepeti’nden geri yüklenemedi"
+
+msgid "Image moved to trash"
+msgstr "Resim Çöp Sepeti’ne taşındı"
+
+msgid "More _Information"
+msgstr "_Daha Fazla Bilgi"
+
+msgid "Moving Original to Trash"
+msgstr "Özgünü Çöp Sepeti’ne Taşı"
+
+msgid "Original image will be moved to the trash"
+msgstr "Özgün resim Çöp Sepeti’ne taşınacak"
+
+msgid "Permanently Delete Image?"
+msgstr "Resim Kalıcı Olarak Silinsin mi?"
+
+msgid "Save Changes?"
+msgstr "Değişiklikler Kaydedilsin mi?"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgctxt "shortcut window"
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgctxt "shortcut window"
+msgid "Move Image to Trash"
+msgstr "Resmi Çöp Sepeti’ne Taşı"

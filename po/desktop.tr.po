@@ -45,7 +45,7 @@ msgid "Search apps"
 msgstr "Uygulama ara"
 
 msgid "No app with this name"
-msgstr "Böyle bir uygulama yok"
+msgstr "Uygulama bulunamadı"
 
 msgid "Untitled Folder"
 msgstr "Adsız Klasör"
@@ -57,13 +57,13 @@ msgid "The name could not be changed"
 msgstr "Ad değiştirilemedi"
 
 msgid "“%s” could not be moved to the Trash"
-msgstr "“%s” Çöp Sepetine taşınamadı"
+msgstr "“%s” Çöp Sepeti’ne taşınamadı"
 
 msgid "The files could not be moved"
 msgstr "Dosyalar taşınamadı"
 
 msgid "Move to Trash"
-msgstr "Çöp Sepetine Taşı"
+msgstr "Çöp Sepeti’ne Taşı"
 
 msgid "Get Info"
 msgstr "Bilgi Ver"
@@ -84,7 +84,7 @@ msgid "Show Desktop Folder"
 msgstr "Masaüstü Klasörünü Göster"
 
 msgid "Sort By"
-msgstr "Sırala"
+msgstr "Sıralama Ölçütü"
 
 msgid "Name"
 msgstr "Ad"
@@ -105,10 +105,10 @@ msgid "Display Settings…"
 msgstr "Ekran Ayarları…"
 
 msgid "Force Quit Applications"
-msgstr "Uygulamalardan Çıkmaya Zorla"
+msgstr "Uygulamaları Çıkmaya Zorla"
 
 msgid "If an app doesn’t respond, choose it and click Force Quit."
-msgstr "Yanıt vermeyen uygulamayı seç, sonra Çıkmaya Zorla’ya tıkla."
+msgstr "Bir uygulama yanıt vermiyorsa seçin ve Çıkmaya Zorla’yı tıklayın."
 
 msgid "Cancel"
 msgstr "Vazgeç"
@@ -126,7 +126,7 @@ msgid "Open at Login"
 msgstr "Girişte Aç"
 
 msgid "The login setting could not be changed"
-msgstr "Girişte açma ayarı değişmedi"
+msgstr "Girişte açma ayarı değiştirilemedi"
 
 msgid "Show in Files"
 msgstr "Dosyalar’da Göster"
@@ -150,7 +150,7 @@ msgid "Downloads"
 msgstr "İndirilenler"
 
 msgid "Nothing downloaded yet"
-msgstr "Henüz bir şey indirilmedi"
+msgstr "İndirilen öge yok"
 
 msgid "Open in Files"
 msgstr "Dosyalar’da Aç"
@@ -159,7 +159,7 @@ msgid "Trash"
 msgstr "Çöp Sepeti"
 
 msgid "Empty Trash"
-msgstr "Çöp Sepetini Boşalt"
+msgstr "Çöp Sepeti’ni Boşalt"
 
 msgid "Turn Hiding Off"
 msgstr "Gizlemeyi Kapat"
@@ -192,13 +192,13 @@ msgid "Search"
 msgstr "Ara"
 
 msgid "Press Return to copy"
-msgstr "Kopyalamak için Enter"
+msgstr "Kopyalamak için Return tuşuna basın"
 
 msgid "App"
 msgstr "Uygulama"
 
 msgid "Search the web for “%s”"
-msgstr "Web’de “%s” ara"
+msgstr "Web’de ara: “%s”"
 
 msgid "File"
 msgstr "Dosya"
@@ -237,7 +237,7 @@ msgid "Restart…"
 msgstr "Yeniden Başlat…"
 
 msgid "Shut Down…"
-msgstr "Bilgisayarı Kapat…"
+msgstr "Sistemi Kapat…"
 
 msgid "Lock Screen"
 msgstr "Ekranı Kilitle"
@@ -255,7 +255,7 @@ msgid "Settings…"
 msgstr "Ayarlar…"
 
 msgid "Empty Trash…"
-msgstr "Çöp Sepetini Boşalt…"
+msgstr "Çöp Sepeti’ni Boşalt…"
 
 msgid "Hide %s"
 msgstr "%s Uygulamasını Gizle"
@@ -273,7 +273,7 @@ msgid "New Tab"
 msgstr "Yeni Sekme"
 
 msgid "Open Location…"
-msgstr "Adres Aç…"
+msgstr "Konum Aç…"
 
 msgid "Open…"
 msgstr "Aç…"
@@ -306,10 +306,10 @@ msgid "Find…"
 msgstr "Bul…"
 
 msgid "as Icons"
-msgstr "Simge Olarak"
+msgstr "Simgeler"
 
 msgid "as List"
-msgstr "Liste Olarak"
+msgstr "Liste"
 
 msgid "Show Hidden Files"
 msgstr "Gizli Dosyaları Göster"
@@ -321,10 +321,10 @@ msgid "Actual Size"
 msgstr "Gerçek Boyut"
 
 msgid "Zoom In"
-msgstr "Büyüt"
+msgstr "Yakınlaştır"
 
 msgid "Zoom Out"
-msgstr "Küçült"
+msgstr "Uzaklaştır"
 
 msgid "Exit Full Screen"
 msgstr "Tam Ekrandan Çık"
@@ -345,7 +345,7 @@ msgid "Recents"
 msgstr "Son Kullanılanlar"
 
 msgid "Home"
-msgstr "Ev"
+msgstr "Ana Klasör"
 
 msgid "Desktop"
 msgstr "Masaüstü"
@@ -360,10 +360,10 @@ msgid "Go to Folder…"
 msgstr "Klasöre Git…"
 
 msgid "Minimize"
-msgstr "Simge Durumuna Küçült"
+msgstr "Küçült"
 
 msgid "Zoom"
-msgstr "Büyüt / Küçült"
+msgstr "Büyüt/Küçült"
 
 msgid "Center"
 msgstr "Ortala"
@@ -387,7 +387,7 @@ msgid "Bottom Right"
 msgstr "Sağ Alt"
 
 msgid "Mission Control"
-msgstr "Pencerelere Genel Bakış"
+msgstr "Mission Control"
 
 msgid "%s Help"
 msgstr "%s Yardımı"
@@ -399,7 +399,7 @@ msgid "PharOS Help"
 msgstr "PharOS Yardımı"
 
 msgid "Search the Web for Help"
-msgstr "Yardımı Web’de Ara"
+msgstr "Web’de Yardım Ara"
 
 msgid "Dock Settings"
 msgstr "Dock Ayarları"
@@ -417,25 +417,25 @@ msgid "Magnify icons"
 msgstr "Simgeleri büyüt"
 
 msgid "While the pointer passes over them"
-msgstr "Fare üzerinden geçerken"
+msgstr "İmleç simgelerin üzerindeyken"
 
 msgid "Magnified size"
-msgstr "Büyütme boyutu"
+msgstr "Büyütülmüş boyut"
 
-msgid "Behaviour"
+msgid "Behavior"
 msgstr "Davranış"
 
 msgid "Hide automatically"
-msgstr "Otomatik gizle"
+msgstr "Otomatik olarak gizle"
 
 msgid "Appears when the pointer reaches the edge of the screen. When off, it stays until a window covers it."
-msgstr "Fare ekranın kenarına gidince görünür. Kapalıyken bir pencere üstüne gelene kadar açık kalır."
+msgstr "Dock, imleç ekranın kenarına geldiğinde görünür. Bu ayar kapalıyken bir pencere üzerine gelene kadar açık kalır."
 
 msgid "Bounce while opening"
-msgstr "Açılırken zıplasın"
+msgstr "Açılırken simgeyi zıplat"
 
 msgid "Show a dot for open apps"
-msgstr "Açık uygulamaları noktayla göster"
+msgstr "Açık uygulamaları noktayla belirt"
 
 msgid "Show files on the desktop"
 msgstr "Dosyaları masaüstünde göster"
@@ -444,12 +444,21 @@ msgid "Icons"
 msgstr "Simgeler"
 
 msgid "Frame installed apps"
-msgstr "Yüklenen uygulamaları cam çerçeveye al"
+msgstr "Yüklenen uygulamaları çerçevele"
 
 msgid "Icons of apps you add take the same shape as the others."
-msgstr "Sonradan kurulan uygulamaların simgeleri diğerleriyle aynı biçimde görünür."
+msgstr "Eklediğiniz uygulamaların simgeleri diğerleriyle aynı biçimi alır."
 
 msgid "Copy %d Item"
 msgid_plural "Copy %d Items"
 msgstr[0] "%d Ögeyi Kopyala"
 msgstr[1] "%d Ögeyi Kopyala"
+
+msgid "Restart to change the language?"
+msgstr "Dil değişikliği için yeniden başlatılsın mı?"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "Menüler ve uygulamalar yeniden başlattıktan sonra şu dilde görünecek: %s."
+
+msgid "Not Now"
+msgstr "Şimdi Değil"

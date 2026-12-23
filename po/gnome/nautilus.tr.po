@@ -1,0 +1,326 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, c-format
+msgid "%d file moved to trash"
+msgid_plural "%d files moved to trash"
+msgstr[0] "%d dosya Çöp Sepeti’ne taşındı"
+
+msgid "All items in the Trash will be permanently deleted"
+msgstr "Çöp Sepeti’ndeki tüm ögeler kalıcı olarak silinecek"
+
+msgid "Automatic Numbering Order"
+msgstr "Otomatik Numaralama Düzeni"
+
+msgid "Automatic Numbers"
+msgstr "Otomatik Numarala"
+
+msgid "Cance_l"
+msgstr "_Vazgeç"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Cancel Group Change?"
+msgstr "Grup Değişimi İptal Edilsin mi?"
+
+msgid "Cancel Owner Change?"
+msgstr "Sahip Değişimi İptal Edilsin mi?"
+
+msgid "Cannot paste files into Trash"
+msgstr "Dosya Çöp Sepeti’ne yapıştırılamadı"
+
+msgid "Close current view"
+msgstr "Geçerli görünümü kapat"
+
+msgid "Container"
+msgstr "Kapsayıcı"
+
+msgid "Could not set as default"
+msgstr "Varsayılan olarak ayarlanamadı"
+
+msgid "Date when file was moved to the Trash"
+msgstr "Dosyanın Çöp Sepeti’ne taşındığı tarih"
+
+msgid "Default App"
+msgstr "Varsayılan Uygulama"
+
+msgid "Default folder viewer"
+msgstr "Varsayılan klasör görüntüleyici"
+
+msgid "Default format for compressing files"
+msgstr "Dosya sıkıştırması için varsayılan biçim"
+
+msgid "Default icon view zoom level"
+msgstr "Varsayılan simge görünümü yaklaştırma düzeyi"
+
+msgid "Default list view zoom level"
+msgstr "Varsayılan liste görünümü yaklaştırma düzeyi"
+
+msgid "Default sort order"
+msgstr "Varsayılan sıralama düzeni"
+
+msgid "Empty Trash Before Ejecting?"
+msgstr "Çıkarmadan Önce Çöp Sepeti Boşaltılsın mı?"
+
+msgid "Empty Trash?"
+msgstr "Çöp Sepeti Boşaltılsın mı?"
+
+msgid "Empty _Trash"
+msgstr "Çöp Sepeti’ni _Boşalt"
+
+msgid "Empty _Trash…"
+msgstr "Çöp Sepeti’ni _Boşalt…"
+
+#, c-format
+msgid "Empty the trash to free up space on “%s”. All trashed items will be permanently deleted."
+msgstr "“%s” üzerinde yer açmak için Çöp Sepeti’ni boşaltın. Çöp Sepeti’ne atılan tüm ögeler kalıcı olarak silinecek."
+
+msgid "Emptying Trash"
+msgstr "Çöp Sepeti Boşaltılıyor"
+
+msgid "Error while moving files to trash."
+msgstr "Dosyalar Çöp Sepeti’ne taşınırken hata."
+
+#, c-format
+msgid "Error while setting “%s” as default app: %s"
+msgstr "“%s” varsayılan uygulama olarak ayarlanırken hata: %s"
+
+#, c-format
+msgid "Files in the trash are permanently deleted after %d day"
+msgid_plural "Files in the trash are permanently deleted after %d days"
+msgstr[0] "Çöp Sepeti’ndeki tüm ögeler %d gün sonra kalıcı olarak silinecek"
+
+msgid "Files in the trash are permanently deleted after 1 hour"
+msgstr "Çöp Sepeti’ndeki tüm ögeler 1 saat sonra kalıcı olarak silinecek"
+
+msgid "Files, also known as Nautilus, is the default file manager of the GNOME desktop. It provides a simple and integrated way of managing your files and browsing your file system."
+msgstr "Nautilus olarak da bilinen Dosyalar, GNOME masaüstünün varsayılan dosya yöneticisidir. Kolay ve tümleşik biçimde dosyalarınızı yönetmenizi ve dosya sisteminizde gezinmenizi sağlar."
+
+msgid "For bug testing only, the following command can be used:"
+msgstr "Yalnızca hata testi için, şu komut kullanılabilir:"
+
+msgid "Grid View"
+msgstr "Izgara Görünümü"
+
+msgid "Home"
+msgstr "Ana Klasör"
+
+msgid "If set to true, Files will also match the file contents besides the name. This toggles the default active state, which can still be overridden in the search popover"
+msgstr "Doğru ise, Dosyalar adın yanı sıra dosya içeriklerini de eşleyecektir. Bu, varsayılan etkin durumu açıp kapatır. Bu, yine de arama penceresinde geçersiz kılınabilir"
+
+msgid "If set to true, Files will show a delete permanently context menu item to bypass the Trash."
+msgstr "Eğer seçiliyse; Dosyalar, Çöp Sepeti’ni es geçmek için bağlam menüsünde kalıcı olarak silme seçeneği gösterecektir."
+
+msgid "If this is set to true, when performing a drag and drop operation the hovered folder will open automatically after a timeout."
+msgstr "Eğer bu seçiliyse, sürükle ve bırak işlemi gerçekleştirilirken fareyle üstüne gelinen klasör belli bir zaman aşımından sonra otomatik olarak açılacaktır."
+
+msgid "Illustration"
+msgstr "Çizim"
+
+msgid "Last _Trashed"
+msgstr "_Son Silinen"
+
+msgid "Link"
+msgstr "Bağlantı"
+
+msgid "Metering Mode"
+msgstr "Ölçüm Modu"
+
+msgid "Mo_ve to Trash"
+msgstr "Çöp Sepeti’ne _Taşı"
+
+#, c-format
+msgid "Move %d item back to trash"
+msgid_plural "Move %d items back to trash"
+msgstr[0] "%d ögeyi Çöp Sepeti’ne geri taşı"
+
+#, c-format
+msgid "Move %d item to trash"
+msgid_plural "Move %d items to trash"
+msgstr[0] "%d ögeyi Çöp Sepeti’ne taşı"
+
+#, c-format
+msgid "Move “%s” back to trash"
+msgstr "Çöp Sepeti’ne geri taşı: “%s”"
+
+#, c-format
+msgid "Move “%s” to trash"
+msgstr "Çöp Sepeti’ne taşı: “%s”"
+
+msgid "Online Account"
+msgstr "Çevrimiçi Hesap"
+
+msgid "Oops! Something went wrong."
+msgstr "Bir sorun oluştu."
+
+msgid "Open Trash"
+msgstr "Çöp Sepeti’ni Aç"
+
+msgid "Original location of file before moved to the Trash"
+msgstr "Dosyanın Çöp Sepeti’ne taşınmadan önceki özgün yeri"
+
+msgid "P_roperties"
+msgstr "_Bilgi Ver"
+
+msgid "Performance"
+msgstr "Performans"
+
+#
+msgid "Permanently Delete %'d Selected Item?"
+msgid_plural "Permanently Delete %'d Selected Items?"
+msgstr[0] "Seçili %'d Öge Kalıcı Olarak Silinsin mi?"
+
+#, c-format
+msgid "Permanently Delete “%s”?"
+msgstr "“%s” Kalıcı Olarak Silinsin mi?"
+
+#
+msgid "Preparing to trash %'d file"
+msgid_plural "Preparing to trash %'d files"
+msgstr[0] "%'d dosya Çöp Sepeti’ne atılmak için hazırlanıyor"
+
+msgid "Program"
+msgstr "Program"
+
+msgid "Properties"
+msgstr "Bilgi"
+
+msgid "Recent"
+msgstr "Son Kullanılanlar"
+
+msgid "Replace When Saving?"
+msgstr "Kaydederken Değiştirilsin mi?"
+
+#, c-format
+msgid "Restore %d item from trash"
+msgid_plural "Restore %d items from trash"
+msgstr[0] "%d ögeyi Çöp Sepeti’nden geri yükle"
+
+#, c-format
+msgid "Restore “%s” from trash"
+msgstr "Çöp Sepeti’nden geri yükle: “%s”"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Search will be slower and will not include file contents for some folders"
+msgstr "Arama daha yavaş olabilir ve bazı klasörlerde dosya içerikleri aranmaz"
+
+msgid "Season Number"
+msgstr "Sezon Numarası"
+
+msgid "Some subfolders will not be included in search results"
+msgstr "Bazı alt klasörler arama sonuçlarında yer almaz"
+
+msgid "The default sort-order for items in the icon view. Possible values are “name”, “size”, “type”, “mtime”, “atime” and “starred”."
+msgstr "Simge görünümünde varsayılan sıralama düzeni. Olası değerler “name”, “size”, “type”, “mtime”, “atime” ve “starred”."
+
+msgid "The item cannot be restored from trash"
+msgstr "Öge Çöp Sepeti’nden geri getirilemedi"
+
+#, c-format
+msgid "The link “%s” is broken. Move it to Trash?"
+msgstr "“%s” bağlantısı bozuk. Çöp Sepeti’ne taşınsın mı?"
+
+msgid "This remote location does not support sending items to the trash."
+msgstr "Bu uzak konum ögelerin Çöp Sepeti’ne yollanmasını desteklemiyor."
+
+msgid "Trash"
+msgstr "Çöp Sepeti"
+
+msgid "Trash _Settings…"
+msgstr "Çöp Sepeti _Ayarları…"
+
+msgid "Trash is Empty"
+msgstr "Çöp Sepeti Boş"
+
+#
+msgid "Trashed %'d file"
+msgid_plural "Trashed %'d files"
+msgstr[0] "%'d dosya Çöp Sepeti’ne atıldı"
+
+msgid "Trashed On"
+msgstr "Çöp Sepeti’ne Atılma Tarihi"
+
+#, c-format
+msgid "Trashed “%s”"
+msgstr "“%s” Çöp Sepeti’ne atıldı"
+
+#
+msgid "Trashing %'d file"
+msgid_plural "Trashing %'d files"
+msgstr[0] "%'d dosya Çöp Sepeti’ne atılıyor"
+
+msgid "Trashing Files"
+msgstr "Dosyalar Çöp Sepeti’ne Atılıyor"
+
+#, c-format
+msgid "Trashing “%s”"
+msgstr "“%s” Çöp Sepeti’ne atılıyor"
+
+msgid "View More"
+msgstr "Daha Fazla Göster"
+
+msgid "Whether the navigation window should be maximized by default."
+msgstr "Gezinme penceresi boyutunun varsayılan olarak büyültülmüş olup olmayacağı."
+
+msgid "Whether to have full text search enabled by default when opening a new window/tab"
+msgstr "Yeni pencere/sekme açılırken tam metin aramanın varsayılan olarak etkin olup olmayacağı"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "_Delete From Trash…"
+msgstr "Çöp Sepeti’nden _Sil…"
+
+msgid "_Empty Trash…"
+msgstr "Çöp Sepeti’ni _Boşalt…"
+
+msgid "_Redo Restore From Trash"
+msgstr "Çöp Sepeti’nden Geri Yüklemeyi _Yinele"
+
+msgid "_Redo Trash"
+msgstr "Çöp Sepeti’ne Taşımayı _Yinele"
+
+msgid "_Restore From Trash"
+msgstr "Çöp Sepeti’nden _Geri Yükle"
+
+msgid "_Trash Settings"
+msgstr "_Çöp Sepeti Ayarları"
+
+msgid "_Undo Restore From Trash"
+msgstr "Çöp Sepeti’nden Geri Yüklemeyi _Geri Al"
+
+msgid "_Undo Trash"
+msgstr "Çöp Sepeti’ne Taşımayı _Geri Al"
+
+msgctxt "shortcuts dialog"
+msgid "Go to Home Folder"
+msgstr "Ana Klasöre Git"
+
+msgctxt "shortcuts dialog"
+msgid "Move to Trash"
+msgstr "Çöp Sepeti’ne Taşı"
+
+msgctxt "shortcuts dialog"
+msgid "Open With Default App"
+msgstr "Varsayılan Uygulamayla Aç"
+
+#, c-format
+msgid "“%s” can’t be put in the trash. Do you want to delete it immediately?"
+msgstr "“%s” Çöp Sepeti’ne taşınamaz. Bu dosyayı hemen silmek ister misiniz?"
+
+#, c-format
+msgid "“%s” contains software intended to be automatically started. Would you like to run it?"
+msgstr "“%s” otomatik olarak başlatılması istenen yazılım içeriyor. Çalıştırmak ister misiniz?"
+
+#, c-format
+msgid "“%s” moved to trash"
+msgstr "“%s” Çöp Sepeti’ne taşındı"

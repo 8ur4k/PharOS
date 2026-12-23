@@ -1,0 +1,33 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, c-format
+msgid "%s is known to libvirt as GNOME Boxes’s storage pool but is not user-readable/writable"
+msgstr "%s libvirt’e GNOME Kutular’ın depolama havuzu olarak bildirilmiş ama kullanıcı tarafından okunabilir/yazılabilir değil"
+
+msgid "Automatically install CentOS Stream, Debian, Fedora, Microsoft Windows, OpenSUSE, Red Hat Enterprise Linux, and Ubuntu"
+msgstr "CentOS Stream, Debian, Fedora, Microsoft Windows, OpenSUSE, Red Hat Enterprise Linux ve Ubuntu’yu otomatik olarak kurun"
+
+msgid "Automatically resize virtual machines displays to the window size"
+msgstr "Sanal makine ekranlarını pencere boyutuna otomatik olarak boyutlandır"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Set credentials for an automatic install of the operating system."
+msgstr "İşletim sisteminin otomatik kurulumu için kimlik bilgilerini ayarla."
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+#, c-format
+msgid "• The SELinux context is default: %s\n"
+
+msgstr "• SELinux bağlamı varsayılan: %s\n"
+

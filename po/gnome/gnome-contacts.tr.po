@@ -1,0 +1,44 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Changes which are not saved will be permanently lost."
+msgstr "Kaydedilmeyen değişiklikler kalıcı olarak kaybolacak."
+
+msgid "Contacts in selection mode"
+msgstr "Kişiler seçim modunda"
+
+msgid "Contacts will also integrate with online address books and automatically link contacts from different online sources."
+msgstr "Kişiler, ayrıca çevrimiçi adres defterleriyle de tümleşerek türlü çevrimiçi kaynaklardaki kişileri otomatik olarak birbirine bağlar."
+
+msgid "Discard changes?"
+msgstr "Değişiklikler silinsin mi?"
+
+msgid "Home"
+msgstr "Ana Klasör"
+
+msgid "Open the Online Accounts panel in Settings"
+msgstr "Ayarlar’da Çevrimiçi Hesaplar’ı aç"
+
+msgid "Please select your main address book: this is where new contacts will be added. If you keep your contacts in an online account, you can add them using the online accounts settings."
+msgstr "Lütfen ana adres defterinizi seçin: burası yeni kişilerin ekleneceği yerdir. Eğer kişilerinizi çevrimiçi hesapta tutuyorsanız, çevrimiçi hesaplar ayarlarını kullanarak onları ekleyebilirsiniz."
+
+msgid "The default height of the contacts window."
+msgstr "Kişiler penceresinin varsayılan yüksekliği."
+
+msgid "The default width of the contacts window."
+msgstr "Kişiler penceresinin varsayılan genişliği."
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "_Discard"
+msgstr "_Değişiklikleri Sil"
+
+msgid "_Online Accounts"
+msgstr "Çevrimiçi _Hesaplar"

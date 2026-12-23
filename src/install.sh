@@ -10,7 +10,7 @@ note() { notify-send -a PharOS -i pharos-logo "$1" "$2" || true; }
 # a disc that was swapped while the old one was still mounted reads as rubbish: find out first
 if ! (cd "$src" && sha256sum --quiet -c contents.sha256) >/dev/null 2>&1; then
   echo "The disc cannot be read correctly. Eject it, insert it again and start over."
-  note "$(t 'PharOS is not installed')" "$(t 'The disc cannot be read correctly. Eject it, insert it again and start over.')"; exit 1
+  note "$(t 'PharOS couldn’t be installed')" "$(t 'The disc couldn’t be read. Eject it, insert it again, and start over.')"; exit 1
 fi
 mkdir -p "$keep" "$ext" "$conf/gtk-4.0" "$conf/gtk-3.0" "$data/icons" "$data/applications"
 
@@ -63,27 +63,19 @@ for profile in "$conf"/mozilla/firefox/*.default* "$HOME"/.mozilla/firefox/*.def
   done
 done
 
-# ---- apps that carry the name of the distribution are listed without it
+# ---- apps that carry the name of the distribution are listed without it, and a few get their usual Turkish name
 grep -ls '^X-PharOS-Renamed=' "$data/applications/"*.desktop 2>/dev/null | while read -r f; do rm -f "$f"; done || true
 for f in /usr/share/applications/*.desktop; do
   own="$data/applications/${f##*/}"
-  grep -qE '^Name(\[[^]]*\])?=.*Fedora' "$f" && [ ! -e "$own" ] || continue
+  LC_ALL=C.UTF-8 grep -qE '^Name(\[[^]]*\])?=.*Fedora|^Name\[tr\]=(Uçbirim|Çevrim İçi Hesaplar|Kablosuz|Sağlık)$' "$f" && [ ! -e "$own" ] || continue
   LC_ALL=C.UTF-8 sed -E -e '/^(Name|GenericName|Comment)(\[[^]]*\])?=/ s/ ?Fedora ?/ /g' -e 's/^((Name|GenericName|Comment)(\[[^]]*\])?=) +/\1/' \
+    -e '/^[A-Za-z]+\[tr\]=/ { s/Uçbirim/Terminal/g; s/uçbirim/terminal/g; s/Çevrim İçi/Çevrimiçi/g; s/çevrim içi/çevrimiçi/g; s/^Name\[tr\]=Kablosuz$/Name[tr]=Wi-Fi/; s/^Name\[tr\]=Sağlık$/Name[tr]=Dijital Denge/ }' \
     -e '0,/^\[Desktop Entry\]/ s//[Desktop Entry]\nX-PharOS-Renamed=true/' "$f" > "$own"
 done
 
 # ---- the password app
 install -m755 "$src/apps/password.js" "$keep/password.js"; rm -rf "$keep/locale"; cp -r "$src/locale" "$keep/"; chmod -R u+w "$keep/locale"
-cat > "$data/applications/org.pharos.Password.desktop" <<D
-[Desktop Entry]
-Type=Application
-Name=$(t 'Password')
-Comment=$(t 'Set, change or remove the password of your account')
-Exec=gjs -m "$keep/password.js"
-Icon=pharos-logo
-Categories=Settings;System;
-Keywords=$(t 'password;login;')
-D
+sed "s#@KEEP@#$keep#" "$src/apps/org.pharos.Password.desktop" > "$data/applications/org.pharos.Password.desktop"
 
 # ---- apply
 bash "$src/settings.sh" | while read -r s k v; do put "$s" "$k" "$v"; done
@@ -131,12 +123,12 @@ U
 # ---- the system part runs straight from the read-only disc, so nobody can change it on the way
 case ",$(findmnt -no OPTIONS -T "$src" 2>/dev/null)," in
   *,ro,*) ;;
-  *) echo "The system part only runs from the read-only PharOS disc."; note "$(t 'PharOS is not installed')" "$(t 'Start the installation from the PharOS disc.')"; exit 1 ;;
+  *) echo "The system part only runs from the read-only PharOS disc."; note "$(t 'PharOS couldn’t be installed')" "$(t 'Start the installation from the PharOS disc.')"; exit 1 ;;
 esac
 rc=0; pkexec /usr/bin/bash "$src/system/install-system.sh" "${LANG:-C.UTF-8}" || rc=$?
 case $rc in
-  0) note "$(t 'PharOS is installed')" "$(t 'Everything will be in place after a restart.')" ;;
-  3) note "$(t 'PharOS is only partly installed')" "$(printf "$(t 'Some steps did not work. Details: %s')" /usr/local/share/pharos/install.log)" ;;
-  *) note "$(t 'PharOS stopped half way')" "$(t 'The desktop is ready, the system part is not installed. Run it from the disc again.')" ;;
+  0) note "$(t 'PharOS is installed')" "$(t 'Restart your computer to finish.')" ;;
+  3) note "$(t 'PharOS was only partly installed')" "$(printf "$(t 'Some steps couldn’t be completed. Details: %s')" /usr/local/share/pharos/install.log)" ;;
+  *) note "$(t 'The installation wasn’t completed')" "$(t 'The desktop is ready, but the system part isn’t installed. Run the installer from the disc again.')" ;;
 esac
 echo "Finished. To take it back: $keep/uninstall.sh and /usr/local/share/pharos/uninstall-system.sh"

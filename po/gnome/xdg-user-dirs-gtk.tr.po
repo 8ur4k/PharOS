@@ -1,0 +1,23 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Current folder name"
+msgstr "Şimdiki klasör adı"
+
+msgid "Note that existing content will not be moved."
+msgstr "Klasörlerin içindekiler taşınmaz."
+
+msgid "Update standard folders to current language?"
+msgstr "Standart klasör adları yeni dile çevrilsin mi?"
+
+msgid "You have logged in in a new language. You can automatically update the names of some standard folders in your home folder to match this language. The update would change the following folders:"
+msgstr "Yeni bir dille oturum açtınız. Ana klasörünüzdeki bazı standart klasörlerin adları bu dile çevrilebilir. Şu klasörlerin adı değişir:"
+
+msgid "_Don't ask me this again"
+msgstr "Bunu bir daha _sorma"

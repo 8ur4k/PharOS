@@ -1,0 +1,14 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Directory to cache data in (default: $CACHE_DIRECTORY)"
+msgstr "Verilerin önbelleğe alınacağı dizin (varsayılan: $CACHE_DIRECTORY)"
+
+msgid "Directory to store data in (default: $STATE_DIRECTORY)"
+msgstr "Verilerin depolanacağı dizin (varsayılan: $STATE_DIRECTORY)"

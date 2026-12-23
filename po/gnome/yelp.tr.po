@@ -1,0 +1,21 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "It also has an editor mode, which shows editorial comments and revision statuses when editing Mallard documents."
+msgstr "Mallard belgelerini düzenlerken düzenleme yorumlarını ve düzeltme durumlarını gösteren bir düzenleme moduna de sahiptir."
+
+#, c-format
+msgid "The XSLT stylesheet ‘%s’ is either missing or not valid."
+msgstr "XSLT stil sayfası ‘%s’ ya bulunmuyor ya da geçerli değil."
+
+msgid "Turn on editor mode"
+msgstr "Düzenleyici modunu aç"
+
+msgid "Yelp is the GNOME help viewer. It is the default Mallard viewer, but it can also display DocBook, info, man, and HTML documentation."
+msgstr "Yelp, GNOME yardım görüntüleyicisidir. Varsayılan Mallard görüntüleyicidir ama DocBook, info, man ve HTML belgelendirmeler de gösterebilir."

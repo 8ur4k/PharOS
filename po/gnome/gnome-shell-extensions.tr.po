@@ -1,0 +1,20 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Automatically removes empty workspaces."
+msgstr "Boş çalışma alanlarını otomatik olarak kaldırır."
+
+msgid "Decides when to group windows from the same application on the window list. Possible values are “never”, “auto” and “always”."
+msgstr "Pencere listesinde aynı uygulamaların ne zaman kümeleneceğine karar verir. Olası değerler: “never” (hiçbir zaman), “auto” (otomatik) ve “always” (her zaman)."
+
+msgid "Home"
+msgstr "Ana Klasör"
+
+msgid "If true, place window captions on top the respective thumbnail, overriding shell default of placing it at the bottom. Changing this setting requires restarting the shell to have any effect."
+msgstr "Eğer doğruysa, pencere açıklamalarını ilgili küçük resimlerin üzerine yerleştir ve kabukta varsayılan olan alta yerleştirme ayarını geçersiz kıl. Yapılan değişikliklerin etkili olması için kabuğun yeniden başlatılması gerekir."

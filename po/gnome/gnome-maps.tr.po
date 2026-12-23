@@ -1,0 +1,65 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Discard Changes?"
+msgstr "Değişiklikler Silinsin mi?"
+
+msgid "Download maps for offline use.\n"
+"\n"
+"Downloaded areas can be viewed when no internet connection is available. Not all features are available offline."
+msgstr "Çevrimdışı kullanım için harita indir.\n"
+"\n"
+"İndirilen alanlar kullanılabilir internet bağlantısı olmadığında görüntülenebilir. Çevrimdışıyken tüm özellikler kullanılamaz."
+
+msgid "How to show measurements. ('system' uses default for system locale, 'metric' always show metric units, 'imperial' always show imperial units)."
+msgstr "Ölçülerin nasıl gösterileceği. ('system' sistem yereli için varsayılanı kullanır, 'metric' her zaman metrik birimleri, 'imperial' her zaman emperyal birimleri gösterir."
+
+msgid "Metered network — automatic downloads paused"
+msgstr "Ölçülü ağ - otomatik indirmeler duraklatıldı"
+
+msgid "More Information"
+msgstr "Daha Fazla Bilgi"
+
+msgid "Power Saver enabled and metered network — automatic downloads paused"
+msgstr "Güç Tasarrufu etkin ve ağ ölçülü — otomatik indirmeler duraklatıldı"
+
+msgid "Power Saver enabled — automatic downloads paused"
+msgstr "Güç Tasarrufu etkin - otomatik indirmeler duraklatıldı"
+
+msgid "Routing itineraries for public transit is provided by third-party\n"
+"services.\n"
+"GNOME can not guarantee correctness of the itineraries and schedules shown.\n"
+"Note that some providers might not include all available modes of transportation,\n"
+"e.g. a national provider might not include airlines, and a local provider could\n"
+"miss regional trains.\n"
+"Names and brands shown are to be considered as registered trademarks when applicable."
+msgstr "Toplu taşımada rota yönergeleri üçüncü taraf hizmetlerince sağlanır.\n"
+"GNOME gösterilen rota yönergelerinin ve çizelgelerin doğruluğunu garanti edemez.\n"
+"Bazı sağlayıcıların var olan tüm taşıma modlarını içermeyebileceğini unutmayın; \n"
+"ör. ulusal bir sağlayıcı havayollarını içermeyebilir ve yerel bir sağlayıcı bölgesel trenleri\n"
+"bulundurmayabilir.\n"
+"Adlar ve markalar uygulanabilir olduğunda tescilli marka olarak değerlendirilmelidir."
+
+msgid "System Default"
+msgstr "Sistem Varsayılanı"
+
+msgid "View More"
+msgstr "Daha Fazla Göster"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "_Discard"
+msgstr "_Değişiklikleri Sil"

@@ -1,0 +1,136 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Amplitude of heads trembling (GMR-head) in running mode"
+msgstr "Çalışma modunda kafaların titreme (GMR-kafası) miktarı"
+
+msgid "An error occurred when trying to put the drive into standby mode"
+msgstr "Sürücüyü bekleme moduna alırken hata oluştu"
+
+msgid "An error occurred when trying to wake up the drive from standby mode"
+msgstr "Sürücüyü bekleme modundan uyandırırken hata oluştu"
+
+msgid "Changes ownership of the filesystem to your user and group. The recursive mode does also change the ownership of all subdirectories and files, this can lead to destructive results when the filesystem contains a directory structure where ownership should belong to different users (e.g., a system backup or a filesystem that is accessed by multiple users)."
+msgstr "Dosya sisteminin sahipliğini kullanıcınız ve kümesiyle değiştirir. Özyinelemeli mod tüm alt dizin ve dosyaların sahipliğini değiştirir; bu, sahipliğin başka kullanıcılara ait olduğu (örn. sistem yedeği veya çoklu kullanıcılarca erişilen dosya sistemi) dizin yapısını içeren dosya sistemlerinde yıkıcı sonuçlara neden olabilir."
+
+msgid "Click to start a SMART self-test"
+msgstr "SMART öz test başlatmak için tıkla"
+
+msgid "Click to stop the SMART self-test currently in progress"
+msgstr "Devam eden SMART öz test sürecini durdurmak için tıkla"
+
+msgid "Default location for the Create/Restore disk image dialogs"
+msgstr "Disk görüntüsü Oluşturma/Geri Yükleme iletişim pencereleri için varsayılan konum"
+
+msgid "Default location for the Create/Restore disk image dialogs. If blank the ~/Documents folder is used."
+msgstr "Disk görüntüsü Oluşturma/Geri Yükleme iletişim pencereleri için varsayılan konum. Boş bırakılırsa ~/Belgeler klasörü kullanılır."
+
+msgid "Drive’s seek performance during offline operations"
+msgstr "Çevrimdışı işlemler sırasında sürücünün atlama performansı"
+
+msgid "Enable _recursive mode"
+msgstr "Öz_yinelemeli modu etkinleştir"
+
+msgid "Error aborting SMART self-test"
+msgstr "SMART öz test durduruldu"
+
+msgid "Error starting SMART self-test"
+msgstr "SMART öz test başlatılamadı"
+
+msgid "In case that the default options do not fit your needs select one of the following filesystems. Be aware of the technical differences and do research about your use case."
+msgstr "Varsayılan seçeneklerin gereksinimlerinize uymadığı durumda aşağıdaki dosya sistemlerinden birini seçin. Teknik ayrımların farkında olun ve kullanım durumunuz hakkında araştırma yapın."
+
+msgid "Number of CRC errors during UDMA mode"
+msgstr "UDMA modunda CRC hataları sayısı"
+
+msgid "Offline"
+msgstr "Çevrimdışı"
+
+msgid "Offline Seek Performance"
+msgstr "Çevrimdışı Atlama Performansı"
+
+msgid "Online"
+msgstr "Çevrimiçi"
+
+msgid "Perform Better"
+msgstr "İyi Performans"
+
+msgid "Save Power"
+msgstr "Güç Tasarrufu"
+
+msgid "Self-test Result"
+msgstr "Öz Test Sonuçları"
+
+msgid "Self-test in progress"
+msgstr "Öz test sürüyor"
+
+msgid "Switch off <i>User Session Defaults</i> to manage encryption options and passphrase for the device. The options correspond to an entry in the <b>/etc/crypttab</b> file"
+msgstr "Aygıtın şifreleme seçenekleri ve parolasını yönetmek için <i>Kullanıcı Oturum Varsayılanları</i>ʼnı kapatın. Bu seçenekler <b>/etc/crypttab</b> dosyasındaki bir girdiye karşılık gelir"
+
+msgid "Switch off <i>User Session Defaults</i> to manage mount point and mount options for the device. The options correspond to an entry in the <b>/etc/fstab</b> file"
+msgstr "Aygıt için bağlama noktası ve bağlama seçeneklerini yönetmek için <i>Kullanıcı Oturum Varsayılanları</i>ʼnı kapat. Bu seçenekler <b>/etc/fstab</b> dosyasındaki bir girdiye karşılık gelir"
+
+msgid "The number of samples the benchmark will do for the access time test."
+msgstr "Kıyaslamanın erişim zamanı testi için yapacağı örnek sayısı."
+
+msgid "The number of samples the benchmark will include for the read/write test."
+msgstr "Kıyaslamanın okuma/yazma testi için içereceği örnek sayısı."
+
+msgid "This filesystem will be automatically unmounted prior to any changes."
+msgstr "Dosya sistemi herhangi bir değişiklikten önce otomatik olarak ayrılacak."
+
+msgid "Us_er Session Defaults"
+msgstr "Kullan_ıcı Oturum Varsayılanları"
+
+msgid "_Power Off"
+msgstr "_Sistemi Kapat"
+
+msgid "_Start Self-test"
+msgstr "Öz Test _Başlat"
+
+msgctxt "smart-self-test-result"
+msgid "Last self-test completed successfully"
+msgstr "Son öz test başarıyla tamamlandı"
+
+msgctxt "smart-self-test-result"
+msgid "Last self-test did not complete"
+msgstr "Son öz test tamamlanamadı"
+
+msgctxt "smart-self-test-result"
+msgid "Last self-test failed"
+msgstr "Son öz test başarısız oldu"
+
+msgctxt "smart-self-test-result"
+msgid "Last self-test failed (electrical)"
+msgstr "Son öz test başarısız oldu (elektronik)"
+
+msgctxt "smart-self-test-result"
+msgid "Last self-test failed (handling)"
+msgstr "Son öz test başarısız oldu (fiziksel)"
+
+msgctxt "smart-self-test-result"
+msgid "Last self-test failed (read)"
+msgstr "Son öz test başarısız oldu (okuma)"
+
+msgctxt "smart-self-test-result"
+msgid "Last self-test failed (servo)"
+msgstr "Son öz test başarısız oldu (servo)"
+
+msgctxt "smart-self-test-result"
+msgid "Last self-test was aborted"
+msgstr "Son öz test durduruldu"
+
+msgctxt "smart-self-test-result"
+msgid "Last self-test was interrupted"
+msgstr "Son öz test yarım kaldı"
+
+#, c-format
+msgctxt "smart-self-test-result"
+msgid "Self-test in progress — %d%% remaining"
+msgstr "Öz test sürüyor — %%%d kaldı"

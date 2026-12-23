@@ -1,0 +1,90 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Abort Printing?"
+msgstr "Yazdırmaktan Vazgeçilsin mi?"
+
+msgid "Auto Rotate and Center"
+msgstr "Otomatik Döndür ve Ortala"
+
+msgid "Auto-Reveal on _Scroll"
+msgstr "_Kaydırırken Otomatik Göster"
+
+msgid "C_ancel"
+msgstr "_Vazgeç"
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Caret navigation mode is now disabled, press F7 to enable."
+msgstr "İmleç gezinme modu devre dışı, etkinleştirmek için F7 tuşuna basın."
+
+msgid "Caret navigation mode is now enabled, press F7 to disable."
+msgstr "İmleç gezinme modu etkin, devre dışı bırakmak için F7 tuşuna basın."
+
+msgid "Fit Automatically"
+msgstr "Otomatik Olarak Sığdır"
+
+msgid "If you don’t save a copy, changes will be permanently lost."
+msgstr "Eğer kopya kaydetmezseniz, değişiklikler tümüyle kaybolacak."
+
+msgid "Ni_ght Mode"
+msgstr "_Gece Modu"
+
+msgid "Paper Size"
+msgstr "Kâğıt Boyutu"
+
+msgid "Run papers in fullscreen mode."
+msgstr "Papers’i tam ekran modunda çalıştır."
+
+msgid "Run papers in presentation mode."
+msgstr "Papers’i sunum modunda çalıştır."
+
+msgid "Running in presentation mode"
+msgstr "Sunum modunda çalışıyor"
+
+msgid "Save Changes to a Copy?"
+msgstr "Değişiklikler Kopyaya Kaydedilsin mi?"
+
+msgid "Set the default zoom level to display a document."
+msgstr "Varsayılan yakınlaştırma düzeyini belgeyi görüntülemeye belirle."
+
+msgid "When enabled, each page will be printed on the same size paper as the document page."
+msgstr "Etkinleştirildiğinde her sayfa, belge sayfası ile aynı boyuttaki kâğıda yazdırılır."
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "dark mode"
+msgstr "karanlık mod"
+
+msgid "night mode"
+msgstr "gece modu"
+
+msgid "presentation mode"
+msgstr "sunum modu"
+
+msgid "presenter mode"
+msgstr "sunucu modu"
+
+msgctxt "shortcut window"
+msgid "Automatic Zoom"
+msgstr "Otomatik Yakınlaştır"
+
+msgctxt "shortcut window"
+msgid "Enter Presentation Mode"
+msgstr "Sunum Moduna Gir"
+
+msgctxt "shortcut window"
+msgid "Night Mode"
+msgstr "Gece Modu"
+
+msgctxt "shortcut window"
+msgid "Presentation Mode"
+msgstr "Sunum Modu"

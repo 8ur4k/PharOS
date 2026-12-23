@@ -1,0 +1,19 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "If enabled, gnome-session will display a warning dialog after login if the session was automatically fallen back."
+msgstr "Etkinse, gnome-session, oturum otomatik olarak yedeğe düşmüşse girişin ardından uyarı penceresi gösterecektir."
+
+msgid "Power off"
+msgstr "Sistemi kapat"
+
+msgid "Valid ACTION values are: logout, switch-user, suspend, idle, and automount.\n"
+"If no --inhibit options are specified, idle is assumed."
+msgstr "Geçerli EYLEM değerleri şunlardır: logout (oturumu kapat), switch-user (kullanıcı değiştir), suspend (askıya al), idle (boşta) ve automount (otomatik bağla).\n"
+"Eğer herhangi bir --inhibit seçeneği belirtilmezse idle (boşta) kullanılır."

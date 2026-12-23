@@ -32,13 +32,13 @@ function weakness(text, user) {
     if ([...text].length < SHORTEST)
         return _('Use at least %d characters').replace('%d', SHORTEST);
     if (user.length > 2 && low.includes(user.toLowerCase()))
-        return _('Leave your user name out of it');
+        return _('Don’t use your user name in the password');
     if (new Set(low).size < 5)
-        return _('Too easy to guess, use more different characters');
+        return _('This password is easy to guess. Use a wider mix of characters');
     if (/^\d+$/.test(text))
-        return _('Digits alone are not enough, add a few letters');
+        return _('Add letters. A password of digits alone is easy to guess');
     if (/^(password|parola|sifre|\u015fifre|qwerty|12345|abcdef|asdfgh)/.test(low))
-        return _('A very common password, choose another one');
+        return _('This password is very common. Choose another one');
     return null;
 }
 
@@ -47,7 +47,7 @@ class Window {
         this.name = GLib.get_user_name();
         this.page = new Adw.PreferencesPage();
         this.toasts = new Adw.ToastOverlay({child: this.page});
-        this.banner = new Adw.Banner({title: _('This account has no password. Anyone who turns the computer on can get in.')});
+        this.banner = new Adw.Banner({title: _('This account has no password. Anyone who turns on this computer can use it.')});
         const view = new Adw.ToolbarView({content: this.toasts});
         view.add_top_bar(new Adw.HeaderBar());
         view.add_top_bar(this.banner);
@@ -59,7 +59,7 @@ class Window {
         // without a password
         this.make = new Adw.PreferencesGroup({title: _('Set a new password')});
         this.first = new Adw.PasswordEntryRow({title: _('New password')});
-        this.second = new Adw.PasswordEntryRow({title: _('New password, once more')});
+        this.second = new Adw.PasswordEntryRow({title: _('Verify new password')});
         this.make.add(this.first);
         this.make.add(this.second);
         this.hint = new Gtk.Label({xalign: 0, wrap: true, margin_top: 10, margin_start: 12, css_classes: ['caption']});
@@ -73,14 +73,14 @@ class Window {
         this.save.connect('clicked', () => this.set().catch(logError));
 
         // with a password
-        this.change = new Adw.PreferencesGroup({title: _('Your account is protected by a password')});
+        this.change = new Adw.PreferencesGroup({title: _('Your account is protected with a password')});
         const row = new Adw.ActionRow({title: _('Change password'), subtitle: _('Opens the Users page in Settings'), activatable: true});
         row.add_suffix(new Gtk.Image({icon_name: 'go-next-symbolic'}));
         row.connect('activated', () => Gio.Subprocess.new(['gnome-control-center', 'system', 'users'], 0));
         this.change.add(row);
         this.drop = new Adw.PreferencesGroup({
             title: _('For development'),
-            description: _('Without a password anyone who turns the computer on gets in, and programs can become administrator without asking. Put it back when you are done.'),
+            description: _('Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done.'),
         });
         const remove = new Adw.ButtonRow({title: _('Remove password…')});
         remove.add_css_class('destructive-action');
@@ -92,7 +92,7 @@ class Window {
             this.page.add(g);
         }
         this.win.present();
-        this.load().catch(e => this.fail(_('The account could not be read'), e));
+        this.load().catch(e => this.fail(_('Your account information couldn’t be loaded'), e));
     }
 
     async load() {
@@ -133,7 +133,7 @@ class Window {
     check() {
         const a = this.first.text, b = this.second.text;
         const weak = a ? weakness(a, this.name) : _('Use at least %d characters').replace('%d', SHORTEST);
-        const text = weak ?? (b && a !== b ? _('The two passwords are not the same') : b ? _('Ready') : _('Now type it once more'));
+        const text = weak ?? (b && a !== b ? _('The passwords don’t match') : b ? _('The passwords match') : _('Enter the password again to verify it'));
         this.good = !weak && a === b;
         this.hint.label = text;
         this.hint.css_classes = ['caption', this.good ? 'success' : a && (weak || b) ? 'error' : 'dim-label'];
@@ -156,9 +156,9 @@ class Window {
                 await new Promise(ok => GLib.timeout_add(0, 150, () => (ok(), false)));
             if (await this.mode() !== REGULAR)
                 throw new Error('the password was not saved');
-            this.say(_('Password set. You will be asked for it from now on.'));
+            this.say(_('Your password was set. You’ll need it the next time you log in.'));
         } catch (e) {
-            this.fail(_('The password could not be set, the account still has none'), e);
+            this.fail(_('The password couldn’t be set. Your account still has no password.'), e);
         }
         this.busy = false;
         this.first.sensitive = this.second.sensitive = true;
@@ -169,7 +169,7 @@ class Window {
     ask() {
         const d = new Adw.AlertDialog({
             heading: _('Remove the password?'),
-            body: _('Your account will have no password. You will be asked for the current one to confirm.'),
+            body: _('Your account will have no password. Enter your current password to confirm.'),
             default_response: 'no', close_response: 'no',
         });
         d.add_response('no', _('Cancel'));
@@ -182,7 +182,7 @@ class Window {
                 await call(this.path, USER, 'SetPasswordMode', new GLib.Variant('(i)', [NONE]));
                 this.say(_('Password removed'));
             } catch (e) {
-                this.fail(_('Not removed, your password is still there'), e);
+                this.fail(_('The password couldn’t be removed. Your current password still works.'), e);
             }
             this.refresh().catch(logError);
         });

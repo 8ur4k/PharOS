@@ -45,7 +45,7 @@ export default class PharOSPrefs extends ExtensionPreferences {
         lens.add(amount);
         page.add(lens);
 
-        const act = new Adw.PreferencesGroup({title: _('Behaviour')});
+        const act = new Adw.PreferencesGroup({title: _('Behavior')});
         act.add(toggle(_('Hide automatically'), 'dock-autohide', _('Appears when the pointer reaches the edge of the screen. When off, it stays until a window covers it.')));
         act.add(toggle(_('Bounce while opening'), 'dock-bounce'));
         act.add(toggle(_('Show a dot for open apps'), 'dock-dots'));

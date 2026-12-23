@@ -1,0 +1,190 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "All sheets"
+msgstr "Tüm kâğıtlar"
+
+msgid "Cance_l"
+msgstr "_Vazgeç"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Default Application"
+msgstr "Varsayılan Uygulama"
+
+msgid "Default Widget"
+msgstr "Varsayılan Parçacık"
+
+msgid "Even sheets"
+msgstr "Çift kâğıtlar"
+
+msgid "Home"
+msgstr "Ana Klasör"
+
+msgid "Image Quality"
+msgstr "Görüntü Kalitesi"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Odd sheets"
+msgstr "Tek kâğıtlar"
+
+msgid "Open the trash"
+msgstr "Çöp Sepeti’ni aç"
+
+msgid "Out of paper"
+msgstr "Kâğıt bitti"
+
+msgid "Paper"
+msgstr "Kâğıt"
+
+msgid "Paper Margins"
+msgstr "Kâğıt Boşlukları"
+
+msgid "Paper Size"
+msgstr "Kâğıt Boyutu"
+
+msgid "Paper _source:"
+msgstr "Kâğıt _kaynağı:"
+
+msgid "Paper _type:"
+msgstr "Kâğıt _türü:"
+
+msgid "Print to Test Printer"
+msgstr "Test Yazıcısına Yazdır"
+
+msgid "Printer Default"
+msgstr "Yazıcı Varsayılanı"
+
+#, c-format
+msgid "Printer “%s” is currently offline."
+msgstr "“%s” yazıcısı şu anda çevrimdışı."
+
+#, c-format
+msgid "Printer “%s” is low on paper."
+msgstr "“%s” yazıcısında kâğıt azalmış."
+
+#, c-format
+msgid "Printer “%s” is out of paper."
+msgstr "“%s” yazıcısında kâğıt bitmiş."
+
+msgid "Rendering Mode"
+msgstr "Hazırlama Modu"
+
+msgid "Request mode"
+msgstr "İstek modu"
+
+msgid "Some of the settings in the dialog conflict"
+msgstr "Penceredeki bazı ayarlar çakışıyor"
+
+msgctxt "Stock label"
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgctxt "Stock label"
+msgid "_Discard"
+msgstr "_Değişiklikleri Sil"
+
+msgctxt "Stock label"
+msgid "_Home"
+msgstr "_Ana Klasör"
+
+msgid "Style Classes"
+msgstr "Stil Sınıfları"
+
+msgid "Terminal Pager"
+msgstr "Terminal Sayfalayıcı"
+
+msgid "The file could not be moved to the Trash"
+msgstr "Dosya Çöp Sepeti’ne taşınamadı"
+
+msgid "Trash"
+msgstr "Çöp Sepeti"
+
+msgid "Usage:\n"
+"  gtk-builder-tool [COMMAND] FILE\n"
+"\n"
+"Commands:\n"
+"  validate           Validate the file\n"
+"  simplify [OPTIONS] Simplify the file\n"
+"  enumerate          List all named objects\n"
+"  preview [OPTIONS]  Preview the file\n"
+"\n"
+"Simplify Options:\n"
+"  --replace          Replace the file\n"
+"\n"
+"Preview Options:\n"
+"  --id=ID            Preview only the named object\n"
+"  --css=FILE         Use style from CSS file\n"
+"\n"
+"Perform various tasks on GtkBuilder .ui files.\n"
+
+msgstr "Kullanım:\n"
+"  gtk-builder-tool [KOMUT] DOSYA\n"
+"\n"
+"Komutlar:\n"
+"  validate              Dosyayı doğrula\n"
+"  simplify [SEÇENEKLER] Dosyayı basitleştir\n"
+"  enumerate             Tüm nesneleri listele\n"
+"  preview [SEÇENEKLER]  Dosyayı ön izle\n"
+"\n"
+"Simplify (Basitleştir) Seçenekleri:\n"
+"  --replace             Dosyayı değiştir\n"
+"\n"
+"Ön İzleme Seçenekleri:\n"
+"  --id=KİMLİK           Yalnızca adı verilen nesneyi ön izle\n"
+"  --css=DOSYA           CSS dosyasından stil kullan\n"
+"\n"
+"GtkBuilder .ui dosyaları üzerinde türlü görevler gerçekleştir.\n"
+
+
+msgid "You can enter an HTML-style hexadecimal color value, or simply a color name such as “orange” in this entry."
+msgstr "HTML stili bir onaltılık renk değeri girebileceğiniz gibi, \"orange\" gibi bir renk adı da belirtebilirsiniz."
+
+msgid "_Cancel"
+msgstr "_Vazgeç"
+
+msgid "_Move to Trash"
+msgstr "_Çöp Sepeti’ne Taşı"
+
+msgid "_Style:"
+msgstr "_Stil:"
+
+msgctxt "keyboard label"
+msgid "Home"
+msgstr "Ana Klasör"
+
+msgctxt "keyboard label"
+msgid "Suspend"
+msgstr "Uyku"
+
+msgid "printer offline"
+msgstr "yazıcı çevrimdışı"
+
+msgctxt "printing option"
+msgid "Paper Source"
+msgstr "Kâğıt Kaynağı"
+
+msgctxt "printing option"
+msgid "Paper Type"
+msgstr "Kâğıt Türü"
+
+msgctxt "printing option value"
+msgid "Auto Select"
+msgstr "Otomatik Seçim"
+
+msgctxt "printing option value"
+msgid "Printer Default"
+msgstr "Yazıcı Varsayılanı"
+
+#, c-format
+msgid "test-output.%s"
+msgstr "test-çıktısı.%s"

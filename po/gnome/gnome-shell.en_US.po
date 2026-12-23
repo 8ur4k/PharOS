@@ -1,0 +1,101 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: en_US\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, c-format
+msgid "%s Pinned to Dash"
+msgstr "%s Added to Dock"
+
+#, c-format
+msgid "%s Unpinned From Dash"
+msgstr "%s Removed from Dock"
+
+msgid "Dark Style"
+msgstr "Dark Mode"
+
+msgid "Dash"
+msgstr "Dock"
+
+msgid "Pin to Dash"
+msgstr "Keep in Dock"
+
+msgid "Power Off Menu"
+msgstr "Shut Down Menu"
+
+msgid "Power Off…"
+msgstr "Shut Down…"
+
+msgid "Suspend"
+msgstr "Sleep"
+
+#, c-format
+msgid "The system will power off automatically in %d second"
+msgid_plural "The system will power off automatically in %d seconds"
+msgstr[0] "Your computer will shut down automatically in %d second."
+msgstr[1] "Your computer will shut down automatically in %d seconds."
+
+#, c-format
+msgid "The system will restart automatically in %d second"
+msgid_plural "The system will restart automatically in %d seconds"
+msgstr[0] "Your computer will restart automatically in %d second."
+msgstr[1] "Your computer will restart automatically in %d seconds."
+
+msgid "Unpin"
+msgstr "Remove from Dock"
+
+msgid "Wired Connections"
+msgstr "Ethernet"
+
+msgid "Wi–Fi"
+msgstr "Wi-Fi"
+
+#, c-format
+msgid "You will be logged out automatically in %d second"
+msgid_plural "You will be logged out automatically in %d seconds"
+msgstr[0] "You will be logged out automatically in %d second."
+msgstr[1] "You will be logged out automatically in %d seconds."
+
+msgctxt "button"
+msgid "Install & Power Off"
+msgstr "Install and Shut Down"
+
+msgctxt "button"
+msgid "Power Off"
+msgstr "Shut Down"
+
+msgctxt "button"
+msgid "Restart & Install"
+msgstr "Restart and Install"
+
+msgctxt "checkbox"
+msgid "Power off after updates are installed"
+msgstr "Shut down after updates are installed"
+
+msgctxt "search-result"
+msgid "Power Off"
+msgstr "Shut Down"
+
+msgctxt "search-result"
+msgid "Suspend"
+msgstr "Sleep"
+
+msgctxt "title"
+msgid "Install Updates & Power Off"
+msgstr "Install Updates and Shut Down"
+
+msgctxt "title"
+msgid "Install Updates & Restart"
+msgstr "Install Updates and Restart"
+
+msgctxt "title"
+msgid "Power Off"
+msgstr "Shut Down"
+
+msgctxt "title"
+msgid "Restart & Install Updates"
+msgstr "Restart and Install Updates"
