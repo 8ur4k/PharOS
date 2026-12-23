@@ -549,6 +549,10 @@ export class Desktop {
             this._add(tile);
     }
 
+    pickAll() {
+        this.tiles.forEach(t => this._add(t));
+    }
+
     _add(tile) {
         this.chosen.add(tile);
         tile.chosen = true;
@@ -651,7 +655,7 @@ export class Desktop {
         case Clutter.KEY_Right: step(-1, 0); break;
         case Clutter.KEY_Escape: this.pick(null); break;
         case Clutter.KEY_o: if (ctrl) this.openItems(); break;
-        case Clutter.KEY_a: if (ctrl) this.tiles.forEach(t => this._add(t)); break;
+        case Clutter.KEY_a: if (ctrl) this.pickAll(); break;
         case Clutter.KEY_c: if (ctrl) this.copy(false); break;
         case Clutter.KEY_x: if (ctrl) this.copy(true); break;
         case Clutter.KEY_v: if (ctrl) this.paste(); break;

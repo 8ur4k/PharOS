@@ -274,8 +274,13 @@ export class MenuBar {
         }
     }
 
+    // the desktop, if it is what the menus speak to: it was clicked last, or nothing else is open
+    get _desk() {
+        return this._windows.desktopFocused || !global.display.focus_window ? this.desktop : null;
+    }
+
     _file(menu) {
-        const app = this._windows.current(), kind = kindOf(app), win = global.display.focus_window, tabbed = kind !== 'plain';
+        const app = this._windows.current(), kind = kindOf(app), win = global.display.focus_window, tabbed = kind !== 'plain', desk = this._desk;
         const key = combo => () => typeKeys(combo);
         const tab = this._own('win.new-tab', 'app.new-tab', 'win.tab-new') ?? (tabbed && win ? key(kind === 'terminal' ? 'ctrl+shift+t' : 'ctrl+t') : null);
         if (app?.can_open_new_window())
@@ -283,7 +288,7 @@ export class MenuBar {
         if (tab)
             menu.item(_('New Tab'), '⌘T', tab);
         if (kind === 'files') {
-            menu.item(_('New Folder'), '⇧⌘N', win ? key('ctrl+shift+n') : () => this.desktop?.newFolder());
+            menu.item(_('New Folder'), '⇧⌘N', desk ? () => desk.newFolder() : key('ctrl+shift+n'));
             menu.item(_('Get Info'), '⌘I', key('alt+Return'), !!win);
         }
         if (kind === 'browser')
@@ -305,17 +310,17 @@ export class MenuBar {
     }
 
     _edit(menu) {
-        const on = !!global.display.focus_window, term = kindOf(this._windows.current()) === 'terminal', s = term ? 'ctrl+shift+' : 'ctrl+';
-        const put = (text, hint, combo, ok = true) => menu.item(text, hint, () => typeKeys(combo), on && ok);
+        const desk = this._desk, term = kindOf(this._windows.current()) === 'terminal', s = term ? 'ctrl+shift+' : 'ctrl+';
+        const put = (text, hint, combo, ok, own) => menu.item(text, hint, desk ? own : () => typeKeys(combo), desk ? !!own : ok);
         put(_('Undo'), '⌘Z', 'ctrl+z', !term);
         put(_('Redo'), '⇧⌘Z', 'ctrl+shift+z', !term);
         menu.rule();
-        put(_('Cut'), '⌘X', 'ctrl+x', !term);
-        put(_('Copy'), '⌘C', `${s}c`);
-        put(_('Paste'), '⌘V', `${s}v`);
-        put(_('Select All'), '⌘A', `${s}a`);
+        put(_('Cut'), '⌘X', 'ctrl+x', !term, () => desk.copy(true));
+        put(_('Copy'), '⌘C', `${s}c`, true, () => desk.copy(false));
+        put(_('Paste'), '⌘V', `${s}v`, true, () => desk.paste());
+        put(_('Select All'), '⌘A', `${s}a`, true, () => desk.pickAll());
         menu.rule();
-        put(_('Find…'), '⌘F', `${s}f`);
+        put(_('Find…'), '⌘F', `${s}f`, true);
     }
 
     _view(menu) {

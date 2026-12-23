@@ -3,7 +3,7 @@
 77d94302abe2c4a1b456cabcf74c2ab5637cadea0b578e5b0a887e853a232492  ./apps/password.js
 b50580be62db6c9b1b6b36de0b102f37c21f62162480cfcd420bf186795e3230  ./backgrounds/pharos-dark.jpg
 8745ad412e02adaa989f31fbca266d7ebb8dbace61450dfb7f2f5c39b172c20a  ./backgrounds/pharos-light.jpg
-0c81b63ff8bd8676f457fd038ff5add0c8189fe3389332f8a052a043f14503f0  ./desktop@pharos/desktop.js
+820ebcd00e1613ea5e3a327ab3720b42daebd25b0bfde6a5e8b2466b95f41957  ./desktop@pharos/desktop.js
 5444b9bb2d6df28e3df46096d9e0bc5677158b002e8b1fe297d0e9c55cdaf667  ./desktop@pharos/dock.js
 29933307dbf129148aa8ff2d892538d7c699107b48aae7003fa8a814dab2170b  ./desktop@pharos/drop.js
 4a2738ed2ea655d3a496edd0ed785e6cbdc22a2d8af13722745422ab493044f5  ./desktop@pharos/extension.js
@@ -39,7 +39,7 @@ a350ff276b81b8ecdfec3fdf8b3f6fc2ed68790ea2b87bbe21d836ae777dacf3  ./desktop@phar
 0d0035276ee13decd8db411b53152009d9ca22b670badbb0f2c7d904f0915c20  ./desktop@pharos/locale/zh_CN/LC_MESSAGES/pharos-desktop.mo
 ca3e2e0eb068e7157b978047146524a72e2a04668c58b3838ef59ff1ed84ea6b  ./desktop@pharos/locale/zh_TW/LC_MESSAGES/pharos-desktop.mo
 643dc0c8565483892796ae27b7ae5875243bd93bc30c68a9e1ef57f3d45b615f  ./desktop@pharos/looks.js
-5118f747b891a8a11e3cc764ce1e65838cf6c9bf305e9e6427ddbefe5bbba003  ./desktop@pharos/menubar.js
+f9977f8a5fa3593afb8f027e0a1427c0c992ee62fd66e78028d0db583c2e799f  ./desktop@pharos/menubar.js
 f5b16e9c64d0824cc483106162134f83d5b107edf197df2d851af1f327ed96a6  ./desktop@pharos/metadata.json
 451e3df08eea2adc7c245a879ba6a881f54b751615791dc837ce94cd008f87de  ./desktop@pharos/notifications.js
 6d9aaf35bce2f6087fbd258a2219716b9da09c7724b6ddc0fdd386bda8cc5329  ./desktop@pharos/plates.js
