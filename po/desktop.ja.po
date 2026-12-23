@@ -428,6 +428,9 @@ msgstr "Wi-Fi設定…"
 msgid "Ethernet"
 msgstr "Ethernet"
 
+msgid "Do Not Disturb"
+msgstr "おやすみモード"
+
 msgid "VPN"
 msgstr "VPN"
 

@@ -9,7 +9,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {loadRemoteSearchProviders} from 'resource:///org/gnome/shell/ui/remoteSearch.js';
 
-import {EASE, Signals, openUri} from './util.js';
+import {EASE, Signals, modalActor, openUri} from './util.js';
 
 const WIDTH = 660, FIELD = 56, ROW = 44, MOST = 9;
 const PER_SOURCE = {'org.gnome.Nautilus.desktop': 5, 'org.gnome.Settings.desktop': 3};
@@ -103,6 +103,7 @@ export class Spotlight {
         const lm = Main.layoutManager;
         this.actor = new St.Widget({name: 'pharosSpotlight', reactive: true, visible: false, layout_manager: new Clutter.FixedLayout()});
         lm.addTopChrome(this.actor, {affectsStruts: false, trackFullscreen: false});
+        lm.uiGroup.set_child_below_sibling(this.actor, lm.keyboardBox.get_parent());
         this.actor.hide();
         this.surface = new St.BoxLayout({style_class: 'pharos-find', orientation: Clutter.Orientation.VERTICAL, reactive: true, clip_to_allocation: true});
         this.surface.set_pivot_point(0.5, 0);
@@ -312,7 +313,7 @@ export class Spotlight {
         this._entry.text = '';
         this._show();
         this.actor.show();
-        this._grab = Main.pushModal(this.actor, {actionMode: Shell.ActionMode.POPUP});
+        this._grab = Main.pushModal(modalActor(this.actor), {actionMode: Shell.ActionMode.POPUP});
         this.isOpen = true;
         this._moved();
         this._entry.grab_key_focus();

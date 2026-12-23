@@ -428,6 +428,9 @@ msgstr "Ajustes de Wi-Fi…"
 msgid "Ethernet"
 msgstr "Ethernet"
 
+msgid "Do Not Disturb"
+msgstr "No molestar"
+
 msgid "VPN"
 msgstr "VPN"
 

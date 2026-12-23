@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Writes the *.po files next to this script: better words for texts that come from GNOME itself.
 
-    generate.py <folder with the system's Turkish .mo files>     (/usr/share/locale/tr/LC_MESSAGES)
+    generate.py <folder with the system's Turkish .mo files>     (/usr/share/locale/tr/LC_MESSAGES, with ar beside tr)
 
 Only texts that change are written. They are installed as tr_TR (en_US for English), which gettext
 asks before tr and falls back from text by text, so no file of the system is replaced.
-Whole texts are in EXACT and ENGLISH, words in the rules of better(). Run it again after a new GNOME.
+Whole texts are in EXACT and ENGLISH, words in the rules of better(). arabic.py fills the holes of GNOME's
+own Arabic (installed for each Arabic country). Run it again after a new GNOME.
 """
 import os, re, struct, sys
+from arabic import ARABIC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOMAINS = '''baobab gdm gnome-bluetooth-3.0 gnome-boxes gnome-calculator gnome-calendar gnome-clocks gnome-connections
@@ -230,7 +232,7 @@ def write(name, lang, plural, texts):
         out.append(quote('msgid', ids[0]))
         if len(ids) > 1:
             forms = v.split('\0')
-            out += [quote('msgid_plural', ids[1])] + [quote(f'msgstr[{i}]', forms[min(i, len(forms) - 1)]) for i in range(2 if 'nplurals=2' in plural else 1)]
+            out += [quote('msgid_plural', ids[1])] + [quote(f'msgstr[{i}]', forms[min(i, len(forms) - 1)]) for i in range(int(plural[len('nplurals=')]))]
         else:
             out.append(quote('msgstr', v))
         out.append('')
@@ -277,6 +279,19 @@ def main(folder):
                 print(f'{d}: no such English text: {k!r}')
             write(d + '.en_US.po', 'en_US', 'nplurals=2; plural=(n != 1);', {k: v for k, v in ENGLISH[d].items() if k in all_texts})
     print(total, 'Turkish texts')
+    arabic, used = 0, set()
+    for d in ('gnome-control-center-2.0', 'gnome-shell', 'nautilus'):
+        need, have = load(os.path.join(folder, d + '.mo')), load(os.path.join(folder, '../../ar/LC_MESSAGES', d + '.mo'))
+        texts = {}
+        for k in need:
+            plain = k.rpartition('\x04')[2].replace('_', '').replace('&amp;', '&')
+            word = k if k in ARABIC else plain
+            if k and k not in have and word in ARABIC:
+                texts[k] = ARABIC[word]
+                used.add(word)
+        write(d + '.ar.po', 'ar', 'nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);', texts)
+        arabic += len(texts)
+    print(arabic, 'Arabic texts; not needed:', sorted(set(ARABIC) - used))
 
 
 if __name__ == '__main__':

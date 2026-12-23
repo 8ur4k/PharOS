@@ -6,7 +6,7 @@ import St from 'gi://St';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {EASE} from './util.js';
+import {EASE, rtl} from './util.js';
 
 export class NotificationCentre {
     constructor() {
@@ -16,7 +16,8 @@ export class NotificationCentre {
         this._stock = {orientation: this._area.orientation, alignment: menu._arrowAlignment};
         this._area.orientation = Clutter.Orientation.VERTICAL;
         menu._arrowAlignment = 1;
-        menu.setSourceAlignment(1);
+        // the source side is not mirrored by the shell, the arrow side is
+        menu.setSourceAlignment(rtl() ? 0 : 1);
         menu.actor.add_style_class_name('pharos-notes');
 
         // the heading says it when there is nothing, so the big empty sign can go

@@ -1,0 +1,941 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#
+msgid "%'d file operation active"
+msgid_plural "%'d file operations active"
+msgstr[0] "%'d عملية نشطة على الملفات"
+msgstr[1] "%'d عملية نشطة على الملفات"
+msgstr[2] "%'d عملية نشطة على الملفات"
+msgstr[3] "%'d عمليات نشطة على الملفات"
+msgstr[4] "%'d عملية نشطة على الملفات"
+msgstr[5] "%'d عملية نشطة على الملفات"
+
+#
+msgid "%'d folder selected"
+msgid_plural "%'d folders selected"
+msgstr[0] "حُدد %'d مجلد"
+msgstr[1] "حُدد %'d مجلد"
+msgstr[2] "حُدد %'d مجلد"
+msgstr[3] "حُدد %'d مجلدات"
+msgstr[4] "حُدد %'d مجلدًا"
+msgstr[5] "حُدد %'d مجلد"
+
+#
+msgid "%'d hour"
+msgid_plural "%'d hours"
+msgstr[0] "%'d ساعة"
+msgstr[1] "%'d ساعة"
+msgstr[2] "%'d ساعة"
+msgstr[3] "%'d ساعات"
+msgstr[4] "%'d ساعة"
+msgstr[5] "%'d ساعة"
+
+#
+msgid "%'d item selected"
+msgid_plural "%'d items selected"
+msgstr[0] "حُدد %'d عنصر"
+msgstr[1] "حُدد %'d عنصر"
+msgstr[2] "حُدد %'d عنصر"
+msgstr[3] "حُدد %'d عناصر"
+msgstr[4] "حُدد %'d عنصرًا"
+msgstr[5] "حُدد %'d عنصر"
+
+#
+msgid "%'d item, with size %s"
+msgid_plural "%'d items, totalling %s"
+msgstr[0] "%'d عنصر، بحجم %s"
+msgstr[1] "%'d عنصر، بحجم %s"
+msgstr[2] "%'d عنصر، بحجم %s"
+msgstr[3] "%'d عناصر، بحجم %s"
+msgstr[4] "%'d عنصرًا، بحجم %s"
+msgstr[5] "%'d عنصر، بحجم %s"
+
+#
+msgid "%'d minute"
+msgid_plural "%'d minutes"
+msgstr[0] "%'d دقيقة"
+msgstr[1] "%'d دقيقة"
+msgstr[2] "%'d دقيقة"
+msgstr[3] "%'d دقائق"
+msgstr[4] "%'d دقيقة"
+msgstr[5] "%'d دقيقة"
+
+#
+msgid "%'d other item selected"
+msgid_plural "%'d other items selected"
+msgstr[0] "حُدد %'d عنصر آخر"
+msgstr[1] "حُدد %'d عنصر آخر"
+msgstr[2] "حُدد %'d عنصر آخر"
+msgstr[3] "حُدد %'d عناصر أخرى"
+msgstr[4] "حُدد %'d عنصرًا آخر"
+msgstr[5] "حُدد %'d عنصر آخر"
+
+#
+msgid "%'d second"
+msgid_plural "%'d seconds"
+msgstr[0] "%'d ثانية"
+msgstr[1] "%'d ثانية"
+msgstr[2] "%'d ثانية"
+msgstr[3] "%'d ثوانٍ"
+msgstr[4] "%'d ثانية"
+msgstr[5] "%'d ثانية"
+
+#
+msgid "%'u file"
+msgid_plural "%'u files"
+msgstr[0] "%'u ملف"
+msgstr[1] "%'u ملف"
+msgstr[2] "%'u ملف"
+msgstr[3] "%'u ملفات"
+msgstr[4] "%'u ملفًا"
+msgstr[5] "%'u ملف"
+
+#
+msgid "%'u folder"
+msgid_plural "%'u folders"
+msgstr[0] "%'u مجلد"
+msgstr[1] "%'u مجلد"
+msgstr[2] "%'u مجلد"
+msgstr[3] "%'u مجلدات"
+msgstr[4] "%'u مجلدًا"
+msgstr[5] "%'u مجلد"
+
+#
+msgid "%'u item"
+msgid_plural "%'u items"
+msgstr[0] "%'u عنصر"
+msgstr[1] "%'u عنصر"
+msgstr[2] "%'u عنصر"
+msgstr[3] "%'u عناصر"
+msgstr[4] "%'u عنصرًا"
+msgstr[5] "%'u عنصر"
+
+#, c-format
+msgid "%d Selected Item"
+msgid_plural "%d Selected Items"
+msgstr[0] "%d عنصر محدد"
+msgstr[1] "%d عنصر محدد"
+msgstr[2] "%d عنصر محدد"
+msgstr[3] "%d عناصر محددة"
+msgstr[4] "%d عنصرًا محددًا"
+msgstr[5] "%d عنصر محدد"
+
+#, c-format
+msgid "%d file moved to trash"
+msgid_plural "%d files moved to trash"
+msgstr[0] "نُقل %d ملف إلى سلة المهملات"
+msgstr[1] "نُقل %d ملف إلى سلة المهملات"
+msgstr[2] "نُقل %d ملف إلى سلة المهملات"
+msgstr[3] "نُقل %d ملفات إلى سلة المهملات"
+msgstr[4] "نُقل %d ملفًا إلى سلة المهملات"
+msgstr[5] "نُقل %d ملف إلى سلة المهملات"
+
+#
+msgid "(containing %'d item)"
+msgid_plural "(containing %'d items)"
+msgstr[0] "(يحتوي على %'d عنصر)"
+msgstr[1] "(يحتوي على %'d عنصر)"
+msgstr[2] "(يحتوي على %'d عنصر)"
+msgstr[3] "(يحتوي على %'d عناصر)"
+msgstr[4] "(يحتوي على %'d عنصرًا)"
+msgstr[5] "(يحتوي على %'d عنصر)"
+
+#
+msgid "(containing a total of %'d item)"
+msgid_plural "(containing a total of %'d items)"
+msgstr[0] "(يحتوي على %'d عنصر إجمالًا)"
+msgstr[1] "(يحتوي على %'d عنصر إجمالًا)"
+msgstr[2] "(يحتوي على %'d عنصر إجمالًا)"
+msgstr[3] "(يحتوي على %'d عناصر إجمالًا)"
+msgstr[4] "(يحتوي على %'d عنصرًا إجمالًا)"
+msgstr[5] "(يحتوي على %'d عنصر إجمالًا)"
+
+msgid "A file cannot be called “.” or “..”"
+msgstr "لا يمكن تسمية ملف ”.“ أو ”..“"
+
+msgid "A folder cannot be called “.” or “..”"
+msgstr "لا يمكن تسمية مجلد ”.“ أو ”..“"
+
+msgid "App icon"
+msgstr "أيقونة التطبيق"
+
+msgid "Cannot Use This File"
+msgstr "لا يمكن استخدام هذا الملف"
+
+msgid "Captions…"
+msgstr "التسميات…"
+
+#
+msgid "Compressed %'d file"
+msgid_plural "Compressed %'d files"
+msgstr[0] "ضُغط %'d ملف"
+msgstr[1] "ضُغط %'d ملف"
+msgstr[2] "ضُغط %'d ملف"
+msgstr[3] "ضُغط %'d ملفات"
+msgstr[4] "ضُغط %'d ملفًا"
+msgstr[5] "ضُغط %'d ملف"
+
+#, c-format
+msgid "Compressed “%s”"
+msgstr "ضُغط ”%s“"
+
+#
+msgid "Compressing %'d file"
+msgid_plural "Compressing %'d files"
+msgstr[0] "يجري ضغط %'d ملف"
+msgstr[1] "يجري ضغط %'d ملف"
+msgstr[2] "يجري ضغط %'d ملف"
+msgstr[3] "يجري ضغط %'d ملفات"
+msgstr[4] "يجري ضغط %'d ملفًا"
+msgstr[5] "يجري ضغط %'d ملف"
+
+#, c-format
+msgid "Compressing “%s”"
+msgstr "يجري ضغط ”%s“"
+
+#
+msgid "Copied %'d file"
+msgid_plural "Copied %'d files"
+msgstr[0] "نُسخ %'d ملف"
+msgstr[1] "نُسخ %'d ملف"
+msgstr[2] "نُسخ %'d ملف"
+msgstr[3] "نُسخ %'d ملفات"
+msgstr[4] "نُسخ %'d ملفًا"
+msgstr[5] "نُسخ %'d ملف"
+
+#, c-format
+msgid "Copied “%s”"
+msgstr "نُسخ ”%s“"
+
+#, c-format
+msgid "Copy %d item to “%s”"
+msgid_plural "Copy %d items to “%s”"
+msgstr[0] "نسخ %d عنصر إلى ”%s“"
+msgstr[1] "نسخ %d عنصر إلى ”%s“"
+msgstr[2] "نسخ %d عنصر إلى ”%s“"
+msgstr[3] "نسخ %d عناصر إلى ”%s“"
+msgstr[4] "نسخ %d عنصرًا إلى ”%s“"
+msgstr[5] "نسخ %d عنصر إلى ”%s“"
+
+#
+msgid "Copying %'d file"
+msgid_plural "Copying %'d files"
+msgstr[0] "يجري نسخ %'d ملف"
+msgstr[1] "يجري نسخ %'d ملف"
+msgstr[2] "يجري نسخ %'d ملف"
+msgstr[3] "يجري نسخ %'d ملفات"
+msgstr[4] "يجري نسخ %'d ملفًا"
+msgstr[5] "يجري نسخ %'d ملف"
+
+#, c-format
+msgid "Copying “%s”"
+msgstr "يجري نسخ ”%s“"
+
+#, c-format
+msgid "Create links to %d item"
+msgid_plural "Create links to %d items"
+msgstr[0] "إنشاء روابط إلى %d عنصر"
+msgstr[1] "إنشاء روابط إلى %d عنصر"
+msgstr[2] "إنشاء روابط إلى %d عنصر"
+msgstr[3] "إنشاء روابط إلى %d عناصر"
+msgstr[4] "إنشاء روابط إلى %d عنصرًا"
+msgstr[5] "إنشاء روابط إلى %d عنصر"
+
+msgid "Creating links"
+msgstr "يجري إنشاء الروابط"
+
+msgid "Default App"
+msgstr "التطبيق الافتراضي"
+
+#, c-format
+msgid "Delete %d copied item"
+msgid_plural "Delete %d copied items"
+msgstr[0] "حذف %d عنصر منسوخ"
+msgstr[1] "حذف %d عنصر منسوخ"
+msgstr[2] "حذف %d عنصر منسوخ"
+msgstr[3] "حذف %d عناصر منسوخة"
+msgstr[4] "حذف %d عنصرًا منسوخًا"
+msgstr[5] "حذف %d عنصر منسوخ"
+
+#, c-format
+msgid "Delete %d duplicated item"
+msgid_plural "Delete %d duplicated items"
+msgstr[0] "حذف %d عنصر مكرر"
+msgstr[1] "حذف %d عنصر مكرر"
+msgstr[2] "حذف %d عنصر مكرر"
+msgstr[3] "حذف %d عناصر مكررة"
+msgstr[4] "حذف %d عنصرًا مكررًا"
+msgstr[5] "حذف %d عنصر مكرر"
+
+#, c-format
+msgid "Delete %d extracted file"
+msgid_plural "Delete %d extracted files"
+msgstr[0] "حذف %d ملف مستخرج"
+msgstr[1] "حذف %d ملف مستخرج"
+msgstr[2] "حذف %d ملف مستخرج"
+msgstr[3] "حذف %d ملفات مستخرجة"
+msgstr[4] "حذف %d ملفًا مستخرجًا"
+msgstr[5] "حذف %d ملف مستخرج"
+
+#, c-format
+msgid "Delete links to %d item"
+msgid_plural "Delete links to %d items"
+msgstr[0] "حذف الروابط إلى %d عنصر"
+msgstr[1] "حذف الروابط إلى %d عنصر"
+msgstr[2] "حذف الروابط إلى %d عنصر"
+msgstr[3] "حذف الروابط إلى %d عناصر"
+msgstr[4] "حذف الروابط إلى %d عنصرًا"
+msgstr[5] "حذف الروابط إلى %d عنصر"
+
+msgid "Detach Window"
+msgstr "فصل النافذة"
+
+#
+msgid "Duplicated %'d file"
+msgid_plural "Duplicated %'d files"
+msgstr[0] "كُرر %'d ملف"
+msgstr[1] "كُرر %'d ملف"
+msgstr[2] "كُرر %'d ملف"
+msgstr[3] "كُرر %'d ملفات"
+msgstr[4] "كُرر %'d ملفًا"
+msgstr[5] "كُرر %'d ملف"
+
+#
+msgid "Duplicating %'d file"
+msgid_plural "Duplicating %'d files"
+msgstr[0] "يجري تكرار %'d ملف"
+msgstr[1] "يجري تكرار %'d ملف"
+msgstr[2] "يجري تكرار %'d ملف"
+msgstr[3] "يجري تكرار %'d ملفات"
+msgstr[4] "يجري تكرار %'d ملفًا"
+msgstr[5] "يجري تكرار %'d ملف"
+
+msgid "Empty Text File"
+msgstr "ملف نص فارغ"
+
+#
+msgid "Error compressing %'d file"
+msgid_plural "Error compressing %'d files"
+msgstr[0] "خطأ أثناء ضغط %'d ملف"
+msgstr[1] "خطأ أثناء ضغط %'d ملف"
+msgstr[2] "خطأ أثناء ضغط %'d ملف"
+msgstr[3] "خطأ أثناء ضغط %'d ملفات"
+msgstr[4] "خطأ أثناء ضغط %'d ملفًا"
+msgstr[5] "خطأ أثناء ضغط %'d ملف"
+
+#, c-format
+msgid "Error compressing “%s”"
+msgstr "خطأ أثناء ضغط ”%s“"
+
+#, c-format
+msgid "Error while creating link to %s."
+msgstr "خطأ أثناء إنشاء رابط إلى %s."
+
+#
+msgid "Extracted %'d file"
+msgid_plural "Extracted %'d files"
+msgstr[0] "استُخرج %'d ملف"
+msgstr[1] "استُخرج %'d ملف"
+msgstr[2] "استُخرج %'d ملف"
+msgstr[3] "استُخرج %'d ملفات"
+msgstr[4] "استُخرج %'d ملفًا"
+msgstr[5] "استُخرج %'d ملف"
+
+#, c-format
+msgid "Extracted “%s”"
+msgstr "استُخرج ”%s“"
+
+msgid "File History _Settings…"
+msgstr "إعدادات سجل الملفات…"
+
+#, c-format
+msgid "Files in the trash are permanently deleted after %d day"
+msgid_plural "Files in the trash are permanently deleted after %d days"
+msgstr[0] "تُحذف الملفات في سلة المهملات نهائيًا بعد %d يوم"
+msgstr[1] "تُحذف الملفات في سلة المهملات نهائيًا بعد %d يوم"
+msgstr[2] "تُحذف الملفات في سلة المهملات نهائيًا بعد %d يوم"
+msgstr[3] "تُحذف الملفات في سلة المهملات نهائيًا بعد %d أيام"
+msgstr[4] "تُحذف الملفات في سلة المهملات نهائيًا بعد %d يومًا"
+msgstr[5] "تُحذف الملفات في سلة المهملات نهائيًا بعد %d يوم"
+
+msgid "Limited Search in this Folder"
+msgstr "البحث محدود في هذا المجلد"
+
+msgid "Make sure the directory exists and has correct access permissions set."
+msgstr "تأكد من وجود المجلد ومن صحة أذونات الوصول إليه."
+
+#
+msgid "Making link to %'d file"
+msgid_plural "Making links to %'d files"
+msgstr[0] "يجري إنشاء رابط إلى %'d ملف"
+msgstr[1] "يجري إنشاء رابط إلى %'d ملف"
+msgstr[2] "يجري إنشاء رابط إلى %'d ملف"
+msgstr[3] "يجري إنشاء رابط إلى %'d ملفات"
+msgstr[4] "يجري إنشاء رابط إلى %'d ملفًا"
+msgstr[5] "يجري إنشاء رابط إلى %'d ملف"
+
+#, c-format
+msgid "Move %d item back to trash"
+msgid_plural "Move %d items back to trash"
+msgstr[0] "إعادة %d عنصر إلى سلة المهملات"
+msgstr[1] "إعادة %d عنصر إلى سلة المهملات"
+msgstr[2] "إعادة %d عنصر إلى سلة المهملات"
+msgstr[3] "إعادة %d عناصر إلى سلة المهملات"
+msgstr[4] "إعادة %d عنصرًا إلى سلة المهملات"
+msgstr[5] "إعادة %d عنصر إلى سلة المهملات"
+
+#, c-format
+msgid "Move %d item back to “%s”"
+msgid_plural "Move %d items back to “%s”"
+msgstr[0] "إعادة %d عنصر إلى ”%s“"
+msgstr[1] "إعادة %d عنصر إلى ”%s“"
+msgstr[2] "إعادة %d عنصر إلى ”%s“"
+msgstr[3] "إعادة %d عناصر إلى ”%s“"
+msgstr[4] "إعادة %d عنصرًا إلى ”%s“"
+msgstr[5] "إعادة %d عنصر إلى ”%s“"
+
+#, c-format
+msgid "Move %d item to trash"
+msgid_plural "Move %d items to trash"
+msgstr[0] "نقل %d عنصر إلى سلة المهملات"
+msgstr[1] "نقل %d عنصر إلى سلة المهملات"
+msgstr[2] "نقل %d عنصر إلى سلة المهملات"
+msgstr[3] "نقل %d عناصر إلى سلة المهملات"
+msgstr[4] "نقل %d عنصرًا إلى سلة المهملات"
+msgstr[5] "نقل %d عنصر إلى سلة المهملات"
+
+#
+msgid "Moved %'d file"
+msgid_plural "Moved %'d files"
+msgstr[0] "نُقل %'d ملف"
+msgstr[1] "نُقل %'d ملف"
+msgstr[2] "نُقل %'d ملف"
+msgstr[3] "نُقل %'d ملفات"
+msgstr[4] "نُقل %'d ملفًا"
+msgstr[5] "نُقل %'d ملف"
+
+#, c-format
+msgid "Moved “%s”"
+msgstr "نُقل ”%s“"
+
+#
+msgid "Moving %'d file"
+msgid_plural "Moving %'d files"
+msgstr[0] "يجري نقل %'d ملف"
+msgstr[1] "يجري نقل %'d ملف"
+msgstr[2] "يجري نقل %'d ملف"
+msgstr[3] "يجري نقل %'d ملفات"
+msgstr[4] "يجري نقل %'d ملفًا"
+msgstr[5] "يجري نقل %'d ملف"
+
+#, c-format
+msgid "Moving “%s”"
+msgstr "يجري نقل ”%s“"
+
+msgid "No Home Directory"
+msgstr "لا يوجد مجلد رئيسي"
+
+msgid "No applications found"
+msgstr "لم يُعثر على تطبيقات"
+
+msgid "No apps found"
+msgstr "لم يُعثر على تطبيقات"
+
+#, c-format
+msgid "No apps found for “%s”"
+msgstr "لم يُعثر على تطبيقات لـ ”%s“"
+
+msgid "Open the Target's Location"
+msgstr "فتح مكان الهدف"
+
+#, c-format
+msgid "Opening %d item."
+msgid_plural "Opening %d items."
+msgstr[0] "يجري فتح %d عنصر."
+msgstr[1] "يجري فتح %d عنصر."
+msgstr[2] "يجري فتح %d عنصر."
+msgstr[3] "يجري فتح %d عناصر."
+msgstr[4] "يجري فتح %d عنصرًا."
+msgstr[5] "يجري فتح %d عنصر."
+
+msgid "Other Apps"
+msgstr "تطبيقات أخرى"
+
+#
+msgid "Permanently Delete %'d Selected Item?"
+msgid_plural "Permanently Delete %'d Selected Items?"
+msgstr[0] "هل تريد حذف %'d عنصر محدد نهائيًا؟"
+msgstr[1] "هل تريد حذف %'d عنصر محدد نهائيًا؟"
+msgstr[2] "هل تريد حذف %'d عنصر محدد نهائيًا؟"
+msgstr[3] "هل تريد حذف %'d عناصر محددة نهائيًا؟"
+msgstr[4] "هل تريد حذف %'d عنصرًا محددًا نهائيًا؟"
+msgstr[5] "هل تريد حذف %'d عنصر محدد نهائيًا؟"
+
+#
+msgid "Preparing to compress %'d file"
+msgid_plural "Preparing to compress %'d files"
+msgstr[0] "يجري التحضير لضغط %'d ملف"
+msgstr[1] "يجري التحضير لضغط %'d ملف"
+msgstr[2] "يجري التحضير لضغط %'d ملف"
+msgstr[3] "يجري التحضير لضغط %'d ملفات"
+msgstr[4] "يجري التحضير لضغط %'d ملفًا"
+msgstr[5] "يجري التحضير لضغط %'d ملف"
+
+#
+msgid "Preparing to copy %'d file (%s)"
+msgid_plural "Preparing to copy %'d files (%s)"
+msgstr[0] "يجري التحضير لنسخ %'d ملف (%s)"
+msgstr[1] "يجري التحضير لنسخ %'d ملف (%s)"
+msgstr[2] "يجري التحضير لنسخ %'d ملف (%s)"
+msgstr[3] "يجري التحضير لنسخ %'d ملفات (%s)"
+msgstr[4] "يجري التحضير لنسخ %'d ملفًا (%s)"
+msgstr[5] "يجري التحضير لنسخ %'d ملف (%s)"
+
+#
+msgid "Preparing to delete %'d file (%s)"
+msgid_plural "Preparing to delete %'d files (%s)"
+msgstr[0] "يجري التحضير لحذف %'d ملف (%s)"
+msgstr[1] "يجري التحضير لحذف %'d ملف (%s)"
+msgstr[2] "يجري التحضير لحذف %'d ملف (%s)"
+msgstr[3] "يجري التحضير لحذف %'d ملفات (%s)"
+msgstr[4] "يجري التحضير لحذف %'d ملفًا (%s)"
+msgstr[5] "يجري التحضير لحذف %'d ملف (%s)"
+
+msgid "Preparing to move"
+msgstr "يجري التحضير للنقل"
+
+#
+msgid "Preparing to move %'d file"
+msgid_plural "Preparing to move %'d files"
+msgstr[0] "يجري التحضير لنقل %'d ملف"
+msgstr[1] "يجري التحضير لنقل %'d ملف"
+msgstr[2] "يجري التحضير لنقل %'d ملف"
+msgstr[3] "يجري التحضير لنقل %'d ملفات"
+msgstr[4] "يجري التحضير لنقل %'d ملفًا"
+msgstr[5] "يجري التحضير لنقل %'d ملف"
+
+#
+msgid "Preparing to move %'d file (%s)"
+msgid_plural "Preparing to move %'d files (%s)"
+msgstr[0] "يجري التحضير لنقل %'d ملف (%s)"
+msgstr[1] "يجري التحضير لنقل %'d ملف (%s)"
+msgstr[2] "يجري التحضير لنقل %'d ملف (%s)"
+msgstr[3] "يجري التحضير لنقل %'d ملفات (%s)"
+msgstr[4] "يجري التحضير لنقل %'d ملفًا (%s)"
+msgstr[5] "يجري التحضير لنقل %'d ملف (%s)"
+
+#
+msgid "Preparing to trash %'d file"
+msgid_plural "Preparing to trash %'d files"
+msgstr[0] "يجري التحضير لنقل %'d ملف إلى سلة المهملات"
+msgstr[1] "يجري التحضير لنقل %'d ملف إلى سلة المهملات"
+msgstr[2] "يجري التحضير لنقل %'d ملف إلى سلة المهملات"
+msgstr[3] "يجري التحضير لنقل %'d ملفات إلى سلة المهملات"
+msgstr[4] "يجري التحضير لنقل %'d ملفًا إلى سلة المهملات"
+msgstr[5] "يجري التحضير لنقل %'d ملف إلى سلة المهملات"
+
+msgid "Recommended Apps"
+msgstr "التطبيقات الموصى بها"
+
+msgid "Related Apps"
+msgstr "التطبيقات ذات الصلة"
+
+#, c-format
+msgid "Restore %d item from trash"
+msgid_plural "Restore %d items from trash"
+msgstr[0] "استعادة %d عنصر من سلة المهملات"
+msgstr[1] "استعادة %d عنصر من سلة المهملات"
+msgstr[2] "استعادة %d عنصر من سلة المهملات"
+msgstr[3] "استعادة %d عناصر من سلة المهملات"
+msgstr[4] "استعادة %d عنصرًا من سلة المهملات"
+msgstr[5] "استعادة %d عنصر من سلة المهملات"
+
+msgctxt "Role"
+msgid "File"
+msgstr "ملف"
+
+msgctxt "Role"
+msgid "Folder"
+msgstr "مجلد"
+
+msgctxt "Role"
+msgid "Starred"
+msgstr "المميّزة"
+
+msgid "Saved image"
+msgstr "صورة محفوظة"
+
+msgid "Saving image"
+msgstr "يجري حفظ الصورة"
+
+msgid "Show All Ta_bs"
+msgstr "إظهار كل الألسنة"
+
+msgid "This folder is shared over the network"
+msgstr "هذا المجلد مشترك عبر الشبكة"
+
+#, c-format
+msgid "This will open %d separate tab and window."
+msgid_plural "This will open %d separate tabs and windows."
+msgstr[0] "سيفتح هذا %d لسانًا ونافذة منفصلين."
+msgstr[1] "سيفتح هذا %d لسانًا ونافذة منفصلين."
+msgstr[2] "سيفتح هذا %d لسانًا ونافذة منفصلين."
+msgstr[3] "سيفتح هذا %d ألسنة ونوافذ منفصلة."
+msgstr[4] "سيفتح هذا %d لسانًا ونافذة منفصلين."
+msgstr[5] "سيفتح هذا %d لسانًا ونافذة منفصلين."
+
+#, c-format
+msgid "This will open %d separate tab."
+msgid_plural "This will open %d separate tabs."
+msgstr[0] "سيفتح هذا %d لسانًا منفصلًا."
+msgstr[1] "سيفتح هذا %d لسانًا منفصلًا."
+msgstr[2] "سيفتح هذا %d لسانًا منفصلًا."
+msgstr[3] "سيفتح هذا %d ألسنة منفصلة."
+msgstr[4] "سيفتح هذا %d لسانًا منفصلًا."
+msgstr[5] "سيفتح هذا %d لسانًا منفصلًا."
+
+#, c-format
+msgid "This will open %d separate window."
+msgid_plural "This will open %d separate windows."
+msgstr[0] "سيفتح هذا %d نافذة منفصلة."
+msgstr[1] "سيفتح هذا %d نافذة منفصلة."
+msgstr[2] "سيفتح هذا %d نافذة منفصلة."
+msgstr[3] "سيفتح هذا %d نوافذ منفصلة."
+msgstr[4] "سيفتح هذا %d نافذة منفصلة."
+msgstr[5] "سيفتح هذا %d نافذة منفصلة."
+
+msgid "Trash _Settings…"
+msgstr "إعدادات سلة المهملات…"
+
+msgid "Turn on File Sharing to share this folder over the network"
+msgstr "فعّل مشاركة الملفات لمشاركة هذا المجلد عبر الشبكة"
+
+#, c-format
+msgid "_Redo Copy %d item"
+msgid_plural "_Redo Copy %d items"
+msgstr[0] "إعادة نسخ %d عنصر"
+msgstr[1] "إعادة نسخ %d عنصر"
+msgstr[2] "إعادة نسخ %d عنصر"
+msgstr[3] "إعادة نسخ %d عناصر"
+msgstr[4] "إعادة نسخ %d عنصرًا"
+msgstr[5] "إعادة نسخ %d عنصر"
+
+#, c-format
+msgid "_Redo Duplicate %d item"
+msgid_plural "_Redo Duplicate %d items"
+msgstr[0] "إعادة تكرار %d عنصر"
+msgstr[1] "إعادة تكرار %d عنصر"
+msgstr[2] "إعادة تكرار %d عنصر"
+msgstr[3] "إعادة تكرار %d عناصر"
+msgstr[4] "إعادة تكرار %d عنصرًا"
+msgstr[5] "إعادة تكرار %d عنصر"
+
+#, c-format
+msgid "_Redo Move %d item"
+msgid_plural "_Redo Move %d items"
+msgstr[0] "إعادة نقل %d عنصر"
+msgstr[1] "إعادة نقل %d عنصر"
+msgstr[2] "إعادة نقل %d عنصر"
+msgstr[3] "إعادة نقل %d عناصر"
+msgstr[4] "إعادة نقل %d عنصرًا"
+msgstr[5] "إعادة نقل %d عنصر"
+
+msgid "_Skip Files"
+msgstr "تخطي الملفات"
+
+#, c-format
+msgid "_Undo Copy %d item"
+msgid_plural "_Undo Copy %d items"
+msgstr[0] "التراجع عن نسخ %d عنصر"
+msgstr[1] "التراجع عن نسخ %d عنصر"
+msgstr[2] "التراجع عن نسخ %d عنصر"
+msgstr[3] "التراجع عن نسخ %d عناصر"
+msgstr[4] "التراجع عن نسخ %d عنصرًا"
+msgstr[5] "التراجع عن نسخ %d عنصر"
+
+#, c-format
+msgid "_Undo Duplicate %d item"
+msgid_plural "_Undo Duplicate %d items"
+msgstr[0] "التراجع عن تكرار %d عنصر"
+msgstr[1] "التراجع عن تكرار %d عنصر"
+msgstr[2] "التراجع عن تكرار %d عنصر"
+msgstr[3] "التراجع عن تكرار %d عناصر"
+msgstr[4] "التراجع عن تكرار %d عنصرًا"
+msgstr[5] "التراجع عن تكرار %d عنصر"
+
+#, c-format
+msgid "_Undo Move %d item"
+msgid_plural "_Undo Move %d items"
+msgstr[0] "التراجع عن نقل %d عنصر"
+msgstr[1] "التراجع عن نقل %d عنصر"
+msgstr[2] "التراجع عن نقل %d عنصر"
+msgstr[3] "التراجع عن نقل %d عناصر"
+msgstr[4] "التراجع عن نقل %d عنصرًا"
+msgstr[5] "التراجع عن نقل %d عنصر"
+
+msgctxt "shortcuts dialog"
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgctxt "shortcuts dialog"
+msgid "App"
+msgstr "التطبيق"
+
+msgctxt "shortcuts dialog"
+msgid "Bookmark Current Location"
+msgstr "إضافة المكان الحالي إلى العلامات المرجعية"
+
+msgctxt "shortcuts dialog"
+msgid "Close Window or Tab"
+msgstr "إغلاق النافذة أو اللسان"
+
+msgctxt "shortcuts dialog"
+msgid "Collapse Folder"
+msgstr "طي المجلد"
+
+msgctxt "shortcuts dialog"
+msgid "Copy"
+msgstr "نسخ"
+
+msgctxt "shortcuts dialog"
+msgid "Create Folder"
+msgstr "إنشاء مجلد"
+
+msgctxt "shortcuts dialog"
+msgid "Create Link to Copied Item"
+msgstr "إنشاء رابط إلى العنصر المنسوخ"
+
+msgctxt "shortcuts dialog"
+msgid "Create Link to Selected Item"
+msgstr "إنشاء رابط إلى العنصر المحدد"
+
+msgctxt "shortcuts dialog"
+msgid "Cut"
+msgstr "قص"
+
+msgctxt "shortcuts dialog"
+msgid "Delete Permanently"
+msgstr "حذف نهائي"
+
+msgctxt "shortcuts dialog"
+msgid "Enter Location"
+msgstr "إدخال المكان"
+
+msgctxt "shortcuts dialog"
+msgid "Expand Folder"
+msgstr "توسيع المجلد"
+
+msgctxt "shortcuts dialog"
+msgid "Go Back"
+msgstr "الرجوع"
+
+msgctxt "shortcuts dialog"
+msgid "Go Down"
+msgstr "الانتقال لأسفل"
+
+msgctxt "shortcuts dialog"
+msgid "Go Forward"
+msgstr "التقدم"
+
+msgctxt "shortcuts dialog"
+msgid "Go Up"
+msgstr "الانتقال لأعلى"
+
+msgctxt "shortcuts dialog"
+msgid "Go to Home Folder"
+msgstr "الانتقال إلى المجلد الرئيسي"
+
+msgctxt "shortcuts dialog"
+msgid "Go to Next Tab"
+msgstr "الانتقال إلى اللسان التالي"
+
+msgctxt "shortcuts dialog"
+msgid "Go to Previous Tab"
+msgstr "الانتقال إلى اللسان السابق"
+
+msgctxt "shortcuts dialog"
+msgid "Grid View"
+msgstr "عرض كأيقونات"
+
+msgctxt "shortcuts dialog"
+msgid "Invert Selection"
+msgstr "عكس التحديد"
+
+msgctxt "shortcuts dialog"
+msgid "List View"
+msgstr "عرض كقائمة"
+
+msgctxt "shortcuts dialog"
+msgid "Location Bar With Home Location"
+msgstr "شريط المكان بدءًا من المجلد الرئيسي"
+
+msgctxt "shortcuts dialog"
+msgid "Location Bar With Root Location"
+msgstr "شريط المكان بدءًا من الجذر"
+
+msgctxt "shortcuts dialog"
+msgid "Move Tab Left"
+msgstr "نقل اللسان إلى اليسار"
+
+msgctxt "shortcuts dialog"
+msgid "Move Tab Right"
+msgstr "نقل اللسان إلى اليمين"
+
+msgctxt "shortcuts dialog"
+msgid "Move to Trash"
+msgstr "النقل إلى سلة المهملات"
+
+msgctxt "shortcuts dialog"
+msgid "Navigation"
+msgstr "التنقل"
+
+msgctxt "shortcuts dialog"
+msgid "New Tab"
+msgstr "لسان جديد"
+
+msgctxt "shortcuts dialog"
+msgid "New Window"
+msgstr "نافذة جديدة"
+
+msgctxt "shortcuts dialog"
+msgid "Open"
+msgstr "فتح"
+
+msgctxt "shortcuts dialog"
+msgid "Open Context Menu"
+msgstr "فتح قائمة السياق"
+
+msgctxt "shortcuts dialog"
+msgid "Open Current Directory in Console"
+msgstr "فتح المجلد الحالي في الطرفية"
+
+msgctxt "shortcuts dialog"
+msgid "Open Current Folder Menu"
+msgstr "فتح قائمة المجلد الحالي"
+
+msgctxt "shortcuts dialog"
+msgid "Open Item Location (Search and Recent Only)"
+msgstr "فتح مكان العنصر (البحث والأخيرة فقط)"
+
+msgctxt "shortcuts dialog"
+msgid "Open Tab"
+msgstr "فتح اللسان"
+
+msgctxt "shortcuts dialog"
+msgid "Open With Default App"
+msgstr "الفتح بالتطبيق الافتراضي"
+
+msgctxt "shortcuts dialog"
+msgid "Open in New Tab"
+msgstr "الفتح في لسان جديد"
+
+msgctxt "shortcuts dialog"
+msgid "Open in New Window"
+msgstr "الفتح في نافذة جديدة"
+
+msgctxt "shortcuts dialog"
+msgid "Paste"
+msgstr "لصق"
+
+msgctxt "shortcuts dialog"
+msgid "Quit"
+msgstr "إنهاء"
+
+msgctxt "shortcuts dialog"
+msgid "Redo"
+msgstr "إعادة"
+
+msgctxt "shortcuts dialog"
+msgid "Refresh View"
+msgstr "تحديث العرض"
+
+msgctxt "shortcuts dialog"
+msgid "Rename"
+msgstr "إعادة التسمية"
+
+msgctxt "shortcuts dialog"
+msgid "Reset Zoom"
+msgstr "إعادة تعيين التكبير"
+
+msgctxt "shortcuts dialog"
+msgid "Restore Closed Tab"
+msgstr "استعادة اللسان المغلق"
+
+msgctxt "shortcuts dialog"
+msgid "Search"
+msgstr "البحث"
+
+msgctxt "shortcuts dialog"
+msgid "Search Current Folder"
+msgstr "البحث في المجلد الحالي"
+
+msgctxt "shortcuts dialog"
+msgid "Search Everywhere"
+msgstr "البحث في كل مكان"
+
+msgctxt "shortcuts dialog"
+msgid "Select"
+msgstr "تحديد"
+
+msgctxt "shortcuts dialog"
+msgid "Select All"
+msgstr "تحديد الكل"
+
+msgctxt "shortcuts dialog"
+msgid "Select Items Matching"
+msgstr "تحديد العناصر المطابقة"
+
+msgctxt "shortcuts dialog"
+msgid "Shortcuts"
+msgstr "الاختصارات"
+
+msgctxt "shortcuts dialog"
+msgid "Show All Tabs"
+msgstr "إظهار كل الألسنة"
+
+msgctxt "shortcuts dialog"
+msgid "Show Help"
+msgstr "إظهار المساعدة"
+
+msgctxt "shortcuts dialog"
+msgid "Show Item Properties"
+msgstr "إظهار خصائص العنصر"
+
+msgctxt "shortcuts dialog"
+msgid "Show Preferences"
+msgstr "إظهار التفضيلات"
+
+msgctxt "shortcuts dialog"
+msgid "Show/Hide Hidden Files"
+msgstr "إظهار الملفات المخفية أو إخفاؤها"
+
+msgctxt "shortcuts dialog"
+msgid "Show/Hide Sidebar"
+msgstr "إظهار الشريط الجانبي أو إخفاؤه"
+
+msgctxt "shortcuts dialog"
+msgid "Undo"
+msgstr "تراجع"
+
+msgctxt "shortcuts dialog"
+msgid "View"
+msgstr "العرض"
+
+msgctxt "shortcuts dialog"
+msgid "Windows & Tabs"
+msgstr "النوافذ والألسنة"
+
+msgctxt "shortcuts dialog"
+msgid "Zoom In"
+msgstr "تكبير"
+
+msgctxt "shortcuts dialog"
+msgid "Zoom Out"
+msgstr "تصغير"

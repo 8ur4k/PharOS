@@ -1,0 +1,1303 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#
+msgid "%A %B %-d"
+msgstr "%A %-d %B"
+
+#
+msgid "%A, %H:%M"
+msgstr "%A، %H:%M"
+
+#
+msgid "%A, %l:%M %p"
+msgstr "%A، %l:%M %p"
+
+#
+msgid "%B %-d %Y, %H:%M"
+msgstr "%-d %B %Y، %H:%M"
+
+#
+msgid "%B %-d %Y, %l:%M %p"
+msgstr "%-d %B %Y، %l:%M %p"
+
+#
+msgid "%B %-d, %H:%M"
+msgstr "%-d %B، %H:%M"
+
+#
+msgid "%B %-d, %l:%M %p"
+msgstr "%-d %B، %l:%M %p"
+
+#, c-format
+msgid "%d Background App"
+msgid_plural "%d Background Apps"
+msgstr[0] "%d تطبيق في الخلفية"
+msgstr[1] "%d تطبيق في الخلفية"
+msgstr[2] "%d تطبيق في الخلفية"
+msgstr[3] "%d تطبيقات في الخلفية"
+msgstr[4] "%d تطبيقًا في الخلفية"
+msgstr[5] "%d تطبيق في الخلفية"
+
+#, c-format
+msgid "%d connected"
+msgid_plural "%d connected"
+msgstr[0] "%d متصل"
+msgstr[1] "%d متصل"
+msgstr[2] "%d متصل"
+msgstr[3] "%d متصل"
+msgstr[4] "%d متصل"
+msgstr[5] "%d متصل"
+
+#, c-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d يوم"
+msgstr[1] "%d يوم"
+msgstr[2] "%d يوم"
+msgstr[3] "%d أيام"
+msgstr[4] "%d يومًا"
+msgstr[5] "%d يوم"
+
+#, c-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d ساعة"
+msgstr[1] "%d ساعة"
+msgstr[2] "%d ساعة"
+msgstr[3] "%d ساعات"
+msgstr[4] "%d ساعة"
+msgstr[5] "%d ساعة"
+
+#, c-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d دقيقة"
+msgstr[1] "%d دقيقة"
+msgstr[2] "%d دقيقة"
+msgstr[3] "%d دقائق"
+msgstr[4] "%d دقيقة"
+msgstr[5] "%d دقيقة"
+
+#, c-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d ثانية"
+msgstr[1] "%d ثانية"
+msgstr[2] "%d ثانية"
+msgstr[3] "%d ثوانٍ"
+msgstr[4] "%d ثانية"
+msgstr[5] "%d ثانية"
+
+#
+msgid "%m/%d"
+msgstr "%d/%m"
+
+#, c-format
+msgid "%s Hotspot"
+msgstr "نقطة اتصال %s"
+
+#, c-format
+msgid "%s Pinned to Dash"
+msgstr "ثُبّت %s في Dock"
+
+#, c-format
+msgid "%s Unpinned From Dash"
+msgstr "أزيل %s من Dock"
+
+#, c-format
+msgid "%s has not emitted any errors"
+msgstr "لم يُصدر %s أي أخطاء"
+
+#, c-format
+msgid "%s left in your break"
+msgid_plural "%s left in your break"
+msgstr[0] "بقي %s من استراحتك"
+msgstr[1] "بقي %s من استراحتك"
+msgstr[2] "بقي %s من استراحتك"
+msgstr[3] "بقي %s من استراحتك"
+msgstr[4] "بقي %s من استراحتك"
+msgstr[5] "بقي %s من استراحتك"
+
+#, c-format
+msgid "%s will be logged out automatically in %d second"
+msgid_plural "%s will be logged out automatically in %d seconds"
+msgstr[0] "سيُسجَّل خروج %s تلقائيًا خلال %d ثانية"
+msgstr[1] "سيُسجَّل خروج %s تلقائيًا خلال %d ثانية"
+msgstr[2] "سيُسجَّل خروج %s تلقائيًا خلال %d ثانية"
+msgstr[3] "سيُسجَّل خروج %s تلقائيًا خلال %d ثوانٍ"
+msgstr[4] "سيُسجَّل خروج %s تلقائيًا خلال %d ثانية"
+msgstr[5] "سيُسجَّل خروج %s تلقائيًا خلال %d ثانية"
+
+#, c-format
+msgid "%s, %s, %s"
+msgstr "%s، %s، %s"
+
+msgid "(or place finger on reader)"
+msgstr "(أو ضع إصبعك على القارئ)"
+
+msgid "(or swipe finger across reader)"
+msgstr "(أو مرّر إصبعك على القارئ)"
+
+#, c-format
+msgid "A password is required to connect to “%s”"
+msgstr "كلمة السر مطلوبة للاتصال بـ ”%s“"
+
+msgid "Accessibility Settings"
+msgstr "إعدادات تسهيلات الاستخدام"
+
+msgid "Activate pinned app 1"
+msgstr "تنشيط التطبيق المثبّت 1"
+
+msgid "Activate pinned app 2"
+msgstr "تنشيط التطبيق المثبّت 2"
+
+msgid "Activate pinned app 3"
+msgstr "تنشيط التطبيق المثبّت 3"
+
+msgid "Activate pinned app 4"
+msgstr "تنشيط التطبيق المثبّت 4"
+
+msgid "Activate pinned app 5"
+msgstr "تنشيط التطبيق المثبّت 5"
+
+msgid "Activate pinned app 6"
+msgstr "تنشيط التطبيق المثبّت 6"
+
+msgid "Activate pinned app 7"
+msgstr "تنشيط التطبيق المثبّت 7"
+
+msgid "Activate pinned app 8"
+msgstr "تنشيط التطبيق المثبّت 8"
+
+msgid "Activate pinned app 9"
+msgstr "تنشيط التطبيق المثبّت 9"
+
+msgid "Activating"
+msgstr "يجري التفعيل"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Add World Clocks…"
+msgstr "إضافة ساعات عالمية…"
+
+msgid "Airplane Mode"
+msgstr "وضع الطيران"
+
+msgid "All Networks"
+msgstr "كل الشبكات"
+
+msgid "Allow extension installation"
+msgstr "السماح بتثبيت الإضافات"
+
+msgid "Allow inhibiting shortcuts"
+msgstr "السماح بمنع الاختصارات"
+
+msgid "Allow location access"
+msgstr "السماح بالوصول إلى الموقع"
+
+msgid "Alternatively you can connect by pushing the “WPS” button on your router"
+msgstr "يمكنك بدلًا من ذلك الاتصال بضغط زر ”WPS“ على الموجّه"
+
+msgid "An app wants to inhibit shortcuts"
+msgstr "يريد تطبيق منع الاختصارات"
+
+msgid "App Details"
+msgstr "تفاصيل التطبيق"
+
+msgid "App Settings"
+msgstr "إعدادات التطبيق"
+
+msgid "App defined"
+msgstr "يحدده التطبيق"
+
+msgid "App grid"
+msgstr "شبكة التطبيقات"
+
+msgid "Apps"
+msgstr "التطبيقات"
+
+msgid "Apps known to be running without a window"
+msgstr "التطبيقات المعروف أنها تعمل دون نافذة"
+
+msgid "Apps now have unrestricted access"
+msgstr "أصبح للتطبيقات وصول غير مقيّد"
+
+msgid "Area Selection"
+msgstr "تحديد منطقة"
+
+msgid "Authentication required"
+msgstr "المصادقة مطلوبة"
+
+msgid "Auto Rotate"
+msgstr "تدوير تلقائي"
+
+msgid "Automatic location"
+msgstr "الموقع التلقائي"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Background Authentication Methods"
+msgstr "طرق المصادقة في الخلفية"
+
+msgid "Bluetooth Tethers"
+msgstr "اتصالات البلوتوث المشتركة"
+
+msgid "Break Interrupted"
+msgstr "انقطعت الاستراحة"
+
+msgid "Break Overdue"
+msgstr "تأخرت الاستراحة"
+
+msgid "Break Soon"
+msgstr "الاستراحة قريبًا"
+
+msgid "Break complete sound"
+msgstr "صوت انتهاء الاستراحة"
+
+#, c-format
+msgid "Break in %d second"
+msgid_plural "Break in %d seconds"
+msgstr[0] "الاستراحة خلال %d ثانية"
+msgstr[1] "الاستراحة خلال %d ثانية"
+msgstr[2] "الاستراحة خلال %d ثانية"
+msgstr[3] "الاستراحة خلال %d ثوانٍ"
+msgstr[4] "الاستراحة خلال %d ثانية"
+msgstr[5] "الاستراحة خلال %d ثانية"
+
+msgid "Break in Progress"
+msgstr "الاستراحة جارية"
+
+msgid "Caps lock is on"
+msgstr "مفتاح Caps Lock مفعّل"
+
+msgid "Capture"
+msgstr "التقاط"
+
+msgid "Click here to view the video"
+msgstr "انقر هنا لعرض الفيديو"
+
+msgid "Click or press a key"
+msgstr "انقر أو اضغط مفتاحًا"
+
+#, c-format
+msgid "Connect to %s"
+msgstr "الاتصال بـ %s"
+
+#, c-format
+msgid "Continue looking away for %s"
+msgid_plural "Continue looking away for %s"
+msgstr[0] "واصل النظر بعيدًا لمدة %s"
+msgstr[1] "واصل النظر بعيدًا لمدة %s"
+msgstr[2] "واصل النظر بعيدًا لمدة %s"
+msgstr[3] "واصل النظر بعيدًا لمدة %s"
+msgstr[4] "واصل النظر بعيدًا لمدة %s"
+msgstr[5] "واصل النظر بعيدًا لمدة %s"
+
+#, c-format
+msgid "Continue moving around for %s"
+msgid_plural "Continue moving around for %s"
+msgstr[0] "واصل التحرك لمدة %s"
+msgstr[1] "واصل التحرك لمدة %s"
+msgstr[2] "واصل التحرك لمدة %s"
+msgstr[3] "واصل التحرك لمدة %s"
+msgstr[4] "واصل التحرك لمدة %s"
+msgstr[5] "واصل التحرك لمدة %s"
+
+msgid "Daily limit for screen time on this device has been reached. Resume tomorrow."
+msgstr "بُلغ الحد اليومي لمدة استخدام هذا الجهاز. تابع غدًا."
+
+msgid "Dark Style"
+msgstr "النمط الداكن"
+
+msgid "Deactivating"
+msgstr "يجري التعطيل"
+
+msgid "Delay"
+msgstr "المهلة"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Disable extension"
+msgstr "تعطيل الإضافة"
+
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+#, c-format
+msgid "Disconnect %s"
+msgstr "قطع الاتصال بـ %s"
+
+msgid "Disk can now be used"
+msgstr "يمكن استخدام القرص الآن"
+
+msgid "Dismiss"
+msgstr "إغلاق"
+
+msgid "Do Not Disturb"
+msgstr "عدم الإزعاج"
+
+msgid "Do not print error messages"
+msgstr "عدم طباعة رسائل الخطأ"
+
+msgid "Double Click"
+msgstr "نقر مزدوج"
+
+msgid "Drag"
+msgstr "سحب"
+
+msgid "Dwell Click"
+msgstr "النقر بالتوقف"
+
+msgid "Edit folder name"
+msgstr "تعديل اسم المجلد"
+
+msgid "Enable extension"
+msgstr "تفعيل الإضافة"
+
+msgid "Error Details"
+msgstr "تفاصيل الخطأ"
+
+msgid "Extension Error"
+msgstr "خطأ في الإضافة"
+
+msgid "Extension Updates Available"
+msgstr "تتوفر تحديثات للإضافات"
+
+msgid "Extension updates are ready to be installed"
+msgstr "تحديثات الإضافات جاهزة للتثبيت"
+
+msgid "Extensions"
+msgstr "الإضافات"
+
+msgid "Eyesight Break Soon"
+msgstr "استراحة العين قريبًا"
+
+msgid "Eyesight Break in Progress"
+msgstr "استراحة العين جارية"
+
+msgid "Failed to load icon"
+msgstr "فشل تحميل الأيقونة"
+
+msgid "Fingerprint"
+msgstr "بصمة الإصبع"
+
+msgid "Folder name"
+msgstr "اسم المجلد"
+
+msgid "Force Stop"
+msgstr "فرض الإيقاف"
+
+msgid "Force stopping will quit any running apps and processes, and could result in data loss"
+msgstr "سيؤدي فرض الإيقاف إلى إنهاء كل التطبيقات والعمليات الجارية، وقد يتسبب في فقدان البيانات"
+
+msgid "GNOME needs to save screen time data"
+msgstr "يحتاج GNOME إلى حفظ بيانات مدة استخدام الجهاز"
+
+msgid "Go Online for Weather Information"
+msgstr "اتصل بالإنترنت لمعلومات الطقس"
+
+msgid "Hidden Volume"
+msgstr "قسم مخفي"
+
+msgid "Hide"
+msgstr "إخفاء"
+
+msgid "High"
+msgstr "عالٍ"
+
+#, c-format
+msgid "Icon '%s' not present in theme %s"
+msgstr "الأيقونة '%s' غير موجودة في السمة %s"
+
+msgid "Identity"
+msgstr "الهوية"
+
+msgid "If you want to learn your way around, check out the tour"
+msgstr "إذا أردت التعرف على النظام فجرّب الجولة"
+
+msgid "Ignore"
+msgstr "تجاهل"
+
+msgid "Inactive"
+msgstr "غير نشط"
+
+msgid "Indicator"
+msgstr "المؤشر"
+
+#, c-format
+msgid "Information about this problem may be available on the %s."
+msgstr "قد تتوفر معلومات عن هذه المشكلة في %s."
+
+msgid "Insert Smartcard"
+msgstr "أدخل البطاقة الذكية"
+
+msgid "Insert security key"
+msgstr "أدخل مفتاح الأمان"
+
+msgid "Insert smartcard"
+msgstr "أدخل البطاقة الذكية"
+
+msgid "Install Extension"
+msgstr "تثبيت الإضافة"
+
+#, c-format
+msgid "It will be time for a break in %s"
+msgid_plural "It will be time for a break in %s"
+msgstr[0] "سيحين وقت الاستراحة خلال %s"
+msgstr[1] "سيحين وقت الاستراحة خلال %s"
+msgstr[2] "سيحين وقت الاستراحة خلال %s"
+msgstr[3] "سيحين وقت الاستراحة خلال %s"
+msgstr[4] "سيحين وقت الاستراحة خلال %s"
+msgstr[5] "سيحين وقت الاستراحة خلال %s"
+
+msgid "It’s time to stop using the device"
+msgstr "حان وقت التوقف عن استخدام الجهاز"
+
+#, c-format
+msgid "It’s time to take a break. Get away from the device for %s!"
+msgid_plural "It’s time to take a break. Get away from the device for %s!"
+msgstr[0] "حان وقت الاستراحة. ابتعد عن الجهاز لمدة %s!"
+msgstr[1] "حان وقت الاستراحة. ابتعد عن الجهاز لمدة %s!"
+msgstr[2] "حان وقت الاستراحة. ابتعد عن الجهاز لمدة %s!"
+msgstr[3] "حان وقت الاستراحة. ابتعد عن الجهاز لمدة %s!"
+msgstr[4] "حان وقت الاستراحة. ابتعد عن الجهاز لمدة %s!"
+msgstr[5] "حان وقت الاستراحة. ابتعد عن الجهاز لمدة %s!"
+
+msgid "Keep these display settings?"
+msgstr "هل تريد الاحتفاظ بإعدادات الشاشة هذه؟"
+
+msgid "Key"
+msgstr "المفتاح"
+
+msgid "Keyboard Brightness"
+msgstr "سطوع لوحة المفاتيح"
+
+msgid "Keyboard Settings"
+msgstr "إعدادات لوحة المفاتيح"
+
+msgid "Launch Using Discrete Graphics Card"
+msgstr "التشغيل باستخدام بطاقة الرسوميات المنفصلة"
+
+msgid "Launch Using Integrated Graphics Card"
+msgstr "التشغيل باستخدام بطاقة الرسوميات المدمجة"
+
+msgid "Launchers"
+msgstr "المشغّلات"
+
+msgid "Location"
+msgstr "الموقع"
+
+msgid "Location access can be changed at any time from the privacy settings"
+msgstr "يمكن تغيير الوصول إلى الموقع في أي وقت من إعدادات الخصوصية"
+
+msgid "Locations"
+msgstr "الأماكن"
+
+msgid "Log Out…"
+msgstr "تسجيل الخروج…"
+
+msgid "Logged in as a privileged user"
+msgstr "سُجّل الدخول كمستخدم ذي صلاحيات خاصة"
+
+msgid "Login Attempt Timed Out"
+msgstr "انتهت مهلة محاولة الدخول"
+
+msgid "Login Options"
+msgstr "خيارات تسجيل الدخول"
+
+msgid "Login code: "
+msgstr "رمز الدخول: "
+
+#, c-format
+msgid "Login is not possible because a remote session is already running for %s. To login, you must log out from the remote session or force stop it."
+msgstr "لا يمكن تسجيل الدخول لأن جلسة بعيدة تعمل بالفعل لـ %s. لتسجيل الدخول، سجّل الخروج من الجلسة البعيدة أو افرض إيقافها."
+
+#, c-format
+msgid "Login is not possible because a session is already running for %s. To login, you must log out from the session or force stop it."
+msgstr "لا يمكن تسجيل الدخول لأن جلسة تعمل بالفعل لـ %s. لتسجيل الدخول، سجّل الخروج منها أو افرض إيقافها."
+
+msgid "Login took too long, please try again"
+msgstr "استغرق تسجيل الدخول وقتًا طويلًا، حاول مجددًا"
+
+msgid "Low"
+msgstr "منخفض"
+
+msgid "Low battery power: please plug in before installing updates"
+msgstr "البطارية منخفضة: وصّل الجهاز بالطاقة قبل تثبيت التحديثات"
+
+msgid "Mobile"
+msgstr "المحمول"
+
+msgid "Mobile Connections"
+msgstr "اتصالات المحمول"
+
+msgid "Movement Break Soon"
+msgstr "استراحة الحركة قريبًا"
+
+msgid "Movement Break in Progress"
+msgstr "استراحة الحركة جارية"
+
+msgid "Mute"
+msgstr "كتم الصوت"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Network name"
+msgstr "اسم الشبكة"
+
+msgid "New device has been detected and needs to be authorized by an administrator"
+msgstr "اكتُشف جهاز جديد ويجب أن يسمح به مسؤول"
+
+msgid "Night Light"
+msgstr "الإضاءة الليلية"
+
+msgid "No"
+msgstr "لا"
+
+msgid "No Background Apps"
+msgstr "لا توجد تطبيقات في الخلفية"
+
+msgid "No available or connected devices"
+msgstr "لا توجد أجهزة متاحة أو متصلة"
+
+msgid "No results"
+msgstr "لا توجد نتائج"
+
+msgid "Not secure"
+msgstr "غير آمن"
+
+msgid "Notification sound"
+msgstr "صوت الإشعار"
+
+#, c-format
+msgid "Open %s"
+msgstr "فتح %s"
+
+msgid "Open Bluetooth menu"
+msgstr "فتح قائمة البلوتوث"
+
+msgid "Open Bluetooth tethers menu"
+msgstr "فتح قائمة اتصالات البلوتوث المشتركة"
+
+msgid "Open VPN menu"
+msgstr "فتح قائمة VPN"
+
+msgid "Open Windows"
+msgstr "النوافذ المفتوحة"
+
+msgid "Open Wi–Fi menu"
+msgstr "فتح قائمة Wi-Fi"
+
+msgid "Open a new instance of application 1"
+msgstr "فتح نسخة جديدة من التطبيق 1"
+
+msgid "Open a new instance of application 2"
+msgstr "فتح نسخة جديدة من التطبيق 2"
+
+msgid "Open a new instance of application 3"
+msgstr "فتح نسخة جديدة من التطبيق 3"
+
+msgid "Open a new instance of application 4"
+msgstr "فتح نسخة جديدة من التطبيق 4"
+
+msgid "Open a new instance of application 5"
+msgstr "فتح نسخة جديدة من التطبيق 5"
+
+msgid "Open a new instance of application 6"
+msgstr "فتح نسخة جديدة من التطبيق 6"
+
+msgid "Open a new instance of application 7"
+msgstr "فتح نسخة جديدة من التطبيق 7"
+
+msgid "Open a new instance of application 8"
+msgstr "فتح نسخة جديدة من التطبيق 8"
+
+msgid "Open a new instance of application 9"
+msgstr "فتح نسخة جديدة من التطبيق 9"
+
+msgid "Open brightness menu"
+msgstr "فتح قائمة السطوع"
+
+msgid "Open keyboard brightness menu"
+msgstr "فتح قائمة سطوع لوحة المفاتيح"
+
+msgid "Open menu"
+msgstr "فتح القائمة"
+
+msgid "Open mobile connections menu"
+msgstr "فتح قائمة اتصالات المحمول"
+
+msgid "Open new window of pinned app 1"
+msgstr "فتح نافذة جديدة للتطبيق المثبّت 1"
+
+msgid "Open new window of pinned app 2"
+msgstr "فتح نافذة جديدة للتطبيق المثبّت 2"
+
+msgid "Open new window of pinned app 3"
+msgstr "فتح نافذة جديدة للتطبيق المثبّت 3"
+
+msgid "Open new window of pinned app 4"
+msgstr "فتح نافذة جديدة للتطبيق المثبّت 4"
+
+msgid "Open new window of pinned app 5"
+msgstr "فتح نافذة جديدة للتطبيق المثبّت 5"
+
+msgid "Open new window of pinned app 6"
+msgstr "فتح نافذة جديدة للتطبيق المثبّت 6"
+
+msgid "Open new window of pinned app 7"
+msgstr "فتح نافذة جديدة للتطبيق المثبّت 7"
+
+msgid "Open new window of pinned app 8"
+msgstr "فتح نافذة جديدة للتطبيق المثبّت 8"
+
+msgid "Open new window of pinned app 9"
+msgstr "فتح نافذة جديدة للتطبيق المثبّت 9"
+
+msgid "Open power profiles menu"
+msgstr "فتح قائمة أوضاع الطاقة"
+
+msgid "Open sound input menu"
+msgstr "فتح قائمة إدخال الصوت"
+
+msgid "Open sound output menu"
+msgstr "فتح قائمة إخراج الصوت"
+
+msgid "Open the quick settings menu"
+msgstr "فتح قائمة الإعدادات السريعة"
+
+msgid "Open wired connections menu"
+msgstr "فتح قائمة الاتصالات السلكية"
+
+msgid "Organization"
+msgstr "المؤسسة"
+
+msgid "Other users are logged in"
+msgstr "هناك مستخدمون آخرون سجلوا الدخول"
+
+msgid "PIM Number"
+msgstr "رقم PIM"
+
+msgid "Passwords do not match"
+msgstr "كلمتا السر غير متطابقتين"
+
+#, c-format
+msgid "Passwords or encryption keys are required to access the wireless network “%s”"
+msgstr "كلمات السر أو مفاتيح التشفير مطلوبة للوصول إلى الشبكة اللاسلكية ”%s“"
+
+msgid "Pin to Dash"
+msgstr "التثبيت في Dock"
+
+msgid "Plain"
+msgstr "بسيط"
+
+msgid "Power Off Menu"
+msgstr "قائمة إيقاف التشغيل"
+
+msgid "Power Off…"
+msgstr "إيقاف التشغيل…"
+
+msgctxt "Power profile"
+msgid "Balanced"
+msgstr "متوازن"
+
+msgctxt "Power profile"
+msgid "Custom"
+msgstr "مخصص"
+
+msgctxt "Power profile"
+msgid "Performance"
+msgstr "الأداء"
+
+msgctxt "Power profile"
+msgid "Power Saver"
+msgstr "موفر الطاقة"
+
+msgid "Press ESC to close"
+msgstr "اضغط ESC للإغلاق"
+
+msgid "Private key password"
+msgstr "كلمة سر المفتاح الخاص"
+
+msgid "Quick Settings Item"
+msgstr "عنصر الإعدادات السريعة"
+
+msgctxt "Quick settings button title"
+msgid "Power Mode"
+msgstr "وضع الطاقة"
+
+msgctxt "Quick settings menu header"
+msgid "Power Mode"
+msgstr "وضع الطاقة"
+
+msgid "Record Screen"
+msgstr "تسجيل الشاشة"
+
+msgid "Record a screencast interactively"
+msgstr "تسجيل الشاشة مع خيارات"
+
+msgid "Reminder Notifications"
+msgstr "إشعارات التذكير"
+
+msgid "Reminders"
+msgstr "التذكيرات"
+
+#, c-format
+msgid "Remote login is not possible because a local session is already running for %s. To login remotely, you must log out from the local session or force stop it."
+msgstr "لا يمكن تسجيل الدخول عن بُعد لأن جلسة محلية تعمل بالفعل لـ %s. لتسجيل الدخول عن بُعد، سجّل الخروج من الجلسة المحلية أو افرض إيقافها."
+
+#, c-format
+msgid "Remote login is not possible because a remote session is already running for %s. To login remotely, you must log out from the remote session or force stop it."
+msgstr "لا يمكن تسجيل الدخول عن بُعد لأن جلسة بعيدة تعمل بالفعل لـ %s. لتسجيل الدخول عن بُعد، سجّل الخروج من الجلسة البعيدة أو افرض إيقافها."
+
+msgid "Restart…"
+msgstr "إعادة التشغيل…"
+
+msgid "Restore"
+msgstr "استعادة"
+
+msgid "Run a Command"
+msgstr "تشغيل أمر"
+
+msgid "Running a session as a privileged user should be avoided for security reasons. If possible, you should log in as a normal user."
+msgstr "ينبغي تجنب تشغيل جلسة بمستخدم ذي صلاحيات خاصة لأسباب أمنية. سجّل الدخول كمستخدم عادي إن أمكن."
+
+msgid "Screen"
+msgstr "الشاشة"
+
+msgid "Screen Capture"
+msgstr "التقاط الشاشة"
+
+msgid "Screen Lock disabled"
+msgstr "قفل الشاشة معطل"
+
+msgid "Screen Locking requires the GNOME display manager"
+msgstr "يحتاج قفل الشاشة إلى مدير العرض من GNOME"
+
+msgid "Screen Selection"
+msgstr "تحديد شاشة"
+
+msgid "Screen Time Limit Reached"
+msgstr "بُلغ حد مدة استخدام الجهاز"
+
+#, c-format
+msgid "Screen Time Limit in %d Minute"
+msgid_plural "Screen Time Limit in %d Minutes"
+msgstr[0] "حد مدة استخدام الجهاز خلال %d دقيقة"
+msgstr[1] "حد مدة استخدام الجهاز خلال %d دقيقة"
+msgstr[2] "حد مدة استخدام الجهاز خلال %d دقيقة"
+msgstr[3] "حد مدة استخدام الجهاز خلال %d دقائق"
+msgstr[4] "حد مدة استخدام الجهاز خلال %d دقيقة"
+msgstr[5] "حد مدة استخدام الجهاز خلال %d دقيقة"
+
+msgid "Screen Time Limit is almost up"
+msgstr "أوشك حد مدة استخدام الجهاز على الانتهاء"
+
+msgid "Screen brightness cycle"
+msgstr "التنقل بين مستويات سطوع الشاشة"
+
+msgid "Screen brightness cycle on current monitor"
+msgstr "التنقل بين مستويات سطوع الشاشة الحالية"
+
+msgid "Screen brightness down"
+msgstr "خفض سطوع الشاشة"
+
+msgid "Screen brightness down on current monitor"
+msgstr "خفض سطوع الشاشة الحالية"
+
+msgid "Screen brightness up"
+msgstr "زيادة سطوع الشاشة"
+
+msgid "Screen brightness up on current monitor"
+msgstr "زيادة سطوع الشاشة الحالية"
+
+msgid "Screencast Failed"
+msgstr "فشل تسجيل الشاشة"
+
+msgid "Screencast Failed to Start"
+msgstr "فشل بدء تسجيل الشاشة"
+
+msgid "Screencast Failed, Please Try Again"
+msgstr "فشل تسجيل الشاشة، حاول مجددًا"
+
+msgid "Screencast Failed: Out of Disk Space"
+msgstr "فشل تسجيل الشاشة: لا توجد مساحة كافية على القرص"
+
+#
+msgid "Screencast From %d %t"
+msgstr "تسجيل الشاشة %d %t"
+
+msgid "Screencast Recorded"
+msgstr "سُجّلت الشاشة"
+
+msgid "Screencasts"
+msgstr "تسجيلات الشاشة"
+
+msgid "Screenshot Captured"
+msgstr "التُقطت صورة الشاشة"
+
+#, c-format
+msgid "Screenshot From %s"
+msgstr "لقطة الشاشة %s"
+
+msgid "Screenshot taken"
+msgstr "التُقطت صورة الشاشة"
+
+msgid "Screenshots"
+msgstr "لقطات الشاشة"
+
+msgid "Searching"
+msgstr "يجري البحث"
+
+msgid "Secondary Click"
+msgstr "النقر الثانوي"
+
+msgid "Secure"
+msgstr "آمن"
+
+msgid "Select Identity"
+msgstr "اختيار الهوية"
+
+msgid "Select Weather Location…"
+msgstr "اختيار موقع الطقس…"
+
+msgid "Selection"
+msgstr "تحديد"
+
+msgid "Service"
+msgstr "الخدمة"
+
+msgid "Session Already Running"
+msgstr "الجلسة تعمل بالفعل"
+
+msgid "Session Type"
+msgstr "نوع الجلسة"
+
+msgid "Show Apps"
+msgstr "إظهار التطبيقات"
+
+msgid "Show Pointer"
+msgstr "إظهار المؤشر"
+
+msgid "Show all apps"
+msgstr "إظهار كل التطبيقات"
+
+msgid "Show in Files"
+msgstr "الإظهار في الملفات"
+
+msgid "Sign in to Network"
+msgstr "تسجيل الدخول إلى الشبكة"
+
+#, c-format
+msgid "Signal strength %s%%"
+msgstr "قوة الإشارة %s%%"
+
+msgid "Single Click"
+msgstr "نقرة واحدة"
+
+msgid "Skip"
+msgstr "تخطٍ"
+
+msgid "Smartcard"
+msgstr "البطاقة الذكية"
+
+msgid "Snooze"
+msgstr "تأجيل"
+
+msgid "Some applications are busy or have unsaved work"
+msgstr "بعض التطبيقات مشغولة أو فيها عمل غير محفوظ"
+
+msgid "Sound Input"
+msgstr "إدخال الصوت"
+
+msgid "Sound Output"
+msgstr "إخراج الصوت"
+
+msgid "Stop Screen Sharing"
+msgstr "إيقاف مشاركة الشاشة"
+
+msgid "Stop Screencast"
+msgstr "إيقاف تسجيل الشاشة"
+
+msgid "Submit"
+msgstr "إرسال"
+
+msgid "Swipe up"
+msgstr "اسحب لأعلى"
+
+msgid "Switch User…"
+msgstr "تبديل المستخدم…"
+
+msgid "Switch to application 1"
+msgstr "الانتقال إلى التطبيق 1"
+
+msgid "Switch to application 2"
+msgstr "الانتقال إلى التطبيق 2"
+
+msgid "Switch to application 3"
+msgstr "الانتقال إلى التطبيق 3"
+
+msgid "Switch to application 4"
+msgstr "الانتقال إلى التطبيق 4"
+
+msgid "Switch to application 5"
+msgstr "الانتقال إلى التطبيق 5"
+
+msgid "Switch to application 6"
+msgstr "الانتقال إلى التطبيق 6"
+
+msgid "Switch to application 7"
+msgstr "الانتقال إلى التطبيق 7"
+
+msgid "Switch to application 8"
+msgstr "الانتقال إلى التطبيق 8"
+
+msgid "Switch to application 9"
+msgstr "الانتقال إلى التطبيق 9"
+
+msgid "System was put in unsafe mode"
+msgstr "وُضع النظام في الوضع غير الآمن"
+
+msgid "Take"
+msgstr "التقاط"
+
+msgid "Take Screenshot"
+msgstr "التقاط صورة للشاشة"
+
+msgid "Take Tour"
+msgstr "بدء الجولة"
+
+#, c-format
+msgid "Take a break from the device and move around for %s"
+msgid_plural "Take a break from the device and move around for %s"
+msgstr[0] "خذ استراحة من الجهاز وتحرّك لمدة %s"
+msgstr[1] "خذ استراحة من الجهاز وتحرّك لمدة %s"
+msgstr[2] "خذ استراحة من الجهاز وتحرّك لمدة %s"
+msgstr[3] "خذ استراحة من الجهاز وتحرّك لمدة %s"
+msgstr[4] "خذ استراحة من الجهاز وتحرّك لمدة %s"
+msgstr[5] "خذ استراحة من الجهاز وتحرّك لمدة %s"
+
+#, c-format
+msgid "Take a break from the screen. Look at least 6 meters away for at least %s"
+msgid_plural "Take a break from the screen. Look at least 6 meters away for at least %s"
+msgstr[0] "خذ استراحة من الشاشة. انظر إلى مسافة 6 أمتار على الأقل لمدة لا تقل عن %s"
+msgstr[1] "خذ استراحة من الشاشة. انظر إلى مسافة 6 أمتار على الأقل لمدة لا تقل عن %s"
+msgstr[2] "خذ استراحة من الشاشة. انظر إلى مسافة 6 أمتار على الأقل لمدة لا تقل عن %s"
+msgstr[3] "خذ استراحة من الشاشة. انظر إلى مسافة 6 أمتار على الأقل لمدة لا تقل عن %s"
+msgstr[4] "خذ استراحة من الشاشة. انظر إلى مسافة 6 أمتار على الأقل لمدة لا تقل عن %s"
+msgstr[5] "خذ استراحة من الشاشة. انظر إلى مسافة 6 أمتار على الأقل لمدة لا تقل عن %s"
+
+msgid "Take a screenshot"
+msgstr "التقاط صورة للشاشة"
+
+msgid "Take a screenshot interactively"
+msgstr "التقاط صورة للشاشة مع خيارات"
+
+msgid "Take a screenshot of a window"
+msgstr "التقاط صورة لنافذة"
+
+msgid "Tether"
+msgstr "ربط"
+
+msgid "The PIM must be a number or empty"
+msgstr "يجب أن يكون PIM رقمًا أو فارغًا"
+
+#, c-format
+msgid "The app %s wants to access your location"
+msgstr "يريد التطبيق %s الوصول إلى موقعك"
+
+#, c-format
+msgid "The app %s wants to inhibit shortcuts"
+msgstr "يريد التطبيق %s منع الاختصارات"
+
+#, c-format
+msgid "The computer will lock in %d second."
+msgid_plural "The computer will lock in %d seconds."
+msgstr[0] "سيُقفل الكمبيوتر خلال %d ثانية."
+msgstr[1] "سيُقفل الكمبيوتر خلال %d ثانية."
+msgstr[2] "سيُقفل الكمبيوتر خلال %d ثانية."
+msgstr[3] "سيُقفل الكمبيوتر خلال %d ثوانٍ."
+msgstr[4] "سيُقفل الكمبيوتر خلال %d ثانية."
+msgstr[5] "سيُقفل الكمبيوتر خلال %d ثانية."
+
+msgid "The installed udisks version does not support the PIM setting"
+msgstr "إصدار udisks المثبت لا يدعم إعداد PIM"
+
+#, c-format
+msgid "The system will automatically restart and install updates in %d second"
+msgid_plural "The system will automatically restart and install updates in %d seconds"
+msgstr[0] "سيُعاد تشغيل الجهاز وتُثبّت التحديثات تلقائيًا خلال %d ثانية"
+msgstr[1] "سيُعاد تشغيل الجهاز وتُثبّت التحديثات تلقائيًا خلال %d ثانية"
+msgstr[2] "سيُعاد تشغيل الجهاز وتُثبّت التحديثات تلقائيًا خلال %d ثانية"
+msgstr[3] "سيُعاد تشغيل الجهاز وتُثبّت التحديثات تلقائيًا خلال %d ثوانٍ"
+msgstr[4] "سيُعاد تشغيل الجهاز وتُثبّت التحديثات تلقائيًا خلال %d ثانية"
+msgstr[5] "سيُعاد تشغيل الجهاز وتُثبّت التحديثات تلقائيًا خلال %d ثانية"
+
+#, c-format
+msgid "The system will power off automatically in %d second"
+msgid_plural "The system will power off automatically in %d seconds"
+msgstr[0] "سيتوقف تشغيل الجهاز تلقائيًا خلال %d ثانية"
+msgstr[1] "سيتوقف تشغيل الجهاز تلقائيًا خلال %d ثانية"
+msgstr[2] "سيتوقف تشغيل الجهاز تلقائيًا خلال %d ثانية"
+msgstr[3] "سيتوقف تشغيل الجهاز تلقائيًا خلال %d ثوانٍ"
+msgstr[4] "سيتوقف تشغيل الجهاز تلقائيًا خلال %d ثانية"
+msgstr[5] "سيتوقف تشغيل الجهاز تلقائيًا خلال %d ثانية"
+
+#, c-format
+msgid "The system will restart automatically in %d second"
+msgid_plural "The system will restart automatically in %d seconds"
+msgstr[0] "سيُعاد تشغيل الجهاز تلقائيًا خلال %d ثانية"
+msgstr[1] "سيُعاد تشغيل الجهاز تلقائيًا خلال %d ثانية"
+msgstr[2] "سيُعاد تشغيل الجهاز تلقائيًا خلال %d ثانية"
+msgstr[3] "سيُعاد تشغيل الجهاز تلقائيًا خلال %d ثوانٍ"
+msgstr[4] "سيُعاد تشغيل الجهاز تلقائيًا خلال %d ثانية"
+msgstr[5] "سيُعاد تشغيل الجهاز تلقائيًا خلال %d ثانية"
+
+#, c-format
+msgid "There is %s remaining in your break"
+msgid_plural "There are %s remaining in your break"
+msgstr[0] "بقي %s من استراحتك"
+msgstr[1] "بقي %s من استراحتك"
+msgstr[2] "بقي %s من استراحتك"
+msgstr[3] "بقي %s من استراحتك"
+msgstr[4] "بقي %s من استراحتك"
+msgstr[5] "بقي %s من استراحتك"
+
+msgid "Time for a Break"
+msgstr "حان وقت الاستراحة"
+
+msgid "Time for a Movement Break"
+msgstr "حان وقت استراحة الحركة"
+
+msgid "Time for an Eyesight Break"
+msgstr "حان وقت استراحة العين"
+
+#, c-format
+msgid "To unlock a volume that uses keyfiles, use the <i>%s</i> utility instead"
+msgstr "لفتح قفل قسم يستخدم ملفات مفاتيح، استخدم الأداة <i>%s</i> بدلًا من ذلك"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "Tomorrow"
+msgstr "غدًا"
+
+msgid "Turn on Bluetooth to connect to devices"
+msgstr "فعّل البلوتوث للاتصال بالأجهزة"
+
+msgid "Type to search"
+msgstr "اكتب للبحث"
+
+msgid "URL"
+msgstr "الرابط"
+
+#, c-format
+msgid "Unable to display the settings for “%s”."
+msgstr "تعذر عرض إعدادات ”%s“."
+
+msgid "Unable to unlock volume"
+msgstr "تعذر فتح قفل القسم"
+
+msgid "Unknown App"
+msgstr "تطبيق غير معروف"
+
+msgid "Unlock Options"
+msgstr "خيارات فتح القفل"
+
+msgid "Unlock with fingerprint"
+msgstr "فتح القفل ببصمة الإصبع"
+
+msgid "Unmute"
+msgstr "إلغاء كتم الصوت"
+
+msgid "Unnamed Folder"
+msgstr "مجلد بلا اسم"
+
+msgid "Unpin"
+msgstr "إلغاء التثبيت"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Uses Keyfiles"
+msgstr "يستخدم ملفات مفاتيح"
+
+msgid "Utilities"
+msgstr "الأدوات"
+
+msgid "VPN password"
+msgstr "كلمة سر VPN"
+
+msgid "Version"
+msgstr "الإصدار"
+
+msgid "Weather Information Unavailable"
+msgstr "معلومات الطقس غير متاحة"
+
+#, c-format
+msgid "Welcome to %s"
+msgstr "مرحبًا بك في %s"
+
+msgid "Window"
+msgstr "نافذة"
+
+msgid "Window Selection"
+msgstr "تحديد نافذة"
+
+msgid "Windows System Volume"
+msgstr "قسم نظام Windows"
+
+msgid "Wired Connections"
+msgstr "الاتصالات السلكية"
+
+msgid "Wi–Fi"
+msgstr "Wi-Fi"
+
+msgid "Yes"
+msgstr "نعم"
+
+#
+msgid "Yesterday, %H:%M"
+msgstr "أمس، %H:%M"
+
+#
+msgid "Yesterday, %l:%M %p"
+msgstr "أمس، %l:%M %p"
+
+msgid "You can paste the image from the clipboard"
+msgstr "يمكنك لصق الصورة من الحافظة"
+
+#, c-format
+msgid "You can restore shortcuts by pressing %s"
+msgstr "يمكنك استعادة الاختصارات بضغط %s"
+
+#, c-format
+msgid "You have %d attempts left. If the passkey gets locked, you may not able to access your account."
+msgstr "بقيت لديك %d محاولات. إذا قُفل مفتاح المرور فقد لا تتمكن من الوصول إلى حسابك."
+
+msgid "You may choose to wait a short while for it to continue or force the app to quit entirely"
+msgstr "يمكنك الانتظار قليلًا حتى يستمر أو فرض إنهاء التطبيق بالكامل"
+
+msgid "You need an external utility like <i>Disks</i> to unlock a volume that uses keyfiles"
+msgstr "تحتاج إلى أداة خارجية مثل <i>الأقراص</i> لفتح قفل قسم يستخدم ملفات مفاتيح"
+
+#, c-format
+msgid "You were due to take a break %s ago"
+msgid_plural "You were due to take a break %s ago"
+msgstr[0] "كان موعد استراحتك قبل %s"
+msgstr[1] "كان موعد استراحتك قبل %s"
+msgstr[2] "كان موعد استراحتك قبل %s"
+msgstr[3] "كان موعد استراحتك قبل %s"
+msgstr[4] "كان موعد استراحتك قبل %s"
+msgstr[5] "كان موعد استراحتك قبل %s"
+
+#, c-format
+msgid "You will be logged out automatically in %d second"
+msgid_plural "You will be logged out automatically in %d seconds"
+msgstr[0] "سيُسجَّل خروجك تلقائيًا خلال %d ثانية"
+msgstr[1] "سيُسجَّل خروجك تلقائيًا خلال %d ثانية"
+msgstr[2] "سيُسجَّل خروجك تلقائيًا خلال %d ثانية"
+msgstr[3] "سيُسجَّل خروجك تلقائيًا خلال %d ثوانٍ"
+msgstr[4] "سيُسجَّل خروجك تلقائيًا خلال %d ثانية"
+msgstr[5] "سيُسجَّل خروجك تلقائيًا خلال %d ثانية"
+
+msgid "Your connection seems to be secure"
+msgstr "يبدو أن اتصالك آمن"
+
+msgid "Your screen time limit is approaching"
+msgstr "اقترب حد مدة استخدام الجهاز"
+
+msgctxt "action"
+msgid "Clear all notifications"
+msgstr "مسح كل الإشعارات"
+
+msgctxt "action"
+msgid "Lock Screen"
+msgstr "قفل الشاشة"
+
+msgctxt "button"
+msgid "Boot Options"
+msgstr "خيارات الإقلاع"
+
+msgctxt "button"
+msgid "Install & Power Off"
+msgstr "التثبيت وإيقاف التشغيل"
+
+msgctxt "button"
+msgid "Restart & Install"
+msgstr "إعادة التشغيل والتثبيت"
+
+#
+msgctxt "calendar heading"
+msgid "%B %-d"
+msgstr "%-d %B"
+
+#
+msgctxt "calendar heading"
+msgid "%B %-d %Y"
+msgstr "%-d %B %Y"
+
+msgid "extension website"
+msgstr "موقع الإضافة"
+
+msgid "lock orientation;unlock orientation;screen;rotation"
+msgstr "قفل الاتجاه;فتح قفل الاتجاه;شاشة;تدوير;rotation"
+
+msgid "logout;log out;sign off"
+msgstr "تسجيل الخروج;خروج;logout;log out;sign off"
+
+msgid "power off;poweroff;shutdown;halt;stop"
+msgstr "إيقاف التشغيل;إطفاء;power off;shutdown"
+
+msgid "reboot;restart;"
+msgstr "إعادة التشغيل;reboot;restart;"
+
+msgid "screenshot;screencast;snip;capture;record"
+msgstr "لقطة شاشة;تسجيل الشاشة;التقاط;screenshot;screencast;record"
+
+msgctxt "search-result"
+msgid "Lock Screen Rotation"
+msgstr "قفل تدوير الشاشة"
+
+msgctxt "search-result"
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+msgctxt "search-result"
+msgid "Take a Screenshot"
+msgstr "التقاط صورة للشاشة"
+
+msgctxt "search-result"
+msgid "Unlock Screen Rotation"
+msgstr "فتح قفل تدوير الشاشة"
+
+msgctxt "title"
+msgid "Background Apps"
+msgstr "تطبيقات الخلفية"
+
+msgctxt "title"
+msgid "Install Updates & Restart"
+msgstr "تثبيت التحديثات وإعادة التشغيل"
+
+msgctxt "window-menu"
+msgid "Take Screenshot"
+msgstr "التقاط صورة للشاشة"
+
+#, c-format
+msgid "“%s” Is Not Responding"
+msgstr "”%s“ لا يستجيب"
+
+#, c-format
+msgid "“%s” connected"
+msgstr "اتصل ”%s“"

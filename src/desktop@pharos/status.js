@@ -106,6 +106,11 @@ export class Status {
         };
         this._cable.label?.connectObject('notify::text', name, this);
         name();
+        // GNOME has no word for this one in some languages
+        this._quiet = quick._doNotDisturb?.quickSettingsItems[0] ?? null;
+        this._quietName = this._quiet?.title;
+        if (this._quiet)
+            this._quiet.title = _('Do Not Disturb');
         // a name that is too long for its tile goes on in a second line, as on the Mac
         this._names = quick.menu._grid.get_children().map(tile => tile._title ?? this._label(tile)).filter(label => label);
         for (const {clutter_text: text} of this._names)
@@ -220,6 +225,8 @@ export class Status {
             tile.disconnectObject(this);
             tile.visible = seen;
         }
+        if (this._quiet)
+            this._quiet.title = this._quietName;
         for (const {clutter_text: text} of this._names ?? [])
             text.set({line_wrap: false, ellipsize: Pango.EllipsizeMode.END});
         if (this._cable?.label) {

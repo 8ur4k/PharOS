@@ -445,6 +445,9 @@ msgstr "VPN"
 msgid "Ethernet"
 msgstr "Ethernet"
 
+msgid "Do Not Disturb"
+msgstr "Rahatsız Etmeyin"
+
 msgid "No Networks Found"
 msgstr "Ağ Bulunamadı"
 

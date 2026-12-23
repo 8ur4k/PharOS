@@ -13,6 +13,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as ParentalControls from 'resource:///org/gnome/shell/misc/parentalControlsManager.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
+import {modalActor, rtl} from './util.js';
+
 const EASE = Clutter.AnimationMode.EASE_OUT_CUBIC;
 const CELL_W = 112, CELL_H = 112, ICON = 64, SIDE = 22, FIELD = 54, GAP = 12;
 const GROUPS = () => [
@@ -278,7 +280,7 @@ export class Launcher {
         const put = tiles => {
             tiles.forEach((t, n) => {
                 t.show();
-                t.set_position((n % this._cols) * CELL_W * sf, top + Math.floor(n / this._cols) * CELL_H * sf);
+                t.set_position((rtl() ? this._cols - 1 - n % this._cols : n % this._cols) * CELL_W * sf, top + Math.floor(n / this._cols) * CELL_H * sf);
             });
             top += Math.ceil(tiles.length / this._cols) * CELL_H * sf;
         };
@@ -336,7 +338,7 @@ export class Launcher {
                 return Clutter.EVENT_STOP;
             const y = d > 0 ? Math.min(...rows.map(r => r[1].y)) : Math.max(...rows.map(r => r[1].y));
             const row = rows.filter(r => r[1].y === y);
-            return go((row.find(r => r[1].x >= t.x) ?? row.at(-1))[0]);
+            return go((row.find(r => rtl() ? r[1].x <= t.x : r[1].x >= t.x) ?? row.at(-1))[0]);
         };
         switch (sym) {
         case Clutter.KEY_Escape:
@@ -354,8 +356,8 @@ export class Launcher {
         case Clutter.KEY_Up: return step(-1);
         case Clutter.KEY_Tab: return go(s + 1);
         case Clutter.KEY_ISO_Left_Tab: return go(s - 1);
-        case Clutter.KEY_Right: return s < 0 ? Clutter.EVENT_PROPAGATE : go(s + 1);
-        case Clutter.KEY_Left: return s < 0 ? Clutter.EVENT_PROPAGATE : go(s - 1);
+        case Clutter.KEY_Right: return s < 0 ? Clutter.EVENT_PROPAGATE : go(rtl() ? s - 1 : s + 1);
+        case Clutter.KEY_Left: return s < 0 ? Clutter.EVENT_PROPAGATE : go(rtl() ? s + 1 : s - 1);
         }
         void c;
         return Clutter.EVENT_PROPAGATE;
@@ -410,7 +412,7 @@ export class Launcher {
         this._collect();
         this._entry.text = '';
         this._fill();
-        this._grab = Main.pushModal(this.actor, {actionMode: Shell.ActionMode.POPUP});
+        this._grab = Main.pushModal(modalActor(this.actor), {actionMode: Shell.ActionMode.POPUP});
         this.isOpen = true;
         this.dock.hold();
         this._entry.grab_key_focus();

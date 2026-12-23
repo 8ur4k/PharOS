@@ -14,7 +14,7 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as SystemActions from 'resource:///org/gnome/shell/misc/systemActions.js';
 
-import {Signals, findApp, kindOf, openUri, run, typeKeys, visibleWindows} from './util.js';
+import {Signals, findApp, kindOf, openUri, rtl, run, typeKeys, visibleWindows} from './util.js';
 import {NotificationCentre} from './notifications.js';
 import {Status} from './status.js';
 import {FILES} from './windows.js';
@@ -28,7 +28,7 @@ class LiveMenu extends PopupMenu.PopupMenu {
         super(source, 0, St.Side.TOP);
         this._fill = fill;
         this.actor.add_style_class_name('pharos-bar-menu');
-        this.setSourceAlignment(0);
+        this.setSourceAlignment(rtl() ? 1 : 0);
     }
 
     open(params) {

@@ -83,3 +83,10 @@ export function kindOf(app) {
 export const findApp = id => Shell.AppSystem.get_default().lookup_app(id);
 
 export const visibleWindows = app => app.get_windows().filter(w => !w.skip_taskbar);
+
+// Arabic runs from right to left, and so do rows of icons
+export const rtl = () => Clutter.get_default_text_direction() === Clutter.TextDirection.RTL;
+
+// who gets the input while a panel is open: the panel alone, but with the
+// screen keyboard in use the whole stage, or its keys would do nothing
+export const modalActor = panel => Main.keyboard.keyboardActor ? global.stage : panel;

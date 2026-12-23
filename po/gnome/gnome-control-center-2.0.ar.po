@@ -1,0 +1,4278 @@
+# Written by generate.py. Change the words there.
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "! Fail"
+msgstr "! فشل"
+
+#
+msgid "%'d Mb/s"
+msgstr "%'d ميغابت/ث"
+
+#
+msgid "%d Mb/s (%1.1f GHz)"
+msgstr "%d ميغابت/ث (%1.1f غيغاهرتز)"
+
+#, c-format
+msgid "%d background removed"
+msgid_plural "%d backgrounds removed"
+msgstr[0] "أزيلت %d خلفية"
+msgstr[1] "أزيلت %d خلفية"
+msgstr[2] "أزيلت %d خلفية"
+msgstr[3] "أزيلت %d خلفيات"
+msgstr[4] "أزيلت %d خلفية"
+msgstr[5] "أزيلت %d خلفية"
+
+#, c-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d يوم"
+msgstr[1] "%d يوم"
+msgstr[2] "%d يوم"
+msgstr[3] "%d أيام"
+msgstr[4] "%d يومًا"
+msgstr[5] "%d يوم"
+
+#, c-format
+msgid "%d modified"
+msgid_plural "%d modified"
+msgstr[0] "عُدّل %d"
+msgstr[1] "عُدّل %d"
+msgstr[2] "عُدّل %d"
+msgstr[3] "عُدّل %d"
+msgstr[4] "عُدّل %d"
+msgstr[5] "عُدّل %d"
+
+#, c-format
+msgid "%d network deleted"
+msgid_plural "%d networks deleted"
+msgstr[0] "حُذفت %d شبكة"
+msgstr[1] "حُذفت %d شبكة"
+msgstr[2] "حُذفت %d شبكة"
+msgstr[3] "حُذفت %d شبكات"
+msgstr[4] "حُذفت %d شبكة"
+msgstr[5] "حُذفت %d شبكة"
+
+#, c-format
+msgid "%d type removed"
+msgid_plural "%d types removed"
+msgstr[0] "أزيل %d نوع"
+msgstr[1] "أزيل %d نوع"
+msgstr[2] "أزيل %d نوع"
+msgstr[3] "أزيل %d أنواع"
+msgstr[4] "أزيل %d نوعًا"
+msgstr[5] "أزيل %d نوع"
+
+#, c-format
+msgid "%s has registered the following global shortcuts"
+msgstr "سجّل %s الاختصارات العامة التالية"
+
+#, c-format
+msgid "%s is used to open the following types of files and links"
+msgstr "يُستخدم %s لفتح أنواع الملفات والروابط التالية"
+
+#, c-format
+msgid "%s requires access to the following system resources. To stop this access, the app must be removed."
+msgstr "يحتاج %s إلى الوصول إلى موارد النظام التالية. لإيقاف هذا الوصول يجب إزالة التطبيق."
+
+#, c-format
+msgid "%u action"
+msgid_plural "%u actions"
+msgstr[0] "%u إجراء"
+msgstr[1] "%u إجراء"
+msgstr[2] "%u إجراء"
+msgstr[3] "%u إجراءات"
+msgstr[4] "%u إجراءً"
+msgstr[5] "%u إجراء"
+
+#, c-format
+msgid "%u permission"
+msgid_plural "%u permissions"
+msgstr[0] "%u إذن"
+msgstr[1] "%u إذن"
+msgstr[2] "%u إذن"
+msgstr[3] "%u أذونات"
+msgstr[4] "%u إذنًا"
+msgstr[5] "%u إذن"
+
+#, c-format
+msgid "%u type"
+msgid_plural "%u types"
+msgstr[0] "%u نوع"
+msgstr[1] "%u نوع"
+msgstr[2] "%u نوع"
+msgstr[3] "%u أنواع"
+msgstr[4] "%u نوعًا"
+msgstr[5] "%u نوع"
+
+#, c-format
+msgid "%uh"
+msgstr "%u س"
+
+#, c-format
+msgid "%uh %um"
+msgstr "%u س %u د"
+
+#, c-format
+msgid "%um"
+msgstr "%u د"
+
+#
+msgid ", serial 0x%lX"
+msgstr "، الرقم التسلسلي 0x%lX"
+
+#
+msgid ", serial 0x%llX"
+msgstr "، الرقم التسلسلي 0x%llX"
+
+msgid "1 hour"
+msgstr "ساعة واحدة"
+
+msgid "1Mb/sec"
+msgstr "1 ميغابت/ث"
+
+msgid "2.4 GHz"
+msgstr "2.4 غيغاهرتز"
+
+msgid "2.4 GHz / 5 GHz"
+msgstr "2.4 غيغاهرتز / 5 غيغاهرتز"
+
+msgid "2.4 GHz / 5 GHz / 6 GHz"
+msgstr "2.4 غيغاهرتز / 5 غيغاهرتز / 6 غيغاهرتز"
+
+msgid "2G (Preferred), 3G"
+msgstr "2G (مفضّل)، 3G"
+
+msgid "2G (Preferred), 3G, 4G"
+msgstr "2G (مفضّل)، 3G، 4G"
+
+msgid "2G (Preferred), 3G, 4G, 5G"
+msgstr "2G (مفضّل)، 3G، 4G، 5G"
+
+msgid "2G (Preferred), 3G, 5G"
+msgstr "2G (مفضّل)، 3G، 5G"
+
+msgid "2G (Preferred), 4G"
+msgstr "2G (مفضّل)، 4G"
+
+msgid "2G (Preferred), 4G, 5G"
+msgstr "2G (مفضّل)، 4G، 5G"
+
+msgid "2G (Preferred), 5G"
+msgstr "2G (مفضّل)، 5G"
+
+msgid "2G Only"
+msgstr "2G فقط"
+
+msgid "2G, 3G"
+msgstr "2G، 3G"
+
+msgid "2G, 3G (Preferred)"
+msgstr "2G، 3G (مفضّل)"
+
+msgid "2G, 3G (Preferred), 4G"
+msgstr "2G، 3G (مفضّل)، 4G"
+
+msgid "2G, 3G (Preferred), 4G, 5G"
+msgstr "2G، 3G (مفضّل)، 4G، 5G"
+
+msgid "2G, 3G (Preferred), 5G"
+msgstr "2G، 3G (مفضّل)، 5G"
+
+msgid "2G, 3G, 4G"
+msgstr "2G، 3G، 4G"
+
+msgid "2G, 3G, 4G (Preferred)"
+msgstr "2G، 3G، 4G (مفضّل)"
+
+msgid "2G, 3G, 4G (Preferred), 5G"
+msgstr "2G، 3G، 4G (مفضّل)، 5G"
+
+msgid "2G, 3G, 4G, 5G"
+msgstr "2G، 3G، 4G، 5G"
+
+msgid "2G, 3G, 4G, 5G (Preferred)"
+msgstr "2G، 3G، 4G، 5G (مفضّل)"
+
+msgid "2G, 3G, 5G"
+msgstr "2G، 3G، 5G"
+
+msgid "2G, 3G, 5G (Preferred)"
+msgstr "2G، 3G، 5G (مفضّل)"
+
+msgid "2G, 4G"
+msgstr "2G، 4G"
+
+msgid "2G, 4G (Preferred)"
+msgstr "2G، 4G (مفضّل)"
+
+msgid "2G, 4G (Preferred), 5G"
+msgstr "2G، 4G (مفضّل)، 5G"
+
+msgid "2G, 4G, 5G"
+msgstr "2G، 4G، 5G"
+
+msgid "2G, 4G, 5G (Preferred)"
+msgstr "2G، 4G، 5G (مفضّل)"
+
+msgid "2G, 5G"
+msgstr "2G، 5G"
+
+msgid "2G, 5G (Preferred)"
+msgstr "2G، 5G (مفضّل)"
+
+msgid "3G (Preferred), 4G"
+msgstr "3G (مفضّل)، 4G"
+
+msgid "3G (Preferred), 4G, 5G"
+msgstr "3G (مفضّل)، 4G، 5G"
+
+msgid "3G (Preferred), 5G"
+msgstr "3G (مفضّل)، 5G"
+
+msgid "3G Only"
+msgstr "3G فقط"
+
+msgid "3G, 4G"
+msgstr "3G، 4G"
+
+msgid "3G, 4G (Preferred)"
+msgstr "3G، 4G (مفضّل)"
+
+msgid "3G, 4G (Preferred), 5G"
+msgstr "3G، 4G (مفضّل)، 5G"
+
+msgid "3G, 4G, 5G"
+msgstr "3G، 4G، 5G"
+
+msgid "3G, 4G, 5G (Preferred)"
+msgstr "3G، 4G، 5G (مفضّل)"
+
+msgid "3G, 5G"
+msgstr "3G، 5G"
+
+msgid "3G, 5G (Preferred)"
+msgstr "3G، 5G (مفضّل)"
+
+msgid "4G (Preferred), 5G"
+msgstr "4G (مفضّل)، 5G"
+
+msgid "4G Only"
+msgstr "4G فقط"
+
+msgid "4G, 5G"
+msgstr "4G، 5G"
+
+msgid "4G, 5G (Preferred)"
+msgstr "4G، 5G (مفضّل)"
+
+msgid "5 GHz"
+msgstr "5 غيغاهرتز"
+
+msgid "5 GHz / 6 GHz"
+msgstr "5 غيغاهرتز / 6 غيغاهرتز"
+
+msgid "5G Only"
+msgstr "5G فقط"
+
+msgid "802.1x supplicant configuration failed"
+msgstr "فشل إعداد عميل 802.1x"
+
+msgid "802.1x supplicant disconnected"
+msgstr "انقطع اتصال عميل 802.1x"
+
+msgid "802.1x supplicant failed"
+msgstr "فشل عميل 802.1x"
+
+msgid "802.1x supplicant took too long to authenticate"
+msgstr "استغرقت مصادقة عميل 802.1x وقتًا طويلًا"
+
+msgid "<b>Error:</b> Access denied changing settings"
+msgstr "<b>خطأ:</b> رُفض الوصول لتغيير الإعدادات"
+
+msgid "<b>Error:</b> Mobile Equipment Error"
+msgstr "<b>خطأ:</b> خطأ في جهاز المحمول"
+
+#, c-format
+msgid "<b>This key combination is already being used for “%s”. This shortcut will be disabled.</b>"
+msgstr "<b>هذه المفاتيح مستخدمة بالفعل في ”%s“. سيُعطّل ذلك الاختصار.</b>"
+
+msgid "<i>(Error: unable to load VPN connection editor)</i>"
+msgstr "<i>(خطأ: تعذر تحميل محرر اتصالات VPN)</i>"
+
+msgid "A"
+msgstr "أ"
+
+msgid "A 32-bit fwmark for outgoing packets. Leave it to 'off' to disable fwmark."
+msgstr "قيمة fwmark بطول 32 بت للحزم الصادرة. اتركها على 'off' لتعطيلها."
+
+msgid "A base64 preshared key generated by 'wg genpsk'. Optional, and may be omitted. Adds an additional layer of symmetric-key cryptography to be mixed into the already existing public-key cryptography, for post-quantum resistance."
+msgstr "مفتاح مشترك مسبقًا بترميز base64 يولّده 'wg genpsk'. اختياري ويمكن تركه. يضيف طبقة تشفير متناظر إلى تشفير المفتاح العام، للحماية من الحواسيب الكمومية."
+
+msgid "A base64 public key calculated by 'wg pubkey' from a private key."
+msgstr "مفتاح عام بترميز base64 يحسبه 'wg pubkey' من مفتاح خاص."
+
+msgid "A network connection is needed to add enterprise login accounts."
+msgstr "يلزم اتصال بالشبكة لإضافة حسابات المؤسسات."
+
+msgid "A port to listen on. If set to 'automatic', the port will be chosen randomly when the interface comes up."
+msgstr "المنفذ الذي يُستمع عليه. إذا ضُبط على 'automatic' فسيُختار عشوائيًا عند تشغيل الواجهة."
+
+msgid "AM / _PM"
+msgstr "ص / م"
+
+msgid "APN Type"
+msgstr "نوع APN"
+
+msgid "A_lternate Characters Key"
+msgstr "مفتاح الأحرف البديلة"
+
+msgid "A_utomatic Screen Brightness"
+msgstr "سطوع الشاشة تلقائيًا"
+
+msgid "About Device Security"
+msgstr "حول أمن الجهاز"
+
+msgid "Accent Color"
+msgstr "لون التمييز"
+
+msgid "Acceptance Delay"
+msgstr "مهلة القبول"
+
+msgid "Access LXD service"
+msgstr "الوصول إلى خدمة LXD"
+
+msgid "Access Points"
+msgstr "نقاط الوصول"
+
+msgid "Access Storage Framework service"
+msgstr "الوصول إلى خدمة Storage Framework"
+
+msgid "Access USB hardware directly"
+msgstr "الوصول المباشر إلى أجهزة USB"
+
+msgid "Access bluetooth hardware directly"
+msgstr "الوصول المباشر إلى أجهزة البلوتوث"
+
+msgid "Access data using mobile network"
+msgstr "الوصول إلى البيانات عبر شبكة المحمول"
+
+msgid "Access denied"
+msgstr "رُفض الوصول"
+
+msgid "Access device location data"
+msgstr "الوصول إلى بيانات موقع الجهاز"
+
+msgid "Access energy usage data"
+msgstr "الوصول إلى بيانات استهلاك الطاقة"
+
+msgid "Access files in your home folder"
+msgstr "الوصول إلى الملفات في مجلدك الرئيسي"
+
+msgid "Access hardware information"
+msgstr "الوصول إلى معلومات الجهاز"
+
+msgid "Access libvirt service"
+msgstr "الوصول إلى خدمة libvirt"
+
+msgid "Access pppd and ppp devices for configuring Point-to-Point Protocol connections"
+msgstr "الوصول إلى pppd وأجهزة ppp لإعداد اتصالات Point-to-Point Protocol"
+
+msgid "Access serial port hardware"
+msgstr "الوصول إلى أجهزة المنفذ التسلسلي"
+
+msgid "Access the NetworkManager service to read and change network settings"
+msgstr "الوصول إلى خدمة NetworkManager لقراءة إعدادات الشبكة وتغييرها"
+
+msgid "Access the UDisks2 service for configuring disks and removable media"
+msgstr "الوصول إلى خدمة UDisks2 لإعداد الأقراص والوسائط القابلة للإزالة"
+
+msgid "Access the ofono service to read and change network settings for mobile telephony"
+msgstr "الوصول إلى خدمة ofono لقراءة إعدادات شبكة الهاتف المحمول وتغييرها"
+
+msgid "Access this device using Secure Shell (SSH)"
+msgstr "الوصول إلى هذا الجهاز باستخدام Secure Shell (SSH)"
+
+msgid "Access your location"
+msgstr "الوصول إلى موقعك"
+
+msgid "Accessibility"
+msgstr "تسهيلات الاستخدام"
+
+msgid "Action Cancelled"
+msgstr "أُلغي الإجراء"
+
+msgid "Active"
+msgstr "نشط"
+
+msgid "Active Jobs"
+msgstr "مهام نشطة"
+
+msgid "Activities _Overview Shortcut"
+msgstr "اختصار نظرة الأنشطة العامة"
+
+msgid "Ad_ministrator"
+msgstr "مسؤول"
+
+msgid "Add Custom Shortcuts"
+msgstr "إضافة اختصارات مخصصة"
+
+msgid "Add Enterprise Login"
+msgstr "إضافة حساب مؤسسة"
+
+msgid "Add Ethernet Connection"
+msgstr "إضافة اتصال إيثرنت"
+
+msgid "Add Fingerprint"
+msgstr "إضافة بصمة إصبع"
+
+msgid "Add Input Source"
+msgstr "إضافة مصدر إدخال"
+
+msgid "Add Keyboard Shortcuts"
+msgstr "إضافة اختصارات لوحة المفاتيح"
+
+msgid "Add WireGuard peer"
+msgstr "إضافة نظير WireGuard"
+
+msgid "Add _Enterprise Login"
+msgstr "إضافة حساب مؤسسة"
+
+msgid "Add and remove accounts, change password"
+msgstr "إضافة الحسابات وإزالتها وتغيير كلمة السر"
+
+msgid "Add user accounts and change passwords"
+msgstr "إضافة حسابات المستخدمين وتغيير كلمات السر"
+
+msgid "Added keyboard shortcuts will be available globally, and can be changed in the app’s page in Settings"
+msgstr "تتوفر الاختصارات المضافة في كل مكان، ويمكن تغييرها من صفحة التطبيق في الإعدادات"
+
+msgid "Address copied to clipboard"
+msgstr "نُسخ العنوان إلى الحافظة"
+
+msgid "Adjust for _TV"
+msgstr "ضبط للتلفاز"
+
+msgid "Adjust screen brightness to the surrounding light"
+msgstr "ضبط سطوع الشاشة وفق الإضاءة المحيطة"
+
+msgid "Administrator _Password"
+msgstr "كلمة سر المسؤول"
+
+msgid "Administrators have extra abilities, including adding and removing users, changing login settings, and removing software. Parental controls cannot be applied to administrators."
+msgstr "يملك المسؤولون صلاحيات إضافية، منها إضافة المستخدمين وإزالتهم وتغيير إعدادات تسجيل الدخول وإزالة البرامج. لا يمكن تطبيق أدوات الرقابة الأبوية على المسؤولين."
+
+msgid "Advanced"
+msgstr "متقدم"
+
+msgid "After clearing, lists of recently used files will appear empty."
+msgstr "بعد المسح ستظهر قوائم الملفات المستخدمة مؤخرًا فارغة."
+
+msgid "Airbrush stylus with pressure, tilt, and integrated slider"
+msgstr "قلم بخاخ يدعم الضغط والميلان وله شريط تمرير"
+
+msgid "Airplane Mode is On"
+msgstr "وضع الطيران مفعّل"
+
+msgid "All Displays"
+msgstr "كل الشاشات"
+
+msgid "All Formats"
+msgstr "كل التنسيقات"
+
+#, c-format
+msgid "All actions from %s that have been registered for global shortcuts will be removed."
+msgstr "ستُزال كل إجراءات %s المسجلة كاختصارات عامة."
+
+msgid "All changes to keyboard shortcuts will be lost"
+msgstr "ستُفقد كل التغييرات على اختصارات لوحة المفاتيح"
+
+msgid "Allow activity when the app is closed"
+msgstr "السماح بالنشاط عندما يكون التطبيق مغلقًا"
+
+msgid "Allow apps to access online services by connecting your cloud accounts"
+msgstr "السماح للتطبيقات بالوصول إلى الخدمات عبر الإنترنت بربط حساباتك السحابية"
+
+msgid "Allow connecting to the Docker service"
+msgstr "السماح بالاتصال بخدمة Docker"
+
+msgid "Allow direct access to devices such as docks and external GPUs"
+msgstr "السماح بالوصول المباشر إلى أجهزة مثل محطات الإرساء ووحدات الرسوميات الخارجية"
+
+msgid "Allow direct access to devices such as docks and external GPUs."
+msgstr "السماح بالوصول المباشر إلى أجهزة مثل محطات الإرساء ووحدات الرسوميات الخارجية."
+
+msgid "Allow notification sounds from app"
+msgstr "السماح بأصوات إشعارات التطبيق"
+
+msgid "Allow permitted apps to use cameras"
+msgstr "السماح للتطبيقات المأذون لها باستخدام الكاميرات"
+
+msgid "Allow this device to be used remotely"
+msgstr "السماح باستخدام هذا الجهاز عن بُعد"
+
+#, no-c-format
+msgid "Allow volume to exceed 100%, with reduced sound quality"
+msgstr "السماح بتجاوز مستوى الصوت 100%، مع انخفاض جودة الصوت"
+
+msgid "Allowed _IP addresses"
+msgstr "عناوين IP المسموح بها"
+
+msgid "Allows desktop shares to control the screen"
+msgstr "السماح لمن يشاركون سطح المكتب بالتحكم في الشاشة"
+
+msgid "Alternate Characters Key"
+msgstr "مفتاح الأحرف البديلة"
+
+msgid "Alternatively, you can use the brightness level used with one of the other profiles for this device."
+msgstr "يمكنك بدلًا من ذلك استخدام مستوى السطوع المستخدم مع أحد ملفات التعريف الأخرى لهذا الجهاز."
+
+msgid "Always Show Keyboard Focus"
+msgstr "إظهار تركيز لوحة المفاتيح دائمًا"
+
+msgid "Always Show Scroll_bars"
+msgstr "إظهار أشرطة التمرير دائمًا"
+
+msgid "An endpoint IP or hostname, followed by a colon, and then a port number."
+msgstr "عنوان IP أو اسم مضيف لنقطة النهاية، ثم نقطتان رأسيتان، ثم رقم المنفذ."
+
+msgid "An error has occurred and Wi-Fi cannot be used.\n"
+"Error details: NetworkManager not running."
+msgstr "حدث خطأ ولا يمكن استخدام Wi-Fi.\n"
+"تفاصيل الخطأ: خدمة NetworkManager لا تعمل."
+
+msgid "An error has occurred and apps cannot be listed.\n"
+"Error details: Parental Controls are not installed."
+msgstr "حدث خطأ ولا يمكن عرض التطبيقات.\n"
+"تفاصيل الخطأ: أدوات الرقابة الأبوية غير مثبتة."
+
+msgid "An error has occurred and network cannot be used.\n"
+"Error details: NetworkManager not running."
+msgstr "حدث خطأ ولا يمكن استخدام الشبكة.\n"
+"تفاصيل الخطأ: خدمة NetworkManager لا تعمل."
+
+msgid "App"
+msgstr "التطبيق"
+
+msgid "App Notifications"
+msgstr "إشعارات التطبيقات"
+
+msgid "App Settings"
+msgstr "إعدادات التطبيق"
+
+msgid "App Switching"
+msgstr "التبديل بين التطبيقات"
+
+msgid "App _Details"
+msgstr "تفاصيل التطبيق"
+
+msgid "App is not sandboxed"
+msgstr "التطبيق غير معزول"
+
+msgid "App settings cannot be fully enforced for apps which are not sandboxed. These apps may use permissions which are not shown."
+msgstr "لا يمكن فرض إعدادات التطبيقات بالكامل على التطبيقات غير المعزولة. قد تستخدم هذه التطبيقات أذونات غير معروضة."
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Apps"
+msgstr "التطبيقات"
+
+msgid "Art pen with pressure, tilt, and rotation"
+msgstr "قلم رسم يدعم الضغط والميلان والدوران"
+
+msgid "Assign Keystroke"
+msgstr "تعيين ضغطة مفتاح"
+
+msgid "Attach"
+msgstr "إرفاق"
+
+msgid "Auth Type"
+msgstr "نوع المصادقة"
+
+msgid "Authentication is required to enable or disable remote sessions"
+msgstr "المصادقة مطلوبة لتفعيل الجلسات البعيدة أو تعطيلها"
+
+msgid "Authorized at"
+msgstr "وقت السماح"
+
+msgid "Autogenerate Password"
+msgstr "إنشاء كلمة السر تلقائيًا"
+
+msgid "Automatic DNS is enabled. Did you intend to disable Automatic DNS?"
+msgstr "خدمة DNS التلقائية مفعّلة. هل أردت تعطيلها؟"
+
+msgid "Automatic Deletion _Period"
+msgstr "مدة الحذف التلقائي"
+
+msgid "Automatic Power _Saver"
+msgstr "توفير الطاقة تلقائيًا"
+
+msgid "Automatic Screen _Blank"
+msgstr "إطفاء الشاشة تلقائيًا"
+
+msgid "Automatic _Date &amp; Time"
+msgstr "التاريخ والوقت تلقائيًا"
+
+msgid "Automatic _Screen Lock Delay"
+msgstr "مهلة قفل الشاشة تلقائيًا"
+
+msgid "Automatic configuration"
+msgstr "إعداد تلقائي"
+
+msgid "Automatic login opens the user account when the device starts, without requiring authentication. Authentication is still required at other times, such as when unlocking the screen."
+msgstr "يفتح تسجيل الدخول التلقائي حساب المستخدم عند بدء تشغيل الجهاز دون مصادقة. تظل المصادقة مطلوبة في أوقات أخرى، مثل فتح قفل الشاشة."
+
+msgid "Automatic problem reporting"
+msgstr "الإبلاغ عن المشاكل تلقائيًا"
+
+msgid "Automatic screen lock"
+msgstr "قفل الشاشة تلقائيًا"
+
+msgid "Automatically Delete Temporary _Files"
+msgstr "حذف الملفات المؤقتة تلقائيًا"
+
+msgid "Automatically Empty _Trash"
+msgstr "إفراغ سلة المهملات تلقائيًا"
+
+msgid "Automatically locking the screen prevents others from accessing the device while you're away"
+msgstr "يمنع قفل الشاشة تلقائيًا الآخرين من الوصول إلى الجهاز أثناء غيابك"
+
+msgid "Automatically removes empty workspaces"
+msgstr "يزيل مساحات العمل الفارغة تلقائيًا"
+
+msgid "Average Friday"
+msgstr "متوسط يوم الجمعة"
+
+msgid "Average Monday"
+msgstr "متوسط يوم الاثنين"
+
+msgid "Average Saturday"
+msgstr "متوسط يوم السبت"
+
+msgid "Average Sunday"
+msgstr "متوسط يوم الأحد"
+
+msgid "Average Thursday"
+msgstr "متوسط يوم الخميس"
+
+msgid "Average Tuesday"
+msgstr "متوسط يوم الثلاثاء"
+
+msgid "Average Wednesday"
+msgstr "متوسط يوم الأربعاء"
+
+msgid "Average Week"
+msgstr "متوسط الأسبوع"
+
+msgid "B_ounce Keys"
+msgstr "تجاهل الضغطات المتكررة"
+
+msgid "Background removed"
+msgstr "أزيلت الخلفية"
+
+msgid "Background;Wallpaper;Screen;Desktop;Style;Light;Dark;Appearance;"
+msgstr "خلفية;الخلفية;شاشة;سطح المكتب;نمط;فاتح;داكن;مظهر;Background;Wallpaper;"
+
+msgid "Banners"
+msgstr "اللافتات"
+
+#, c-format
+msgid "Bar chart of screen time usage over the week starting %s."
+msgstr "رسم بياني لمدة استخدام الجهاز خلال الأسبوع الذي يبدأ في %s."
+
+#, c-format
+msgid "Bar chart of screen time usage over the week starting %s. A line is overlayed at the %s mark to indicate the configured screen time limit."
+msgstr "رسم بياني لمدة استخدام الجهاز خلال الأسبوع الذي يبدأ في %s. يشير خط عند %s إلى الحد المضبوط لمدة استخدام الجهاز."
+
+msgid "Basic Security Checks Passed"
+msgstr "اجتاز فحوص الأمن الأساسية"
+
+msgid "Battery Charging"
+msgstr "شحن البطارية"
+
+msgid "Battery Level"
+msgstr "مستوى البطارية"
+
+msgid "Battery Levels"
+msgstr "مستويات البطارية"
+
+msgid "Beep when Num Lock or Caps Lock are turned on or off"
+msgstr "إصدار صوت عند تفعيل Num Lock أو Caps Lock أو تعطيلهما"
+
+msgid "Beep when a key is accepted"
+msgstr "إصدار صوت عند قبول المفتاح"
+
+msgid "Beep when a key is pressed"
+msgstr "إصدار صوت عند ضغط المفتاح"
+
+msgid "Beep when a key is rejected"
+msgstr "إصدار صوت عند رفض المفتاح"
+
+msgid "Beep when modifier key is pressed"
+msgstr "إصدار صوت عند ضغط مفتاح تعديل"
+
+msgid "Black and white screen for screen limits"
+msgstr "شاشة بالأبيض والأسود عند بلوغ حد الاستخدام"
+
+msgid "Blink Speed"
+msgstr "سرعة الوميض"
+
+msgid "Block standard keyboard shortcuts"
+msgstr "حظر اختصارات لوحة المفاتيح القياسية"
+
+msgid "Blue"
+msgstr "أزرق"
+
+msgid "Bluetooth is disabled when airplane mode is on"
+msgstr "يُعطّل البلوتوث عندما يكون وضع الطيران مفعّلًا"
+
+msgid "Bookmarked Locations"
+msgstr "الأماكن المرجعية"
+
+msgid "Break Reminders"
+msgstr "تذكيرات الاستراحة"
+
+msgid "Built-In Screen"
+msgstr "الشاشة المدمجة"
+
+msgid "Built-In Webcam"
+msgstr "الكاميرا المدمجة"
+
+#, c-format
+msgid "Button %d Mapping"
+msgstr "وظيفة الزر %d"
+
+msgid "Button Location"
+msgstr "موقع الأزرار"
+
+msgid "Button _1"
+msgstr "الزر 1"
+
+msgid "Button _2"
+msgstr "الزر 2"
+
+msgid "Button _3"
+msgstr "الزر 3"
+
+msgid "CD _Audio"
+msgstr "قرص صوتي"
+
+msgid "C_amera"
+msgstr "الكاميرا"
+
+msgid "C_onfiguration"
+msgstr "الإعداد"
+
+msgid "Ca_lls"
+msgstr "المكالمات"
+
+msgid "Calendar, Contacts and Files"
+msgstr "التقويم وجهات الاتصال والملفات"
+
+msgid "Calendar, contacts, files"
+msgstr "التقويم، جهات الاتصال، الملفات"
+
+msgid "Cameras"
+msgstr "الكاميرات"
+
+msgid "Cannot Import VPN Connection"
+msgstr "لا يمكن استيراد اتصال VPN"
+
+msgid "Card;Microphone;Volume;Fade;Balance;Bluetooth;Headset;Audio;Output;Input;"
+msgstr "بطاقة;ميكروفون;مستوى الصوت;تلاشي;توازن;بلوتوث;سماعة;صوت;إخراج;إدخال;Audio;Sound;"
+
+msgid "Carrier"
+msgstr "شركة الاتصالات"
+
+msgid "Change Avatar"
+msgstr "تغيير الصورة"
+
+msgid "Change PIN"
+msgstr "تغيير PIN"
+
+msgid "Change _Wallpaper"
+msgstr "تغيير الخلفية"
+
+msgid "Change if the cursor blinks in text fields"
+msgstr "تحديد ما إذا كان المؤشر يومض في حقول النص"
+
+msgid "Change keyboard shortcuts and set your typing preferences, keyboard layouts and input sources"
+msgstr "تغيير اختصارات لوحة المفاتيح وضبط تفضيلات الكتابة وتخطيطات لوحة المفاتيح ومصادر الإدخال"
+
+msgid "Change location settings and providers"
+msgstr "تغيير إعدادات الموقع ومزوديه"
+
+msgid "Change low-level network settings"
+msgstr "تغيير إعدادات الشبكة المتقدمة"
+
+msgid "Change network settings"
+msgstr "تغيير إعدادات الشبكة"
+
+msgid "Change system language and region settings"
+msgstr "تغيير لغة النظام وإعدادات المنطقة"
+
+msgid "Change the date and time"
+msgstr "تغيير التاريخ والوقت"
+
+msgid "Change the desktop wallpaper"
+msgstr "تغيير خلفية سطح المكتب"
+
+msgid "Change the time zone"
+msgstr "تغيير المنطقة الزمنية"
+
+msgid "Change time server settings"
+msgstr "تغيير إعدادات خادم الوقت"
+
+msgid "Change your background image or the UI colors"
+msgstr "تغيير صورة الخلفية أو ألوان الواجهة"
+
+msgid "Checking domain…"
+msgstr "يجري فحص النطاق…"
+
+msgid "Checks Unavailable"
+msgstr "الفحوص غير متاحة"
+
+msgid "Choose Network"
+msgstr "اختيار الشبكة"
+
+#, c-format
+msgid "Choose an action when button %d on the stylus is pressed"
+msgstr "اختر إجراءً عند ضغط الزر %d في القلم"
+
+msgid "Choose the fingerprint device you want to configure"
+msgstr "اختر جهاز بصمة الإصبع الذي تريد إعداده"
+
+msgid "Clear All Active Jobs?"
+msgstr "هل تريد مسح كل المهام النشطة؟"
+
+msgid "Clear File History?"
+msgstr "هل تريد مسح سجل الملفات؟"
+
+msgid "Clear _All"
+msgstr "مسح الكل"
+
+msgid "Clear _History"
+msgstr "مسح السجل"
+
+msgid "Clearing jobs cannot be undone"
+msgstr "لا يمكن التراجع عن مسح المهام"
+
+msgid "Click"
+msgstr "نقرة"
+
+msgid "Click Here"
+msgstr "انقر هنا"
+
+msgid "Clicking"
+msgstr "النقر"
+
+msgid "Clock &amp; Calendar"
+msgstr "الساعة والتقويم"
+
+msgid "Close Preview"
+msgstr "إغلاق المعاينة"
+
+msgid "Co_lor"
+msgstr "اللون"
+
+msgid "Co_nfigure Screen Reader"
+msgstr "إعداد قارئ الشاشة"
+
+msgid "Co_ntrast"
+msgstr "التباين"
+
+msgid "Colo_r"
+msgstr "اللون"
+
+msgid "Color Filters"
+msgstr "مرشّحات الألوان"
+
+msgid "Color Management"
+msgstr "إدارة الألوان"
+
+msgid "Comma-separated list of IP (v4 or v6) addresses with CIDR masks from which incoming traffic for this peer is allowed and to which outgoing traffic for this peer is directed."
+msgstr "قائمة عناوين IP (الإصدار 4 أو 6) مفصولة بفواصل مع أقنعة CIDR، يُسمح بحركة البيانات الواردة منها لهذا النظير وتُوجّه إليها الحركة الصادرة له."
+
+msgid "Command copied to clipboard"
+msgstr "نُسخ الأمر إلى الحافظة"
+
+msgid "Common Formats"
+msgstr "التنسيقات الشائعة"
+
+msgid "Con_figuration"
+msgstr "الإعداد"
+
+msgid "Con_figuration URL"
+msgstr "رابط الإعداد"
+
+msgid "Configure Telephony and mobile data connections"
+msgstr "إعداد الاتصالات الهاتفية وبيانات المحمول"
+
+msgid "Configure network firewall"
+msgstr "إعداد جدار حماية الشبكة"
+
+msgid "Confirm"
+msgstr "تأكيد"
+
+msgid "Confirm Password"
+msgstr "تأكيد كلمة السر"
+
+msgid "Connect an Account"
+msgstr "ربط حساب"
+
+msgid "Connected at"
+msgstr "وقت الاتصال"
+
+msgid "Contains top bar and Activities"
+msgstr "تحتوي على الشريط العلوي والأنشطة"
+
+msgid "Control Open vSwitch hardware"
+msgstr "التحكم في أجهزة Open vSwitch"
+
+msgid "Control access to your data and hardware, device security"
+msgstr "التحكم في الوصول إلى بياناتك وأجهزتك وأمن الجهاز"
+
+msgid "Control access to your location"
+msgstr "التحكم في الوصول إلى موقعك"
+
+msgid "Control camera access"
+msgstr "التحكم في الوصول إلى الكاميرا"
+
+msgid "Control how the time and date is shown in the top bar"
+msgstr "التحكم في طريقة عرض الوقت والتاريخ في الشريط العلوي"
+
+msgid "Control music and video players"
+msgstr "التحكم في مشغلات الموسيقى والفيديو"
+
+msgid "Control various app permissions and settings"
+msgstr "التحكم في أذونات التطبيقات وإعداداتها"
+
+msgid "Control which apps show search results in the Activities Overview"
+msgstr "تحديد التطبيقات التي تظهر نتائج بحثها في نظرة الأنشطة العامة"
+
+msgid "Copy Profile"
+msgstr "نسخ ملف التعريف"
+
+msgid "Could not connect to the thunderbolt subsystem"
+msgstr "تعذر الاتصال بنظام Thunderbolt"
+
+msgid "Current Password"
+msgstr "كلمة السر الحالية"
+
+msgid "Cursor size can be combined with Zoom to make it easier to see the cursor"
+msgstr "يمكن الجمع بين حجم المؤشر والتكبير لتسهيل رؤية المؤشر"
+
+msgid "Custom Locations"
+msgstr "أماكن مخصصة"
+
+msgid "Custom Shortcut"
+msgstr "اختصار مخصص"
+
+msgid "DNS Search Domains"
+msgstr "نطاقات بحث DNS"
+
+msgid "DNS server address(es)"
+msgstr "عناوين خوادم DNS"
+
+msgid "D_ate"
+msgstr "التاريخ"
+
+msgid "D_elay"
+msgstr "المهلة"
+
+msgid "D_onate"
+msgstr "تبرّع"
+
+msgid "Da_rk"
+msgstr "داكن"
+
+msgid "Daily _Limit"
+msgstr "الحد اليومي"
+
+msgid "Data Connection"
+msgstr "اتصال البيانات"
+
+msgid "Date &amp; _Time"
+msgstr "التاريخ والوقت"
+
+msgid "Dates &amp; Times"
+msgstr "التواريخ والأوقات"
+
+msgid "De_lay"
+msgstr "المهلة"
+
+msgid "Decrement Hour"
+msgstr "إنقاص الساعة"
+
+msgid "Decrement Minute"
+msgstr "إنقاص الدقيقة"
+
+msgid "Default Apps"
+msgstr "التطبيقات الافتراضية"
+
+msgid "Default Locations"
+msgstr "الأماكن الافتراضية"
+
+msgid "Del_ay"
+msgstr "المهلة"
+
+msgid "Delay between when a key is pressed and when it is accepted"
+msgstr "المهلة بين ضغط المفتاح وقبوله"
+
+msgid "Denied"
+msgstr "مرفوض"
+
+msgid "Depends on other devices"
+msgstr "يعتمد على أجهزة أخرى"
+
+msgid "Desktop _Sharing"
+msgstr "مشاركة سطح المكتب"
+
+msgid "Details copied to clipboard"
+msgstr "نُسخت التفاصيل إلى الحافظة"
+
+msgid "Detect network devices using mDNS/DNS-SD (Bonjour/zeroconf)"
+msgstr "اكتشاف أجهزة الشبكة باستخدام mDNS/DNS-SD ‏(Bonjour/zeroconf)"
+
+msgid "Device Details"
+msgstr "تفاصيل الجهاز"
+
+msgid "Device Identifier"
+msgstr "معرّف الجهاز"
+
+msgid "Device Security"
+msgstr "أمن الجهاز"
+
+msgid "Device Security Unavailable"
+msgstr "أمن الجهاز غير متاح"
+
+msgid "Device Security is only available on physical hardware. No physical hardware has been detected."
+msgstr "أمن الجهاز متاح على الأجهزة الفعلية فقط. لم يُعثر على جهاز فعلي."
+
+msgid "Device _Security"
+msgstr "أمن الجهاز"
+
+msgid "Device address copied to clipboard"
+msgstr "نُسخ عنوان الجهاز إلى الحافظة"
+
+msgid "Device security checks are not available for this device. It is not possible to tell whether it meets hardware security requirements."
+msgstr "فحوص أمن الجهاز غير متاحة لهذا الجهاز. لا يمكن معرفة ما إذا كان يستوفي متطلبات أمن العتاد."
+
+msgid "Device security provides information about how protected your device is against security issues which target the hardware itself.\n"
+"\n"
+"Aspects of hardware that affect security include:\n"
+"\n"
+"• security features that are built into a hardware itself;\n"
+"• how the hardware is configured to protect against security issues;\n"
+"• the security of the software runs directly on the hardware.\n"
+"\n"
+"Security threats which affect hardware include malware and viruses that target the software that runs directly on the hardware. It also includes physical tampering, such as physical connection to the hardware to read data and implant malware.\n"
+"\n"
+"Device security is just one aspect of security, and does not reflect the overall security status of the system and applications."
+msgstr "يوضح أمن الجهاز مدى حماية جهازك من المشاكل الأمنية التي تستهدف العتاد نفسه.\n"
+"\n"
+"من جوانب العتاد التي تؤثر في الأمن:\n"
+"\n"
+"• ميزات الأمن المدمجة في العتاد نفسه؛\n"
+"• طريقة إعداد العتاد للحماية من المشاكل الأمنية؛\n"
+"• أمن البرامج التي تعمل على العتاد مباشرة.\n"
+"\n"
+"من التهديدات التي تؤثر في العتاد البرامج الضارة والفيروسات التي تستهدف البرامج العاملة عليه مباشرة، وكذلك العبث المادي، مثل توصيل جهاز بالعتاد لقراءة البيانات وزرع برامج ضارة.\n"
+"\n"
+"أمن الجهاز جانب واحد فقط من جوانب الأمن، ولا يعكس الحالة الأمنية العامة للنظام والتطبيقات."
+
+msgid "Diagnostics"
+msgstr "التشخيص"
+
+msgid "Disable While a _Mouse Is Connected"
+msgstr "التعطيل عند توصيل فأرة"
+
+msgid "Disable if two keys are pressed together"
+msgstr "التعطيل عند ضغط مفتاحين معًا"
+
+msgid "Disabling automatic suspend will result in higher power consumption. It is recommended to keep automatic suspend enabled."
+msgstr "سيؤدي تعطيل الإسبات التلقائي إلى زيادة استهلاك الطاقة. يُنصح بإبقائه مفعّلًا."
+
+msgid "Disabling screen time recording stops screen time data from being saved. This data is never shared outside this device."
+msgstr "يؤدي تعطيل تسجيل مدة استخدام الجهاز إلى إيقاف حفظ بياناتها. لا تُشارك هذه البيانات أبدًا خارج هذا الجهاز."
+
+msgid "Disk Capacity"
+msgstr "سعة القرص"
+
+msgid "Disk space being used"
+msgstr "مساحة القرص المستخدمة"
+
+msgid "Display Settings Disabled"
+msgstr "إعدادات الشاشة معطلة"
+
+msgctxt "Display rotation"
+msgid "Flipped"
+msgstr "مقلوب"
+
+msgctxt "Display rotation"
+msgid "Landscape Left"
+msgstr "أفقي يسار"
+
+msgctxt "Display rotation"
+msgid "Landscape Right"
+msgstr "أفقي يمين"
+
+msgctxt "Display rotation"
+msgid "Left"
+msgstr "يسار"
+
+msgctxt "Display rotation"
+msgid "Portrait"
+msgstr "رأسي"
+
+msgctxt "Display rotation"
+msgid "Portrait (flipped)"
+msgstr "رأسي (مقلوب)"
+
+msgctxt "Display rotation"
+msgid "Right"
+msgstr "يمين"
+
+msgctxt "Display rotation"
+msgid "Upright"
+msgstr "معتدل"
+
+msgid "Display the accessibility menu in the top bar"
+msgstr "عرض قائمة تسهيلات الاستخدام في الشريط العلوي"
+
+msgid "Domain not found"
+msgstr "لم يُعثر على النطاق"
+
+msgid "Double Click"
+msgstr "نقر مزدوج"
+
+msgid "Drag one finger on the edge"
+msgstr "اسحب إصبعًا واحدًا على الحافة"
+
+msgid "Drag two fingers on the touchpad"
+msgstr "اسحب إصبعين على لوحة اللمس"
+
+msgid "Drag windows against the top, left, and right screen edges to resize them"
+msgstr "اسحب النوافذ إلى حواف الشاشة العلوية أو اليسرى أو اليمنى لتغيير حجمها"
+
+msgid "Duration"
+msgstr "المدة"
+
+msgid "E_nable"
+msgstr "تفعيل"
+
+#, c-format
+msgid "Each device needs an up to date color profile to be color managed — %s."
+msgstr "يحتاج كل جهاز إلى ملف تعريف ألوان حديث لإدارة ألوانه — %s."
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Edit Shortcut"
+msgstr "تعديل الاختصار"
+
+msgid "Email Server"
+msgstr "خادم البريد الإلكتروني"
+
+msgid "Email, calendar, contacts"
+msgstr "البريد الإلكتروني، التقويم، جهات الاتصال"
+
+msgid "Email, calendar, contacts, files"
+msgstr "البريد الإلكتروني، التقويم، جهات الاتصال، الملفات"
+
+msgid "Enable"
+msgstr "تفعيل"
+
+msgid "Enable Mobile Network"
+msgstr "تفعيل شبكة المحمول"
+
+msgid "Enable or disable remote sessions"
+msgstr "تفعيل الجلسات البعيدة أو تعطيلها"
+
+msgid "Enable profile"
+msgstr "تفعيل ملف التعريف"
+
+msgid "Enable recording to view screen usage history"
+msgstr "فعّل التسجيل لعرض سجل استخدام الشاشة"
+
+msgid "Encrypted"
+msgstr "مشفّر"
+
+msgid "Encryption Fingerprint"
+msgstr "بصمة التشفير"
+
+msgid "Enroll Device"
+msgstr "تسجيل الجهاز"
+
+msgid "Enrolled at"
+msgstr "وقت التسجيل"
+
+msgid "Ensure the device is properly connected"
+msgstr "تأكد من توصيل الجهاز بشكل صحيح"
+
+msgid "Enter New PIN"
+msgstr "أدخل رمز PIN الجديد"
+
+msgid "Enter PIN to unlock your SIM card"
+msgstr "أدخل رمز PIN لفتح قفل بطاقة SIM"
+
+msgid "Enter PUK to unlock your SIM card"
+msgstr "أدخل رمز PUK لفتح قفل بطاقة SIM"
+
+#, c-format
+msgid "Enter credentials to print from %s"
+msgstr "أدخل بيانات الدخول للطباعة من %s"
+
+msgid "Enter current PIN to change SIM lock settings"
+msgstr "أدخل رمز PIN الحالي لتغيير إعدادات قفل SIM"
+
+#, c-format
+msgid "Enter new keyboard shortcut for <b>“%s”</b>"
+msgstr "أدخل اختصار لوحة مفاتيح جديدًا لـ <b>”%s“</b>"
+
+msgid "Enter username and password to view printers on Print Server"
+msgstr "أدخل اسم المستخدم وكلمة السر لعرض الطابعات على خادم الطباعة"
+
+msgid "Enterprise Authentication"
+msgstr "مصادقة المؤسسة"
+
+msgid "Enterprise authentication"
+msgstr "مصادقة المؤسسة"
+
+msgid "Enterprise login allows an existing centrally managed account to be used on this device."
+msgstr "يسمح حساب المؤسسة باستخدام حساب مُدار مركزيًا على هذا الجهاز."
+
+msgid "Entire Screen"
+msgstr "الشاشة كاملة"
+
+msgid "Entire Window"
+msgstr "النافذة كاملة"
+
+msgid "Error"
+msgstr "خطأ"
+
+#, c-format
+msgid "Error switching direct mode: %s"
+msgstr "خطأ أثناء تبديل الوضع المباشر: %s"
+
+msgid "Error — some settings cannot be unlocked"
+msgstr "خطأ — لا يمكن فتح قفل بعض الإعدادات"
+
+msgid "Existing connection was assumed"
+msgstr "افتُرض وجود اتصال قائم"
+
+msgid "External pad device"
+msgstr "جهاز لوحي خارجي بأزرار"
+
+msgid "External tablet device"
+msgstr "جهاز لوحي خارجي"
+
+msgid "Extra Large"
+msgstr "كبير جدًا"
+
+msgid "FTP Proxy"
+msgstr "وكيل FTP"
+
+msgid "F_irst Day of the Week"
+msgstr "أول أيام الأسبوع"
+
+msgid "Fad_e"
+msgstr "التلاشي"
+
+msgid "Failed to Scan Finger"
+msgstr "فشل مسح الإصبع"
+
+#, c-format
+msgid "Failed to claim fingerprint device %s: %s"
+msgstr "فشل حجز جهاز بصمة الإصبع %s: %s"
+
+msgid "Failed to communicate with the device during enrollment"
+msgstr "فشل التواصل مع الجهاز أثناء التسجيل"
+
+msgid "Failed to communicate with the fingerprint daemon"
+msgstr "فشل التواصل مع خدمة بصمة الإصبع"
+
+msgid "Failed to communicate with the fingerprint reader"
+msgstr "فشل التواصل مع قارئ بصمة الإصبع"
+
+msgid "Failed to contact realmd service"
+msgstr "فشل الاتصال بخدمة realmd"
+
+#, c-format
+msgid "Failed to delete fingerprint: %s"
+msgstr "فشل حذف بصمة الإصبع: %s"
+
+#, c-format
+msgid "Failed to get fingerprint devices: %s"
+msgstr "فشل جلب أجهزة بصمة الإصبع: %s"
+
+#, c-format
+msgid "Failed to list fingerprints: %s"
+msgstr "فشل عرض بصمات الأصابع: %s"
+
+#, c-format
+msgid "Failed to load session history file ‘%s’: %s"
+msgstr "فشل تحميل ملف سجل الجلسات ’%s‘: %s"
+
+#, c-format
+msgid "Failed to load session history file: %s"
+msgstr "فشل تحميل ملف سجل الجلسات: %s"
+
+#, c-format
+msgid "Failed to release fingerprint device %s: %s"
+msgstr "فشل تحرير جهاز بصمة الإصبع %s: %s"
+
+#, c-format
+msgid "Failed to start enrollment: %s"
+msgstr "فشل بدء التسجيل: %s"
+
+#, c-format
+msgid "Failed to stop enrollment: %s"
+msgstr "فشل إيقاف التسجيل: %s"
+
+msgid "Fast"
+msgstr "سريع"
+
+msgid "File H_istory"
+msgstr "سجل الملفات"
+
+msgid "File History"
+msgstr "سجل الملفات"
+
+msgid "File History & Trash"
+msgstr "سجل الملفات وسلة المهملات"
+
+msgid "File Sharing _Address"
+msgstr "عنوان مشاركة الملفات"
+
+msgid "File Types"
+msgstr "أنواع الملفات"
+
+msgid "File _History Duration"
+msgstr "مدة سجل الملفات"
+
+msgid "File and link types that are opened by the app"
+msgstr "أنواع الملفات والروابط التي يفتحها التطبيق"
+
+msgid "File history keeps a record of files that you have used. This information is shared between apps, and makes it easier to find files that you might want to use."
+msgstr "يحتفظ سجل الملفات بقائمة الملفات التي استخدمتها. تُشارك هذه المعلومات بين التطبيقات وتسهّل العثور على الملفات التي قد تحتاجها."
+
+msgid "File is empty"
+msgstr "الملف فارغ"
+
+#, c-format
+msgid "File sharing allows sharing the Public folder with other devices on the current network. This device will be visible as “%s”."
+msgstr "تتيح مشاركة الملفات مشاركة المجلد العام مع الأجهزة الأخرى على الشبكة الحالية. سيظهر هذا الجهاز باسم ”%s“."
+
+msgid "Files & Links"
+msgstr "الملفات والروابط"
+
+msgid "Filesystem locations which are searched by system apps"
+msgstr "الأماكن التي تبحث فيها تطبيقات النظام"
+
+msgid "Filesystem locations which are searched by system apps, such as Files"
+msgstr "الأماكن التي تبحث فيها تطبيقات النظام، مثل الملفات"
+
+msgid "Finger Already Scanned"
+msgstr "مُسح هذا الإصبع بالفعل"
+
+msgid "Fingerprint Authentication"
+msgstr "المصادقة ببصمة الإصبع"
+
+msgid "Fingerprint Device"
+msgstr "جهاز بصمة الإصبع"
+
+msgid "Fingerprint Storage is Full"
+msgstr "مساحة تخزين البصمات ممتلئة"
+
+msgid "Fingerprint device disconnected"
+msgstr "انفصل جهاز بصمة الإصبع"
+
+msgctxt "Fingerprint enroll state"
+msgid "Failed to enroll new fingerprint"
+msgstr "فشل تسجيل بصمة إصبع جديدة"
+
+msgctxt "Fingerprint enroll state"
+msgid "Problem Reading Device"
+msgstr "مشكلة في قراءة الجهاز"
+
+msgid "Fingerprints"
+msgstr "بصمات الأصابع"
+
+msgid "Firmware Version"
+msgstr "إصدار البرنامج الثابت"
+
+msgid "Fo_rmats"
+msgstr "التنسيقات"
+
+msgid "Follow Mouse Cursor"
+msgstr "تتبّع مؤشر الفأرة"
+
+msgid "For a good password, mix upper case, lower case, numbers and punctuation."
+msgstr "لكلمة سر جيدة، اخلط بين الأحرف الكبيرة والصغيرة والأرقام وعلامات الترقيم."
+
+msgid "For help, contact your hardware manufacturer or IT support provider."
+msgstr "للمساعدة، تواصل مع الشركة المصنّعة لجهازك أو مع الدعم الفني."
+
+msgid "Forbid New _USB Devices"
+msgstr "منع أجهزة USB الجديدة"
+
+msgid "Forever"
+msgstr "دائمًا"
+
+msgid "Forget Connection?"
+msgstr "هل تريد نسيان الاتصال؟"
+
+msgid "Forget Connection…"
+msgstr "نسيان الاتصال…"
+
+msgid "Forget Network"
+msgstr "نسيان الشبكة"
+
+msgid "Found"
+msgstr "عُثر عليه"
+
+msgid "Free and open-source VPN solution designed for ease of use, high speed performance and low attack surface."
+msgstr "حل VPN حر ومفتوح المصدر، مصمم لسهولة الاستخدام والأداء السريع وتقليل فرص الاختراق."
+
+msgid "Fu_ll Name"
+msgstr "الاسم الكامل"
+
+msgid "Full"
+msgstr "كامل"
+
+msgid "GNOME Shell Version"
+msgstr "إصدار GNOME Shell"
+
+msgid "GNOME needs your help. Please donate today."
+msgstr "يحتاج GNOME إلى مساعدتك. تبرّع اليوم من فضلك."
+
+msgid "GPRS services not allowed"
+msgstr "خدمات GPRS غير مسموح بها"
+
+msgid "Generate Random Password"
+msgstr "إنشاء كلمة سر عشوائية"
+
+msgid "Global S_hortcuts"
+msgstr "الاختصارات العامة"
+
+msgid "Global Shortcuts"
+msgstr "الاختصارات العامة"
+
+msgid "Global actions that have been registered for use"
+msgstr "الإجراءات العامة المسجلة للاستخدام"
+
+#, c-format
+msgid "Graphics %d"
+msgstr "الرسوميات %d"
+
+msgid "Graphics Tablets"
+msgstr "أجهزة الرسم اللوحية"
+
+msgid "Great password!"
+msgstr "كلمة سر ممتازة!"
+
+msgid "Green"
+msgstr "أخضر"
+
+msgid "HTTP Proxy"
+msgstr "وكيل HTTP"
+
+msgid "HTTPS Proxy"
+msgstr "وكيل HTTPS"
+
+msgid "Hardware Airplane Mode is On"
+msgstr "وضع الطيران مفعّل من الجهاز نفسه"
+
+msgid "Hardware Information"
+msgstr "معلومات الجهاز"
+
+msgid "Hardware details and software versions"
+msgstr "تفاصيل الجهاز وإصدارات البرامج"
+
+msgid "Hardware does not pass basic security checks."
+msgstr "لا يجتاز الجهاز فحوص الأمن الأساسية."
+
+msgid "Hardware does not pass checks. This means that you are not protected against common hardware security issues.\n"
+"\n"
+"It may be possible to resolve hardware security issues by updating your firmware or changing device configuration options. However, failures can stem from the physical hardware itself and may not be fixable."
+msgstr "لا يجتاز الجهاز الفحوص، أي أنك غير محمي من مشاكل أمن العتاد الشائعة.\n"
+"\n"
+"قد يمكن حل هذه المشاكل بتحديث البرنامج الثابت أو تغيير خيارات إعداد الجهاز. لكن قد يكون سببها العتاد نفسه، وعندها قد لا يمكن إصلاحها."
+
+msgid "Hardware has a basic level of protection."
+msgstr "يتمتع الجهاز بمستوى أساسي من الحماية."
+
+msgid "Hardware has a strong level of protection."
+msgstr "يتمتع الجهاز بمستوى قوي من الحماية."
+
+msgid "Hardware security status and information"
+msgstr "حالة أمن العتاد ومعلوماته"
+
+msgid "High"
+msgstr "عالٍ"
+
+msgid "High performance and power usage"
+msgstr "أداء عالٍ واستهلاك عالٍ للطاقة"
+
+msgid "Host"
+msgstr "المضيف"
+
+msgid "Hotspot details"
+msgstr "تفاصيل نقطة الاتصال"
+
+#, c-format
+msgid "How much disk space %s is occupying with app data and caches"
+msgstr "مساحة القرص التي يشغلها %s ببيانات التطبيق والملفات المخزنة مؤقتًا"
+
+msgid "How often to send an authenticated empty packet to the peer for the purpose of keeping a stateful firewall or NAT mapping valid. This is optional and not recommended outside of specific setups."
+msgstr "عدد مرات إرسال حزمة فارغة موثقة إلى النظير لإبقاء جدار الحماية أو ربط NAT صالحًا. هذا اختياري ولا يُنصح به إلا في حالات محددة."
+
+msgid "How to Connect"
+msgstr "طريقة الاتصال"
+
+msgid "Hum"
+msgstr "همهمة"
+
+msgid "IP address value not valid"
+msgstr "قيمة عنوان IP غير صالحة"
+
+msgid "I_nput Volume"
+msgstr "مستوى صوت الإدخال"
+
+msgid "Ignore fast duplicate keypresses"
+msgstr "تجاهل الضغطات المكررة السريعة"
+
+msgid "Ignored Hosts"
+msgstr "المضيفون المتجاهَلون"
+
+msgid "Import"
+msgstr "استيراد"
+
+msgid "Include app-provided search results"
+msgstr "تضمين نتائج البحث من التطبيقات"
+
+msgid "Include apps from all _workspaces"
+msgstr "تضمين التطبيقات من كل مساحات العمل"
+
+msgid "Include apps from the _current workspace only"
+msgstr "تضمين تطبيقات مساحة العمل الحالية فقط"
+
+msgid "Include message details in notification banners"
+msgstr "تضمين تفاصيل الرسائل في لافتات الإشعارات"
+
+msgid "Include message details on lock screen"
+msgstr "تضمين تفاصيل الرسائل على شاشة القفل"
+
+msgid "Includes keyboard layouts and input methods"
+msgstr "يشمل تخطيطات لوحة المفاتيح وطرق الإدخال"
+
+msgid "Incorrect password"
+msgstr "كلمة السر غير صحيحة"
+
+msgid "Increase color contrast of foreground and background interface elements"
+msgstr "زيادة تباين الألوان بين عناصر الواجهة الأمامية والخلفية"
+
+msgid "Increase the size of the cursor"
+msgstr "تكبير حجم المؤشر"
+
+msgid "Increases battery longevity by maintaining lower charge levels"
+msgstr "يطيل عمر البطارية بالحفاظ على مستويات شحن أقل"
+
+msgid "Increment Hour"
+msgstr "زيادة الساعة"
+
+msgid "Increment Minute"
+msgstr "زيادة الدقيقة"
+
+msgid "Input Source Switching"
+msgstr "تبديل مصدر الإدخال"
+
+msgid "Input Volume"
+msgstr "مستوى صوت الإدخال"
+
+msgid "Input sources"
+msgstr "مصادر الإدخال"
+
+#, c-format
+msgid "Input sources can be switched using the %s keyboard shortcut.\n"
+"This can be changed in the keyboard shortcut settings."
+msgstr "يمكن التبديل بين مصادر الإدخال باستخدام اختصار لوحة المفاتيح %s.\n"
+"يمكن تغييره من إعدادات اختصارات لوحة المفاتيح."
+
+msgid "Inputs"
+msgstr "المداخل"
+
+msgid "Insert a SIM card to use this modem"
+msgstr "أدخل بطاقة SIM لاستخدام هذا المودم"
+
+msgid "Install, remove and configure software"
+msgstr "تثبيت البرامج وإزالتها وإعدادها"
+
+msgid "Internet"
+msgstr "الإنترنت"
+
+msgid "Interval"
+msgstr "الفاصل الزمني"
+
+msgid "Invalid VPN configuration file"
+msgstr "ملف إعداد VPN غير صالح"
+
+msgid "Invalid file structure"
+msgstr "بنية الملف غير صالحة"
+
+#, c-format
+msgid "Invalid setting %s"
+msgstr "إعداد غير صالح %s"
+
+#, c-format
+msgid "Invalid setting %s: %s"
+msgstr "إعداد غير صالح %s: %s"
+
+msgid "Invert colors in the magnifier region"
+msgstr "عكس الألوان في منطقة المكبّر"
+
+msgid "Keep the focus always visible when navigating with the keyboard"
+msgstr "إبقاء التركيز ظاهرًا دائمًا عند التنقل بلوحة المفاتيح"
+
+msgid "Kernel Version"
+msgstr "إصدار النواة"
+
+msgid "Key presses repeat when the key is held down"
+msgstr "يتكرر الضغط عند إبقاء المفتاح مضغوطًا"
+
+msgid "Keyboard;Mouse;a11y;Accessibility;Universal;Access;Contrast;Cursor;Sound;Zoom;Screen;Reader;big;high;large;text;font;size;AccessX;Sticky;Keys;Slow;Bounce;Mouse;Double;click;Delay;Speed;Assist;Repeat;Blink;Pointer;find;locate;visual;hearing;audio;typing;animations;overamplification;magnify;magnifier;magnification;"
+msgstr "لوحة المفاتيح;فأرة;تسهيلات;استخدام;تباين;مؤشر;صوت;تكبير;شاشة;قارئ;كبير;نص;خط;حجم;مفاتيح;نقر;سرعة;وميض;بصر;سمع;كتابة;حركة;مكبر;a11y;Accessibility;Zoom;"
+
+msgid "LCD (CCFL backlight)"
+msgstr "شاشة LCD (إضاءة خلفية CCFL)"
+
+msgid "LCD (RGB LED backlight)"
+msgstr "شاشة LCD (إضاءة خلفية RGB LED)"
+
+msgid "LCD (white LED backlight)"
+msgstr "شاشة LCD (إضاءة خلفية LED بيضاء)"
+
+msgid "L_anguage"
+msgstr "اللغة"
+
+msgid "Language and format will be changed after next login"
+msgstr "ستتغير اللغة والتنسيق بعد تسجيل الدخول التالي"
+
+msgid "Language and time settings, system information"
+msgstr "إعدادات اللغة والوقت ومعلومات النظام"
+
+msgid "Language or country"
+msgstr "اللغة أو البلد"
+
+msgid "Lap detected: performance mode temporarily unavailable. Move the device to a stable surface to restore."
+msgstr "اكتُشف أن الجهاز على الحِجر: وضع الأداء غير متاح مؤقتًا. ضع الجهاز على سطح ثابت لاستعادته."
+
+msgid "Large"
+msgstr "كبير"
+
+msgid "Largest"
+msgstr "الأكبر"
+
+msgid "Layout Default"
+msgstr "الافتراضي للتخطيط"
+
+msgid "Left Hand"
+msgstr "اليد اليسرى"
+
+msgid "Left Mousebutton Click"
+msgstr "نقرة زر الفأرة الأيسر"
+
+msgid "Len_gth"
+msgstr "الطول"
+
+msgid "Link Types"
+msgstr "أنواع الروابط"
+
+msgid "Link-Local Only"
+msgstr "الربط المحلي فقط"
+
+msgid "Loading Devices"
+msgstr "يجري تحميل الأجهزة"
+
+msgid "Loading Drivers"
+msgstr "يجري تحميل برامج التشغيل"
+
+msgid "Locale Default"
+msgstr "الافتراضي للغة"
+
+msgid "Location not found"
+msgstr "لم يُعثر على الموقع"
+
+msgid "Lock SIM with PIN"
+msgstr "قفل بطاقة SIM برمز PIN"
+
+msgid "Lock Screen"
+msgstr "قفل الشاشة"
+
+msgid "Lock Screen _Notifications"
+msgstr "إشعارات شاشة القفل"
+
+msgid "Locked"
+msgstr "مقفل"
+
+msgid "Locks the screen after it blanks"
+msgstr "يقفل الشاشة بعد انطفائها"
+
+msgid "Log _Out…"
+msgstr "تسجيل الخروج…"
+
+msgid "Login Details"
+msgstr "تفاصيل تسجيل الدخول"
+
+msgid "Login Screen"
+msgstr "شاشة تسجيل الدخول"
+
+msgid "Login;Name;Fingerprint;Avatar;Logo;Face;Password;Parental;Restrictions;Usage;Kid;Child;"
+msgstr "دخول;اسم;بصمة;صورة;شعار;وجه;كلمة السر;الرقابة الأبوية;قيود;استخدام;طفل;Login;Password;"
+
+msgid "Long"
+msgstr "طويل"
+
+msgid "Low"
+msgstr "منخفض"
+
+msgid "M_agnifier View"
+msgstr "عرض المكبّر"
+
+msgid "M_odem Details"
+msgstr "تفاصيل المودم"
+
+msgid "Magnify the entire screen"
+msgstr "تكبير الشاشة كاملة"
+
+msgid "Main Menu"
+msgstr "القائمة الرئيسية"
+
+msgid "Make scrollbars always visible"
+msgstr "إبقاء أشرطة التمرير ظاهرة دائمًا"
+
+msgid "Make sure you have a Wireless Wan/Cellular device"
+msgstr "تأكد من وجود جهاز اتصال محمول لاسلكي"
+
+msgid "Manage device access"
+msgstr "إدارة الوصول إلى الأجهزة"
+
+msgid "Manage preferences for productivity and multitasking"
+msgstr "إدارة تفضيلات الإنتاجية وتعدد المهام"
+
+msgid "Manual Schedule"
+msgstr "جدول يدوي"
+
+msgid "Map _Buttons"
+msgstr "تعيين وظائف الأزرار"
+
+msgid "Mark the cursor location in the magnifier region using lines"
+msgstr "تحديد موقع المؤشر في منطقة المكبّر بخطوط"
+
+msgid "Master volume"
+msgstr "مستوى الصوت الرئيسي"
+
+msgid "Med_ia Autostart"
+msgstr "التشغيل التلقائي للوسائط"
+
+msgid "Media sharing allows streaming pictures, music and video to DLNA enabled devices on the current network."
+msgstr "تتيح مشاركة الوسائط بث الصور والموسيقى والفيديو إلى الأجهزة الداعمة لـ DLNA على الشبكة الحالية."
+
+msgid "Medium"
+msgstr "متوسط"
+
+msgid "Methods for entering symbols and letter variants using the keyboard"
+msgstr "طرق إدخال الرموز وأشكال الحروف باستخدام لوحة المفاتيح"
+
+msgid "Microphone mute/unmute"
+msgstr "كتم الميكروفون أو إلغاء كتمه"
+
+msgid "Middle Mousebutton Click"
+msgstr "نقرة زر الفأرة الأوسط"
+
+msgid "Mobile Broadband"
+msgstr "الإنترنت عبر المحمول"
+
+msgid "Mobile Network"
+msgstr "شبكة المحمول"
+
+msgid "Modem Details"
+msgstr "تفاصيل المودم"
+
+msgid "Modem Status"
+msgstr "حالة المودم"
+
+msgid "Monitor and control any running program"
+msgstr "مراقبة أي برنامج قيد التشغيل والتحكم فيه"
+
+msgid "More Information"
+msgstr "معلومات أكثر"
+
+msgid "Motion Threshold"
+msgstr "حد الحركة"
+
+msgid "Mouse _Acceleration"
+msgstr "تسارع الفأرة"
+
+#, c-format
+msgid "Mouse devices can be configured in %s settings"
+msgstr "يمكن إعداد الفأرة من إعدادات %s"
+
+msgid "Move Print Job to Top of Queue"
+msgstr "نقل مهمة الطباعة إلى أول القائمة"
+
+msgid "Movement _Break Schedule"
+msgstr "جدول استراحات الحركة"
+
+msgid "Moves with Contents"
+msgstr "يتحرك مع المحتوى"
+
+msgid "Multi-Monitor"
+msgstr "الشاشات المتعددة"
+
+msgid "Multiple Displays"
+msgstr "شاشات متعددة"
+
+msgid "Multitasking"
+msgstr "تعدد المهام"
+
+msgid "Multitasking;Multitask;Productivity;Customize;Desktop;Hot;Corner;Workspaces;"
+msgstr "تعدد المهام;إنتاجية;تخصيص;سطح المكتب;زاوية;مساحات العمل;Multitasking;Workspaces;"
+
+msgid "Music Pla_yer"
+msgstr "مشغل الموسيقى"
+
+#, c-format
+msgid "Must have a maximum of %d character"
+msgid_plural "Must have a maximum of %d characters"
+msgstr[0] "يجب ألا يزيد على %d حرف"
+msgstr[1] "يجب ألا يزيد على %d حرف"
+msgstr[2] "يجب ألا يزيد على %d حرف"
+msgstr[3] "يجب ألا يزيد على %d أحرف"
+msgstr[4] "يجب ألا يزيد على %d حرفًا"
+msgstr[5] "يجب ألا يزيد على %d حرف"
+
+msgid "Must have a minimum of 8 characters"
+msgstr "يجب ألا يقل عن 8 أحرف"
+
+msgid "Mute"
+msgstr "كتم الصوت"
+
+msgid "N_etwork"
+msgstr "الشبكة"
+
+msgid "Netmask value not valid"
+msgstr "قيمة قناع الشبكة غير صالحة"
+
+msgid "Network Mode"
+msgstr "وضع الشبكة"
+
+msgid "Network Options"
+msgstr "خيارات الشبكة"
+
+msgid "Network Status"
+msgstr "حالة الشبكة"
+
+msgid "Network Type"
+msgstr "نوع الشبكة"
+
+msgid "Network Unavailable"
+msgstr "الشبكة غير متاحة"
+
+msgid "Network deleted"
+msgstr "حُذفت الشبكة"
+
+msgctxt "Network mode"
+msgid "Unknown"
+msgstr "غير معروف"
+
+msgid "Network name cannot be empty"
+msgstr "لا يمكن أن يكون اسم الشبكة فارغًا"
+
+msgid "Network name is too long"
+msgstr "اسم الشبكة طويل جدًا"
+
+msgid "Network timeout"
+msgstr "انتهت مهلة الشبكة"
+
+msgid "Network;IP;LAN;Proxy;WAN;Broadband;Modem;Bluetooth;vpn;DNS;"
+msgstr "شبكة;وكيل;مودم;بلوتوث;Network;IP;LAN;Proxy;WAN;vpn;DNS;"
+
+msgid "Network;Wireless;Wi-Fi;Wifi;IP;LAN;Broadband;DNS;Hotspot;"
+msgstr "شبكة;لاسلكي;واي فاي;نقطة اتصال;Network;Wi-Fi;Wifi;IP;LAN;DNS;Hotspot;"
+
+msgid "New PIN"
+msgstr "رمز PIN الجديد"
+
+msgid "New Password"
+msgstr "كلمة السر الجديدة"
+
+msgid "Next Week"
+msgstr "الأسبوع التالي"
+
+msgid "Night Light Unavailable"
+msgstr "الإضاءة الليلية غير متاحة"
+
+msgid "Night Light cannot be used from a virtual machine"
+msgstr "لا يمكن استخدام الإضاءة الليلية من جهاز افتراضي"
+
+msgid "No Apps Available"
+msgstr "لا توجد تطبيقات متاحة"
+
+msgid "No Apps Found"
+msgstr "لم يُعثر على تطبيقات"
+
+msgid "No Data"
+msgstr "لا توجد بيانات"
+
+msgid "No Devices"
+msgstr "لا توجد أجهزة"
+
+msgid "No Error"
+msgstr "لا يوجد خطأ"
+
+msgid "No Events"
+msgstr "لا توجد أحداث"
+
+msgid "No Input Devices"
+msgstr "لا توجد أجهزة إدخال"
+
+msgid "No Output Devices"
+msgstr "لا توجد أجهزة إخراج"
+
+msgid "No Print Service"
+msgstr "لا توجد خدمة طباعة"
+
+msgid "No Printers"
+msgstr "لا توجد طابعات"
+
+msgid "No Results Found"
+msgstr "لم يُعثر على نتائج"
+
+msgid "No SIM"
+msgstr "لا توجد بطاقة SIM"
+
+msgid "No Saved Networks"
+msgstr "لا توجد شبكات محفوظة"
+
+msgid "No Sound Playing"
+msgstr "لا يوجد صوت قيد التشغيل"
+
+msgid "No Thunderbolt Support"
+msgstr "لا يوجد دعم لـ Thunderbolt"
+
+msgid "No WWAN Adapter Found"
+msgstr "لم يُعثر على محوّل WWAN"
+
+msgid "No carrier could be established"
+msgstr "تعذر الاتصال بشركة الاتصالات"
+
+msgid "No connection to phone"
+msgstr "لا يوجد اتصال بالهاتف"
+
+msgid "No devices attached"
+msgstr "لا توجد أجهزة موصولة"
+
+msgid "No fingerprint device"
+msgstr "لا يوجد جهاز بصمة إصبع"
+
+msgid "No network service"
+msgstr "لا توجد خدمة شبكة"
+
+msgid "No networks available for sharing"
+msgstr "لا توجد شبكات متاحة للمشاركة"
+
+msgid "No peers set up"
+msgstr "لم يُضبط أي نظير"
+
+msgid "No protection when the device is started."
+msgstr "لا توجد حماية عند بدء تشغيل الجهاز."
+
+msgid "No sandboxed apps have asked for camera access"
+msgstr "لم تطلب أي تطبيقات معزولة الوصول إلى الكاميرا"
+
+msgid "No sandboxed apps have asked for location access"
+msgstr "لم تطلب أي تطبيقات معزولة الوصول إلى الموقع"
+
+msgid "Not Calibrated"
+msgstr "غير معاير"
+
+msgid "Not Enabled"
+msgstr "غير مفعّل"
+
+msgid "Not Encrypted"
+msgstr "غير مشفّر"
+
+msgid "Not Found"
+msgstr "لم يُعثر عليه"
+
+msgid "Not Locked"
+msgstr "غير مقفل"
+
+msgid "Not Registered"
+msgstr "غير مسجّل"
+
+msgid "Not Supported"
+msgstr "غير مدعوم"
+
+msgid "Not Tainted"
+msgstr "سليم"
+
+msgid "Not Valid"
+msgstr "غير صالح"
+
+msgid "Not found"
+msgstr "لم يُعثر عليه"
+
+msgid "O_utput Volume"
+msgstr "مستوى صوت الإخراج"
+
+msgid "Offline"
+msgstr "غير متصل"
+
+msgid "Offline — unable to connect accounts"
+msgstr "غير متصل — تعذر ربط الحسابات"
+
+msgid "On Ba_ttery Power"
+msgstr "عند استخدام البطارية"
+
+msgid "Only USB and Display Port devices can attach."
+msgstr "يمكن توصيل أجهزة USB وDisplay Port فقط."
+
+msgid "Only use a portion of the tablet surface to keep monitor aspect ratio"
+msgstr "استخدام جزء من سطح الجهاز اللوحي فقط للحفاظ على أبعاد الشاشة"
+
+msgid "Open Address"
+msgstr "فتح العنوان"
+
+msgid "Open Folder"
+msgstr "فتح المجلد"
+
+msgid "Open _Parental Controls"
+msgstr "فتح أدوات الرقابة الأبوية"
+
+msgid "Open the Parental Controls app"
+msgstr "فتح تطبيق أدوات الرقابة الأبوية"
+
+msgid "Operating System Build"
+msgstr "نسخة بناء نظام التشغيل"
+
+msgid "Operating System Name"
+msgstr "اسم نظام التشغيل"
+
+msgid "Operating System Type"
+msgstr "نوع نظام التشغيل"
+
+msgid "Operation Cancelled"
+msgstr "أُلغيت العملية"
+
+msgid "Operation not allowed"
+msgstr "العملية غير مسموح بها"
+
+msgid "Operation not supported"
+msgstr "العملية غير مدعومة"
+
+msgid "Orange"
+msgstr "برتقالي"
+
+msgid "Order of physical buttons on mice and touchpads"
+msgstr "ترتيب الأزرار الفعلية في الفأرة ولوحة اللمس"
+
+msgid "Other Media Types"
+msgstr "أنواع وسائط أخرى"
+
+msgid "Other Users"
+msgstr "المستخدمون الآخرون"
+
+msgid "Output Volume"
+msgstr "مستوى صوت الإخراج"
+
+msgid "Outputs"
+msgstr "المخارج"
+
+msgid "Own Number"
+msgstr "الرقم الخاص"
+
+msgid "PIN code should be a 4-8 digit number"
+msgstr "يجب أن يتكون رمز PIN من 4 إلى 8 أرقام"
+
+msgid "PUK code should be an 8 digit number"
+msgstr "يجب أن يتكون رمز PUK من 8 أرقام"
+
+msgid "P_assword"
+msgstr "كلمة السر"
+
+msgid "P_hotos"
+msgstr "الصور"
+
+msgid "Pa_ssword"
+msgstr "كلمة السر"
+
+msgid "Pass"
+msgstr "ناجح"
+
+msgid "Password copied to clipboard"
+msgstr "نُسخت كلمة السر إلى الحافظة"
+
+msgctxt "Password hint"
+msgid "A password without your user name would be stronger"
+msgstr "ستكون كلمة السر أقوى دون اسم المستخدم"
+
+msgctxt "Password hint"
+msgid "Avoid common words"
+msgstr "تجنب الكلمات الشائعة"
+
+msgctxt "Password hint"
+msgid "Mix uppercase and lowercase and try to use a number or two"
+msgstr "اخلط بين الأحرف الكبيرة والصغيرة وحاول استخدام رقم أو رقمين"
+
+msgctxt "Password hint"
+msgid "Password needs to be longer"
+msgstr "يجب أن تكون كلمة السر أطول"
+
+msgctxt "Password hint"
+msgid "The new password needs to be different from the old one"
+msgstr "يجب أن تختلف كلمة السر الجديدة عن القديمة"
+
+msgctxt "Password hint"
+msgid "Try changing some letters and numbers"
+msgstr "حاول تغيير بعض الأحرف والأرقام"
+
+msgctxt "Password hint"
+msgid "Try changing the password a bit more"
+msgstr "حاول تغيير كلمة السر أكثر قليلًا"
+
+msgctxt "Password hint"
+msgid "Try to avoid reordering existing words"
+msgstr "حاول تجنب إعادة ترتيب الكلمات الموجودة"
+
+msgctxt "Password hint"
+msgid "Try to avoid repeating the same character"
+msgstr "حاول تجنب تكرار الحرف نفسه"
+
+msgctxt "Password hint"
+msgid "Try to avoid repeating the same type of character: you need to mix up letters, numbers and punctuation"
+msgstr "حاول تجنب تكرار النوع نفسه من الأحرف: يجب الخلط بين الأحرف والأرقام وعلامات الترقيم"
+
+msgctxt "Password hint"
+msgid "Try to avoid sequences like 1234 or abcd"
+msgstr "حاول تجنب التسلسلات مثل 1234 أو abcd"
+
+msgctxt "Password hint"
+msgid "Try to avoid some of the words included in the password"
+msgstr "حاول تجنب بعض الكلمات الموجودة في كلمة السر"
+
+msgctxt "Password hint"
+msgid "Try to avoid using your name in the password"
+msgstr "حاول تجنب استخدام اسمك في كلمة السر"
+
+msgctxt "Password hint"
+msgid "Try to use a mixture of letters, numbers and punctuation"
+msgstr "حاول استخدام خليط من الأحرف والأرقام وعلامات الترقيم"
+
+msgctxt "Password hint"
+msgid "Try to use more lowercase letters"
+msgstr "حاول استخدام المزيد من الأحرف الصغيرة"
+
+msgctxt "Password hint"
+msgid "Try to use more numbers"
+msgstr "حاول استخدام المزيد من الأرقام"
+
+msgctxt "Password hint"
+msgid "Try to use more special characters, like punctuation"
+msgstr "حاول استخدام المزيد من الرموز الخاصة، مثل علامات الترقيم"
+
+msgctxt "Password hint"
+msgid "Try to use more uppercase letters"
+msgstr "حاول استخدام المزيد من الأحرف الكبيرة"
+
+msgctxt "Password hint"
+msgid "Valid password. Try adding more letters, numbers and punctuation"
+msgstr "كلمة السر صالحة. حاول إضافة المزيد من الأحرف والأرقام وعلامات الترقيم"
+
+msgid "Password is required on devices that want to access shared content.\n"
+"It may still be possible for devices on this network to see what content is being shared."
+msgstr "كلمة السر مطلوبة على الأجهزة التي تريد الوصول إلى المحتوى المشترك.\n"
+"قد تتمكن الأجهزة على هذه الشبكة مع ذلك من رؤية المحتوى المشترك."
+
+msgid "Passwords do not match"
+msgstr "كلمتا السر غير متطابقتين"
+
+msgid "Passwords match"
+msgstr "كلمتا السر متطابقتان"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Pause or end any process on the system"
+msgstr "إيقاف أي عملية على النظام مؤقتًا أو إنهاؤها"
+
+msgid "Pending Devices"
+msgstr "أجهزة معلّقة"
+
+#, c-format
+msgid "Performance mode activated by “%s”"
+msgstr "فعّل ”%s“ وضع الأداء"
+
+msgid "Performance mode temporarily disabled"
+msgstr "وضع الأداء معطل مؤقتًا"
+
+msgid "Performance mode temporarily disabled due to high operating temperature"
+msgstr "وضع الأداء معطل مؤقتًا بسبب ارتفاع درجة الحرارة"
+
+msgid "Period of inactivity until screen blanks"
+msgstr "مدة عدم النشاط قبل انطفاء الشاشة"
+
+msgid "Permanent"
+msgstr "دائم"
+
+msgid "Permissions"
+msgstr "الأذونات"
+
+msgid "Permitted Apps"
+msgstr "التطبيقات المأذون لها"
+
+msgid "Phone failure"
+msgstr "عطل في الهاتف"
+
+msgid "Pink"
+msgstr "وردي"
+
+msgid "Place the pointer over a window to activate it"
+msgstr "ضع المؤشر فوق نافذة لتنشيطها"
+
+msgid "Placeholder for a bar chart of screen time usage. No data is currently available."
+msgstr "مكان الرسم البياني لمدة استخدام الجهاز. لا توجد بيانات حاليًا."
+
+msgid "Play a sound when a break ends"
+msgstr "تشغيل صوت عند انتهاء الاستراحة"
+
+msgid "Play and record sound"
+msgstr "تشغيل الصوت وتسجيله"
+
+msgid "Play audio"
+msgstr "تشغيل الصوت"
+
+#, c-format
+msgid "Please provide PIN code for SIM %d"
+msgstr "أدخل رمز PIN لبطاقة SIM %d"
+
+#, c-format
+msgid "Please provide PUK code for SIM %d"
+msgstr "أدخل رمز PUK لبطاقة SIM %d"
+
+msgid "Please restart when the problem is resolved"
+msgstr "أعد التشغيل بعد حل المشكلة"
+
+msgid "Please set the display to a brightness that is typical for you. Color management will be most accurate at this brightness level."
+msgstr "اضبط الشاشة على السطوع الذي تستخدمه عادة. ستكون إدارة الألوان أدق عند هذا المستوى."
+
+msgid "Please tap the target markers as they appear on screen to calibrate the tablet"
+msgstr "اضغط على العلامات عند ظهورها على الشاشة لمعايرة الجهاز اللوحي"
+
+msgid "Plug in a dongle to use Bluetooth"
+msgstr "وصّل محوّلًا لاستخدام البلوتوث"
+
+msgid "Po_inter Speed"
+msgstr "سرعة المؤشر"
+
+msgid "Po_wer Button Behavior"
+msgstr "وظيفة زر الطاقة"
+
+msgid "Pointing Stick"
+msgstr "عصا التأشير"
+
+msgid "Pointing Stick _Acceleration"
+msgstr "تسارع عصا التأشير"
+
+msgid "Port"
+msgstr "المنفذ"
+
+msgid "Port number copied to clipboard"
+msgstr "نُسخ رقم المنفذ إلى الحافظة"
+
+msgid "Power Mode"
+msgstr "وضع الطاقة"
+
+#, c-format
+msgid "Power Saver mode activated by “%s”"
+msgstr "فعّل ”%s“ وضع توفير الطاقة"
+
+msgid "Power off"
+msgstr "إيقاف التشغيل"
+
+msgctxt "Power profile"
+msgid "Ba_lanced"
+msgstr "متوازن"
+
+msgctxt "Power profile"
+msgid "P_erformance"
+msgstr "الأداء"
+
+msgctxt "Power profile"
+msgid "P_ower Saver"
+msgstr "موفر الطاقة"
+
+msgid "Power saver enabled due to low battery. Previous mode will be restored when battery is charged."
+msgstr "فُعّل توفير الطاقة لانخفاض البطارية. سيُستعاد الوضع السابق عند شحن البطارية."
+
+msgid "Power;Sleep;Suspend;Hibernate;Battery;Brightness;Dim;Blank;Monitor;DPMS;Idle;Energy;"
+msgstr "طاقة;إسبات;بطارية;سطوع;تعتيم;شاشة;خمول;Power;Sleep;Battery;Energy;"
+
+msgid "Preserve"
+msgstr "حفظ"
+
+msgid "Preserve Battery _Health"
+msgstr "الحفاظ على صحة البطارية"
+
+msgid "Press <b>Esc</b> to cancel."
+msgstr "اضغط <b>Esc</b> للإلغاء."
+
+msgid "Press <b>Esc</b> to cancel. Press <b>Backspace</b> to disable the keyboard shortcut for this action."
+msgstr "اضغط <b>Esc</b> للإلغاء. اضغط <b>Backspace</b> لتعطيل اختصار لوحة المفاتيح لهذا الإجراء."
+
+msgid "Press Esc to cancel"
+msgstr "اضغط Esc للإلغاء"
+
+msgid "Prevent new USB devices from interacting with the system when the screen is locked"
+msgstr "منع أجهزة USB الجديدة من التفاعل مع النظام عندما تكون الشاشة مقفلة"
+
+msgid "Prevent screen sleep/lock"
+msgstr "منع إسبات الشاشة أو قفلها"
+
+msgid "Previous Week"
+msgstr "الأسبوع السابق"
+
+msgid "Primary Click"
+msgstr "النقر الأساسي"
+
+msgid "Primary S_IM Slot"
+msgstr "منفذ SIM الأساسي"
+
+msgid "Print documents"
+msgstr "طباعة المستندات"
+
+msgid "Printer Options"
+msgstr "خيارات الطابعة"
+
+msgid "Printer names cannot contain SPACE, TAB, #, or /"
+msgstr "لا يمكن أن تحتوي أسماء الطابعات على مسافة أو TAB أو # أو /"
+
+msgid "Privacy & Security"
+msgstr "الخصوصية والأمن"
+
+msgid "Privacy;Screen;Lock;Private;Usage;Recent;History;Files;Temporary;Tmp;Trash;Purge;Retain;Diagnostics;Crash;Location;Gps;Camera;Photos;Video;Webcam;Recording;Security;Firmware;Thunderbolt;"
+msgstr "خصوصية;شاشة;قفل;خاص;استخدام;سجل;ملفات;مؤقتة;سلة المهملات;تشخيص;موقع;كاميرا;صور;فيديو;أمن;Privacy;Security;"
+
+msgid "Profile Whitepoint"
+msgstr "نقطة البياض في ملف التعريف"
+
+msgid "Protected"
+msgstr "محمي"
+
+msgid "Protected against malicious software when the device starts."
+msgstr "محمي من البرامج الضارة عند بدء تشغيل الجهاز."
+
+msgid "Provide entropy to hardware random number generator"
+msgstr "تزويد مولّد الأرقام العشوائية بالعشوائية"
+
+msgid "Proxy"
+msgstr "الوكيل"
+
+msgid "Purple"
+msgstr "بنفسجي"
+
+msgid "Push anywhere with 2 fingers"
+msgstr "اضغط بإصبعين في أي مكان"
+
+msgid "Push with a single finger in the corner"
+msgstr "اضغط بإصبع واحد في الزاوية"
+
+msgid "Pushes Contents Around"
+msgstr "يدفع المحتوى"
+
+msgid "QR Code"
+msgstr "رمز QR"
+
+msgid "Quickly touch the touchpad to click"
+msgstr "المس لوحة اللمس سريعًا للنقر"
+
+msgid "R_efresh Rate"
+msgstr "معدل التحديث"
+
+msgid "R_emote Desktop"
+msgstr "سطح المكتب البعيد"
+
+msgid "Random"
+msgstr "عشوائي"
+
+msgid "Re_fresh Rate"
+msgstr "معدل التحديث"
+
+msgid "Re_quired Permissions"
+msgstr "الأذونات المطلوبة"
+
+msgid "Read access to network settings"
+msgstr "قراءة إعدادات الشبكة"
+
+msgid "Read from CD/DVD"
+msgstr "القراءة من قرص CD/DVD"
+
+msgid "Read network settings"
+msgstr "قراءة إعدادات الشبكة"
+
+msgid "Read process and system information"
+msgstr "قراءة معلومات العمليات والنظام"
+
+msgid "Read system and application logs"
+msgstr "قراءة سجلات النظام والتطبيقات"
+
+msgid "Read system mount information and disk quotas"
+msgstr "قراءة معلومات وصل الأقراص وحصص المساحة"
+
+msgid "Read, add, change, or remove saved passwords"
+msgstr "قراءة كلمات السر المحفوظة وإضافتها وتغييرها وإزالتها"
+
+msgid "Read/write access to U2F devices exposed"
+msgstr "الوصول للقراءة والكتابة إلى أجهزة U2F"
+
+msgid "Read/write files on removable storage devices"
+msgstr "قراءة الملفات وكتابتها على أجهزة التخزين القابلة للإزالة"
+
+msgid "Receive system searches and send results"
+msgstr "تلقي عمليات بحث النظام وإرسال النتائج"
+
+msgid "Recommended for most users and applications"
+msgstr "موصى به لمعظم المستخدمين والتطبيقات"
+
+msgid "Record audio"
+msgstr "تسجيل الصوت"
+
+msgid "Record audio with the microphone"
+msgstr "تسجيل الصوت بالميكروفون"
+
+msgid "Red"
+msgstr "أحمر"
+
+msgid "Reduce screen brightness when the device is inactive"
+msgstr "خفض سطوع الشاشة عند عدم نشاط الجهاز"
+
+msgid "Reduced performance and power usage"
+msgstr "أداء منخفض واستهلاك منخفض للطاقة"
+
+msgid "Refresh Network Providers"
+msgstr "تحديث مزودي الشبكة"
+
+msgid "Registered"
+msgstr "مسجّل"
+
+msgid "Release Notes"
+msgstr "ملاحظات الإصدار"
+
+msgid "Remains Centered"
+msgstr "يبقى في الوسط"
+
+msgid "Reminders to look away from the screen"
+msgstr "تذكيرات بالنظر بعيدًا عن الشاشة"
+
+msgid "Reminders to move around"
+msgstr "تذكيرات بالتحرك"
+
+msgid "Remote Desktop"
+msgstr "سطح المكتب البعيد"
+
+msgid "Remote _Control"
+msgstr "التحكم عن بُعد"
+
+msgid "Remote _Login"
+msgstr "تسجيل الدخول عن بُعد"
+
+msgid "Remotely connect to your user account when it isn’t being used. The display resolution can be set from the remote."
+msgstr "اتصل عن بُعد بحساب المستخدم عندما لا يكون قيد الاستخدام. يمكن ضبط دقة العرض من الجهاز البعيد."
+
+#, c-format
+msgid "Remove %s?"
+msgstr "هل تريد إزالة %s؟"
+
+msgid "Remove All Shortcuts?"
+msgstr "هل تريد إزالة كل الاختصارات؟"
+
+msgid "Remove Avatar"
+msgstr "إزالة الصورة"
+
+msgid "Remove Background"
+msgstr "إزالة الخلفية"
+
+msgid "Remove Connection Profile…"
+msgstr "إزالة ملف تعريف الاتصال…"
+
+msgid "Remove Connection…"
+msgstr "إزالة الاتصال…"
+
+msgid "Remove File Type"
+msgstr "إزالة نوع الملف"
+
+msgid "Remove Folder"
+msgstr "إزالة المجلد"
+
+msgid "Remove Link Type"
+msgstr "إزالة نوع الرابط"
+
+msgid "Remove Network"
+msgstr "إزالة الشبكة"
+
+msgid "Remove VPN…"
+msgstr "إزالة VPN…"
+
+msgid "Remove saved data and files"
+msgstr "إزالة البيانات والملفات المحفوظة"
+
+msgid "Reopen Windows After Login"
+msgstr "إعادة فتح النوافذ بعد تسجيل الدخول"
+
+msgid "Repeatedly lift and place your finger on the reader to enroll your fingerprint"
+msgstr "ارفع إصبعك وضعه على القارئ عدة مرات لتسجيل بصمتك"
+
+msgid "Report copied to clipboard"
+msgstr "نُسخ التقرير إلى الحافظة"
+
+msgid "Reproduce sounds"
+msgstr "تشغيل الأصوات"
+
+msgid "Required Permissions"
+msgstr "الأذونات المطلوبة"
+
+msgid "Reset Shortcut"
+msgstr "إعادة تعيين الاختصار"
+
+msgid "Restart or power off the device"
+msgstr "إعادة تشغيل الجهاز أو إيقاف تشغيله"
+
+msgid "Restore windows that were open when you last used the computer"
+msgstr "استعادة النوافذ التي كانت مفتوحة عند آخر استخدام للكمبيوتر"
+
+msgid "Restrict Viewing _Angle"
+msgstr "تضييق زاوية الرؤية"
+
+msgid "Results are displayed according to the list order"
+msgstr "تظهر النتائج وفق ترتيب القائمة"
+
+msgid "Resume"
+msgstr "استئناف"
+
+msgid "Reveal pointer location by pressing Left Ctrl"
+msgstr "إظهار موقع المؤشر بضغط Ctrl الأيسر"
+
+msgid "Review and limit the amount of time you spend at the computer screen"
+msgstr "مراجعة الوقت الذي تقضيه أمام الشاشة والحد منه"
+
+msgid "Right Hand"
+msgstr "اليد اليمنى"
+
+msgid "Right Mousebutton Click"
+msgstr "نقرة زر الفأرة الأيمن"
+
+msgid "Roaming"
+msgstr "التجوال"
+
+msgid "Roaming not allowed in this location area"
+msgstr "التجوال غير مسموح به في هذه المنطقة"
+
+msgid "SIM Lock"
+msgstr "قفل SIM"
+
+msgid "SIM Locked"
+msgstr "بطاقة SIM مقفلة"
+
+msgid "SIM PIN required"
+msgstr "مطلوب رمز PIN لبطاقة SIM"
+
+msgid "SIM PIN2 required"
+msgstr "مطلوب رمز PIN2 لبطاقة SIM"
+
+msgid "SIM PUK required"
+msgstr "مطلوب رمز PUK لبطاقة SIM"
+
+msgid "SIM PUK2 required"
+msgstr "مطلوب رمز PUK2 لبطاقة SIM"
+
+msgid "SIM Pin required"
+msgstr "مطلوب رمز PIN لبطاقة SIM"
+
+msgid "SIM Puk required"
+msgstr "مطلوب رمز PUK لبطاقة SIM"
+
+msgid "SIM busy"
+msgstr "بطاقة SIM مشغولة"
+
+msgid "SIM card used for internet"
+msgstr "بطاقة SIM المستخدمة للإنترنت"
+
+msgid "SIM failure"
+msgstr "عطل في بطاقة SIM"
+
+msgid "SIM not inserted"
+msgstr "بطاقة SIM غير موجودة"
+
+msgid "SIM wrong"
+msgstr "بطاقة SIM خاطئة"
+
+msgid "SOCKS Proxy"
+msgstr "وكيل SOCKS"
+
+msgid "SSH Login _Command"
+msgstr "أمر تسجيل الدخول عبر SSH"
+
+msgid "SSH network access"
+msgstr "الوصول إلى الشبكة عبر SSH"
+
+msgid "S_elect from Database…"
+msgstr "الاختيار من قاعدة البيانات…"
+
+msgid "S_oftware Updates"
+msgstr "تحديثات البرامج"
+
+msgid "S_ounds"
+msgstr "الأصوات"
+
+msgid "S_torage"
+msgstr "التخزين"
+
+msgid "Sample text"
+msgstr "نص تجريبي"
+
+msgid "Saved Networks"
+msgstr "الشبكات المحفوظة"
+
+msgid "Saved Wi-Fi Networks"
+msgstr "شبكات Wi-Fi المحفوظة"
+
+msgid "Saved Wi-Fi networks will appear here"
+msgstr "ستظهر شبكات Wi-Fi المحفوظة هنا"
+
+#, c-format
+msgid "Saved details for “%s” will be permanently lost. This includes passwords and any network changes."
+msgstr "ستُفقد التفاصيل المحفوظة لـ ”%s“ نهائيًا. يشمل ذلك كلمات السر وأي تغييرات في الشبكة."
+
+msgid "Scan Complete"
+msgstr "اكتمل المسح"
+
+msgid "Scan Complete!"
+msgstr "اكتمل المسح!"
+
+msgid "Scan to Connect"
+msgstr "امسح الرمز للاتصال"
+
+msgid "Scan with another device to connect to the hotspot.\n"
+"Turn off the hotspot to use Wi-Fi with this device."
+msgstr "امسح الرمز بجهاز آخر للاتصال بنقطة الاتصال.\n"
+"أوقف نقطة الاتصال لاستخدام Wi-Fi على هذا الجهاز."
+
+msgid "Scr_eenshots"
+msgstr "لقطات الشاشة"
+
+msgid "Screen Area"
+msgstr "منطقة الشاشة"
+
+msgid "Screen Edges"
+msgstr "حواف الشاشة"
+
+msgid "Screen Limits"
+msgstr "حدود الاستخدام"
+
+msgid "Screen Privacy"
+msgstr "خصوصية الشاشة"
+
+msgid "Screen Time"
+msgstr "مدة استخدام الجهاز"
+
+msgid "Screen Time Recording Disabled"
+msgstr "تسجيل مدة استخدام الجهاز معطل"
+
+msgid "Screen Time Unavailable"
+msgstr "مدة استخدام الجهاز غير متاحة"
+
+msgid "Screen Turns Off"
+msgstr "تنطفئ الشاشة"
+
+msgid "Screen time information will appear here after a period of usage"
+msgstr "ستظهر معلومات مدة استخدام الجهاز هنا بعد فترة من الاستخدام"
+
+msgid "Scroll Direction"
+msgstr "اتجاه التمرير"
+
+msgid "Scroll Method"
+msgstr "طريقة التمرير"
+
+msgid "Scrolling"
+msgstr "التمرير"
+
+msgid "Scrolling moves the content"
+msgstr "يحرّك التمرير المحتوى"
+
+msgid "Scrolling moves the view"
+msgstr "يحرّك التمرير العرض"
+
+msgid "Se_cure Shell"
+msgstr "Secure Shell"
+
+msgid "Search Results"
+msgstr "نتائج البحث"
+
+msgid "Search Shortcuts"
+msgstr "البحث في الاختصارات"
+
+msgid "Search _Locations"
+msgstr "أماكن البحث"
+
+msgid "Search apps"
+msgstr "البحث في التطبيقات"
+
+msgid "Search cities"
+msgstr "البحث في المدن"
+
+msgid "Search languages and countries"
+msgstr "البحث في اللغات والبلدان"
+
+msgid "Search locales"
+msgstr "البحث في اللغات"
+
+msgid "Search printers"
+msgstr "البحث في الطابعات"
+
+msgid "Search settings"
+msgstr "البحث في الإعدادات"
+
+msgid "Search shortcuts"
+msgstr "البحث في الاختصارات"
+
+msgid "Searching"
+msgstr "يجري البحث"
+
+msgid "Searching for networks…"
+msgstr "يجري البحث عن شبكات…"
+
+msgid "Secondary Click"
+msgstr "النقر الثانوي"
+
+msgid "Secondary click by holding down the primary mouse button"
+msgstr "النقر الثانوي بإبقاء زر الفأرة الأساسي مضغوطًا"
+
+msgid "Secure Boot Has Problems"
+msgstr "توجد مشاكل في الإقلاع الآمن"
+
+msgid "Secure Boot has Problems"
+msgstr "توجد مشاكل في الإقلاع الآمن"
+
+msgid "Secure Boot is Active"
+msgstr "الإقلاع الآمن مفعّل"
+
+msgid "Secure Boot is Off"
+msgstr "الإقلاع الآمن متوقف"
+
+msgid "Secure Boot is Turned Off"
+msgstr "الإقلاع الآمن متوقف"
+
+msgid "Secure Shell"
+msgstr "Secure Shell"
+
+msgid "Secure boot can often be turned on from your device's UEFI firmware settings (BIOS). For help, contact your hardware manufacturer or IT support provider."
+msgstr "يمكن غالبًا تفعيل الإقلاع الآمن من إعدادات البرنامج الثابت UEFI ‏(BIOS). للمساعدة، تواصل مع الشركة المصنّعة أو الدعم الفني."
+
+msgid "Secure boot prevents malicious software from being loaded when the device starts.\n"
+"\n"
+"For more information, contact the hardware manufacturer or IT support."
+msgstr "يمنع الإقلاع الآمن تحميل البرامج الضارة عند بدء تشغيل الجهاز.\n"
+"\n"
+"لمزيد من المعلومات، تواصل مع الشركة المصنّعة أو الدعم الفني."
+
+msgid "Secure boot prevents malicious software from being loaded when the device starts. It is currently turned off."
+msgstr "يمنع الإقلاع الآمن تحميل البرامج الضارة عند بدء تشغيل الجهاز. وهو متوقف حاليًا."
+
+msgid "Secure boot prevents malicious software from being loaded when the device starts. It is currently turned on and is functioning correctly."
+msgstr "يمنع الإقلاع الآمن تحميل البرامج الضارة عند بدء تشغيل الجهاز. وهو مفعّل حاليًا ويعمل بشكل صحيح."
+
+msgid "Secure boot prevents malicious software from being loaded when the device starts. It is currently turned on, but will not work due to having an invalid key."
+msgstr "يمنع الإقلاع الآمن تحميل البرامج الضارة عند بدء تشغيل الجهاز. وهو مفعّل حاليًا لكنه لن يعمل لأن مفتاحه غير صالح."
+
+msgid "Secure boot problems can often be resolved from your device's UEFI firmware settings (BIOS) and your hardware manufacturer may provide information on how to do this."
+msgstr "يمكن غالبًا حل مشاكل الإقلاع الآمن من إعدادات البرنامج الثابت UEFI ‏(BIOS)، وقد توضح الشركة المصنّعة كيفية ذلك."
+
+msgid "Secure network"
+msgstr "شبكة آمنة"
+
+msgid "Secure network (WPA)"
+msgstr "شبكة آمنة (WPA)"
+
+msgid "Secure network (WPA2)"
+msgstr "شبكة آمنة (WPA2)"
+
+msgid "Secure network (WPA3)"
+msgstr "شبكة آمنة (WPA3)"
+
+msgid "Security Checks Failed"
+msgstr "فشلت فحوص الأمن"
+
+msgid "Security Checks Unavailable"
+msgstr "فحوص الأمن غير متاحة"
+
+msgid "Security Events"
+msgstr "أحداث الأمن"
+
+msgid "Security levels are not available for this device."
+msgstr "مستويات الأمن غير متاحة لهذا الجهاز."
+
+msgid "Select Finger"
+msgstr "اختر الإصبع"
+
+msgid "Select Picture"
+msgstr "اختر صورة"
+
+msgid "Select Time Zone"
+msgstr "اختيار المنطقة الزمنية"
+
+msgid "Select a Speaker"
+msgstr "اختر مكبر صوت"
+
+msgid "Select a display target white point. Most displays should be calibrated to a D65 illuminant."
+msgstr "اختر نقطة البياض المستهدفة للشاشة. ينبغي معايرة معظم الشاشات على إضاءة D65."
+
+msgid "Select an app for audio CDs"
+msgstr "اختر تطبيقًا للأقراص الصوتية"
+
+msgid "Select an app for software CDs"
+msgstr "اختر تطبيقًا لأقراص البرامج"
+
+msgid "Select an app for video DVDs"
+msgstr "اختر تطبيقًا لأقراص الفيديو DVD"
+
+msgid "Select an app to run when a camera is connected"
+msgstr "اختر تطبيقًا يعمل عند توصيل كاميرا"
+
+msgid "Select an app to run when a music player is connected"
+msgstr "اختر تطبيقًا يعمل عند توصيل مشغل موسيقى"
+
+msgid "Select your display language and formats"
+msgstr "اختر لغة العرض والتنسيقات"
+
+#, c-format
+msgid "Sending reports of technical problems helps us improve %s. Reports are sent anonymously and are scrubbed of personal data — %s."
+msgstr "يساعدنا إرسال تقارير المشاكل التقنية على تحسين %s. تُرسل التقارير دون هوية وتُزال منها البيانات الشخصية — %s."
+
+msgid "Separate search domains with commas"
+msgstr "افصل بين نطاقات البحث بفواصل"
+
+msgid "Sequences of modifier keys act as a key combination"
+msgstr "يعمل تتابع مفاتيح التعديل كتركيبة مفاتيح واحدة"
+
+msgid "Set Password"
+msgstr "تعيين كلمة السر"
+
+msgid "Set password n_ow"
+msgstr "تعيين كلمة السر الآن"
+
+msgid "Set this profile for all users on this device"
+msgstr "تعيين ملف التعريف هذا لكل المستخدمين على هذا الجهاز"
+
+msgid "Set up custom shortcuts for launching apps, running scripts, and more"
+msgstr "إعداد اختصارات مخصصة لفتح التطبيقات وتشغيل النصوص البرمجية وغير ذلك"
+
+msgid "Set which apps open links, files, and media"
+msgstr "تحديد التطبيقات التي تفتح الروابط والملفات والوسائط"
+
+msgid "Settings categories"
+msgstr "فئات الإعدادات"
+
+msgid "Settings is the primary interface for configuring your system."
+msgstr "الإعدادات هي الواجهة الأساسية لإعداد النظام."
+
+msgid "Setup and use privileged FUSE filesystems"
+msgstr "إعداد أنظمة ملفات FUSE واستخدامها بصلاحيات خاصة"
+
+msgid "Share Network"
+msgstr "مشاركة الشبكة"
+
+msgid "Share files with other devices on the current network"
+msgstr "مشاركة الملفات مع الأجهزة الأخرى على الشبكة الحالية"
+
+msgid "Share your existing desktop with other devices. The remote connection uses the existing screen resolution."
+msgstr "شارك سطح مكتبك الحالي مع أجهزة أخرى. يستخدم الاتصال البعيد دقة الشاشة الحالية."
+
+msgid "Shared to other computers"
+msgstr "مشترك مع أجهزة كمبيوتر أخرى"
+
+msgid "Shared to other devices"
+msgstr "مشترك مع أجهزة أخرى"
+
+msgid "Short"
+msgstr "قصير"
+
+msgid "Shortcut Disabled"
+msgstr "الاختصار معطل"
+
+msgid "Shortcut;Workspace;Window;Resize;Zoom;Contrast;Input;Source;Lock;Volume;Hotkey;Compose;Character;"
+msgstr "اختصار;مساحة العمل;نافذة;حجم;تكبير;تباين;إدخال;مصدر;قفل;صوت;تركيب;Shortcut;Keyboard;"
+
+msgid "Should match the web domain of the account provider"
+msgstr "يجب أن يطابق نطاق الويب لمزود الحساب"
+
+msgid "Show exact charge level in the top bar"
+msgstr "إظهار مستوى الشحن الدقيق في الشريط العلوي"
+
+msgid "Show in notifications list"
+msgstr "إظهار في قائمة الإشعارات"
+
+msgid "Show notifications above apps"
+msgstr "إظهار الإشعارات فوق التطبيقات"
+
+msgid "Show notifications on lock screen"
+msgstr "إظهار الإشعارات على شاشة القفل"
+
+msgid "Show system notifications"
+msgstr "إظهار إشعارات النظام"
+
+msgid "Show/hide private key"
+msgstr "إظهار المفتاح الخاص أو إخفاؤه"
+
+msgid "Shown in the dropdown calendar"
+msgstr "تظهر في التقويم المنسدل"
+
+msgid "Shrink Page"
+msgstr "تصغير الصفحة"
+
+#, c-format
+msgid "Signal strength %d%%"
+msgstr "قوة الإشارة %d%%"
+
+msgid "Slate"
+msgstr "رمادي"
+
+#, c-format
+msgid "Slot %d %s"
+msgstr "المنفذ %d %s"
+
+msgid "Slow"
+msgstr "بطيء"
+
+msgid "Small"
+msgstr "صغير"
+
+msgid "So_unds"
+msgstr "الأصوات"
+
+msgid "Sof_tware"
+msgstr "البرامج"
+
+msgid "Software Information"
+msgstr "معلومات البرامج"
+
+msgid "Software updates and other large downloads will not be started automatically."
+msgstr "لن تبدأ تحديثات البرامج والتنزيلات الكبيرة الأخرى تلقائيًا."
+
+msgid "Some protection when the device is started."
+msgstr "توجد بعض الحماية عند بدء تشغيل الجهاز."
+
+msgid "Some settings are being managed by the Parental Controls app"
+msgstr "يدير تطبيق أدوات الرقابة الأبوية بعض الإعدادات"
+
+msgid "Some settings are locked"
+msgstr "بعض الإعدادات مقفلة"
+
+msgctxt "Sound panel name"
+msgid "Sound"
+msgstr "الصوت"
+
+msgid "Special Character Entry"
+msgstr "إدخال الأحرف الخاصة"
+
+msgid "Specify a number of permanent workspaces"
+msgstr "تحديد عدد دائم من مساحات العمل"
+
+msgid "Stable"
+msgstr "ثابت"
+
+msgid "Stable per SSID"
+msgstr "ثابت لكل SSID"
+
+msgid "Standard performance and power usage"
+msgstr "أداء قياسي واستهلاك قياسي للطاقة"
+
+msgid "Start apps or prompt when media is connected"
+msgstr "تشغيل التطبيقات أو السؤال عند توصيل الوسائط"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Stock avatars"
+msgstr "الصور الجاهزة"
+
+msgid "Stream music, photos and videos to devices on the current network"
+msgstr "بث الموسيقى والصور والفيديو إلى الأجهزة على الشبكة الحالية"
+
+msgid "String"
+msgstr "وتر"
+
+msgid "Style"
+msgstr "النمط"
+
+msgid "Stylus with pressure"
+msgstr "قلم يدعم الضغط"
+
+msgid "Stylus with pressure and tilt"
+msgstr "قلم يدعم الضغط والميلان"
+
+msgid "Subfolders must be manually added for this location"
+msgstr "يجب إضافة المجلدات الفرعية يدويًا لهذا المكان"
+
+msgid "Support GNOME"
+msgstr "دعم GNOME"
+
+msgid "Supported"
+msgstr "مدعوم"
+
+msgid "Supported Frequencies"
+msgstr "الترددات المدعومة"
+
+msgid "Swing"
+msgstr "تأرجح"
+
+msgid "Switch Monitor"
+msgstr "تبديل الشاشة"
+
+msgid "Switch input sources _individually for each window"
+msgstr "تبديل مصادر الإدخال لكل نافذة على حدة"
+
+msgid "System Logo"
+msgstr "شعار النظام"
+
+msgid "System language and localization"
+msgstr "لغة النظام والإعدادات المحلية"
+
+msgid "System permissions that the app requires"
+msgstr "أذونات النظام التي يحتاجها التطبيق"
+
+#, c-format
+msgid "System volume can be adjusted in %s settings"
+msgstr "يمكن ضبط مستوى صوت النظام من إعدادات %s"
+
+msgid "T_ap to Click"
+msgstr "النقر باللمس"
+
+msgid "T_ouchpad"
+msgstr "لوحة اللمس"
+
+msgid "T_raditional"
+msgstr "تقليدي"
+
+msgid "T_urn Off Hotspot…"
+msgstr "إيقاف نقطة الاتصال…"
+
+msgid "T_wo Finger"
+msgstr "إصبعان"
+
+msgid "Tablet mounted on external display"
+msgstr "جهاز لوحي على شاشة خارجية"
+
+msgid "Tablet mounted on laptop panel"
+msgstr "جهاز لوحي على شاشة الكمبيوتر المحمول"
+
+msgid "Tainted"
+msgstr "غير سليم"
+
+msgid "Take pictures of the screen at any time"
+msgstr "التقاط صور للشاشة في أي وقت"
+
+msgid "Take pictures with the camera"
+msgstr "التقاط الصور بالكاميرا"
+
+msgid "Teal"
+msgstr "أزرق مخضر"
+
+msgid "Test Mouse & Touchpad"
+msgstr "اختبار الفأرة ولوحة اللمس"
+
+msgid "Test Speakers"
+msgstr "اختبار مكبرات الصوت"
+
+msgid "Test _Settings"
+msgstr "اختبار الإعدادات"
+
+msgid "Text Cursor"
+msgstr "مؤشر النص"
+
+msgid "Text Size"
+msgstr "حجم النص"
+
+msgid "That hostname didn’t work"
+msgstr "لم يعمل اسم المضيف هذا"
+
+msgid "That login name didn’t work"
+msgstr "لم يعمل اسم الدخول هذا"
+
+msgid "That login password didn’t work"
+msgstr "لم تعمل كلمة سر الدخول هذه"
+
+msgid "The 256 bit private key in base64 encoding"
+msgstr "المفتاح الخاص بطول 256 بت بترميز base64"
+
+msgid "The GNOME Project"
+msgstr "مشروع GNOME"
+
+msgid "The MAC address entered here will be used as hardware address for the network device this connection is activated on. This feature is known as MAC cloning or spoofing. Example: 00:11:22:33:44:55"
+msgstr "سيُستخدم عنوان MAC المدخل هنا عنوانًا لجهاز الشبكة الذي يُفعّل عليه هذا الاتصال. تُعرف هذه الميزة باستنساخ عنوان MAC أو انتحاله. مثال: 00:11:22:33:44:55"
+
+msgid "The Thunderbolt subsystem (boltd) is not installed or not set up properly."
+msgstr "نظام Thunderbolt ‏(boltd) غير مثبت أو غير معد بشكل صحيح."
+
+msgid "The alternate characters key can be used to enter additional characters. These are sometimes printed as a third-option on your keyboard."
+msgstr "يُستخدم مفتاح الأحرف البديلة لإدخال أحرف إضافية، وتكون أحيانًا مطبوعة كخيار ثالث على لوحة المفاتيح."
+
+msgid "The compose key allows a wide variety of characters to be entered. To use it, press compose then a sequence of characters.  For example, compose key followed by <b>o</b> and <b>c</b> will enter <b>©</b>, <b>'</b> followed by <b>a</b> will enter <b>á</b>."
+msgstr "يتيح مفتاح التركيب إدخال مجموعة واسعة من الأحرف. لاستخدامه، اضغط مفتاح التركيب ثم سلسلة من الأحرف. مثلًا، مفتاح التركيب ثم <b>o</b> و<b>c</b> يُدخل <b>©</b>، و<b>'</b> ثم <b>a</b> يُدخل <b>á</b>."
+
+msgid "The encryption fingerprint can be seen in connecting clients and should be identical"
+msgstr "تظهر بصمة التشفير على الأجهزة المتصلة ويجب أن تكون متطابقة"
+
+#, c-format
+msgid "The file “%s” could not be read or does not contain recognized VPN connection information\n"
+"\n"
+"Error: %s."
+msgstr "تعذرت قراءة الملف ”%s“ أو أنه لا يحتوي على معلومات اتصال VPN معروفة\n"
+"\n"
+"الخطأ: %s."
+
+msgid "The following fingerprints can be used for authentication"
+msgstr "يمكن استخدام بصمات الأصابع التالية للمصادقة"
+
+msgid "The following sandboxed apps have been given access to location data. Apps that are not sandboxed can access location data without asking for permission."
+msgstr "مُنحت التطبيقات المعزولة التالية الوصول إلى بيانات الموقع. يمكن للتطبيقات غير المعزولة الوصول إلى بيانات الموقع دون طلب إذن."
+
+msgid "The following sandboxed apps have been given permission to use cameras. Apps that are not sandboxed can use cameras without asking for permission."
+msgstr "مُنحت التطبيقات المعزولة التالية إذن استخدام الكاميرات. يمكن للتطبيقات غير المعزولة استخدام الكاميرات دون طلب إذن."
+
+msgid "The language setting is used for interface text and web pages. Formats are used for numbers, dates, and currencies."
+msgstr "تُستخدم اللغة في نصوص الواجهة وصفحات الويب، وتُستخدم التنسيقات للأرقام والتواريخ والعملات."
+
+msgid "The location of the physical buttons on the tablet"
+msgstr "موقع الأزرار الفعلية على الجهاز اللوحي"
+
+msgid "The name of the wireguard interface to create."
+msgstr "اسم واجهة WireGuard المراد إنشاؤها."
+
+msgid "The screen reader reads displayed text as you move the focus"
+msgstr "يقرأ قارئ الشاشة النص المعروض أثناء تحريك التركيز"
+
+msgid "The system printing service doesn’t seem to be available"
+msgstr "يبدو أن خدمة الطباعة في النظام غير متاحة"
+
+msgid "The user will not be able to use this device once their account has been removed"
+msgstr "لن يتمكن المستخدم من استخدام هذا الجهاز بعد إزالة حسابه"
+
+msgid "The user's files and settings will be deleted, and they will not be able to use this device once their account has been removed"
+msgstr "ستُحذف ملفات المستخدم وإعداداته، ولن يتمكن من استخدام هذا الجهاز بعد إزالة حسابه"
+
+msgid "Thick"
+msgstr "سميك"
+
+msgid "Thin"
+msgstr "رفيع"
+
+msgid "This could be the result of the graphics driver being used, or the desktop being used remotely."
+msgstr "قد يكون السبب برنامج تشغيل الرسوميات المستخدم، أو استخدام سطح المكتب عن بُعد."
+
+#, c-format
+msgid "This device is unknown and may present wrong capabilities — %s."
+msgstr "هذا الجهاز غير معروف وقد يعرض إمكانات خاطئة — %s."
+
+msgid "This device meets basic security requirements and has protection against some hardware security threats. However, it lacks other recommended protections."
+msgstr "يستوفي هذا الجهاز متطلبات الأمن الأساسية ومحمي من بعض تهديدات أمن العتاد، لكن تنقصه وسائل حماية أخرى موصى بها."
+
+msgid "This device passes current security tests. It is protected against the majority of hardware security threats."
+msgstr "يجتاز هذا الجهاز اختبارات الأمن الحالية، وهو محمي من معظم تهديدات أمن العتاد."
+
+msgid "This issue could have been caused by a change in UEFI firmware settings, an operating system configuration change, or because of malicious software on this system."
+msgstr "قد يكون سبب هذه المشكلة تغييرًا في إعدادات البرنامج الثابت UEFI، أو تغييرًا في إعداد نظام التشغيل، أو برنامجًا ضارًا على هذا النظام."
+
+msgid "This issue could have been caused by a change in the UEFI firmware settings, or because of malicious software on this system."
+msgstr "قد يكون سبب هذه المشكلة تغييرًا في إعدادات البرنامج الثابت UEFI، أو برنامجًا ضارًا على هذا النظام."
+
+msgid "This issue could have been caused by an operating system configuration change, or because of malicious software on this system."
+msgstr "قد يكون سبب هذه المشكلة تغييرًا في إعداد نظام التشغيل، أو برنامجًا ضارًا على هذا النظام."
+
+msgctxt "Thunderbolt Device Status"
+msgid "Connected and Authorized"
+msgstr "متصل ومسموح به"
+
+msgid "Thunderbolt could not be detected.\n"
+"Either the system lacks Thunderbolt support, it has been disabled in the BIOS or is set to an unsupported security level in the BIOS."
+msgstr "تعذر اكتشاف Thunderbolt.\n"
+"إما أن النظام لا يدعمه، أو أنه معطل في BIOS، أو مضبوط على مستوى أمن غير مدعوم في BIOS."
+
+msgid "Thunderbolt security level could not be determined."
+msgstr "تعذر تحديد مستوى أمن Thunderbolt."
+
+msgid "Thunderbolt support has been disabled in the BIOS."
+msgstr "عُطّل دعم Thunderbolt في BIOS."
+
+msgid "Time"
+msgstr "الوقت"
+
+msgid "Time from screen blank to screen lock"
+msgstr "الوقت بين انطفاء الشاشة وقفلها"
+
+msgid "Time zone and clock settings"
+msgstr "إعدادات المنطقة الزمنية والساعة"
+
+msgid "Timestamp"
+msgstr "وقت التسجيل"
+
+msgid "Tip _Pressure Feel"
+msgstr "الإحساس بضغط الرأس"
+
+#, c-format
+msgid "To add an enterprise login account, this device needs to be enrolled with <b>%s</b>. To enroll, have your domain administrator enter their name and password."
+msgstr "لإضافة حساب مؤسسة، يجب تسجيل هذا الجهاز لدى <b>%s</b>. للتسجيل، اطلب من مسؤول النطاق إدخال اسمه وكلمة سره."
+
+msgid "To edit a shortcut, choose the “Send Keystroke” action, press the keyboard shortcut button and hold down the new keys or press Backspace to clear"
+msgstr "لتعديل اختصار، اختر الإجراء ”إرسال ضغطة مفتاح“، ثم اضغط زر اختصار لوحة المفاتيح مع إبقاء المفاتيح الجديدة مضغوطة، أو اضغط Backspace للمسح"
+
+msgid "Toggle reduced motion animations throughout the user interface"
+msgstr "تقليل الحركة في كل واجهة المستخدم"
+
+msgid "Total"
+msgstr "الإجمالي"
+
+msgid "Touch finger on reader"
+msgstr "المس القارئ بإصبعك"
+
+msgid "Touch the fingerprint reader to check the scanned fingers"
+msgstr "المس قارئ البصمة للتحقق من الأصابع الممسوحة"
+
+msgid "Touch the top-left corner to open the Activities Overview"
+msgstr "المس الزاوية العلوية اليسرى لفتح نظرة الأنشطة العامة"
+
+msgid "Tra_ditional"
+msgstr "تقليدي"
+
+msgid "Trash &amp; Temporary Files"
+msgstr "سلة المهملات والملفات المؤقتة"
+
+msgid "Trash and temporary files can sometimes include personal or sensitive information. Automatically deleting them can help to protect privacy."
+msgstr "قد تحتوي سلة المهملات والملفات المؤقتة على معلومات شخصية أو حساسة. يساعد حذفها تلقائيًا على حماية الخصوصية."
+
+msgid "Turn Off Hotspot?"
+msgstr "هل تريد إيقاف نقطة الاتصال؟"
+
+msgid "Turn accessibility features on or off using the keyboard"
+msgstr "تفعيل ميزات تسهيلات الاستخدام أو إيقافها بلوحة المفاتيح"
+
+msgid "Turn off the Airplane mode switch to enable Bluetooth"
+msgstr "أوقف وضع الطيران لتفعيل البلوتوث"
+
+msgid "Turn on power saver mode when battery power is low"
+msgstr "تفعيل وضع توفير الطاقة عند انخفاض البطارية"
+
+msgid "Turn on to connect devices and receive file transfers"
+msgstr "فعّله لتوصيل الأجهزة واستلام الملفات"
+
+msgid "Turn on to use Wi-Fi"
+msgstr "فعّله لاستخدام Wi-Fi"
+
+msgid "Turn the screen off after a period of inactivity"
+msgstr "إطفاء الشاشة بعد فترة من عدم النشاط"
+
+msgid "Turning mouse acceleration off can allow faster and more precise movements, but can also make the mouse more difficult to use."
+msgstr "يتيح إيقاف تسارع الفأرة حركات أسرع وأدق، لكنه قد يجعل استخدامها أصعب."
+
+msgid "Turning off will disconnect any devices that are using the hotspot."
+msgstr "سيؤدي الإيقاف إلى فصل كل الأجهزة التي تستخدم نقطة الاتصال."
+
+#, c-format
+msgid "Turning on the hotspot will disconnect from %s, and it will not be possible to access the internet through Wi-Fi."
+msgstr "سيؤدي تفعيل نقطة الاتصال إلى قطع الاتصال بـ %s، ولن يمكن الوصول إلى الإنترنت عبر Wi-Fi."
+
+msgid "Turning pointing stick acceleration off can allow faster and more precise movements, but can also make the pointing stick more difficult to use."
+msgstr "يتيح إيقاف تسارع عصا التأشير حركات أسرع وأدق، لكنه قد يجعل استخدامها أصعب."
+
+msgid "Two _Finger Push"
+msgstr "الضغط بإصبعين"
+
+msgid "Type removed"
+msgstr "أزيل النوع"
+
+msgid "Unable to List Apps"
+msgstr "تعذر عرض التطبيقات"
+
+#, c-format
+msgid "Unable to open connection editor: %s"
+msgstr "تعذر فتح محرر الاتصالات: %s"
+
+msgid "Unknown Error"
+msgstr "خطأ غير معروف"
+
+msgid "Unknown Finger"
+msgstr "إصبع غير معروف"
+
+msgid "Unlock"
+msgstr "فتح القفل"
+
+msgid "Unlock SIM card"
+msgstr "فتح قفل بطاقة SIM"
+
+msgid "Unlock to Change This Setting"
+msgstr "افتح القفل لتغيير هذا الإعداد"
+
+msgid "Unlocking…"
+msgstr "يجري فتح القفل…"
+
+msgid "Unlock…"
+msgstr "فتح القفل…"
+
+msgid "Unmute"
+msgstr "إلغاء كتم الصوت"
+
+msgid "Unsaved peer"
+msgstr "نظير غير محفوظ"
+
+msgid "Unspecified GPRS error"
+msgstr "خطأ GPRS غير محدد"
+
+msgid "Update firmware on this device"
+msgstr "تحديث البرنامج الثابت على هذا الجهاز"
+
+msgid "Use Night Light and choose how to use connected monitors and projectors"
+msgstr "استخدام الإضاءة الليلية واختيار طريقة استخدام الشاشات وأجهزة العرض الموصولة"
+
+msgid "Use a remote desktop app to connect using the RDP protocol. Additional information about the device’s network location may also be required."
+msgstr "استخدم تطبيق سطح مكتب بعيد للاتصال عبر بروتوكول RDP. قد تلزم أيضًا معلومات إضافية عن موقع الجهاز على الشبكة."
+
+msgid "Use a visual indication when an alert sound occurs"
+msgstr "استخدام إشارة مرئية عند صدور صوت تنبيه"
+
+msgid "Use absolute positioning for the pen"
+msgstr "استخدام الموضع المطلق للقلم"
+
+msgid "Use and configure modems"
+msgstr "استخدام أجهزة المودم وإعدادها"
+
+msgid "Use any connected joystick"
+msgstr "استخدام أي عصا تحكم موصولة"
+
+msgid "Use bluetooth devices"
+msgstr "استخدام أجهزة البلوتوث"
+
+msgid "Use fingerprints to unlock the screen and identify yourself when prompted"
+msgstr "استخدم بصمات الأصابع لفتح قفل الشاشة وإثبات هويتك عند الطلب"
+
+msgid "Use hardware-generated random numbers"
+msgstr "استخدام أرقام عشوائية يولدها العتاد"
+
+msgid "Use mobile data when roaming"
+msgstr "استخدام بيانات المحمول أثناء التجوال"
+
+msgid "Use numeric keypad to move your mouse pointer"
+msgstr "استخدام لوحة الأرقام لتحريك مؤشر الفأرة"
+
+msgid "Use shapes to indicate state in addition to or instead of color"
+msgstr "استخدام الأشكال لتوضيح الحالة إضافة إلى اللون أو بدلًا منه"
+
+msgid "Use sources like GPS and cellular to determine device location"
+msgstr "استخدام مصادر مثل GPS وشبكة المحمول لتحديد موقع الجهاز"
+
+msgid "Use the Super key to open the overview"
+msgstr "استخدام مفتاح Super لفتح النظرة العامة"
+
+msgid "Use the on-screen keyboard to type in input fields"
+msgstr "استخدام لوحة المفاتيح على الشاشة للكتابة في الحقول"
+
+msgid "Use the slider to adjust the size of user interface text"
+msgstr "استخدم شريط التمرير لضبط حجم نص الواجهة"
+
+msgid "Use your camera"
+msgstr "استخدام الكاميرا"
+
+msgid "User Details"
+msgstr "تفاصيل المستخدم"
+
+msgid "User sets password on _first login"
+msgstr "يعيّن المستخدم كلمة السر عند أول تسجيل دخول"
+
+msgid "Username copied to clipboard"
+msgstr "نُسخ اسم المستخدم إلى الحافظة"
+
+msgid "Username is already in use — please choose another"
+msgstr "اسم المستخدم مستخدم بالفعل — اختر اسمًا آخر"
+
+msgid "Usernames can only include lower case letters, numbers, hyphens and underscores."
+msgstr "يمكن أن تتضمن أسماء المستخدمين أحرفًا لاتينية صغيرة وأرقامًا وشرطات وشرطات سفلية فقط."
+
+#, c-format
+msgid "Usernames cannot include “%s”"
+msgstr "لا يمكن أن تتضمن أسماء المستخدمين ”%s“"
+
+#, c-format
+msgid "Usernames must have fewer than %ld character"
+msgid_plural "Usernames must have fewer than %ld characters"
+msgstr[0] "يجب أن تقل أسماء المستخدمين عن %ld حرف"
+msgstr[1] "يجب أن تقل أسماء المستخدمين عن %ld حرف"
+msgstr[2] "يجب أن تقل أسماء المستخدمين عن %ld حرف"
+msgstr[3] "يجب أن تقل أسماء المستخدمين عن %ld أحرف"
+msgstr[4] "يجب أن تقل أسماء المستخدمين عن %ld حرفًا"
+msgstr[5] "يجب أن تقل أسماء المستخدمين عن %ld حرف"
+
+msgid "Uses all battery capacity. Degrades batteries more quickly."
+msgstr "يستخدم كامل سعة البطارية. تتراجع حالة البطارية أسرع."
+
+msgid "VPN Options"
+msgstr "خيارات VPN"
+
+msgid "Valid"
+msgstr "صالح"
+
+msgid "Valid domain"
+msgstr "نطاق صالح"
+
+#
+msgid "Variable (%d–%.2lf Hz)"
+msgstr "متغير (%d–%.2lf هرتز)"
+
+#
+msgid "Variable (up to %.2lf Hz)"
+msgstr "متغير (حتى %.2lf هرتز)"
+
+msgid "View Keyboard Layout"
+msgstr "عرض تخطيط لوحة المفاتيح"
+
+msgid "View More"
+msgstr "عرض المزيد"
+
+msgid "Vo_lume Levels"
+msgstr "مستويات الصوت"
+
+msgid "Volume mute/unmute"
+msgstr "كتم الصوت أو إلغاء كتمه"
+
+msgid "Weak"
+msgstr "ضعيف"
+
+msgid "Web Proxy Autodiscovery is used when a Configuration URL is not provided. This is not recommended for untrusted public networks."
+msgstr "يُستخدم الاكتشاف التلقائي لوكيل الويب عند عدم توفير رابط إعداد. لا يُنصح بذلك في الشبكات العامة غير الموثوقة."
+
+msgid "Week _Numbers"
+msgstr "أرقام الأسابيع"
+
+msgid "Wellbeing"
+msgstr "مدة استخدام الجهاز"
+
+msgid "Wellbeing;Screen Time;Breaks;Break Reminders;Health Breaks;Daily Usage;Screen Limits;Usage Limit;"
+msgstr "مدة استخدام الجهاز;استراحة;تذكير;صحة;حد;استخدام يومي;Screen Time;Wellbeing;"
+
+msgid "Whe_n Plugged In"
+msgstr "عند التوصيل بالطاقة"
+
+msgctxt "Wi-Fi Hotspot"
+msgid "Network Name"
+msgstr "اسم الشبكة"
+
+msgctxt "Wi-Fi Hotspot"
+msgid "Password"
+msgstr "كلمة السر"
+
+msgctxt "Wi-Fi Hotspot"
+msgid "Security Type"
+msgstr "نوع الأمن"
+
+msgid "Wi-Fi Hotspot Active"
+msgstr "نقطة اتصال Wi-Fi مفعّلة"
+
+msgid "Wi-Fi Off"
+msgstr "Wi-Fi متوقف"
+
+msgid "Wi-Fi Unavailable"
+msgstr "Wi-Fi غير متاح"
+
+msgid "Wi-Fi hotspot allows others to share your internet connection, by creating a Wi-Fi network that they can connect to. To do this, you must have an internet connection through a source other than Wi-Fi."
+msgstr "تتيح نقطة اتصال Wi-Fi للآخرين مشاركة اتصالك بالإنترنت بإنشاء شبكة Wi-Fi يمكنهم الاتصال بها. يلزم لذلك اتصال بالإنترنت من مصدر غير Wi-Fi."
+
+msgid "Wide gamut LCD (CCFL backlight)"
+msgstr "شاشة LCD واسعة الألوان (إضاءة خلفية CCFL)"
+
+msgid "Wide gamut LCD (RGB LED backlight)"
+msgstr "شاشة LCD واسعة الألوان (إضاءة خلفية RGB LED)"
+
+msgid "Wireless Wan is disabled when airplane mode is on"
+msgstr "يُعطّل الاتصال عبر المحمول عندما يكون وضع الطيران مفعّلًا"
+
+msgid "Workspaces"
+msgstr "مساحات العمل"
+
+msgid "Workspaces on _primary display only"
+msgstr "مساحات العمل على الشاشة الأساسية فقط"
+
+msgid "Workspaces on all d_isplays"
+msgstr "مساحات العمل على كل الشاشات"
+
+msgid "Wrong password entered."
+msgstr "أُدخلت كلمة سر خاطئة."
+
+#
+msgid "Wrong password entered. You have %1$u try left"
+msgid_plural "Wrong password entered. You have %1$u tries left"
+msgstr[0] "أُدخلت كلمة سر خاطئة. بقيت لديك %1$u محاولة"
+msgstr[1] "أُدخلت كلمة سر خاطئة. بقيت لديك %1$u محاولة"
+msgstr[2] "أُدخلت كلمة سر خاطئة. بقيت لديك %1$u محاولة"
+msgstr[3] "أُدخلت كلمة سر خاطئة. بقيت لديك %1$u محاولات"
+msgstr[4] "أُدخلت كلمة سر خاطئة. بقيت لديك %1$u محاولة"
+msgstr[5] "أُدخلت كلمة سر خاطئة. بقيت لديك %1$u محاولة"
+
+msgid "Yellow"
+msgstr "أصفر"
+
+msgid "You can use a color profile on different devices, or even create profiles for different lighting conditions."
+msgstr "يمكنك استخدام ملف تعريف ألوان على أجهزة مختلفة، أو إنشاء ملفات لظروف إضاءة مختلفة."
+
+#, c-format
+msgid "You have %u try left"
+msgid_plural "You have %u tries left"
+msgstr[0] "بقيت لديك %u محاولة"
+msgstr[1] "بقيت لديك %u محاولة"
+msgstr[2] "بقيت لديك %u محاولة"
+msgstr[3] "بقيت لديك %u محاولات"
+msgstr[4] "بقيت لديك %u محاولة"
+msgstr[5] "بقيت لديك %u محاولة"
+
+msgid "You will not be able to use your device while calibration takes place."
+msgstr "لن تتمكن من استخدام جهازك أثناء المعايرة."
+
+msgid "Your Account"
+msgstr "حسابك"
+
+msgid "Your Accounts"
+msgstr "حساباتك"
+
+msgid "Zoom"
+msgstr "التكبير"
+
+msgid "_24-hour"
+msgstr "24 ساعة"
+
+msgid "_About"
+msgstr "حول"
+
+msgid "_About Settings"
+msgstr "حول الإعدادات"
+
+msgid "_Access Point Names"
+msgstr "أسماء نقاط الوصول"
+
+msgid "_Action"
+msgstr "الإجراء"
+
+msgid "_Activate Windows on Hover"
+msgstr "تنشيط النوافذ عند المرور فوقها"
+
+msgid "_Add Folder"
+msgstr "إضافة مجلد"
+
+msgid "_Add Input Source"
+msgstr "إضافة مصدر إدخال"
+
+msgid "_Add Location"
+msgstr "إضافة مكان"
+
+msgid "_Add Picture…"
+msgstr "إضافة صورة…"
+
+msgid "_Add Printer…"
+msgstr "إضافة طابعة…"
+
+msgid "_Add Profile"
+msgstr "إضافة ملف تعريف"
+
+msgid "_Add Shortcut"
+msgstr "إضافة اختصار"
+
+msgid "_Add Shortcut…"
+msgstr "إضافة اختصار…"
+
+msgid "_Add User"
+msgstr "إضافة مستخدم"
+
+msgid "_Add peer routes"
+msgstr "إضافة مسارات النظير"
+
+msgid "_Address"
+msgstr "العنوان"
+
+msgid "_Administrator"
+msgstr "مسؤول"
+
+msgid "_Alert Sound"
+msgstr "صوت التنبيه"
+
+msgid "_Always Show Accessibility Menu"
+msgstr "إظهار قائمة تسهيلات الاستخدام دائمًا"
+
+msgid "_App Search"
+msgstr "البحث في التطبيقات"
+
+msgid "_Authorize and Connect"
+msgstr "السماح والاتصال"
+
+msgid "_Automatic"
+msgstr "تلقائي"
+
+msgid "_Automatic Device Location"
+msgstr "تحديد موقع الجهاز تلقائيًا"
+
+msgid "_Balance"
+msgstr "التوازن"
+
+msgid "_Blank Screen Delay"
+msgstr "مهلة إطفاء الشاشة"
+
+msgid "_Blink Speed"
+msgstr "سرعة الوميض"
+
+msgid "_Brightness"
+msgstr "السطوع"
+
+msgid "_Calibrate"
+msgstr "معايرة"
+
+msgid "_Camera Access"
+msgstr "الوصول إلى الكاميرا"
+
+msgid "_Cameras"
+msgstr "الكاميرات"
+
+msgid "_Clear All"
+msgstr "مسح الكل"
+
+msgid "_Clear Cache"
+msgstr "مسح الملفات المخزنة مؤقتًا"
+
+msgid "_Clear History…"
+msgstr "مسح السجل…"
+
+msgid "_Clicking"
+msgstr "النقر"
+
+msgid "_Color Temperature"
+msgstr "درجة حرارة اللون"
+
+msgid "_Compose Key"
+msgstr "مفتاح التركيب"
+
+msgid "_Configuration"
+msgstr "الإعداد"
+
+msgid "_Confirm Password"
+msgstr "تأكيد كلمة السر"
+
+msgid "_Connection Name"
+msgstr "اسم الاتصال"
+
+msgid "_Copy"
+msgstr "نسخ"
+
+msgid "_Copy Technical Report"
+msgstr "نسخ التقرير التقني"
+
+msgid "_Corner Push"
+msgstr "الضغط في الزاوية"
+
+msgid "_Crosshair Lines"
+msgstr "خطوط التقاطع"
+
+msgid "_Cursor Blinking"
+msgstr "وميض المؤشر"
+
+msgid "_Cursor Size"
+msgstr "حجم المؤشر"
+
+msgid "_DVD Video"
+msgstr "فيديو DVD"
+
+msgid "_Data Roaming"
+msgstr "تجوال البيانات"
+
+msgid "_Date &amp; Time"
+msgstr "التاريخ والوقت"
+
+msgid "_Day"
+msgstr "اليوم"
+
+msgid "_Default"
+msgstr "افتراضي"
+
+msgid "_Default Apps"
+msgstr "التطبيقات الافتراضية"
+
+msgid "_Delete Files and Settings"
+msgstr "حذف الملفات والإعدادات"
+
+msgid "_Delete Temporary Files…"
+msgstr "حذف الملفات المؤقتة…"
+
+msgid "_Desktop Sharing"
+msgstr "مشاركة سطح المكتب"
+
+msgid "_Desktop Zoom"
+msgstr "تكبير سطح المكتب"
+
+msgid "_Device Name"
+msgstr "اسم الجهاز"
+
+msgid "_Diagnostics"
+msgstr "التشخيص"
+
+msgid "_Dim Screen"
+msgstr "تعتيم الشاشة"
+
+msgid "_Disable Screen Time"
+msgstr "تعطيل مدة استخدام الجهاز"
+
+msgid "_Disable While Typing"
+msgstr "التعطيل أثناء الكتابة"
+
+msgid "_Do Not Disturb"
+msgstr "عدم الإزعاج"
+
+msgid "_Dynamic Workspaces"
+msgstr "مساحات عمل ديناميكية"
+
+msgid "_Edge"
+msgstr "الحافة"
+
+msgid "_Endpoint"
+msgstr "نقطة النهاية"
+
+msgid "_Eraser Pressure Feel"
+msgstr "الإحساس بضغط الممحاة"
+
+msgid "_Extend Outside Screen Edges"
+msgstr "التمدد خارج حواف الشاشة"
+
+msgid "_Eyesight Reminders"
+msgstr "تذكيرات راحة العين"
+
+msgid "_File History &amp; Trash"
+msgstr "سجل الملفات وسلة المهملات"
+
+msgid "_Files &amp; Links"
+msgstr "الملفات والروابط"
+
+msgid "_Find in Software"
+msgstr "البحث في البرمجيات"
+
+msgid "_Fingerprint Authentication"
+msgstr "المصادقة ببصمة الإصبع"
+
+msgid "_Fixed Number of Workspaces"
+msgstr "عدد ثابت من مساحات العمل"
+
+msgid "_Flash Area"
+msgstr "منطقة الوميض"
+
+msgid "_Follow Behavior"
+msgstr "طريقة التتبع"
+
+msgid "_Forget Device"
+msgstr "نسيان الجهاز"
+
+msgid "_General"
+msgstr "عام"
+
+msgid "_Generate New Password"
+msgstr "إنشاء كلمة سر جديدة"
+
+msgid "_Grayscale"
+msgstr "تدرج الرمادي"
+
+msgid "_HDR (High Dynamic Range)"
+msgstr "HDR (نطاق ديناميكي عالٍ)"
+
+msgid "_Hearing"
+msgstr "السمع"
+
+msgid "_Hostname"
+msgstr "اسم المضيف"
+
+msgid "_Hot Corner"
+msgstr "الزاوية النشطة"
+
+msgid "_Inhibit Shortcuts"
+msgstr "منع الاختصارات"
+
+msgid "_Input Device"
+msgstr "جهاز الإدخال"
+
+msgid "_Install PPD File…"
+msgstr "تثبيت ملف PPD…"
+
+msgid "_Interface Name"
+msgstr "اسم الواجهة"
+
+msgid "_Inverted"
+msgstr "معكوس"
+
+msgid "_Join"
+msgstr "انضمام"
+
+msgid "_Keep Aspect Ratio"
+msgstr "الحفاظ على نسبة الأبعاد"
+
+msgid "_Keyboard Shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+msgid "_Left"
+msgstr "يسار"
+
+msgid "_Listen Port"
+msgstr "منفذ الاستماع"
+
+msgid "_Locate Pointer"
+msgstr "تحديد مكان المؤشر"
+
+msgid "_Location"
+msgstr "الموقع"
+
+msgid "_Lock SIM with PIN"
+msgstr "قفل بطاقة SIM برمز PIN"
+
+msgid "_Magnification Factor"
+msgstr "معامل التكبير"
+
+msgid "_Maximize Charge"
+msgstr "زيادة الشحن إلى أقصى حد"
+
+msgid "_Metered connection: has data limits or can incur charges"
+msgstr "اتصال محدود: له حد للبيانات أو قد تترتب عليه رسوم"
+
+msgid "_Mirror"
+msgstr "نسخ متطابق"
+
+msgid "_Mobile Data"
+msgstr "بيانات المحمول"
+
+msgid "_Month"
+msgstr "الشهر"
+
+msgid "_Mouse"
+msgstr "الفأرة"
+
+msgid "_Movement Reminders"
+msgstr "تذكيرات الحركة"
+
+msgid "_Natural"
+msgstr "طبيعي"
+
+msgid "_Network Mode"
+msgstr "وضع الشبكة"
+
+msgid "_Network Proxy"
+msgstr "وكيل الشبكة"
+
+msgid "_Next"
+msgstr "التالي"
+
+msgid "_Night Light"
+msgstr "الإضاءة الليلية"
+
+msgid "_Notifications"
+msgstr "الإشعارات"
+
+msgid "_Number of Workspaces"
+msgstr "عدد مساحات العمل"
+
+msgid "_On/Off Shapes"
+msgstr "أشكال التشغيل والإيقاف"
+
+msgid "_Open Public Folder"
+msgstr "فتح المجلد العام"
+
+msgid "_Other Media Types"
+msgstr "أنواع وسائط أخرى"
+
+msgid "_Output Device"
+msgstr "جهاز الإخراج"
+
+msgid "_Overamplification"
+msgstr "تضخيم الصوت"
+
+msgid "_Overlap Mouse Cursor"
+msgstr "التداخل مع مؤشر الفأرة"
+
+msgid "_Parental Controls"
+msgstr "أدوات الرقابة الأبوية"
+
+msgid "_Peers"
+msgstr "النظراء"
+
+msgid "_Persistent keepalive"
+msgstr "إبقاء الاتصال مستمرًا"
+
+msgid "_Pointing Stick"
+msgstr "عصا التأشير"
+
+msgid "_Pointing and Clicking"
+msgstr "التأشير والنقر"
+
+msgid "_Port"
+msgstr "المنفذ"
+
+msgid "_Power Saving"
+msgstr "توفير الطاقة"
+
+msgid "_Pre-shared key"
+msgstr "مفتاح مشترك مسبقًا"
+
+msgid "_Primary Display"
+msgstr "الشاشة الأساسية"
+
+msgid "_Private Key"
+msgstr "المفتاح الخاص"
+
+msgid "_Proxy"
+msgstr "الوكيل"
+
+msgid "_Public key"
+msgstr "المفتاح العام"
+
+msgid "_Reduced Motion"
+msgstr "تقليل الحركة"
+
+msgid "_Region &amp; Language"
+msgstr "المنطقة واللغة"
+
+msgid "_Remove"
+msgstr "إزالة"
+
+msgid "_Remove All Shortcuts"
+msgstr "إزالة كل الاختصارات"
+
+msgid "_Remove Profile"
+msgstr "إزالة ملف التعريف"
+
+msgid "_Remove User…"
+msgstr "إزالة المستخدم…"
+
+msgid "_Repeat Keys"
+msgstr "تكرار المفاتيح"
+
+msgid "_Reset All"
+msgstr "إعادة تعيين الكل"
+
+msgid "_Reset All…"
+msgstr "إعادة تعيين الكل…"
+
+msgid "_Right"
+msgstr "يمين"
+
+msgid "_Run in Background"
+msgstr "التشغيل في الخلفية"
+
+msgid "_SIM Lock"
+msgstr "قفل SIM"
+
+msgid "_SMS"
+msgstr "الرسائل القصيرة"
+
+msgid "_Scan Finger"
+msgstr "مسح الإصبع"
+
+msgid "_Schedule"
+msgstr "الجدول"
+
+msgid "_Screen Area"
+msgstr "منطقة الشاشة"
+
+msgid "_Screen Lock"
+msgstr "قفل الشاشة"
+
+msgid "_Screen Time Limit"
+msgstr "حد مدة استخدام الجهاز"
+
+msgid "_Scrolling"
+msgstr "التمرير"
+
+msgid "_Search"
+msgstr "البحث"
+
+msgid "_Search for Drivers"
+msgstr "البحث عن برامج التشغيل"
+
+msgid "_Seconds"
+msgstr "الثواني"
+
+msgid "_Secure Shell"
+msgstr "Secure Shell"
+
+msgid "_Seeing"
+msgstr "الإبصار"
+
+msgid "_Set"
+msgstr "تعيين"
+
+msgid "_Set for All Users"
+msgstr "تعيين لكل المستخدمين"
+
+msgid "_Show Battery Percentage"
+msgstr "إظهار نسبة البطارية"
+
+msgid "_Subwoofer"
+msgstr "مكبر الصوت المنخفض"
+
+msgid "_Tablet Mode"
+msgstr "وضع الجهاز اللوحي"
+
+msgid "_Test Entry"
+msgstr "حقل التجربة"
+
+msgid "_Test Flash"
+msgstr "تجربة الوميض"
+
+msgid "_Test Page"
+msgstr "صفحة اختبار"
+
+msgid "_Test…"
+msgstr "اختبار…"
+
+msgid "_Text Size"
+msgstr "حجم النص"
+
+msgid "_Thickness"
+msgstr "السماكة"
+
+msgid "_Times"
+msgstr "الأوقات"
+
+msgid "_Touchpad"
+msgstr "لوحة اللمس"
+
+msgid "_Turn Off"
+msgstr "إيقاف"
+
+msgid "_Turn Off Airplane Mode"
+msgstr "إيقاف وضع الطيران"
+
+msgid "_Typing"
+msgstr "الكتابة"
+
+msgid "_Undo"
+msgstr "تراجع"
+
+msgid "_Unlock…"
+msgstr "فتح القفل…"
+
+msgid "_Users"
+msgstr "المستخدمون"
+
+msgid "_Variable Refresh Rate"
+msgstr "معدل تحديث متغير"
+
+msgid "_Verify Fingerprint"
+msgstr "التحقق من البصمة"
+
+msgid "_View Details"
+msgstr "عرض التفاصيل"
+
+msgid "_View and Customize Shortcuts"
+msgstr "عرض الاختصارات وتخصيصها"
+
+msgid "_Week Day"
+msgstr "يوم الأسبوع"
+
+msgid "_Window Resize"
+msgstr "تغيير حجم النافذة"
+
+msgid "_Year"
+msgstr "السنة"
+
+msgctxt "abbreviated weekday name for Friday"
+msgid "F"
+msgstr "ج"
+
+msgctxt "abbreviated weekday name for Monday"
+msgid "M"
+msgstr "ن"
+
+msgctxt "abbreviated weekday name for Saturday"
+msgid "S"
+msgstr "س"
+
+msgctxt "abbreviated weekday name for Sunday"
+msgid "S"
+msgstr "ح"
+
+msgctxt "abbreviated weekday name for Thursday"
+msgid "T"
+msgstr "خ"
+
+msgctxt "abbreviated weekday name for Tuesday"
+msgid "T"
+msgstr "ث"
+
+msgctxt "abbreviated weekday name for Wednesday"
+msgid "W"
+msgstr "ر"
+
+msgid "application;flatpak;permission;setting;default;preferred;media;autorun;cd;dvd;usb;audio;video;disc;removable;device;system;"
+msgstr "تطبيق;إذن;إعداد;افتراضي;مفضل;وسائط;تشغيل تلقائي;قرص;صوت;فيديو;جهاز;نظام;application;default;cd;dvd;usb;"
+
+msgid "cellular;wwan;telephony;sim;mobile;"
+msgstr "محمول;هاتف;شريحة;cellular;wwan;sim;mobile;"
+
+msgid "device;system;information;details;hostname;memory;processor;version;software;operating;os;model;language;region;country;formats;numbers;units;clock;timezone;date;location;remote;desktop;rdp;vnc;ssh;"
+msgstr "جهاز;نظام;معلومات;تفاصيل;اسم;ذاكرة;معالج;إصدار;برامج;طراز;لغة;منطقة;بلد;تنسيقات;أرقام;وحدات;ساعة;تاريخ;وقت;موقع;سطح المكتب البعيد;system;language;rdp;vnc;ssh;"
+
+msgid "device;system;information;hostname;memory;processor;version;default;application;preferred;cd;dvd;usb;audio;video;disc;removable;media;autorun;winver;"
+msgstr "جهاز;نظام;معلومات;ذاكرة;معالج;إصدار;افتراضي;تطبيق;قرص;صوت;فيديو;وسائط;system;version;"
+
+msgctxt "display setting"
+msgid "Map to _Monitor"
+msgstr "الربط بالشاشة"
+
+msgctxt "display setting"
+msgid "_Auto Rotate"
+msgstr "تدوير تلقائي"
+
+msgctxt "display setting"
+msgid "_Orientation"
+msgstr "الاتجاه"
+
+msgctxt "display setting"
+msgid "_Resolution"
+msgstr "الدقة"
+
+msgctxt "display setting"
+msgid "_Scale"
+msgstr "المقياس"
+
+msgctxt "keyboard key"
+msgid "Left Alt"
+msgstr "Alt الأيسر"
+
+msgctxt "keyboard key"
+msgid "Left Ctrl"
+msgstr "Ctrl الأيسر"
+
+msgctxt "keyboard key"
+msgid "Left Super"
+msgstr "Super الأيسر"
+
+msgctxt "keyboard key"
+msgid "Menu key"
+msgstr "مفتاح القائمة"
+
+msgctxt "keyboard key"
+msgid "None"
+msgstr "بلا"
+
+msgctxt "keyboard key"
+msgid "Right Alt"
+msgstr "Alt الأيمن"
+
+msgctxt "keyboard key"
+msgid "Right Ctrl"
+msgstr "Ctrl الأيمن"
+
+msgctxt "keyboard key"
+msgid "Right Super"
+msgstr "Super الأيمن"
+
+msgid "learn more"
+msgstr "معرفة المزيد"
+
+msgctxt "measurement format"
+msgid "US Customary"
+msgstr "القياس الأمريكي"
+
+msgid "no prints have been enrolled"
+msgstr "لم تُسجّل أي بصمات"
+
+msgctxt "notifications"
+msgid "Show B_anners"
+msgstr "إظهار اللافتات"
+
+msgctxt "notifications"
+msgid "Show C_ontent"
+msgstr "إظهار المحتوى"
+
+msgctxt "notifications"
+msgid "Show _Banners"
+msgstr "إظهار اللافتات"
+
+msgctxt "notifications"
+msgid "Show _Content"
+msgstr "إظهار المحتوى"
+
+msgctxt "notifications"
+msgid "_Sound"
+msgstr "الصوت"
+
+msgctxt "panel title"
+msgid "Search"
+msgstr "البحث"
+
+msgctxt "print job"
+msgid "Cancelled"
+msgstr "أُلغيت"
+
+msgid "seconds"
+msgstr "ثوانٍ"
+
+msgid "share;sharing;host;name;media;audio;video;pictures;photos;movies;server;renderer;"
+msgstr "مشاركة;مضيف;اسم;وسائط;صوت;فيديو;صور;أفلام;خادم;share;sharing;"
+
+msgctxt "shortcuts dialog"
+msgid "Cancel search"
+msgstr "إلغاء البحث"
+
+msgctxt "shortcuts dialog"
+msgid "General"
+msgstr "عام"
+
+msgctxt "shortcuts dialog"
+msgid "Go back to previous panel"
+msgstr "الرجوع إلى اللوحة السابقة"
+
+msgctxt "shortcuts dialog"
+msgid "Keyboard shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+msgctxt "shortcuts dialog"
+msgid "Panels"
+msgstr "اللوحات"
+
+msgctxt "shortcuts dialog"
+msgid "Quit"
+msgstr "إنهاء"
+
+msgctxt "shortcuts dialog"
+msgid "Search"
+msgstr "البحث"
+
+msgctxt "shortcuts dialog"
+msgid "Show help"
+msgstr "إظهار المساعدة"
+
+msgid "the device is already claimed by another process"
+msgstr "الجهاز محجوز بالفعل لعملية أخرى"
+
+msgid "the device needs to be claimed to perform this action"
+msgstr "يجب حجز الجهاز لتنفيذ هذا الإجراء"
+
+msgid "you do not have permission to perform the action"
+msgstr "لا تملك إذنًا لتنفيذ هذا الإجراء"

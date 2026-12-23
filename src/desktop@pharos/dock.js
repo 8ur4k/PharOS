@@ -17,7 +17,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {emptyTrash} from './menubar.js';
-import {findApp, launchContext, openUri} from './util.js';
+import {findApp, launchContext, openUri, rtl} from './util.js';
 import {FILES} from './windows.js';
 
 const EDGE_GAP = 7;
@@ -629,6 +629,10 @@ export class Dock {
         this._signals.push([o, o.connect(s, f)]);
     }
 
+    get _mirrored() {
+        return rtl() && !this.vertical;
+    }
+
     get vertical() {
         return this.position !== 'bottom';
     }
@@ -716,7 +720,7 @@ export class Dock {
         return [...first, ...apps, ...last];
     }
 
-    // what never moves, left and right of the apps
+    // what never moves, before and after the apps
     _ends() {
         return [[this.filesItem, this.appsItem].filter(i => i), [this.divider, this.downloads, this.trash]];
     }
@@ -823,7 +827,7 @@ export class Dock {
         const m = this._m;
         if (!m || !this.trash || !this._texture)
             return;
-        const items = this._order(), along = this.vertical ? m.height : m.width;
+        const items = this._mirrored ? this._order().reverse() : this._order(), along = this.vertical ? m.height : m.width;
         let S = this.size;
         const units = items.reduce((t, i) => t + i.space.value * (i.fraction ?? 1), 0);
         const R = this._moving ? v => v : Math.round;
@@ -1220,7 +1224,7 @@ export class Dock {
             .sort((a, b) => a.rank - b.rank)
             .filter(i => {
                 const c = this._cells.find(q => q.it === i);
-                return c && c.n0 + c.w0 / 2 < p;
+                return c && (this._mirrored ? c.n0 + c.w0 / 2 > p : c.n0 + c.w0 / 2 < p);
             }).length;
     }
 

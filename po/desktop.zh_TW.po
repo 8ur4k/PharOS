@@ -428,6 +428,9 @@ msgstr "Wi-Fi 設定…"
 msgid "Ethernet"
 msgstr "乙太網路"
 
+msgid "Do Not Disturb"
+msgstr "勿擾模式"
+
 msgid "VPN"
 msgstr "VPN"
 

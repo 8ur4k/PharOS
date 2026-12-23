@@ -516,7 +516,7 @@ const char *g_app_info_get_name(W info) {
         }
         return rename_to(NAMES[i].name, name);
     }
-    return name;
+    return dgettext("gnome-control-center-2.0", name);  /* still English where GNOME's own translation has a hole */
 }
 
 /* Keys are written with the signs on them. In Files, Command arrives as Control. */

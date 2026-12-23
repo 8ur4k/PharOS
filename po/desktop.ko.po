@@ -428,6 +428,9 @@ msgstr "Wi-Fi 설정…"
 msgid "Ethernet"
 msgstr "이더넷"
 
+msgid "Do Not Disturb"
+msgstr "방해금지 모드"
+
 msgid "VPN"
 msgstr "VPN"
 
