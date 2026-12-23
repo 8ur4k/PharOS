@@ -13,9 +13,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as ParentalControls from 'resource:///org/gnome/shell/misc/parentalControlsManager.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-import {modalActor, rtl} from './util.js';
+import {EASE, Signals, modalActor, rtl} from './util.js';
 
-const EASE = Clutter.AnimationMode.EASE_OUT_CUBIC;
 const CELL_W = 112, CELL_H = 112, ICON = 64, SIDE = 22, FIELD = 54, GAP = 12;
 const GROUPS = () => [
     [_('All'), null],
@@ -88,7 +87,7 @@ export class Launcher {
         dock.launcher = this;
         this.isOpen = false;
         this._group = 0;
-        this._signals = [];
+        this._signals = new Signals();
         const lm = Main.layoutManager;
         this.sf = St.ThemeContext.get_for_stage(global.stage).scale_factor;
 
@@ -148,18 +147,14 @@ export class Launcher {
             this._stale = true;
             this._soon();
         };
-        this._on(Shell.AppSystem.get_default(), 'installed-changed', renew);
-        this._on(St.Settings.get(), 'notify::gtk-icon-theme', renew);
-        this._on(Main.overview, 'showing', () => this.close(false));
-        this._on(lm, 'monitors-changed', () => this.close(false));
+        this._signals.on(Shell.AppSystem.get_default(), 'installed-changed', renew);
+        this._signals.on(St.Settings.get(), 'notify::gtk-icon-theme', renew);
+        this._signals.on(Main.overview, 'showing', () => this.close(false));
+        this._signals.on(lm, 'monitors-changed', () => this.close(false));
         this._stale = true;
         this._all = [];
         this._often = [];
         this._soon(8000);
-    }
-
-    _on(o, s, f) {
-        this._signals.push([o, o.connect(s, f)]);
     }
 
     // ---- contents
@@ -184,7 +179,6 @@ export class Launcher {
                 .sort((a, b) => a.get_name().localeCompare(b.get_name()));
             this._stale = false;
             this._day = day;
-            this._work = this._longest = 0;
         } else if (this._todo) {
             do {
                 const app = this._todo.shift();
@@ -202,11 +196,6 @@ export class Launcher {
         } else {
             return false;
         }
-        const took = (GLib.get_monotonic_time() - start) / 1000;
-        this._work += took;
-        this._longest = Math.max(this._longest, took);
-        if (!this._todo)
-            console.log(`PharOS: ${this._all.length} apps are ready in the launcher, ${Math.round(this._work)} ms in all, ${Math.round(this._longest)} ms at a time`);
         return !!this._todo;
     }
 
@@ -323,7 +312,7 @@ export class Launcher {
     }
 
     _key(sym) {
-        const n = this._shown.length, s = this._sel, c = this._cols;
+        const n = this._shown.length, s = this._sel;
         const go = i => {
             this._select(Math.max(0, Math.min(n - 1, i)));
             return Clutter.EVENT_STOP;
@@ -359,7 +348,6 @@ export class Launcher {
         case Clutter.KEY_Right: return s < 0 ? Clutter.EVENT_PROPAGATE : go(rtl() ? s - 1 : s + 1);
         case Clutter.KEY_Left: return s < 0 ? Clutter.EVENT_PROPAGATE : go(rtl() ? s + 1 : s - 1);
         }
-        void c;
         return Clutter.EVENT_PROPAGATE;
     }
 
@@ -406,7 +394,6 @@ export class Launcher {
             Main.overview.hide();
             return;
         }
-        const start = GLib.get_monotonic_time();
         this._place();
         this.actor.show();
         this._collect();
@@ -416,9 +403,6 @@ export class Launcher {
         this.isOpen = true;
         this.dock.hold();
         this._entry.grab_key_focus();
-        const took = (GLib.get_monotonic_time() - start) / 1000;
-        if (took > 50)
-            console.log(`PharOS: the launcher took ${Math.round(took)} ms to open`);
         this._frame.remove_all_transitions();
         this._frame.set({opacity: 0, scale_x: 0.95, scale_y: 0.95});
         this._frame.ease({opacity: 255, scale_x: 1, scale_y: 1, duration: 190, mode: EASE});
@@ -447,8 +431,7 @@ export class Launcher {
         if (this._later)
             GLib.source_remove(this._later);
         this._later = 0;
-        for (const [o, id] of this._signals)
-            o.disconnect(id);
+        this._signals.clear();
         this.dock.launcher = null;
         Main.layoutManager.removeChrome(this.actor);
         this.actor.destroy();

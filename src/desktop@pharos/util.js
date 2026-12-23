@@ -24,7 +24,7 @@ export class Signals {
     }
 }
 
-export const launchContext = () => global.create_app_launch_context(0, -1);
+const launchContext = () => global.create_app_launch_context(0, -1);
 
 export function openUri(uri) {
     Gio.AppInfo.launch_default_for_uri_async(uri, launchContext(), null, (_o, res) => {
@@ -35,6 +35,14 @@ export function openUri(uri) {
         }
     });
     Main.overview.hide();
+}
+
+export function openWith(app, files) {
+    try {
+        app.get_app_info().launch(files, launchContext());
+    } catch (e) {
+        Main.notifyError(e.message, '');
+    }
 }
 
 export function run(...argv) {

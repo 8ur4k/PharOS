@@ -35,10 +35,10 @@ The current version is 2.2.0. This is a personal project at an early stage.
 - It is made for **Fedora 45 with GNOME 51**. The shell extensions declare GNOME 51 only.
 - It has been used on one setup: an aarch64 virtual machine in UTM on an Apple silicon Mac. A key daemon for x86_64 is included, but PharOS has **not been tested on real hardware**.
 - The interface is in English, Arabic, Chinese (simplified and traditional), Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Swedish, Turkish and Ukrainian. Only English and Turkish have been in daily use; corrections to the others are welcome.
-- Dragging a file from the desktop into an open window does not work yet.
+- A desktop file dropped on a window of Files goes into the folder shown there; dropped on another app it opens in that app. It cannot be dropped at a particular place inside a window, such as an upload field.
 
 > [!WARNING]
-> The installer changes system files, including the boot theme, kernel arguments, login screen and OS name. Try it in a virtual machine first, or take a snapshot before you start.
+> The installer changes system files, including the boot theme, kernel arguments, login screen and OS name. It also uninstalls GNOME Tour, Fedora Media Writer and Boxes; the uninstaller brings them back. Try it in a virtual machine first, or take a snapshot before you start.
 
 ## Install
 
@@ -84,11 +84,10 @@ This checks the translations, generates the stylesheets, key daemon, app library
 | `src/system/` | Login and lock screen, boot screens, key daemon, logo |
 | `src/system/apps/` | Library that rearranges Settings and Files |
 | `src/firefox/`, `src/gtk-*`, `src/icons/` | Styles and icon theme |
-| `src/tools/` | Diagnostic report and frame timing |
 | `scss/` | Shell styles, on top of GNOME Shell's own Sass |
 | `po/` | Translations |
 | `languages.py`, `shortcuts.py` | Check of all languages, list of shortcuts for Settings |
-| `test/` | Development scripts for a GNOME chroot and a QEMU image that are not included; the paths need adapting |
+| `test/` | A small test of the key daemon |
 
 ## About the key daemon
 

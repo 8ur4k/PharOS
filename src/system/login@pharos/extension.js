@@ -88,9 +88,9 @@ export default class PharOS extends Extension {
         this._modeId = Main.sessionMode.connect('updated', dress);
         dress();
         if (Main.sessionMode.isGreeter) {
-            this._greeterTries = 0;
+            let tries = 0;
             this._greeterId = GLib.timeout_add(GLib.PRIORITY_HIGH, 16, () => {
-                if (!Main.screenShield?._dialog?._authPrompt && ++this._greeterTries < 600)
+                if (!Main.screenShield?._dialog?._authPrompt && ++tries < 600)
                     return GLib.SOURCE_CONTINUE;
                 this._greeterId = 0;
                 const dialog = Main.screenShield?._dialog;
@@ -171,8 +171,7 @@ export default class PharOS extends Extension {
         scene.light.set_position(m.x, m.y);
         this._farewell(Proto, dialog, scene,
             [clock, dialog._userSelectionBox, dialog._authPrompt, dialog._bottomButtonGroup, Main.layoutManager.panelBox]);
-        this._intro = () => this._playIntro(dialog, scene, clock);
-        this._intro();
+        this._playIntro(dialog, scene, clock);
     }
 
     _playIntro(dialog, scene, clock) {
@@ -193,12 +192,11 @@ export default class PharOS extends Extension {
                     c.translation_x = -20000;
             }
         };
-        console.log('PharOS: login screen is ready');
         const t0 = scene.now();
         let asked = 0;
         dialog._authPrompt.connectObject('prompted', () => (asked ||= scene.now()), scene.actor);
         scene.play({
-            rise: false, calm: !state.unseen, join: state.unseen, start: -0.7,
+            calm: !state.unseen, join: state.unseen, start: -0.7,
             ui: [clock, dialog._userSelectionBox, dialog._authPrompt, dialog._bottomButtonGroup, Main.layoutManager.panelBox],
             each: pick,
             // Someone has to be asked something before the light opens this screen. Without a
@@ -321,7 +319,7 @@ export default class PharOS extends Extension {
                     d.add_child(scene.light);
                 scene.light.set_position(scene.actor.x, scene.actor.y);
                 scene.play({
-                    rise: false, start: -0.25, speed: 1.3,
+                    start: -0.25, speed: 1.3,
                     ui: [d._pharosClock, d._stack, d._notificationsBox, d._bottomButtonGroup, Main.layoutManager.panelBox].filter(a => a),
                 });
             } catch (e) {

@@ -17,7 +17,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {emptyTrash} from './menubar.js';
-import {findApp, launchContext, openUri, rtl} from './util.js';
+import {EASE, Signals, findApp, openUri, openWith, rtl, visibleWindows} from './util.js';
 import {FILES} from './windows.js';
 
 const EDGE_GAP = 7;
@@ -26,7 +26,6 @@ const HOP = 680;         // ms from the ground and back
 const NAMELESS = 2500;   // ms before a window without an app gets an icon
 const LEAVE = 260;       // ms outside before it goes away
 const TYPES = [Meta.WindowType.NORMAL, Meta.WindowType.DIALOG, Meta.WindowType.MODAL_DIALOG, Meta.WindowType.UTILITY];
-const EASE = Clutter.AnimationMode.EASE_OUT_CUBIC;
 
 const Item = GObject.registerClass(
 class PharosDockItem extends St.Button {
@@ -76,10 +75,6 @@ class PharosDockItem extends St.Button {
         this.reactive = false;
         this.ease({opacity: 0, duration: 160, mode: EASE});
         this.space.ease(0, {duration: 200, mode: EASE, onComplete: () => this.destroy()});
-    }
-
-    makeIcon(_size) {
-        return new St.Widget();
     }
 
     // The texture is drawn once at the largest size and scaled down from there.
@@ -143,7 +138,7 @@ class PharosDockItem extends St.Button {
         menu.open();
     }
 
-    buildMenu(_menu) {}
+    buildMenu() {}
 
     // Hops until the app is there. The height comes from the clock alone, so a late frame
     // costs nothing but itself: the icon is always where it should be, and always lands.
@@ -219,11 +214,7 @@ class PharosDockAppItem extends Item {
     acceptDrop(source) {
         if (!source?.desktopFiles)
             return super.acceptDrop(source);
-        try {
-            this.app.get_app_info().launch(source.desktopFiles, launchContext());
-        } catch (e) {
-            Main.notifyError(e.message, '');
-        }
+        openWith(this.app, source.desktopFiles);
         return true;
     }
 
@@ -233,10 +224,6 @@ class PharosDockAppItem extends Item {
 
     getDragActorSource() {
         return this.holder;
-    }
-
-    _windows() {
-        return this.app.get_windows().filter(w => !w.skip_taskbar);
     }
 
     _activate(button) {
@@ -249,9 +236,8 @@ class PharosDockAppItem extends Item {
                 this.app.open_new_window(-1);
             this.bounce(() => this.app.state === Shell.AppState.STARTING);
         } else {
-            const wins = this._windows();
-            if (this.dock.windows?._hidden.has(this.app))
-                this.dock.windows.show(this.app);
+            const wins = visibleWindows(this.app);
+            this.dock.windows.show(this.app);
             if (wins.length && wins.every(w => w.minimized))
                 Main.activateWindow(wins[0]);
             else
@@ -263,7 +249,7 @@ class PharosDockAppItem extends Item {
     buildMenu(menu) {
         const {app} = this, id = app.get_id(), info = app.get_app_info();
         const running = app.state !== Shell.AppState.STOPPED;
-        const wins = this._windows();
+        const wins = visibleWindows(app);
         for (const w of wins.slice(0, 12)) {
             const it = menu.addAction(w.title || app.get_name(), () => Main.activateWindow(w));
             it.label.clutter_text.ellipsize = 3;
@@ -346,9 +332,7 @@ const AppsItem = GObject.registerClass(
 class PharosDockAppsItem extends Item {
     _init(dock) {
         super._init(dock, _('Apps'));
-        this.connect('clicked', () => {
-            dock.launcher.toggle();
-        });
+        this.connect('clicked', () => dock.launcher.toggle());
     }
 
     makeIcon(size) {
@@ -505,9 +489,7 @@ class PharosDockDivider extends Item {
             const d = {bottom: y0 - y, left: x - x0, right: x0 - x}[dock.position];
             dock.aimSize(s + d * 0.8);
         });
-        const end = () => {
-            dock.endResize();
-        };
+        const end = () => dock.endResize();
         pan.connect('end', end);
         pan.connect('cancel', end);
         this.add_action(pan);
@@ -544,7 +526,7 @@ export class Dock {
         const lm = Main.layoutManager;
         this.settings = settings;
         this.openPrefs = openPrefs;
-        this._signals = [];
+        this._signals = new Signals();
         this._apps = new Map();
         this._nameless = new WeakMap();
         this._shown = false;
@@ -594,18 +576,18 @@ export class Dock {
         }
 
         const sys = Shell.AppSystem.get_default(), favs = AppFavorites.getAppFavorites();
-        this._on(sys, 'app-state-changed', () => this.refresh());
-        this._on(sys, 'installed-changed', () => this.refresh());
-        this._on(favs, 'changed', () => this.refresh());
-        this._on(lm, 'monitors-changed', () => this.place());
-        this._on(St.ThemeContext.get_for_stage(global.stage), 'notify::scale-factor', () => {
+        this._signals.on(sys, 'app-state-changed', () => this.refresh());
+        this._signals.on(sys, 'installed-changed', () => this.refresh());
+        this._signals.on(favs, 'changed', () => this.refresh());
+        this._signals.on(lm, 'monitors-changed', () => this.place());
+        this._signals.on(St.ThemeContext.get_for_stage(global.stage), 'notify::scale-factor', () => {
             this._readSize();
             this.reloadIcons();
         });
-        this._on(St.Settings.get(), 'notify::gtk-icon-theme', () => this.reloadIcons());
-        this._on(settings, 'changed', (_s, key) => this._setting(key));
-        this._on(Main.overview, 'showing', () => this._overview());
-        this._on(Main.overview, 'hidden', () => this._overview());
+        this._signals.on(St.Settings.get(), 'notify::gtk-icon-theme', () => this.reloadIcons());
+        this._signals.on(settings, 'changed', (_s, key) => this._setting(key));
+        this._signals.on(Main.overview, 'showing', () => this._overview());
+        this._signals.on(Main.overview, 'hidden', () => this._overview());
 
         // The overview keeps its own dash for layout; ours is drawn in its place.
         this._stockDash = Main.overview.dash;
@@ -623,10 +605,6 @@ export class Dock {
     // everything below works in real pixels
     _readSize() {
         this.size = this.settings.get_int('dock-size') * this.sf;
-    }
-
-    _on(o, s, f) {
-        this._signals.push([o, o.connect(s, f)]);
     }
 
     get _mirrored() {
@@ -909,7 +887,6 @@ export class Dock {
                 it.dot.set_position(this.position === 'left' ? -off - dot : s + off, (s - dot) / 2);
         }
         this._cells = cells;
-        this._natural = [x0 - pad, x0 + total + pad];
         if (!this._moving)
             this.syncGeometry();
         this._placeTip();
@@ -1273,8 +1250,7 @@ export class Dock {
             GLib.source_remove(this._pollId);
         if (this._recheck)
             GLib.source_remove(this._recheck);
-        for (const [o, id] of this._signals)
-            o.disconnect(id);
+        this._signals.clear();
         const d = this._stockDash;
         d.opacity = 255;
         d.height = -1;

@@ -7,7 +7,6 @@ export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C.UTF-8
 lang=${1:-C.UTF-8}; [[ "$lang" =~ ^[A-Za-z0-9_.@-]+$ ]] || lang=C.UTF-8
 src="$(cd "$(dirname "$0")" && pwd)"; keep=/usr/local/share/pharos; undo=$keep/uninstall-system.sh; lib=/usr/local/libexec/pharos; base=/usr/share/pharos
 ext=/usr/share/gnome-shell/extensions/login@pharos; units=/etc/systemd/system
-mkdir -p $keep
 mkdir -p $keep/backup; exec > >(tee $keep/install.log) 2>&1
 say() { echo "== $*"; }
 t() { LC_ALL= LANGUAGE= LANG="$lang" HOME=/root GSETTINGS_BACKEND=memory gjs -c 'const G = imports.gettext; G.setlocale(G.LocaleCategory.ALL, ""); G.bindtextdomain("pharos", ARGV[0]); print(G.dgettext("pharos", ARGV[1]))' "$src/../locale" "$1" 2>/dev/null || printf %s "$1"; }
@@ -19,6 +18,17 @@ unit() {      # name: installs and enables a service
   systemctl daemon-reload; systemctl enable -q pharos-$1.service || echo "WARNING: pharos-$1 could not be enabled"
   later "systemctl disable -q --now pharos-$1.service; rm -f $units/pharos-$1.service"
 }
+
+say "apps"
+# What a Mac does not have is taken off, together with what came only for its sake; never if something else needs it.
+gone=$keep/backup/removed-apps
+for app in gnome-tour mediawriter gnome-boxes; do
+  rpm -q --quiet $app || continue
+  if ! rpm -e --test $app; then echo "left alone, something needs it: $app"
+  elif dnf remove -y $app; then echo $app >> $gone
+  else echo "WARNING: could not be removed: $app"; fi
+done
+[ ! -e $gone ] || later "xargs dnf install -y < $gone"
 
 say "login and lock screens"
 rm -rf $ext; mkdir -p ${ext%/*}; cp -r "$src/login@pharos" $ext
@@ -104,7 +114,6 @@ printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/shell/theme=%s\nEx
 printf '[Service]\nExecStartPre=-%s/prepare user\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib > $shell/org.gnome.Shell@user.service.d/90-pharos.conf
 later "rm -f $shell/org.gnome.Shell@gdm.service.d/90-pharos.conf $shell/org.gnome.Shell@user.service.d/90-pharos.conf"
 
-rm -f /etc/firefox/pref/pharos.js
 for d in /usr/lib64/firefox/browser/defaults/preferences /usr/lib/firefox/browser/defaults/preferences; do
   [ -d $d ] || continue
   # under two names, so that one of them is read after the file of the distribution

@@ -61,7 +61,6 @@ chmod -R u+w "$keep" "$conf/gtk-4.0" "$conf/gtk-3.0"
 for profile in "$conf"/mozilla/firefox/*.default* "$HOME"/.mozilla/firefox/*.default*; do
   [ -d "$profile" ] || continue
   mkdir -p "$profile/chrome"; cp -f "$src/firefox/"*.css "$profile/chrome/"; chmod u+w "$profile/chrome/"*.css
-  rm -f "$profile/chrome/"user*.css.new
   for pair in userChrome.css:pharos.css userContent.css:pharos-pages.css; do
     css="$profile/chrome/${pair%%:*}"; line="@import url(\"${pair##*:}\");"
     grep -qsF "$line" "$css" || { { echo "$line"; [ ! -e "$css" ] || cat "$css"; } > "$css.new" && mv -f "$css.new" "$css"; }
@@ -70,11 +69,6 @@ done
 
 # ---- apps that carry the name of the distribution are listed without it, and a few get their usual Turkish name
 grep -ls '^X-PharOS-Renamed=' "$data/applications/"*.desktop 2>/dev/null | while read -r f; do rm -f "$f"; done || true
-# not on a Mac, so not among the apps here; nothing is uninstalled
-for n in org.gnome.Tour org.fedoraproject.MediaWriter org.freedesktop.GnomeAbrt org.gnome.Boxes org.gnome.Shell.Extensions; do
-  [ -e "/usr/share/applications/$n.desktop" ] && [ ! -e "$data/applications/$n.desktop" ] || continue
-  sed -e '/^NoDisplay=/d' -e '0,/^\[Desktop Entry\]/ s//[Desktop Entry]\nX-PharOS-Renamed=true\nNoDisplay=true/' "/usr/share/applications/$n.desktop" > "$data/applications/$n.desktop"
-done
 # after a change of language the folders keep their names, without a question at every login
 unit="$conf/systemd/user/user-dirs-update-gtk.service"
 if [ -e /usr/lib/systemd/user/user-dirs-update-gtk.service ] && [ ! -e "$unit" ] && [ ! -L "$unit" ]; then mkdir -p "$conf/systemd/user"; ln -s /dev/null "$unit"; touch "$keep/folder-question-off"; fi

@@ -7,7 +7,6 @@ import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
-const SLOW = GLib.file_test('/etc/pharos-slow', GLib.FileTest.EXISTS) ? 15 : 1;     // the test machine
 const LX = 1010, LY = 142, WATER = 676, PI = Math.PI;
 const GOLD = [255 / 255, 206 / 255, 122 / 255];
 
@@ -48,7 +47,7 @@ cogl_color_out = texture2D(cogl_sampler0, uv) * (1.0 - open) * cogl_color_in.a;
 `);
 
 const Light = effect('PharosLight', `
-uniform vec3 ph_gold; uniform vec4 ph_b1; uniform vec4 ph_b2; uniform vec2 ph_reach; uniform vec4 ph_mix; // front, lamp, flare, water
+uniform vec3 ph_gold; uniform vec4 ph_b1; uniform vec4 ph_b2; uniform vec2 ph_reach; uniform vec3 ph_mix; // front, lamp, flare
 float ph_beam(vec2 d, vec4 b, float reach) {
   float along = dot(d, b.xy), across = abs(d.x * b.y - d.y * b.x);
   if (along < 0.0) return 0.0;
@@ -67,7 +66,6 @@ c += mix(ph_gold, vec3(1.0), 0.05) * front * front * 0.5 * ph_mix.x;
 float R = (90.0 + 700.0 * ph_mix.z) * ph_k, g = clamp(1.0 - r / R, 0.0, 1.0);
 c += mix(ph_gold, vec3(1.0), g * g) * g * g * g * ph_mix.y;
 c += (fract(sin(dot(d, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 200.0 * step(0.004, c.r);
-if (cogl_tex_coord0_in.y * ph_size.y > ph_mix.w) c = vec3(0.0);
 cogl_color_out = vec4(clamp(c, 0.0, 1.0), 0.0) * cogl_color_in.a;
 `);
 
@@ -105,10 +103,10 @@ export class Scene {
         this.actor.set_size(W, H);
         const sea = new St.Widget({layout_manager: new Clutter.FixedLayout(), clip_to_allocation: true});
         sea.set_size(W, WATER * k);
-        this._tower = new St.Widget({style: `background-image: ${url('tower.png')}; background-size: ${px(580 * k)} ${px(676 * k)};`});
-        this._tower.set_size(580 * k, 676 * k);
-        this._tower.set_position(ox + 720 * k, 0);
-        sea.add_child(this._tower);
+        const tower = new St.Widget({style: `background-image: ${url('tower.png')}; background-size: ${px(580 * k)} ${px(676 * k)};`});
+        tower.set_size(580 * k, 676 * k);
+        tower.set_position(ox + 720 * k, 0);
+        sea.add_child(tower);
         this.actor.add_child(sea);
         this._lit = new St.Widget({style: full('lit.jpg'), visible: false});
         this._lit.set_size(W, H);
@@ -146,7 +144,6 @@ export class Scene {
     // finished picture, nothing running
     still() {
         this._stop();
-        this._tower.translation_y = 0;
         this._idle.remove_all_transitions();
         this._idle.opacity = 255;
         this.light.hide();
@@ -157,12 +154,12 @@ export class Scene {
 
     // Lights out, softly, for the program that draws next: the tower and its glowing lamp stay.
     rest() {
-        this.play({rise: false, calm: true, ready: () => false, fade: 450, pulse: false});
+        this.play({calm: true, ready: () => false, fade: 450, pulse: false});
     }
 
     // The lights go down and the beams come up, turning by the clock, for as long as it takes.
     turn() {
-        this.play({rise: false, join: true, ready: () => false, fade: 450});
+        this.play({join: true, ready: () => false, fade: 450});
     }
 
     _stop() {
@@ -180,9 +177,9 @@ export class Scene {
         this.playing = false;
     }
 
-    // rise: bring the tower out of the sea first. ready(): the interface may be shown.
+    // ready(): the interface may be shown.
     // ui: the actors that must stay unseen until the beam reaches them.
-    play({rise = true, ui = [], ready = () => true, each = null, start = PI, speed = 1, done = null, calm = false, fade = 0, pulse = true, join = false} = {}) {
+    play({ui = [], ready = () => true, each = null, start = PI, speed = 1, done = null, calm = false, fade = 0, pulse = true, join = false} = {}) {
         this._stop();
         this.playing = true;
         this.shown = false;
@@ -211,8 +208,8 @@ export class Scene {
         this._lit.visible = !this._bare;
         // calm: the lamp only glows, exactly as the picture before left it, until everything
         // is ready and the computer has caught its breath. Then one unbroken turn.
-        let resting = calm, steady = 0, born = 0, since = 0, worst = 0;
-        const RISE = rise ? 1900 : 1, W = PI * 2 / 2200;
+        let resting = calm, steady = 0, born = 0, since = 0;
+        const W = PI * 2 / 2200;
         let last = this.now(), t = 0, th = start, going = false, end = 0;
         const clock = this._clock = new Clutter.Timeline({actor: this.actor, duration: 1000, repeat_count: -1});
         // join: take over from the boot screen in full flight. Both read the angle off the
@@ -220,46 +217,34 @@ export class Scene {
         let begun = 0, pace = 1;
         const frame = this._frame = () => {
             const now = this.now(), dt = Math.min(50, now - last);
-            if (born && !end)
-                worst = Math.max(worst, now - last);
-            const prev = last;
-            last = now;
             t += dt;
             each?.();
             if (resting) {
-                steady = now - prev < 45 ? steady + 1 : 0;
+                steady = now - last < 45 ? steady + 1 : 0;
                 if (ready())
                     since ||= now;
                 if (since && (steady > 3 || now - since > 700)) {
                     resting = false;
-                    console.log(`PharOS: the light opens after ${Math.round(t)} ms`);
                     born = now;
                 }
             }
+            last = now;
             if (join && !going)
                 th = now % 1100 / 1100 * PI;
-            const wake = resting ? 0 : calm ? soft((now - born) / 650) : join && fade ? soft(t / fade) : 1;
-            const p = rise ? Math.min(1, t / RISE) : 1, up = Math.pow(1 - p, 3) * 536;
-            this._tower.translation_y = up * this.k;
-            const on = rise ? Math.min(1, 0.25 + t / 500) : wake;
+            const on = resting ? 0 : calm ? soft((now - born) / 650) : join && fade ? soft(t / fade) : 1;
             const a = (th % (2 * PI) + 2 * PI) % (2 * PI), ahead = a > 0 && a < PI && (t > 60 || join) && !resting;
             // a pass only counts as the reveal if it can be shown from its very beginning
-            if (!going && ahead && a < 0.35 && p > 0.6 && ready() && this._veiled === undefined) {
+            if (!going && ahead && a < 0.35 && ready() && this._veiled === undefined) {
                 going = true;
                 begun = now;
-                if (join) {
-                    born = now;
-                    console.log(`PharOS: the light is with the desktop, ${Math.round(t)} ms turned together`);
-                }
             }
             if (going)
                 pace += (0.68 - pace) * Math.min(1, dt / 260);
             const m = !join ? 1 : going ? soft((now - begun) / 450) : 0;
-            th += dt * speed * W * (join ? 1 : wake) * pace * (rise ? Math.min(1, 0.55 + t / 1400) : 1);
+            th += dt * speed * W * (join ? 1 : on) * pace;
             // while it waits the lamp breathes, so the picture is never a dead one
             const breath = resting && pulse ? (1 - Math.cos(t / 1600 * PI)) / 2 : on;
             this._glow = (this._glow ?? 0) + (breath - (this._glow ?? 0)) * Math.min(1, dt / 160);
-            const lamp = [this.lamp[0], this.lamp[1] + up * this.k];
             let k = 1, front = 0, slice = [0, 0];
             if (going && !end) {
                 front = Math.min(1, a * 4) * Math.min(1, (PI - a) * 1.6) * (join ? soft((now - begun) / 260) : 1);
@@ -283,26 +268,19 @@ export class Scene {
             veil?.set({...this._where(this.actor, veil), ph_a: [end ? 9 : this._veiled ? 1.5 : going ? a : -1]});
             const f = join && !going ? 0 : Math.pow(Math.max(0, Math.sin(a)), 14), b1 = project(th), b2 = project(th + PI);
             light.set({
-                ...base, ph_lamp: lamp, ph_a: [a], ph_gold: GOLD,
+                ...base, ph_a: [a], ph_gold: GOLD,
                 ph_b1: [...b1.dir, b1.spread, (0.85 + 0.30 * m) * on * k], ph_b2: [...b2.dir, b2.spread, (0.85 - 0.15 * m) * on * k],
                 ph_reach: [b1, b2].map(b => (b.near + (b.reach - b.near) * m) * this.k),
-                ph_mix: [front, (calm ? 0.8 + 0.2 * this._glow : join ? 0.8 + 0.2 * m : 0.5 + 0.5 * on) * k, f * on * k, up > 0.5 ? WATER * this.k : this.size[1] + 1],
+                ph_mix: [front, (calm ? 0.8 + 0.2 * this._glow : join ? 0.8 + 0.2 * m : 0.5 + 0.5 * on) * k, f * on * k],
             });
             if (end && k === 0) {
                 this.still();
-                console.log(`PharOS: screen is open, longest frame ${Math.round(worst)} ms`);
                 done?.();
             }
         };
         // whatever happens, nobody is left in front of a dark screen
-        let first = true;
         clock.connect('new-frame', () => {
-            if (first) {
-                first = false;
-                this.live = true;
-                if (join)
-                    console.log(`PharOS: first frame of the scene, angle ${Math.round(this.now() % 1100 / 1100 * 180)}`);
-            }
+            this.live = true;
             try {
                 frame();
             } catch (e) {
@@ -311,7 +289,7 @@ export class Scene {
                 done?.();
             }
         });
-        this._guard = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, (join ? 45 : 14) * SLOW, () => {
+        this._guard = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, join ? 45 : 14, () => {
             this._guard = 0;
             this.still();
             done?.();

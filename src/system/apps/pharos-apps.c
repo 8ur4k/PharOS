@@ -121,7 +121,7 @@ static void hide(W w) { if (w) gtk_widget_set_visible(w, 0); }
 
 /* A name is changed only where it can be said in the language of the session. */
 static const char *rename_to(const char *text, const char *old) {
-    const char *said = T(text), *lang = setlocale(LC_MESSAGES, NULL);
+    const char *said, *lang = setlocale(LC_MESSAGES, NULL);
     bind_textdomain_codeset("pharos-desktop", "UTF-8");
     said = T(text);
     if (said != text) return said;  /* also when it is written as in English: "General" in Spanish */
@@ -269,7 +269,6 @@ static void general_panel(W panel) {
     first = adw_preferences_group_new();
     g_object_ref(about); adw_preferences_group_remove(group, about); adw_preferences_group_add(first, about); g_object_unref(about);
     adw_preferences_page_insert(page, first, 0);
-    (void)updates;
     for (unsigned i = 0; i < sizeof order / sizeof *order; i++) {
         W row = NULL;
         if (*order[i] == '*') {

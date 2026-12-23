@@ -12,7 +12,7 @@ import os, re, struct, sys
 from arabic import ARABIC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DOMAINS = '''baobab gdm gnome-bluetooth-3.0 gnome-boxes gnome-calculator gnome-calendar gnome-clocks gnome-connections
+DOMAINS = '''baobab gdm gnome-bluetooth-3.0 gnome-calculator gnome-calendar gnome-clocks gnome-connections
 gnome-contacts gnome-control-center-2.0 gnome-disk-utility gnome-font-viewer gnome-initial-setup gnome-logs gnome-maps
 gnome-session gnome-settings-daemon gnome-shell-extensions gnome-shell gnome-software gnome-system-monitor
 gnome-text-editor gtk30 gtk40 libadwaita loupe malcontent nautilus org.gnome.Characters org.gnome.Weather papers
@@ -23,19 +23,19 @@ COMMON = {
     'Cancel': 'Vazgeç', 'Dark Style': 'Koyu Tema', 'Dark style': 'Koyu tema', 'Light Style': 'Açık Tema', 'Light style': 'Açık tema',
     'Follow System Style': 'Sistem Temasını Kullan', 'Follow system style': 'Sistem temasını kullan', 'Interface Style': 'Arayüz Teması',
     'Power Off': 'Sistemi Kapat', 'Power Off…': 'Sistemi Kapat…', 'Power off': 'Sistemi kapat', 'Suspend': 'Uyku', 'Wi-Fi': 'Wi-Fi', 'Wi–Fi': 'Wi-Fi',
-    'Dismiss': 'Kapat', 'Home': 'Ana Klasör', 'Learn more': 'Daha fazla bilgi', 'learn more': 'daha fazla bilgi', 'More Information': 'Daha Fazla Bilgi',
+    'Dismiss': 'Kapat', 'Home': 'Ana Klasör', 'learn more': 'daha fazla bilgi', 'More Information': 'Daha Fazla Bilgi',
     'More…': 'Daha Fazla…', 'View More': 'Daha Fazla Göster', 'Test Page': 'Test Sayfası', 'Test page': 'Test sayfası',
     'Automatically Detected': 'Otomatik Algılandı', 'Automatic Suspend': 'Otomatik Uyku', 'Discard Changes?': 'Değişiklikler Silinsin mi?',
     'Discard changes?': 'Değişiklikler silinsin mi?', 'Discard': 'Değişiklikleri Sil', 'Discard…': 'Değişiklikleri Sil…', 'Discard All': 'Tümünü Sil',
     'Discard Changes': 'Değişiklikleri Sil', 'Discard Changes…': 'Değişiklikleri Sil…', 'Discard Changes and Reload': 'Değişiklikleri Sil ve Yeniden Yükle',
-    'No Preference': 'Tercih Yok', 'Prefer Light': 'Açık Temayı Tercih Et', 'Prefer Dark': 'Koyu Temayı Tercih Et', 'Prefers Light': 'Açık Temayı Tercih Et', 'Prefers Dark': 'Koyu Temayı Tercih Et',
+    'No Preference': 'Tercih Yok', 'Prefer Light': 'Açık Temayı Tercih Et', 'Prefer Dark': 'Koyu Temayı Tercih Et',
     'Prefer local file sources to AppStream': 'AppStream yerine yerel dosya kaynaklarını tercih et', 'Allow volume to exceed 100%, with reduced sound quality': 'Ses düzeyi %100’ü geçebilsin. Ses kalitesi düşebilir',
 }
 EXACT = {
     'gnome-shell': {
         '%s Pinned to Dash': '%s Dock’a Eklendi', '%s Unpinned From Dash': '%s Dock’tan Çıkarıldı', 'Pin to Dash': 'Dock’ta Tut', 'Unpin': 'Dock’tan Çıkar',
         'Dash': 'Dock', 'Activation of network connection failed': 'Ağ bağlantısı kurulamadı', 'Execution of “%s” failed:': '“%s” çalıştırılamadı:',
-        'Force Quit': 'Çıkmaya Zorla', 'Force Stop': 'Durmaya Zorla', 'Hotspot Login': 'Ağa Giriş', 'High Contrast': 'Yüksek Kontrast',
+        'Force Quit': 'Çıkmaya Zorla', 'Hotspot Login': 'Ağa Giriş', 'High Contrast': 'Yüksek Kontrast',
         'Restore': 'Eski Boyutuna Getir', 'Top Bar': 'Menü Çubuğu', 'Mirror': 'Yansıt',
         'Power Off Menu': 'Sistemi Kapatma Menüsü', 'Quit': 'Çık', 'Unlock': 'Kilidi Aç', 'Uses Keyfiles': 'Anahtar Dosyası Kullanıyor', 'Take': 'Çek',
         'Inactive': 'Etkin Değil', 'Wired Settings': 'Kablolu Ağ Ayarları', 'Open Wi–Fi menu': 'Wi-Fi menüsünü aç', 'Screencast Recorded': 'Ekran Kaydı Tamamlandı',
@@ -43,7 +43,6 @@ EXACT = {
         'Continue looking away for %s\0Continue looking away for %s': '%s daha uzağa bakın', 'Continue moving around for %s\0Continue moving around for %s': '%s daha hareket edin',
         '%s left in your break\0%s left in your break': 'Molanın bitmesine %s kaldı', 'There is %s remaining in your break\0There are %s remaining in your break': 'Molanın bitmesine %s kaldı',
         'Movement Break Soon': 'Hareket Molası Yakında', 'Movement Break in Progress': 'Hareket Molası Sürüyor', 'Time for a Movement Break': 'Hareket Molası Zamanı',
-        'If you want to learn your way around, check out the tour': 'Yeniliklere göz atmak için tura katılın', 'Take Tour': 'Tura Katıl',
         'Sorry, that didn’t work. Please try again.': 'Olmadı. Lütfen yeniden deneyin.',
         'Some applications are busy or have unsaved work': 'Bazı uygulamalar meşgul ya da kaydedilmemiş çalışmalar var',
         'You will be logged out automatically in %d second\0You will be logged out automatically in %d seconds': 'Oturumunuz %d saniye içinde otomatik olarak kapatılacak.',
@@ -61,12 +60,12 @@ EXACT = {
         'Go Online for Weather Information': 'Hava Durumu İçin İnternete Bağlanın',
     },
     'gnome-control-center-2.0': {
-        'Style': 'Tema', 'Da_rk': '_Koyu', 'Automatic Screen _Blank': 'Ekranı Otomatik K_arart',
+        'Style': 'Tema', 'Automatic Screen _Blank': 'Ekranı Otomatik K_arart',
         'Some settings are locked': 'Bazı ayarlar kilitli', 'Error — some settings cannot be unlocked': 'Hata: Bazı ayarların kilidi açılamadı',
         'Some settings are being managed by the Parental Controls app': 'Bazı ayarları Ebeveyn Denetimleri uygulaması yönetiyor',
-        'Search': 'Ara', 'panel title\x04Search': 'Arama', 'File and link types that are opened by the app': 'Uygulamanın açtığı dosya ve bağlantı türleri',
+        'Search': 'Ara', 'File and link types that are opened by the app': 'Uygulamanın açtığı dosya ve bağlantı türleri',
         'Mute': 'Sesi Kapat', 'Teal': 'Turkuaz', 'Slate': 'Arduvaz', 'Password mode\x04None': 'Yok', 'About Device Security': 'Aygıt Güvenliği Hakkında',
-        'Wellbeing': 'Dijital Denge', 'Lock Screen': 'Ekranı Kilitle', 'Lock screen': 'Ekranı kilitle', '_Blank Screen Delay': 'Ekran Karartma _Gecikmesi',
+        'Wellbeing': 'Dijital Denge', 'Lock screen': 'Ekranı kilitle', '_Blank Screen Delay': 'Ekran Karartma _Gecikmesi',
         'Media player': 'Medya oynatıcı', 'Launch media player': 'Medya oynatıcıyı aç', 'Launch calculator': 'Hesap makinesini aç', 'Launch email client': 'E-posta uygulamasını aç',
         'Launch help browser': 'Yardımı aç', 'Launch web browser': 'Web tarayıcıyı aç', 'Med_ia Autostart': '_Medyayı Otomatik Başlat',
         'GNOME needs your help. Please donate today.': 'GNOME’un desteğinize ihtiyacı var. Bugün bağış yapabilirsiniz.', 'Great password!': 'Çok iyi bir parola!',
@@ -87,7 +86,7 @@ EXACT = {
         '_Redo Trash': 'Çöp Sepeti’ne Taşımayı _Yinele', '_Undo Trash': 'Çöp Sepeti’ne Taşımayı _Geri Al', 'Last _Trashed': '_Son Silinen',
         'Recent': 'Son Kullanılanlar', 'Oops! Something went wrong.': 'Bir sorun oluştu.', 'Close current view': 'Geçerli görünümü kapat',
         'Search will be slower and will not include file contents for some folders': 'Arama daha yavaş olabilir ve bazı klasörlerde dosya içerikleri aranmaz',
-        'Some subfolders will not be included in search results': 'Bazı alt klasörler arama sonuçlarında yer almaz', 'Create _Link': '_Bağlantı Oluştur',
+        'Some subfolders will not be included in search results': 'Bazı alt klasörler arama sonuçlarında yer almaz',
         'Season Number': 'Sezon Numarası', 'Grid View': 'Izgara Görünümü', 'Link': 'Bağlantı', 'P_roperties': '_Bilgi Ver', 'Properties': 'Bilgi',
         'Illustration': 'Çizim', 'Program': 'Program', 'Container': 'Kapsayıcı', 'Search': 'Ara',
     },
@@ -95,7 +94,6 @@ EXACT = {
     'gnome-font-viewer': {'Named Styles': 'Adlandırılmış Stiller', 'Style': 'Stil'},
     'xdg-user-dirs-gtk': {
         'Update standard folders to current language?': 'Standart klasör adları yeni dile çevrilsin mi?', 'Current folder name': 'Şimdiki klasör adı',
-        'New folder name': 'Yeni klasör adı', '_Keep Old Names': 'Eski Adları _Koru', '_Update Names': 'Adları _Güncelle',
         'You have logged in in a new language. You can automatically update the names of some standard folders in your home folder to match this language. The update would change the following folders:':
             'Yeni bir dille oturum açtınız. Ana klasörünüzdeki bazı standart klasörlerin adları bu dile çevrilebilir. Şu klasörlerin adı değişir:',
         'Note that existing content will not be moved.': 'Klasörlerin içindekiler taşınmaz.', '_Don\'t ask me this again': 'Bunu bir daha _sorma',
@@ -189,7 +187,6 @@ def better(en, tr, domain):
         'sağlayıcıca': 'sağlayıcı tarafından', 'Donanımca': 'Donanım tarafından', 'süreççe': 'işlem tarafından', 'Düzenleyicice': 'Düzenleyici tarafından', 'üreticice': 'üretici tarafından',
         'Üreticice': 'Üretici tarafından', 'sistemce': 'sistem tarafından', 'uygulamaca': 'uygulama tarafından', 'devinim': 'hareket', 'Devinim': 'Hareket',
         'yitirilecek': 'kaybolacak', 'yitirilebilir': 'kaybolabilir', 'yitirmemeye': 'kaybetmemeye', 'yitirildi': 'kesildi', 'yitimine': 'kaybına', 'olanaksız': 'mümkün değil',
-        
         **({'Niteliği': 'Kalitesi', 'niteliği': 'kalitesi', 'nitelik': 'kalite', 'nitelikli': 'kaliteli'} if 'quality' in en.lower() else {}),
         'hata sınama için': 'hata testi için', 'Sınama': 'Test', 'sınama': 'test', 'Sına': 'Test Et', 'sına': 'test et', 'sınamalarını': 'testlerini', 'Sınaması': 'Testi', 'sınaması': 'testi',
     }.items():

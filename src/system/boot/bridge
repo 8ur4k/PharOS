@@ -13,8 +13,6 @@ import ctypes, fcntl, glob, mmap, os, select, signal, struct, subprocess, sys, t
 RUN, SPARE, TURN = '/run/pharos', 12, 1.1
 KDSETMODE, KD_TEXT, KD_GRAPHICS = 0x4B3A, 0, 1
 VT_SETMODE, VT_RELDISP, VT_ACTIVATE, VT_AUTO, VT_PROCESS = 0x5602, 0x5605, 0x5606, 0, 1
-# waits are longer on very slow (test) machines
-SLOW = 15 if os.path.exists('/etc/pharos-slow') else 1
 SET_MASTER, DROP_MASTER = 0x641E, 0x641F
 PLY = '/usr/bin/plymouth'
 now = time.monotonic
@@ -51,7 +49,7 @@ class Hand:
 
     def __init__(self, ply):
         self.fds, self.frames, self.last, self.used = [], [], None, None
-        self.map, self.count, self.gap, self.seen, self.why = None, 0, 0, 0, ''
+        self.map, self.why = None, ''
         self.fds = self.cards(ply)
         live = []
         for fd in self.fds:
@@ -85,7 +83,7 @@ class Hand:
         self.map[:self.size]            # the first read brings the pages in, the second one tells the speed
         t = now()
         self.map[:self.size]
-        if now() - t > 0.012 * SLOW:
+        if now() - t > 0.012:
             raise OSError('screen memory is slow')
 
     def cards(self, pid):
@@ -161,7 +159,6 @@ class Hand:
         for f in self.frames:
             if f[0] <= p + 0.004:
                 best = f
-        t = now()
         if best is self.used or best is None or p - best[0] > 0.2:
             return True
         self.map[:self.size] = best[1]
@@ -175,9 +172,6 @@ class Hand:
             self.fds.remove(fd)
             self.fds.insert(0, fd)
             self.used = best
-            self.count += 1
-            self.gap = max(self.gap, t - self.seen)
-            self.seen = t
             break
         return True
 
@@ -241,7 +235,7 @@ class Bridge:
         return self.hand is not None and self.safe(self.hand.draw)
 
     def until(self, test, seconds):
-        end = now() + seconds * SLOW
+        end = now() + seconds
         while now() < end:
             if test():
                 return True
@@ -281,7 +275,7 @@ class Bridge:
 def fresh(vt):
     """Was this session opened just now? (leave manual terminal switches alone)"""
     try:
-        return time.time() - int(owner(vt).get('REALTIME', '0')) / 1e6 < 15 * SLOW
+        return time.time() - int(owner(vt).get('REALTIME', '0')) / 1e6 < 15
     except ValueError:
         return False
 
@@ -305,7 +299,6 @@ def carry(b, vt, back, ply):
     b.retreat()
     b.until(lambda: owner(vt), 5)
     b.vt, b.hold = vt, True
-    log(f'tty{vt} is getting ready out of sight, the light goes on')
     try:
         if b.until(lambda: said('1'), 20):
             # let the shell see its session for a moment; the picture does not change
@@ -333,22 +326,18 @@ def carry(b, vt, back, ply):
             b.safe(b.hand.shell, owner(vt).get('UID'))
         t = now()
         if ply:
-            if b.hand:
-                b.hand.seen = t
             b.tell(signal.SIGUSR1)
             while not b.free() and now() - t < 0.5:
                 time.sleep(0.001)
         mine = b.active() in (back, vt) and bool(owner(vt))
         if mine:
             b.go(vt)
-        log(f'screen is on tty{vt} ({(now() - t) * 1000:.0f} ms)' if mine else 'no session came up, screen released')
+        else:
+            log('no session came up, screen released')
         shown = now()
-        while mine and b.turn() and now() - shown < 0.8 * SLOW:
+        while mine and b.turn() and now() - shown < 0.8:
             time.sleep(0.002)
-        if b.hand:
-            log(f'the bridge turned the light in between: {(now() - shown) * 1000:.0f} ms, {b.hand.count} pictures, '
-                f'longest gap {max(b.hand.gap, now() - b.hand.seen) * 1000:.0f} ms')
-            b.hand = None
+        b.hand = None
         for _ in range(60 if mine else 0):
             if owner(vt).get('ACTIVE') == '1' and b.active() == vt:
                 break
@@ -389,7 +378,7 @@ def main():
         forget()
     time.sleep(5)       # plymouth quits only after the light has finished opening the screen
     signal.signal(signal.SIGCHLD, signal.SIG_DFL)
-    subprocess.run([PLY, 'quit', '--retain-splash'], check=False, timeout=10 * SLOW)
+    subprocess.run([PLY, 'quit', '--retain-splash'], check=False, timeout=10)
     signal.signal(signal.SIGCHLD, signal.SIG_IGN)
     fcntl.ioctl(b.spare, KDSETMODE, KD_TEXT)
     fcntl.ioctl(b.spare, VT_SETMODE, struct.pack('bbhhh', VT_AUTO, 0, 0, 0, 0))

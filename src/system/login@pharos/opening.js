@@ -16,7 +16,6 @@ export const state = {unseen: false};
 export const bridged = () => GLib.file_test(BRIDGE, GLib.FileTest.EXISTS);
 
 const TALK = '/run/pharos/state', BRIDGE = '/run/pharos/bridge';
-const SLOW = GLib.file_test('/etc/pharos-slow', GLib.FileTest.EXISTS) ? 15 : 1;     // the test machine
 const GLASS = 'desktop@pharos', ACTIVE = 1;
 
 const wait = ms => new Promise(ok => GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, ms, ok));
@@ -43,7 +42,7 @@ async function settle() {
         });
     });
     say('1');
-    const fine = await Promise.race([gone, wait(SLOW * 3000).then(() => false)]);
+    const fine = await Promise.race([gone, wait(3000).then(() => false)]);
     me.disconnect(id);
     return fine;
 }
@@ -57,7 +56,6 @@ export async function open(layout) {
         } catch (e) {
             logError(e, 'PharOS');
         }
-        console.log(`PharOS: ${Main.sessionMode.isGreeter ? 'login screen' : 'desktop'} is getting ready ${unseen ? 'out of sight' : 'on screen'}`);
     }
     state.unseen = unseen;
     if (Main.sessionMode.isGreeter)
@@ -93,14 +91,14 @@ export async function open(layout) {
     const ready = () => {
         if (!up)
             return false;
-        const late = GLib.get_monotonic_time() - t0 > 5e6 * SLOW;
+        const late = GLib.get_monotonic_time() - t0 > 5e6;
         const wanted = global.settings.get_strv('enabled-extensions').includes(GLASS) &&
             !global.settings.get_boolean('disable-user-extensions');
         return late || !wanted || Main.extensionManager.lookup(GLASS)?.state === ACTIVE;
     };
     let left = scenes.length;
     for (const s of scenes) {
-        s.play({rise: false, calm: !unseen, join: unseen, start: -0.7, ready, done: () => {
+        s.play({calm: !unseen, join: unseen, start: -0.7, ready, done: () => {
             if (--left <= 0)
                 box.destroy();
         }});
@@ -117,12 +115,12 @@ async function rehearse(ready, scenes) {
     if (GLib.file_test(mark, GLib.FileTest.EXISTS)) {
         GLib.unlink(mark);
         console.warn('PharOS: the last rehearsal did not finish, skipping it');
-        for (let i = 0; i < 250 * SLOW && !ready(); i++)
+        for (let i = 0; i < 250 && !ready(); i++)
             await wait(20);
         return;
     }
     GLib.file_set_contents(mark, '1');
-    for (let i = 0; i < 250 * SLOW && !ready(); i++)
+    for (let i = 0; i < 250 && !ready(); i++)
         await wait(20);
     for (let i = 0; i < 2; i++) {
         Main.layoutManager.uiGroup.get_allocation_box();
@@ -137,5 +135,4 @@ async function rehearse(ready, scenes) {
     // whatever is still queued gets its turn before the screen is ours
     await new Promise(ok => GLib.idle_add_once(GLib.PRIORITY_LOW, ok));
     GLib.unlink(mark);
-    console.log('PharOS: desktop is ready and asks for the screen');
 }

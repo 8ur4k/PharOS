@@ -422,9 +422,6 @@ msgstr "الأيقونة '%s' غير موجودة في السمة %s"
 msgid "Identity"
 msgstr "الهوية"
 
-msgid "If you want to learn your way around, check out the tour"
-msgstr "إذا أردت التعرف على النظام فجرّب الجولة"
-
 msgid "Ignore"
 msgstr "تجاهل"
 
@@ -974,9 +971,6 @@ msgstr "التقاط"
 
 msgid "Take Screenshot"
 msgstr "التقاط صورة للشاشة"
-
-msgid "Take Tour"
-msgstr "بدء الجولة"
 
 #, c-format
 msgid "Take a break from the device and move around for %s"

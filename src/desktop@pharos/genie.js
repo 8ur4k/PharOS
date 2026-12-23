@@ -121,7 +121,6 @@ export class Genie {
         clock.connect('new-frame', () => show(down ? clock.get_progress() : 1 - clock.get_progress()));
         clock.connect('completed', done);
         this._running.set(actor, done);
-        this._show = show;
         clock.start();
     }
 

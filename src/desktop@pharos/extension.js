@@ -22,8 +22,7 @@ import {MenuBar} from './menubar.js';
 import {Plates} from './plates.js';
 import {Shortcuts} from './shortcuts.js';
 import {Spotlight} from './spotlight.js';
-import {Trace} from './trace.js';
-import {dropKeyboard, run} from './util.js';
+import {Signals, dropKeyboard, run} from './util.js';
 import {Windows} from './windows.js';
 
 const APPS = 'toggle-application-view';
@@ -84,7 +83,7 @@ const radiusOf = w => w.get_theme_node().get_border_radius(St.Corner.TOPLEFT);
 
 export default class PharosDesktop extends Extension {
     enable() {
-        this._signals = [];
+        this._signals = new Signals();
 
         // Log in to the desktop itself rather than to the overview.
         if (Main.layoutManager._startingUp) {
@@ -105,14 +104,14 @@ export default class PharosDesktop extends Extension {
 
         const settings = St.Settings.get();
         this._variant = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
-        this._on(settings, 'notify::color-scheme', () => this._syncVariant());
+        this._signals.on(settings, 'notify::color-scheme', () => this._syncVariant());
 
         // Our own copy of the wallpaper. The desktop's copy is culled wherever an
         // opaque window covers it, which would leave dark holes in the glass.
         this._bgGroup = new Meta.BackgroundGroup({opacity: 0});
         Main.layoutManager.uiGroup.insert_child_at_index(this._bgGroup, 0);
         this._syncBackgrounds();
-        this._on(Main.layoutManager, 'monitors-changed', () => this._syncBackgrounds());
+        this._signals.on(Main.layoutManager, 'monitors-changed', () => this._syncBackgrounds());
         const bg = this._bgGroup;
 
         // Overview: the wallpaper itself, melted.
@@ -154,7 +153,6 @@ export default class PharosDesktop extends Extension {
         Main.wm.removeKeybinding(APPS);
         this._addAppsKey(() => this._launcher.toggle());
         this._corner();
-        this._trace = new Trace();
         this._language = new Language();
 
         // Quick settings dims itself behind a submenu. At stock strength that turns
@@ -186,11 +184,11 @@ export default class PharosDesktop extends Extension {
             });
         });
 
-        this._on(global.window_manager, 'map', (_wm, a) => this._addWindow(a));
+        this._signals.on(global.window_manager, 'map', (_wm, a) => this._addWindow(a));
         for (const a of global.get_window_actors())
             this._addWindow(a);
 
-        this._on(global.stage, 'before-paint', () => this._tick());
+        this._signals.on(global.stage, 'before-paint', () => this._tick());
         settings.notify('color-scheme');
         global.stage.queue_redraw();
         try {
@@ -204,15 +202,14 @@ export default class PharosDesktop extends Extension {
         // locking also lands here; the glass is back before anyone can see the apps
         if (!Main.sessionMode.isLocked)
             GLib.unlink(GLASS_CSS);
-        for (const [o, id] of this._signals)
-            o.disconnect(id);
-        this._signals = [];
+        this._signals.clear();
+        this._signals = null;
         this._inject.clear();
         this._inject = null;
         for (const {glass} of this._tracked.values())
             glass.destroy();
         this._tracked.clear();
-        for (const [a, w] of this._windows) {
+        for (const w of this._windows.values()) {
             for (const [o, id] of w.ids)
                 o.disconnect(id);
             w.glass.destroy();
@@ -232,8 +229,6 @@ export default class PharosDesktop extends Extension {
         this._genie.destroy();
         this._desktop = this._menuBar = this._spotlight = this._spotlightGlass = this._windowRules = this._genie = null;
         this._corner(false);
-        this._trace.destroy();
-        this._trace = null;
         this._language.destroy();
         this._language = null;
         dropKeyboard();
@@ -278,14 +273,14 @@ export default class PharosDesktop extends Extension {
         };
         all();
         if (on)
-            this._on(Main.layoutManager, 'monitors-changed', all);
+            this._signals.on(Main.layoutManager, 'monitors-changed', all);
         // the search field of the overview shows itself once there is something in it
         const {searchEntry: entry} = Main.overview;
         if (!entry)
             return;
         entry.opacity = on && !entry.text ? 0 : 255;
         if (on)
-            this._on(entry.clutter_text, 'text-changed', () => entry.ease({opacity: entry.text ? 255 : 0, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD}));
+            this._signals.on(entry.clutter_text, 'text-changed', () => entry.ease({opacity: entry.text ? 255 : 0, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD}));
     }
 
     _syncBackgrounds() {
@@ -300,10 +295,6 @@ export default class PharosDesktop extends Extension {
     _oversize(glass) {
         glass._clone.set_pivot_point(0.5, 0.5);
         glass._clone.set_scale(1.04, 1.04);
-    }
-
-    _on(obj, sig, fn) {
-        this._signals.push([obj, obj.connect(sig, fn)]);
     }
 
     _look(kind) {

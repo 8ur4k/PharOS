@@ -76,8 +76,8 @@ class PharOSLens extends Clutter.ShaderEffect {
 // look: {tint:[r,g,b,a], saturation, lift, rim, rimColor:[r,g,b], bevel, shadow, blur}
 export const Glass = GObject.registerClass(
 class PharOSSurface extends St.Widget {
-    _init({source, look, pad = 0, name = 'pharos'}) {
-        super._init({name, reactive: false, visible: false});
+    _init({source, look, pad = 0}) {
+        super._init({name: 'pharosGlass', reactive: false, visible: false});
         this._pad = pad;
         this._stage = null;    // fixed canvas [x, y, w, h], see onCanvas()
         this._last = '';
@@ -132,15 +132,8 @@ class PharOSSurface extends St.Widget {
         } else {
             w = Math.max(2, Math.round(w));
             h = Math.max(2, Math.round(h));
-            sx = Math.round(sx) - Math.round(x);
-            sy = Math.round(sy) - Math.round(y);
-            x = Math.round(x);
-            y = Math.round(y);
-            sx += x;
-            sy += y;
+            [x, y, sx, sy] = [x, y, sx, sy].map(Math.round);
             [qx, qy, qw, qh] = [x - p, y - p, w + 2 * p, h + 2 * p];
-        }
-        if (!this._stage) {
             this.set_position(qx, qy);
             this.set_size(qw, qh);
             this._backdrop.set_size(qw, qh);
@@ -153,7 +146,6 @@ class PharOSSurface extends St.Widget {
             if (a.x2 - a.x1 > 1)
                 [qx, qy, qw, qh] = [a.x1, a.y1, a.x2 - a.x1, a.y2 - a.y1];
         }
-        this.drawn = [x - qx, y - qy, w, h];
         this._lens.setAll({
             ph_size: [qw, qh],
             ph_box: [x - qx + w / 2, y - qy + h / 2, w / 2, h / 2],

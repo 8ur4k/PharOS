@@ -91,9 +91,6 @@ msgstr "Yüksek Kontrast"
 msgid "Hotspot Login"
 msgstr "Ağa Giriş"
 
-msgid "If you want to learn your way around, check out the tour"
-msgstr "Yeniliklere göz atmak için tura katılın"
-
 msgid "Inactive"
 msgstr "Etkin Değil"
 
@@ -198,9 +195,6 @@ msgstr "Sistem güvensiz moda sokuldu"
 
 msgid "Take"
 msgstr "Çek"
-
-msgid "Take Tour"
-msgstr "Tura Katıl"
 
 msgid "The application icon mode."
 msgstr "Uygulama simge modu."

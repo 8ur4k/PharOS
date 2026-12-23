@@ -20,7 +20,6 @@ import {Status} from './status.js';
 import {FILES} from './windows.js';
 
 const RECENT = GLib.build_filenamev([GLib.get_user_data_dir(), 'recently-used.xbel']);
-const CLOCK_KEYS = {'clock-show-weekday': true, 'clock-show-date': true};
 
 // A menu that is written anew each time it opens, so it always tells the truth.
 class LiveMenu extends PopupMenu.PopupMenu {
@@ -66,7 +65,6 @@ const words = (text, style = '') => new St.Label({text, y_align: Clutter.ActorAl
 
 export class MenuBar {
     constructor(dir, windows, {spotlight, shortcuts}) {
-        this._dir = dir;
         this._keys = shortcuts;
         this._windows = windows;
         this._signals = new Signals();
@@ -124,10 +122,6 @@ export class MenuBar {
             panel.addToStatusArea(`pharos-${name}`, button, this._before('pharosSearch'), 'right');
         this._buttons.push(...Object.values(this._status.buttons));
         this._notes = new NotificationCentre();
-
-        const look = this._look = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
-        this._clock = Object.keys(CLOCK_KEYS).map(k => [k, look.get_boolean(k)]);
-        Object.entries(CLOCK_KEYS).forEach(([k, v]) => look.set_boolean(k, v));
 
         const sync = () => this.sync();
         this._signals.on(Shell.WindowTracker.get_default(), 'notify::focus-app', sync);
@@ -412,7 +406,6 @@ export class MenuBar {
         this._status.destroy();
         for (const b of this._buttons)
             b.destroy();
-        this._clock.forEach(([k, v]) => this._look.set_boolean(k, v));
         Main.panel.remove_style_class_name('pharos-bar');
         Main.panel.remove_style_class_name('pharos-on-dark');
         Main.panel.remove_style_class_name('pharos-on-light');

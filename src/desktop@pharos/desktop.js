@@ -15,6 +15,7 @@ import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
+import {WindowDrop} from './drop.js';
 import {EASE, Signals, openUri, run} from './util.js';
 
 const CELL_W = 118, CELL_H = 114, ICON = 60, EDGE = 14;
@@ -68,6 +69,7 @@ const Tile = GObject.registerClass({GTypeName: 'PharosDesktopTile'}, class exten
             if (!desktop.chosen.has(this))
                 desktop.pick(this, false);
             this._from = global.get_pointer().slice(0, 2);
+            desktop.drop.look();
             for (const s of desktop.chosen)
                 s.opacity = 90;
         });
@@ -79,7 +81,7 @@ const Tile = GObject.registerClass({GTypeName: 'PharosDesktopTile'}, class exten
 
     // others recognise dragged files by this
     get desktopFiles() {
-        return [...this.desktop.chosen].map(t => t.item.file);
+        return this.desktop.chosenFiles;
     }
 
     get dragStart() {
@@ -270,6 +272,7 @@ export class Desktop {
         } catch {
             // no desktop folder
         }
+        this.drop = new WindowDrop(this);
         this._load();
     }
 
@@ -278,8 +281,6 @@ export class Desktop {
     }
 
     _extent() {
-        if (!this._thumbs)
-            return;
         this._extentLater ||= GLib.idle_add_once(GLib.PRIORITY_DEFAULT, () => {
             this._extentLater = 0;
             global.window_group.invalidate_paint_volume();
@@ -309,7 +310,7 @@ export class Desktop {
                 return;
             }
             en.next_files_async(2000, GLib.PRIORITY_DEFAULT, null, (_e, r) => {
-                let infos = [];
+                let infos;
                 try {
                     infos = en.next_files_finish(r);
                 } catch {
@@ -344,19 +345,18 @@ export class Desktop {
     }
 
     icon(item) {
-        const size = ICON;
         if (item.thumb) {
             // a picture keeps its proportions
             const [, w, h] = GdkPixbuf.Pixbuf.get_file_info(item.thumb), most = Math.max(w, h);
             if (most > 0) {
-                const [tw, th] = [w, h].map(n => Math.max(8, Math.round(n * (size + 4) / most))), top = Math.floor((size - th) / 2);
+                const [tw, th] = [w, h].map(n => Math.max(8, Math.round(n * (ICON + 4) / most))), top = Math.floor((ICON - th) / 2);
                 return new St.Widget({
                     style_class: 'pharos-file-thumb', x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER,
                     style: `background-image: url("${Gio.File.new_for_path(item.thumb).get_uri()}"); background-size: ${tw}px ${th}px; width: ${tw}px; height: ${th}px; margin: ${Math.max(0, top)}px 0;`,
                 });
             }
         }
-        return new St.Icon({gicon: item.icon, icon_size: size});
+        return new St.Icon({gicon: item.icon, icon_size: ICON});
     }
 
     _fill(items) {
@@ -730,6 +730,10 @@ export class Desktop {
         this._operate('MoveURIs', files.map(f => f.get_uri()), folder.get_uri());
     }
 
+    copyTo(files, folder) {
+        this._operate('CopyURIs', files.map(f => f.get_uri()), folder.get_uri());
+    }
+
     copy(cut) {
         const uris = this.chosenFiles.map(f => f.get_uri());
         if (!uris.length)
@@ -799,14 +803,14 @@ export class Desktop {
         this._ticket = null;
         if (this._timer)
             GLib.source_remove(this._timer);
-        if (this._extentLater)
-            GLib.source_remove(this._extentLater);
         this._monitor?.cancel();
+        this.drop.destroy();
         this._signals.clear();
         this._menu?.destroy();
         this._thumbs = null;
         this._windows.desktopFocused = false;
         this._layer.destroy();
-        this._extentLater = 0;
+        if (this._extentLater)
+            GLib.source_remove(this._extentLater);
     }
 }
