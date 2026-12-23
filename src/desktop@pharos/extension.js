@@ -1,5 +1,6 @@
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
@@ -19,10 +20,13 @@ import {Launcher} from './launcher.js';
 import {LOOKS} from './looks.js';
 import {MenuBar} from './menubar.js';
 import {Plates} from './plates.js';
+import {Shortcuts} from './shortcuts.js';
 import {Spotlight} from './spotlight.js';
 import {Trace} from './trace.js';
-import {dropKeyboard} from './util.js';
+import {dropKeyboard, run} from './util.js';
 import {Windows} from './windows.js';
+
+const APPS = 'toggle-application-view';
 
 // style class -> material
 const SURFACES = {
@@ -122,7 +126,7 @@ export default class PharosDesktop extends Extension {
 
         this._settings = this.getSettings();
         this._plates = new Plates(this.dir, this._settings);
-        this._dock = new Dock(this._settings, () => this.openPreferences());
+        this._dock = new Dock(this._settings, () => run('gnome-control-center', 'multitasking'));
         this._dockGlass = new Glass({source: global.window_group, look: this._look('dock'), pad: 34});
         Main.layoutManager.uiGroup.insert_child_below(this._dockGlass, this._dock.actor);
 
@@ -139,10 +143,16 @@ export default class PharosDesktop extends Extension {
         this._spotlight = new Spotlight(this._dock);
         this._spotlightGlass = new Glass({source: global.window_group, look: this._look('menu'), pad: 44});
         Main.layoutManager.uiGroup.insert_child_below(this._spotlightGlass, this._spotlight.actor);
-        this._menuBar = new MenuBar(this.dir, this._windowRules, {spotlight: () => this._spotlight.toggle()});
+        this._shortcuts = new Shortcuts(this._settings);
+        this._menuBar = new MenuBar(this.dir, this._windowRules, {spotlight: () => this._spotlight.toggle(), shortcuts: this._shortcuts});
         this._desktop = this._menuBar.desktop = new Desktop(this._settings, this._windowRules);
         Main.wm.addKeybinding('spotlight', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
             Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP, () => this._spotlight.toggle());
+        Main.wm.addKeybinding('dock-hiding', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
+            Shell.ActionMode.NORMAL, () => this._settings.set_boolean('dock-autohide', !this._settings.get_boolean('dock-autohide')));
+        // "Show all apps" of Settings opens our launcher
+        Main.wm.removeKeybinding(APPS);
+        this._addAppsKey(() => this._launcher.toggle());
         this._corner();
         this._trace = new Trace();
         this._language = new Language();
@@ -209,6 +219,11 @@ export default class PharosDesktop extends Extension {
         }
         this._windows.clear();
         Main.wm.removeKeybinding('spotlight');
+        Main.wm.removeKeybinding('dock-hiding');
+        Main.wm.removeKeybinding(APPS);
+        this._addAppsKey(() => Main.overview._overview.controls._toggleAppsPage());
+        this._shortcuts.destroy();
+        this._shortcuts = null;
         this._desktop.destroy();
         this._menuBar.destroy();
         this._spotlightGlass.destroy();
@@ -239,6 +254,11 @@ export default class PharosDesktop extends Extension {
         this._dock = this._dockGlass = this._melt = this._lookup = this._bgManagers = this._bgGroup = null;
         Main.sessionMode.colorScheme = this._oldScheme;
         St.Settings.get().notify('color-scheme');
+    }
+
+    _addAppsKey(open) {
+        const settings = new Gio.Settings({schema_id: 'org.gnome.shell.keybindings'});
+        Main.wm.addKeybinding(APPS, settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT, Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW, open);
     }
 
     // volume and brightness show up small, under the right end of the menu bar

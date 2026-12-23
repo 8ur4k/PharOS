@@ -1,0 +1,530 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: fi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Untitled Folder"
+msgstr "Nimetön kansio"
+
+msgid "The folder could not be created"
+msgstr "Kansiota ei voitu luoda"
+
+msgid "The name could not be changed"
+msgstr "Nimeä ei voitu muuttaa"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "Kohdetta ”%s” ei voitu siirtää roskakoriin"
+
+msgid "The files could not be moved"
+msgstr "Tiedostoja ei voitu siirtää"
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Move to Trash"
+msgstr "Siirrä roskakoriin"
+
+msgid "Get Info"
+msgstr "Näytä tiedot"
+
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+msgid "Copy “%s”"
+msgstr "Kopioi ”%s”"
+
+msgid "New Folder"
+msgstr "Uusi kansio"
+
+msgid "Paste"
+msgstr "Sijoita"
+
+msgid "Show Desktop Folder"
+msgstr "Näytä työpöytäkansio"
+
+msgid "Sort By"
+msgstr "Järjestysperuste"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Kind"
+msgstr "Tyyppi"
+
+msgid "Date Modified"
+msgstr "Muutospäivä"
+
+msgid "Size"
+msgstr "Koko"
+
+msgid "Change Wallpaper…"
+msgstr "Vaihda taustakuva…"
+
+msgid "Display Settings…"
+msgstr "Näyttöjen asetukset…"
+
+msgid "New Window"
+msgstr "Uusi ikkuna"
+
+msgid "Show All Windows"
+msgstr "Näytä kaikki ikkunat"
+
+msgid "Hide"
+msgstr "Kätke"
+
+msgid "Show"
+msgstr "Näytä"
+
+msgid "Quit"
+msgstr "Lopeta"
+
+msgid "Options"
+msgstr "Valinnat"
+
+msgid "Remove from Dock"
+msgstr "Poista Dockista"
+
+msgid "Keep in Dock"
+msgstr "Pidä Dockissa"
+
+msgid "Open at Login"
+msgstr "Avaa kirjauduttaessa"
+
+msgid "The login setting could not be changed"
+msgstr "Kirjautumisasetusta ei voitu muuttaa"
+
+msgid "Show in Files"
+msgstr "Näytä Tiedostoissa"
+
+msgid "Apps"
+msgstr "Apit"
+
+msgid "Downloads"
+msgstr "Lataukset"
+
+msgid "Nothing downloaded yet"
+msgstr "Mitään ei ole vielä ladattu"
+
+msgid "Open in Files"
+msgstr "Avaa Tiedostoissa"
+
+msgid "Trash"
+msgstr "Roskakori"
+
+msgid "Empty Trash"
+msgstr "Tyhjennä roskakori"
+
+msgid "Turn Hiding Off"
+msgstr "Laita kätkeminen pois päältä"
+
+msgid "Turn Hiding On"
+msgstr "Laita kätkeminen päälle"
+
+msgid "Turn Magnification Off"
+msgstr "Laita suurennus pois päältä"
+
+msgid "Turn Magnification On"
+msgstr "Laita suurennus päälle"
+
+msgid "Position on Screen"
+msgstr "Sijainti näytöllä"
+
+msgid "Left"
+msgstr "Vasen"
+
+msgid "Bottom"
+msgstr "Alareuna"
+
+msgid "Right"
+msgstr "Oikea"
+
+msgid "Dock Settings…"
+msgstr "Dockin asetukset…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "Valikoiden ja appien kieli uudelleenkäynnistyksen jälkeen: %s."
+
+msgid "Restart to change the language?"
+msgstr "Käynnistetäänkö uudelleen kielen vaihtamiseksi?"
+
+msgid "Not Now"
+msgstr "Ei nyt"
+
+msgid "Restart…"
+msgstr "Käynnistä uudelleen…"
+
+msgid "All"
+msgstr "Kaikki"
+
+msgid "Utilities"
+msgstr "Lisäapit"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Office"
+msgstr "Toimisto"
+
+msgid "Graphics"
+msgstr "Grafiikka"
+
+msgid "Audio & Video"
+msgstr "Ääni ja video"
+
+msgid "Games"
+msgstr "Pelit"
+
+msgid "Development"
+msgstr "Kehitys"
+
+msgid "System"
+msgstr "Järjestelmä"
+
+msgid "Search apps"
+msgstr "Etsi appeja"
+
+msgid "No app with this name"
+msgstr "Ei tämännimistä appia"
+
+msgid "App"
+msgstr "Appi"
+
+msgid "File"
+msgstr "Arkisto"
+
+msgid "Edit"
+msgstr "Muokkaa"
+
+msgid "View"
+msgstr "Näytä"
+
+msgid "Go"
+msgstr "Siirry"
+
+msgid "Window"
+msgstr "Ikkuna"
+
+msgid "Help"
+msgstr "Ohje"
+
+msgid "Search"
+msgstr "Etsi"
+
+msgid "About This Computer"
+msgstr "Tietoja tästä tietokoneesta"
+
+msgid "System Settings…"
+msgstr "Järjestelmäasetukset…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "Pakota lopettamaan…"
+
+msgid "Sleep"
+msgstr "Nukkumaan"
+
+msgid "Shut Down…"
+msgstr "Sammuta…"
+
+msgid "Lock Screen"
+msgstr "Lukitse näyttö"
+
+msgid "Log Out %s…"
+msgstr "Kirjaa ulos %s…"
+
+msgid "Recent Items"
+msgstr "Äskeiset kohteet"
+
+msgid "About %s"
+msgstr "Tietoja: %s"
+
+msgid "Settings…"
+msgstr "Asetukset…"
+
+msgid "Empty Trash…"
+msgstr "Tyhjennä roskakori…"
+
+msgid "Hide %s"
+msgstr "Kätke %s"
+
+msgid "Hide Others"
+msgstr "Kätke muut"
+
+msgid "Show All"
+msgstr "Näytä kaikki"
+
+msgid "Quit %s"
+msgstr "Lopeta %s"
+
+msgid "New Tab"
+msgstr "Uusi välilehti"
+
+msgid "Open Location…"
+msgstr "Avaa osoite…"
+
+msgid "Open…"
+msgstr "Avaa…"
+
+msgid "Close Window"
+msgstr "Sulje ikkuna"
+
+msgid "Save"
+msgstr "Tallenna"
+
+msgid "Print…"
+msgstr "Tulosta…"
+
+msgid "Undo"
+msgstr "Kumoa"
+
+msgid "Redo"
+msgstr "Tee sittenkin"
+
+msgid "Cut"
+msgstr "Leikkaa"
+
+msgid "Copy"
+msgstr "Kopioi"
+
+msgid "Select All"
+msgstr "Valitse kaikki"
+
+msgid "Find…"
+msgstr "Etsi…"
+
+msgid "as Icons"
+msgstr "kuvakkeina"
+
+msgid "as List"
+msgstr "luettelona"
+
+msgid "Show Hidden Files"
+msgstr "Näytä kätketyt tiedostot"
+
+msgid "Show Sidebar"
+msgstr "Näytä sivupalkki"
+
+msgid "Actual Size"
+msgstr "Todellinen koko"
+
+msgid "Zoom In"
+msgstr "Lähennä"
+
+msgid "Zoom Out"
+msgstr "Loitonna"
+
+msgid "Exit Full Screen"
+msgstr "Poistu koko näytön tilasta"
+
+msgid "Enter Full Screen"
+msgstr "Siirry koko näytön tilaan"
+
+msgid "Back"
+msgstr "Taaksepäin"
+
+msgid "Forward"
+msgstr "Eteenpäin"
+
+msgid "Enclosing Folder"
+msgstr "Ylempi kansio"
+
+msgid "Recents"
+msgstr "Äskeiset"
+
+msgid "Home"
+msgstr "Koti"
+
+msgid "Desktop"
+msgstr "Työpöytä"
+
+msgid "Documents"
+msgstr "Dokumentit"
+
+msgid "Pictures"
+msgstr "Kuvat"
+
+msgid "Go to Folder…"
+msgstr "Siirry kansioon…"
+
+msgid "Minimize"
+msgstr "Pienennä"
+
+msgid "Zoom"
+msgstr "Zoomaa"
+
+msgid "Center"
+msgstr "Keskitä"
+
+msgid "Move & Resize"
+msgstr "Siirrä ja muuta kokoa"
+
+msgid "Top"
+msgstr "Yläreuna"
+
+msgid "Top Left"
+msgstr "Vasen yläkulma"
+
+msgid "Top Right"
+msgstr "Oikea yläkulma"
+
+msgid "Bottom Left"
+msgstr "Vasen alakulma"
+
+msgid "Bottom Right"
+msgstr "Oikea alakulma"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "%s-ohje"
+
+msgid "Keyboard Shortcuts"
+msgstr "Näppäinoikotiet"
+
+msgid "PharOS Help"
+msgstr "PharOS-ohje"
+
+msgid "Search the Web for Help"
+msgstr "Etsi ohjeita verkosta"
+
+msgid "No New Notifications"
+msgstr "Ei uusia ilmoituksia"
+
+msgid "Notifications"
+msgstr "Ilmoitukset"
+
+msgid "Press Return to copy"
+msgstr "Kopioi painamalla rivinvaihtonäppäintä"
+
+msgid "Search the web for “%s”"
+msgstr "Etsi verkosta ”%s”"
+
+msgid "Battery"
+msgstr "Akku"
+
+msgid "Network"
+msgstr "Verkko"
+
+msgid "Sound"
+msgstr "Ääni"
+
+msgid "Battery Settings…"
+msgstr "Akun asetukset…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "Verkkoja ei löytynyt"
+
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi-asetukset…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "Verkkoasetukset…"
+
+msgid "Output"
+msgstr "Ulostulo"
+
+msgid "Sound Settings…"
+msgstr "Ääniasetukset…"
+
+msgid "Force Quit Applications"
+msgstr "Pakota appeja lopettamaan"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Jos appi ei vastaa, valitse se ja klikkaa Pakota lopettamaan."
+
+msgid "Cancel"
+msgstr "Kumoa"
+
+msgid "Force Quit"
+msgstr "Pakota lopettamaan"
+
+msgid "General"
+msgstr "Yleiset"
+
+msgid "Position on screen"
+msgstr "Sijainti näytöllä"
+
+msgid "Magnification"
+msgstr "Suurennus"
+
+msgid "Magnified size"
+msgstr "Suurennettu koko"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Kätke ja näytä Dock automaattisesti"
+
+msgid "Animate opening apps"
+msgstr "Animoi appien avaaminen"
+
+msgid "Show indicators for open apps"
+msgstr "Näytä avoimien appien merkit"
+
+msgid "Show items on the desktop"
+msgstr "Näytä kohteet työpöydällä"
+
+msgid "Give all app icons the same shape"
+msgstr "Anna kaikille appikuvakkeille sama muoto"
+
+msgid "Favorites"
+msgstr "Suosikit"
+
+msgid "Locations"
+msgstr "Sijainnit"
+
+msgid "Desktop & Dock"
+msgstr "Työpöytä ja Dock"
+
+msgid "Energy"
+msgstr "Energia"
+
+msgid "Screen Time"
+msgstr "Ruutuaika"
+
+msgid "Internet Accounts"
+msgstr "Internet-tilit"
+
+msgid "Users & Groups"
+msgstr "Käyttäjät ja ryhmät"
+
+msgid "Printers & Scanners"
+msgstr "Tulostimet ja skannerit"
+
+msgid "Show the search field"
+msgstr "Näytä hakukenttä"
+
+msgid "Hide the app in front"
+msgstr "Kätke edessä oleva appi"
+
+msgid "Hide the other apps"
+msgstr "Kätke muut apit"
+
+msgid "Quit the app in front"
+msgstr "Lopeta edessä oleva appi"
+
+msgid "Close the window"
+msgstr "Sulje ikkuna"
+
+msgid "Force quit apps"
+msgstr "Pakota appeja lopettamaan"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Laita Dockin kätkeminen päälle tai pois"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopioi %d kohde"
+msgstr[1] "Kopioi %d kohdetta"

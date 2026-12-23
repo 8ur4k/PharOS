@@ -401,53 +401,14 @@ msgstr "PharOS Yardımı"
 msgid "Search the Web for Help"
 msgstr "Web’de Yardım Ara"
 
-msgid "Dock Settings"
-msgstr "Dock Ayarları"
-
-msgid "Size and Position"
-msgstr "Boyut ve Konum"
-
 msgid "Position on screen"
 msgstr "Ekrandaki konum"
 
 msgid "Magnification"
 msgstr "Büyütme"
 
-msgid "Magnify icons"
-msgstr "Simgeleri büyüt"
-
-msgid "While the pointer passes over them"
-msgstr "İmleç simgelerin üzerindeyken"
-
 msgid "Magnified size"
 msgstr "Büyütülmüş boyut"
-
-msgid "Behavior"
-msgstr "Davranış"
-
-msgid "Hide automatically"
-msgstr "Otomatik olarak gizle"
-
-msgid "Appears when the pointer reaches the edge of the screen. When off, it stays until a window covers it."
-msgstr "Dock, imleç ekranın kenarına geldiğinde görünür. Bu ayar kapalıyken bir pencere üzerine gelene kadar açık kalır."
-
-msgid "Bounce while opening"
-msgstr "Açılırken simgeyi zıplat"
-
-msgid "Show a dot for open apps"
-msgstr "Açık uygulamaları noktayla belirt"
-
-msgid "Show files on the desktop"
-msgstr "Dosyaları masaüstünde göster"
-
-msgid "Icons"
-msgstr "Simgeler"
-
-msgid "Frame installed apps"
-msgstr "Yüklenen uygulamaları çerçevele"
-
-msgid "Icons of apps you add take the same shape as the others."
-msgstr "Eklediğiniz uygulamaların simgeleri diğerleriyle aynı biçimi alır."
 
 msgid "Copy %d Item"
 msgid_plural "Copy %d Items"
@@ -462,3 +423,108 @@ msgstr "Menüler ve uygulamalar yeniden başlattıktan sonra şu dilde görünec
 
 msgid "Not Now"
 msgstr "Şimdi Değil"
+
+msgid "Network"
+msgstr "Ağ"
+
+msgid "Sound"
+msgstr "Ses"
+
+msgid "Battery"
+msgstr "Pil"
+
+msgid "Output"
+msgstr "Çıkış"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "No Networks Found"
+msgstr "Ağ Bulunamadı"
+
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi Ayarları…"
+
+msgid "Network Settings…"
+msgstr "Ağ Ayarları…"
+
+msgid "Sound Settings…"
+msgstr "Ses Ayarları…"
+
+msgid "Battery Settings…"
+msgstr "Pil Ayarları…"
+
+msgid "Notifications"
+msgstr "Bildirimler"
+
+msgid "No New Notifications"
+msgstr "Yeni Bildirim Yok"
+
+msgid "Show the search field"
+msgstr "Arama alanını göster"
+
+msgid "Hide the app in front"
+msgstr "Öndeki uygulamayı gizle"
+
+msgid "Hide the other apps"
+msgstr "Diğer uygulamaları gizle"
+
+msgid "Quit the app in front"
+msgstr "Öndeki uygulamadan çık"
+
+msgid "Close the window"
+msgstr "Pencereyi kapat"
+
+msgid "Force quit apps"
+msgstr "Uygulamaları çıkmaya zorla"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Dock’u otomatik olarak gizle ve göster"
+
+msgid "Animate opening apps"
+msgstr "Uygulamaların açılışını canlandır"
+
+msgid "Show indicators for open apps"
+msgstr "Açık uygulamalar için göstergeleri göster"
+
+msgid "Show items on the desktop"
+msgstr "Öğeleri masaüstünde göster"
+
+msgid "Give all app icons the same shape"
+msgstr "Tüm uygulama simgelerine aynı biçimi ver"
+
+msgid "Favorites"
+msgstr "Favoriler"
+
+msgid "Locations"
+msgstr "Konumlar"
+
+msgid "Desktop & Dock"
+msgstr "Masaüstü ve Dock"
+
+msgid "Energy"
+msgstr "Enerji"
+
+msgid "Screen Time"
+msgstr "Ekran Süresi"
+
+msgid "Internet Accounts"
+msgstr "İnternet Hesapları"
+
+msgid "Users & Groups"
+msgstr "Kullanıcılar ve Gruplar"
+
+msgid "Printers & Scanners"
+msgstr "Yazıcılar ve Tarayıcılar"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Dock’u gizlemeyi aç veya kapat"

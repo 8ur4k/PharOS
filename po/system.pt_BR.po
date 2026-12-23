@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Use at least %d characters"
+msgstr "Use pelo menos %d caracteres"
+
+msgid "Don’t use your user name in the password"
+msgstr "Não use o seu nome de usuário na senha"
+
+msgid "This password is easy to guess. Use a wider mix of characters"
+msgstr "Esta senha é fácil de adivinhar. Use caracteres mais variados"
+
+msgid "Add letters. A password of digits alone is easy to guess"
+msgstr "Adicione letras. Uma senha só com números é fácil de adivinhar"
+
+msgid "This password is very common. Choose another one"
+msgstr "Esta senha é muito comum. Escolha outra"
+
+msgid "This account has no password. Anyone who turns on this computer can use it."
+msgstr "Esta conta não tem senha. Qualquer pessoa que ligar este computador poderá usá-la."
+
+msgid "Password"
+msgstr "Senha"
+
+msgid "Set a new password"
+msgstr "Definir uma nova senha"
+
+msgid "New password"
+msgstr "Nova senha"
+
+msgid "Verify new password"
+msgstr "Verificar nova senha"
+
+msgid "Set Password"
+msgstr "Definir Senha"
+
+msgid "Your account is protected with a password"
+msgstr "Sua conta está protegida com uma senha"
+
+msgid "Change password"
+msgstr "Alterar senha"
+
+msgid "Opens the Users page in Settings"
+msgstr "Abre a página Usuários em Ajustes"
+
+msgid "For development"
+msgstr "Para desenvolvimento"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
+msgstr "Sem uma senha, qualquer pessoa pode usar este computador e os apps podem obter acesso de administrador sem pedir. Defina uma senha novamente quando terminar."
+
+msgid "Remove password…"
+msgstr "Remover senha…"
+
+msgid "Your account information couldn’t be loaded"
+msgstr "Não foi possível carregar as informações da sua conta"
+
+msgid "The passwords don’t match"
+msgstr "As senhas não coincidem"
+
+msgid "The passwords match"
+msgstr "As senhas coincidem"
+
+msgid "Enter the password again to verify it"
+msgstr "Digite a senha novamente para verificá-la"
+
+msgid "Your password was set. You’ll need it the next time you log in."
+msgstr "Sua senha foi definida. Você precisará dela na próxima vez que iniciar sessão."
+
+msgid "The password couldn’t be set. Your account still has no password."
+msgstr "Não foi possível definir a senha. Sua conta continua sem senha."
+
+msgid "Remove the password?"
+msgstr "Remover a senha?"
+
+msgid "Your account will have no password. Enter your current password to confirm."
+msgstr "Sua conta não terá senha. Digite a senha atual para confirmar."
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Password removed"
+msgstr "Senha removida"
+
+msgid "The password couldn’t be removed. Your current password still works."
+msgstr "Não foi possível remover a senha. Sua senha atual ainda funciona."
+
+msgid "Set, change or remove the password of your account"
+msgstr "Definir, alterar ou remover a senha da sua conta"
+
+msgid "password;login;"
+msgstr "senha;login;sessão;"
+
+msgid "PharOS couldn’t be installed"
+msgstr "Não foi possível instalar o PharOS"
+
+msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
+msgstr "Não foi possível ler o disco. Ejete-o, insira-o novamente e recomece."
+
+msgid "Start the installation from the PharOS disc."
+msgstr "Inicie a instalação a partir do disco do PharOS."
+
+msgid "PharOS is installed"
+msgstr "O PharOS está instalado"
+
+msgid "Restart your computer to finish."
+msgstr "Reinicie o computador para concluir."
+
+msgid "PharOS was only partly installed"
+msgstr "O PharOS foi instalado apenas em parte"
+
+msgid "Some steps couldn’t be completed. Details: %s"
+msgstr "Não foi possível concluir algumas etapas. Detalhes: %s"
+
+msgid "The installation wasn’t completed"
+msgstr "A instalação não foi concluída"
+
+msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
+msgstr "A mesa está pronta, mas a parte do sistema não está instalada. Execute o instalador do disco novamente."
+
+msgid "Installing updates. Don’t turn off your computer."
+msgstr "Instalando atualizações. Não desligue o computador."
+
+msgid "Installing updates  %"
+msgstr "Instalando atualizações  %"
+
+msgid "   Don’t turn off your computer."
+msgstr "   Não desligue o computador."

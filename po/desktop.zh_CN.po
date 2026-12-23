@@ -1,0 +1,529 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Untitled Folder"
+msgstr "未命名文件夹"
+
+msgid "The folder could not be created"
+msgstr "无法创建文件夹"
+
+msgid "The name could not be changed"
+msgstr "无法更改名称"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "无法将“%s”移到废纸篓"
+
+msgid "The files could not be moved"
+msgstr "无法移动文件"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Move to Trash"
+msgstr "移到废纸篓"
+
+msgid "Get Info"
+msgstr "显示简介"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Copy “%s”"
+msgstr "拷贝“%s”"
+
+msgid "New Folder"
+msgstr "新建文件夹"
+
+msgid "Paste"
+msgstr "粘贴"
+
+msgid "Show Desktop Folder"
+msgstr "显示桌面文件夹"
+
+msgid "Sort By"
+msgstr "排序方式"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Kind"
+msgstr "种类"
+
+msgid "Date Modified"
+msgstr "修改日期"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Change Wallpaper…"
+msgstr "更改墙纸…"
+
+msgid "Display Settings…"
+msgstr "显示器设置…"
+
+msgid "New Window"
+msgstr "新建窗口"
+
+msgid "Show All Windows"
+msgstr "显示所有窗口"
+
+msgid "Hide"
+msgstr "隐藏"
+
+msgid "Show"
+msgstr "显示"
+
+msgid "Quit"
+msgstr "退出"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Remove from Dock"
+msgstr "从程序坞中移除"
+
+msgid "Keep in Dock"
+msgstr "在程序坞中保留"
+
+msgid "Open at Login"
+msgstr "登录时打开"
+
+msgid "The login setting could not be changed"
+msgstr "无法更改登录设置"
+
+msgid "Show in Files"
+msgstr "在“文件”中显示"
+
+msgid "Apps"
+msgstr "App"
+
+msgid "Downloads"
+msgstr "下载"
+
+msgid "Nothing downloaded yet"
+msgstr "尚无下载项目"
+
+msgid "Open in Files"
+msgstr "在“文件”中打开"
+
+msgid "Trash"
+msgstr "废纸篓"
+
+msgid "Empty Trash"
+msgstr "清倒废纸篓"
+
+msgid "Turn Hiding Off"
+msgstr "关闭隐藏"
+
+msgid "Turn Hiding On"
+msgstr "启用隐藏"
+
+msgid "Turn Magnification Off"
+msgstr "关闭放大"
+
+msgid "Turn Magnification On"
+msgstr "启用放大"
+
+msgid "Position on Screen"
+msgstr "在屏幕上的位置"
+
+msgid "Left"
+msgstr "左边"
+
+msgid "Bottom"
+msgstr "底部"
+
+msgid "Right"
+msgstr "右边"
+
+msgid "Dock Settings…"
+msgstr "程序坞设置…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "重新启动后，菜单和 App 将以%s显示。"
+
+msgid "Restart to change the language?"
+msgstr "要重新启动以更改语言吗？"
+
+msgid "Not Now"
+msgstr "以后"
+
+msgid "Restart…"
+msgstr "重新启动…"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Utilities"
+msgstr "实用工具"
+
+msgid "Internet"
+msgstr "互联网"
+
+msgid "Office"
+msgstr "办公"
+
+msgid "Graphics"
+msgstr "图形"
+
+msgid "Audio & Video"
+msgstr "音频与视频"
+
+msgid "Games"
+msgstr "游戏"
+
+msgid "Development"
+msgstr "开发"
+
+msgid "System"
+msgstr "系统"
+
+msgid "Search apps"
+msgstr "搜索 App"
+
+msgid "No app with this name"
+msgstr "没有此名称的 App"
+
+msgid "App"
+msgstr "App"
+
+msgid "File"
+msgstr "文件"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "View"
+msgstr "显示"
+
+msgid "Go"
+msgstr "前往"
+
+msgid "Window"
+msgstr "窗口"
+
+msgid "Help"
+msgstr "帮助"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "About This Computer"
+msgstr "关于本机"
+
+msgid "System Settings…"
+msgstr "系统设置…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "强制退出…"
+
+msgid "Sleep"
+msgstr "睡眠"
+
+msgid "Shut Down…"
+msgstr "关机…"
+
+msgid "Lock Screen"
+msgstr "锁定屏幕"
+
+msgid "Log Out %s…"
+msgstr "退出登录%s…"
+
+msgid "Recent Items"
+msgstr "最近使用的项目"
+
+msgid "About %s"
+msgstr "关于%s"
+
+msgid "Settings…"
+msgstr "设置…"
+
+msgid "Empty Trash…"
+msgstr "清倒废纸篓…"
+
+msgid "Hide %s"
+msgstr "隐藏%s"
+
+msgid "Hide Others"
+msgstr "隐藏其他"
+
+msgid "Show All"
+msgstr "全部显示"
+
+msgid "Quit %s"
+msgstr "退出%s"
+
+msgid "New Tab"
+msgstr "新建标签页"
+
+msgid "Open Location…"
+msgstr "打开位置…"
+
+msgid "Open…"
+msgstr "打开…"
+
+msgid "Close Window"
+msgstr "关闭窗口"
+
+msgid "Save"
+msgstr "存储"
+
+msgid "Print…"
+msgstr "打印…"
+
+msgid "Undo"
+msgstr "撤销"
+
+msgid "Redo"
+msgstr "重做"
+
+msgid "Cut"
+msgstr "剪切"
+
+msgid "Copy"
+msgstr "拷贝"
+
+msgid "Select All"
+msgstr "全选"
+
+msgid "Find…"
+msgstr "查找…"
+
+msgid "as Icons"
+msgstr "为图标"
+
+msgid "as List"
+msgstr "为列表"
+
+msgid "Show Hidden Files"
+msgstr "显示隐藏文件"
+
+msgid "Show Sidebar"
+msgstr "显示边栏"
+
+msgid "Actual Size"
+msgstr "实际大小"
+
+msgid "Zoom In"
+msgstr "放大"
+
+msgid "Zoom Out"
+msgstr "缩小"
+
+msgid "Exit Full Screen"
+msgstr "退出全屏幕"
+
+msgid "Enter Full Screen"
+msgstr "进入全屏幕"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Forward"
+msgstr "前进"
+
+msgid "Enclosing Folder"
+msgstr "上层文件夹"
+
+msgid "Recents"
+msgstr "最近使用"
+
+msgid "Home"
+msgstr "个人"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Documents"
+msgstr "文稿"
+
+msgid "Pictures"
+msgstr "图片"
+
+msgid "Go to Folder…"
+msgstr "前往文件夹…"
+
+msgid "Minimize"
+msgstr "最小化"
+
+msgid "Zoom"
+msgstr "缩放"
+
+msgid "Center"
+msgstr "居中"
+
+msgid "Move & Resize"
+msgstr "移动与调整大小"
+
+msgid "Top"
+msgstr "顶部"
+
+msgid "Top Left"
+msgstr "左上"
+
+msgid "Top Right"
+msgstr "右上"
+
+msgid "Bottom Left"
+msgstr "左下"
+
+msgid "Bottom Right"
+msgstr "右下"
+
+msgid "Mission Control"
+msgstr "调度中心"
+
+msgid "%s Help"
+msgstr "%s帮助"
+
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+msgid "PharOS Help"
+msgstr "PharOS 帮助"
+
+msgid "Search the Web for Help"
+msgstr "在网页上搜索帮助"
+
+msgid "No New Notifications"
+msgstr "无新通知"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Press Return to copy"
+msgstr "按下 Return 键以拷贝"
+
+msgid "Search the web for “%s”"
+msgstr "在网页上搜索“%s”"
+
+msgid "Battery"
+msgstr "电池"
+
+msgid "Network"
+msgstr "网络"
+
+msgid "Sound"
+msgstr "声音"
+
+msgid "Battery Settings…"
+msgstr "电池设置…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "未找到网络"
+
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi 设置…"
+
+msgid "Ethernet"
+msgstr "以太网"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "网络设置…"
+
+msgid "Output"
+msgstr "输出"
+
+msgid "Sound Settings…"
+msgstr "声音设置…"
+
+msgid "Force Quit Applications"
+msgstr "强制退出应用程序"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "如果 App 没有响应，请选择它并点按“强制退出”。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Force Quit"
+msgstr "强制退出"
+
+msgid "General"
+msgstr "通用"
+
+msgid "Position on screen"
+msgstr "在屏幕上的位置"
+
+msgid "Magnification"
+msgstr "放大"
+
+msgid "Magnified size"
+msgstr "放大后的大小"
+
+msgid "Automatically hide and show the Dock"
+msgstr "自动隐藏和显示程序坞"
+
+msgid "Animate opening apps"
+msgstr "弹跳打开 App"
+
+msgid "Show indicators for open apps"
+msgstr "为打开的 App 显示指示灯"
+
+msgid "Show items on the desktop"
+msgstr "在桌面上显示项目"
+
+msgid "Give all app icons the same shape"
+msgstr "让所有 App 图标形状一致"
+
+msgid "Favorites"
+msgstr "个人收藏"
+
+msgid "Locations"
+msgstr "位置"
+
+msgid "Desktop & Dock"
+msgstr "桌面与程序坞"
+
+msgid "Energy"
+msgstr "能耗"
+
+msgid "Screen Time"
+msgstr "屏幕使用时间"
+
+msgid "Internet Accounts"
+msgstr "互联网账户"
+
+msgid "Users & Groups"
+msgstr "用户与群组"
+
+msgid "Printers & Scanners"
+msgstr "打印机与扫描仪"
+
+msgid "Show the search field"
+msgstr "显示搜索栏"
+
+msgid "Hide the app in front"
+msgstr "隐藏最前面的 App"
+
+msgid "Hide the other apps"
+msgstr "隐藏其他 App"
+
+msgid "Quit the app in front"
+msgstr "退出最前面的 App"
+
+msgid "Close the window"
+msgstr "关闭窗口"
+
+msgid "Force quit apps"
+msgstr "强制退出 App"
+
+msgid "Turn Dock hiding on or off"
+msgstr "启用或关闭程序坞隐藏"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "拷贝%d个项目"

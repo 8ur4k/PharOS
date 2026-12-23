@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: da\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Use at least %d characters"
+msgstr "Brug mindst %d tegn"
+
+msgid "Don’t use your user name in the password"
+msgstr "Brug ikke dit brugernavn i adgangskoden"
+
+msgid "This password is easy to guess. Use a wider mix of characters"
+msgstr "Denne adgangskode er let at gætte. Brug flere forskellige tegn"
+
+msgid "Add letters. A password of digits alone is easy to guess"
+msgstr "Tilføj bogstaver. En adgangskode med kun tal er let at gætte"
+
+msgid "This password is very common. Choose another one"
+msgstr "Denne adgangskode er meget almindelig. Vælg en anden"
+
+msgid "This account has no password. Anyone who turns on this computer can use it."
+msgstr "Denne konto har ingen adgangskode. Alle, der tænder denne computer, kan bruge den."
+
+msgid "Password"
+msgstr "Adgangskode"
+
+msgid "Set a new password"
+msgstr "Angiv en ny adgangskode"
+
+msgid "New password"
+msgstr "Ny adgangskode"
+
+msgid "Verify new password"
+msgstr "Bekræft ny adgangskode"
+
+msgid "Set Password"
+msgstr "Angiv adgangskode"
+
+msgid "Your account is protected with a password"
+msgstr "Din konto er beskyttet med en adgangskode"
+
+msgid "Change password"
+msgstr "Skift adgangskode"
+
+msgid "Opens the Users page in Settings"
+msgstr "Åbner siden Brugere i Indstillinger"
+
+msgid "For development"
+msgstr "Til udvikling"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
+msgstr "Uden adgangskode kan alle bruge denne computer, og apps kan få administratoradgang uden at spørge. Angiv en adgangskode igen, når du er færdig."
+
+msgid "Remove password…"
+msgstr "Fjern adgangskode…"
+
+msgid "Your account information couldn’t be loaded"
+msgstr "Dine kontooplysninger kunne ikke indlæses"
+
+msgid "The passwords don’t match"
+msgstr "Adgangskoderne er ikke ens"
+
+msgid "The passwords match"
+msgstr "Adgangskoderne er ens"
+
+msgid "Enter the password again to verify it"
+msgstr "Skriv adgangskoden igen for at bekræfte den"
+
+msgid "Your password was set. You’ll need it the next time you log in."
+msgstr "Din adgangskode er angivet. Du skal bruge den, næste gang du logger ind."
+
+msgid "The password couldn’t be set. Your account still has no password."
+msgstr "Adgangskoden kunne ikke angives. Din konto har stadig ingen adgangskode."
+
+msgid "Remove the password?"
+msgstr "Fjern adgangskoden?"
+
+msgid "Your account will have no password. Enter your current password to confirm."
+msgstr "Din konto får ingen adgangskode. Skriv din nuværende adgangskode for at bekræfte."
+
+msgid "Cancel"
+msgstr "Annuller"
+
+msgid "Remove"
+msgstr "Fjern"
+
+msgid "Password removed"
+msgstr "Adgangskode fjernet"
+
+msgid "The password couldn’t be removed. Your current password still works."
+msgstr "Adgangskoden kunne ikke fjernes. Din nuværende adgangskode virker stadig."
+
+msgid "Set, change or remove the password of your account"
+msgstr "Angiv, skift eller fjern adgangskoden til din konto"
+
+msgid "password;login;"
+msgstr "adgangskode;login;"
+
+msgid "PharOS couldn’t be installed"
+msgstr "PharOS kunne ikke installeres"
+
+msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
+msgstr "Disken kunne ikke læses. Skub den ud, indsæt den igen, og start forfra."
+
+msgid "Start the installation from the PharOS disc."
+msgstr "Start installeringen fra PharOS-disken."
+
+msgid "PharOS is installed"
+msgstr "PharOS er installeret"
+
+msgid "Restart your computer to finish."
+msgstr "Genstart din computer for at afslutte."
+
+msgid "PharOS was only partly installed"
+msgstr "PharOS er kun delvist installeret"
+
+msgid "Some steps couldn’t be completed. Details: %s"
+msgstr "Nogle trin kunne ikke fuldføres. Detaljer: %s"
+
+msgid "The installation wasn’t completed"
+msgstr "Installeringen blev ikke fuldført"
+
+msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
+msgstr "Skrivebordet er klar, men systemdelen er ikke installeret. Kør installeringsprogrammet fra disken igen."
+
+msgid "Installing updates. Don’t turn off your computer."
+msgstr "Installerer opdateringer. Sluk ikke computeren."
+
+msgid "Installing updates  %"
+msgstr "Installerer opdateringer  %"
+
+msgid "   Don’t turn off your computer."
+msgstr "   Sluk ikke computeren."

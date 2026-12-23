@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "Use at least %d characters"
+msgstr "Použijte alespoň %d znaků"
+
+msgid "Don’t use your user name in the password"
+msgstr "Nepoužívejte v hesle své uživatelské jméno"
+
+msgid "This password is easy to guess. Use a wider mix of characters"
+msgstr "Toto heslo lze snadno uhodnout. Použijte rozmanitější znaky"
+
+msgid "Add letters. A password of digits alone is easy to guess"
+msgstr "Přidejte písmena. Heslo jen z číslic lze snadno uhodnout"
+
+msgid "This password is very common. Choose another one"
+msgstr "Toto heslo je velmi běžné. Zvolte jiné"
+
+msgid "This account has no password. Anyone who turns on this computer can use it."
+msgstr "Tento účet nemá heslo. Může ho používat každý, kdo zapne tento počítač."
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "Set a new password"
+msgstr "Nastavit nové heslo"
+
+msgid "New password"
+msgstr "Nové heslo"
+
+msgid "Verify new password"
+msgstr "Potvrdit nové heslo"
+
+msgid "Set Password"
+msgstr "Nastavit heslo"
+
+msgid "Your account is protected with a password"
+msgstr "Váš účet je chráněn heslem"
+
+msgid "Change password"
+msgstr "Změnit heslo"
+
+msgid "Opens the Users page in Settings"
+msgstr "Otevře stránku Uživatelé v Nastavení"
+
+msgid "For development"
+msgstr "Pro vývoj"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
+msgstr "Bez hesla může tento počítač používat kdokoli a aplikace mohou bez dotazu získat oprávnění správce. Až skončíte, nastavte heslo znovu."
+
+msgid "Remove password…"
+msgstr "Odstranit heslo…"
+
+msgid "Your account information couldn’t be loaded"
+msgstr "Informace o účtu se nepodařilo načíst"
+
+msgid "The passwords don’t match"
+msgstr "Hesla se neshodují"
+
+msgid "The passwords match"
+msgstr "Hesla se shodují"
+
+msgid "Enter the password again to verify it"
+msgstr "Zadejte heslo znovu pro ověření"
+
+msgid "Your password was set. You’ll need it the next time you log in."
+msgstr "Heslo bylo nastaveno. Budete ho potřebovat při příštím přihlášení."
+
+msgid "The password couldn’t be set. Your account still has no password."
+msgstr "Heslo se nepodařilo nastavit. Váš účet stále nemá heslo."
+
+msgid "Remove the password?"
+msgstr "Odstranit heslo?"
+
+msgid "Your account will have no password. Enter your current password to confirm."
+msgstr "Váš účet nebude mít heslo. Potvrďte zadáním současného hesla."
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Remove"
+msgstr "Odstranit"
+
+msgid "Password removed"
+msgstr "Heslo odstraněno"
+
+msgid "The password couldn’t be removed. Your current password still works."
+msgstr "Heslo se nepodařilo odstranit. Současné heslo stále platí."
+
+msgid "Set, change or remove the password of your account"
+msgstr "Nastavit, změnit nebo odstranit heslo vašeho účtu"
+
+msgid "password;login;"
+msgstr "heslo;přihlášení;"
+
+msgid "PharOS couldn’t be installed"
+msgstr "PharOS se nepodařilo nainstalovat"
+
+msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
+msgstr "Disk se nepodařilo přečíst. Vysuňte ho, znovu vložte a začněte od začátku."
+
+msgid "Start the installation from the PharOS disc."
+msgstr "Spusťte instalaci z disku PharOS."
+
+msgid "PharOS is installed"
+msgstr "PharOS je nainstalován"
+
+msgid "Restart your computer to finish."
+msgstr "Dokončete restartováním počítače."
+
+msgid "PharOS was only partly installed"
+msgstr "PharOS byl nainstalován jen částečně"
+
+msgid "Some steps couldn’t be completed. Details: %s"
+msgstr "Některé kroky se nepodařilo dokončit. Podrobnosti: %s"
+
+msgid "The installation wasn’t completed"
+msgstr "Instalace nebyla dokončena"
+
+msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
+msgstr "Plocha je připravena, ale systémová část není nainstalována. Spusťte instalátor z disku znovu."
+
+msgid "Installing updates. Don’t turn off your computer."
+msgstr "Instalují se aktualizace. Nevypínejte počítač."
+
+msgid "Installing updates  %"
+msgstr "Instalují se aktualizace  %"
+
+msgid "   Don’t turn off your computer."
+msgstr "   Nevypínejte počítač."

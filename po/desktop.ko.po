@@ -1,0 +1,529 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Untitled Folder"
+msgstr "무제 폴더"
+
+msgid "The folder could not be created"
+msgstr "폴더를 생성할 수 없음"
+
+msgid "The name could not be changed"
+msgstr "이름을 변경할 수 없음"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "‘%s’을(를) 휴지통으로 이동할 수 없음"
+
+msgid "The files could not be moved"
+msgstr "파일을 이동할 수 없음"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Move to Trash"
+msgstr "휴지통으로 이동"
+
+msgid "Get Info"
+msgstr "정보 가져오기"
+
+msgid "Rename"
+msgstr "이름 변경"
+
+msgid "Copy “%s”"
+msgstr "‘%s’ 복사"
+
+msgid "New Folder"
+msgstr "새로운 폴더"
+
+msgid "Paste"
+msgstr "붙여넣기"
+
+msgid "Show Desktop Folder"
+msgstr "데스크탑 폴더 보기"
+
+msgid "Sort By"
+msgstr "정렬 기준"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Kind"
+msgstr "종류"
+
+msgid "Date Modified"
+msgstr "수정일"
+
+msgid "Size"
+msgstr "크기"
+
+msgid "Change Wallpaper…"
+msgstr "배경화면 변경…"
+
+msgid "Display Settings…"
+msgstr "디스플레이 설정…"
+
+msgid "New Window"
+msgstr "새로운 윈도우"
+
+msgid "Show All Windows"
+msgstr "모든 윈도우 보기"
+
+msgid "Hide"
+msgstr "가리기"
+
+msgid "Show"
+msgstr "보기"
+
+msgid "Quit"
+msgstr "종료"
+
+msgid "Options"
+msgstr "옵션"
+
+msgid "Remove from Dock"
+msgstr "Dock에서 제거"
+
+msgid "Keep in Dock"
+msgstr "Dock에 유지"
+
+msgid "Open at Login"
+msgstr "로그인 시 열기"
+
+msgid "The login setting could not be changed"
+msgstr "로그인 설정을 변경할 수 없음"
+
+msgid "Show in Files"
+msgstr "파일에서 보기"
+
+msgid "Apps"
+msgstr "앱"
+
+msgid "Downloads"
+msgstr "다운로드"
+
+msgid "Nothing downloaded yet"
+msgstr "다운로드한 항목 없음"
+
+msgid "Open in Files"
+msgstr "파일에서 열기"
+
+msgid "Trash"
+msgstr "휴지통"
+
+msgid "Empty Trash"
+msgstr "휴지통 비우기"
+
+msgid "Turn Hiding Off"
+msgstr "가리기 끄기"
+
+msgid "Turn Hiding On"
+msgstr "가리기 켜기"
+
+msgid "Turn Magnification Off"
+msgstr "확대 끄기"
+
+msgid "Turn Magnification On"
+msgstr "확대 켜기"
+
+msgid "Position on Screen"
+msgstr "화면에서의 위치"
+
+msgid "Left"
+msgstr "왼쪽"
+
+msgid "Bottom"
+msgstr "하단"
+
+msgid "Right"
+msgstr "오른쪽"
+
+msgid "Dock Settings…"
+msgstr "Dock 설정…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "재시동하면 메뉴와 앱이 %s(으)로 표시됩니다."
+
+msgid "Restart to change the language?"
+msgstr "언어를 변경하려면 재시동하겠습니까?"
+
+msgid "Not Now"
+msgstr "나중에"
+
+msgid "Restart…"
+msgstr "재시동…"
+
+msgid "All"
+msgstr "모두"
+
+msgid "Utilities"
+msgstr "유틸리티"
+
+msgid "Internet"
+msgstr "인터넷"
+
+msgid "Office"
+msgstr "오피스"
+
+msgid "Graphics"
+msgstr "그래픽"
+
+msgid "Audio & Video"
+msgstr "오디오 및 비디오"
+
+msgid "Games"
+msgstr "게임"
+
+msgid "Development"
+msgstr "개발"
+
+msgid "System"
+msgstr "시스템"
+
+msgid "Search apps"
+msgstr "앱 검색"
+
+msgid "No app with this name"
+msgstr "이 이름의 앱이 없음"
+
+msgid "App"
+msgstr "앱"
+
+msgid "File"
+msgstr "파일"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "View"
+msgstr "보기"
+
+msgid "Go"
+msgstr "이동"
+
+msgid "Window"
+msgstr "윈도우"
+
+msgid "Help"
+msgstr "도움말"
+
+msgid "Search"
+msgstr "검색"
+
+msgid "About This Computer"
+msgstr "이 컴퓨터에 관하여"
+
+msgid "System Settings…"
+msgstr "시스템 설정…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "강제 종료…"
+
+msgid "Sleep"
+msgstr "잠자기"
+
+msgid "Shut Down…"
+msgstr "시스템 종료…"
+
+msgid "Lock Screen"
+msgstr "화면 잠금"
+
+msgid "Log Out %s…"
+msgstr "%s 로그아웃…"
+
+msgid "Recent Items"
+msgstr "최근 사용 항목"
+
+msgid "About %s"
+msgstr "%s에 관하여"
+
+msgid "Settings…"
+msgstr "설정…"
+
+msgid "Empty Trash…"
+msgstr "휴지통 비우기…"
+
+msgid "Hide %s"
+msgstr "%s 가리기"
+
+msgid "Hide Others"
+msgstr "기타 가리기"
+
+msgid "Show All"
+msgstr "모두 보기"
+
+msgid "Quit %s"
+msgstr "%s 종료"
+
+msgid "New Tab"
+msgstr "새로운 탭"
+
+msgid "Open Location…"
+msgstr "위치 열기…"
+
+msgid "Open…"
+msgstr "열기…"
+
+msgid "Close Window"
+msgstr "윈도우 닫기"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Print…"
+msgstr "프린트…"
+
+msgid "Undo"
+msgstr "실행 취소"
+
+msgid "Redo"
+msgstr "실행 복귀"
+
+msgid "Cut"
+msgstr "오려두기"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Select All"
+msgstr "전체 선택"
+
+msgid "Find…"
+msgstr "찾기…"
+
+msgid "as Icons"
+msgstr "아이콘"
+
+msgid "as List"
+msgstr "목록"
+
+msgid "Show Hidden Files"
+msgstr "숨겨진 파일 보기"
+
+msgid "Show Sidebar"
+msgstr "사이드바 보기"
+
+msgid "Actual Size"
+msgstr "실제 크기"
+
+msgid "Zoom In"
+msgstr "확대"
+
+msgid "Zoom Out"
+msgstr "축소"
+
+msgid "Exit Full Screen"
+msgstr "전체 화면 종료"
+
+msgid "Enter Full Screen"
+msgstr "전체 화면 시작"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Forward"
+msgstr "앞으로"
+
+msgid "Enclosing Folder"
+msgstr "상위 폴더"
+
+msgid "Recents"
+msgstr "최근 항목"
+
+msgid "Home"
+msgstr "홈"
+
+msgid "Desktop"
+msgstr "데스크탑"
+
+msgid "Documents"
+msgstr "문서"
+
+msgid "Pictures"
+msgstr "그림"
+
+msgid "Go to Folder…"
+msgstr "폴더로 이동…"
+
+msgid "Minimize"
+msgstr "최소화"
+
+msgid "Zoom"
+msgstr "확대/축소"
+
+msgid "Center"
+msgstr "중앙"
+
+msgid "Move & Resize"
+msgstr "이동 및 크기 조절"
+
+msgid "Top"
+msgstr "상단"
+
+msgid "Top Left"
+msgstr "왼쪽 상단"
+
+msgid "Top Right"
+msgstr "오른쪽 상단"
+
+msgid "Bottom Left"
+msgstr "왼쪽 하단"
+
+msgid "Bottom Right"
+msgstr "오른쪽 하단"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "%s 도움말"
+
+msgid "Keyboard Shortcuts"
+msgstr "키보드 단축키"
+
+msgid "PharOS Help"
+msgstr "PharOS 도움말"
+
+msgid "Search the Web for Help"
+msgstr "웹에서 도움말 검색"
+
+msgid "No New Notifications"
+msgstr "새로운 알림 없음"
+
+msgid "Notifications"
+msgstr "알림"
+
+msgid "Press Return to copy"
+msgstr "복사하려면 Return 키를 누르십시오"
+
+msgid "Search the web for “%s”"
+msgstr "웹에서 ‘%s’ 검색"
+
+msgid "Battery"
+msgstr "배터리"
+
+msgid "Network"
+msgstr "네트워크"
+
+msgid "Sound"
+msgstr "사운드"
+
+msgid "Battery Settings…"
+msgstr "배터리 설정…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "네트워크를 찾을 수 없음"
+
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi 설정…"
+
+msgid "Ethernet"
+msgstr "이더넷"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "네트워크 설정…"
+
+msgid "Output"
+msgstr "출력"
+
+msgid "Sound Settings…"
+msgstr "사운드 설정…"
+
+msgid "Force Quit Applications"
+msgstr "응용 프로그램 강제 종료"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "앱이 응답하지 않으면 앱을 선택하고 강제 종료를 클릭하십시오."
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Force Quit"
+msgstr "강제 종료"
+
+msgid "General"
+msgstr "일반"
+
+msgid "Position on screen"
+msgstr "화면에서의 위치"
+
+msgid "Magnification"
+msgstr "확대"
+
+msgid "Magnified size"
+msgstr "확대된 크기"
+
+msgid "Automatically hide and show the Dock"
+msgstr "자동으로 Dock 가리기와 보기"
+
+msgid "Animate opening apps"
+msgstr "앱을 열 때 움직이기"
+
+msgid "Show indicators for open apps"
+msgstr "열린 앱에 대해 표시기 보기"
+
+msgid "Show items on the desktop"
+msgstr "데스크탑에 항목 보기"
+
+msgid "Give all app icons the same shape"
+msgstr "모든 앱 아이콘을 같은 모양으로 표시"
+
+msgid "Favorites"
+msgstr "즐겨찾기"
+
+msgid "Locations"
+msgstr "위치"
+
+msgid "Desktop & Dock"
+msgstr "데스크탑 및 Dock"
+
+msgid "Energy"
+msgstr "에너지"
+
+msgid "Screen Time"
+msgstr "스크린 타임"
+
+msgid "Internet Accounts"
+msgstr "인터넷 계정"
+
+msgid "Users & Groups"
+msgstr "사용자 및 그룹"
+
+msgid "Printers & Scanners"
+msgstr "프린터 및 스캐너"
+
+msgid "Show the search field"
+msgstr "검색 필드 보기"
+
+msgid "Hide the app in front"
+msgstr "맨 앞의 앱 가리기"
+
+msgid "Hide the other apps"
+msgstr "다른 앱 가리기"
+
+msgid "Quit the app in front"
+msgstr "맨 앞의 앱 종료"
+
+msgid "Close the window"
+msgstr "윈도우 닫기"
+
+msgid "Force quit apps"
+msgstr "앱 강제 종료"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Dock 가리기 켜기 또는 끄기"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d개 항목 복사"

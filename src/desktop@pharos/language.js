@@ -12,8 +12,9 @@ import * as SystemActions from 'resource:///org/gnome/shell/misc/systemActions.j
 
 import {Signals} from './util.js';
 
-// en_US.UTF-8 and en_US.utf8 are the same
-const plain = name => (name ?? '').replace(/\..*$/, '');
+// en_US.UTF-8 and en_US.utf8 are the same; sr_RS.UTF-8@latin is not sr_RS
+const plain = name => (name ?? '').replace(/\.[^@]*/, '');
+const full = name => name.replace(/(@.*)?$/, '.UTF-8$1');
 
 export class Language {
     constructor() {
@@ -43,7 +44,7 @@ export class Language {
     }
 
     _ask(next) {
-        const name = GnomeDesktop.get_language_from_locale(`${next}.UTF-8`, null) ?? next;
+        const name = GnomeDesktop.get_language_from_locale(full(next), null) ?? next;
         const dialog = this._dialog = new ModalDialog.ModalDialog({styleClass: 'pharos-force', destroyOnClose: true});
         const text = new St.Label({
             text: _('Menus and apps will be shown in %s after a restart.').format(name),

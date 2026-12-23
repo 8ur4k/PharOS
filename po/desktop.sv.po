@@ -1,0 +1,530 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: sv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Untitled Folder"
+msgstr "Namnlös mapp"
+
+msgid "The folder could not be created"
+msgstr "Mappen kunde inte skapas"
+
+msgid "The name could not be changed"
+msgstr "Namnet kunde inte ändras"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "”%s” kunde inte flyttas till papperskorgen"
+
+msgid "The files could not be moved"
+msgstr "Filerna kunde inte flyttas"
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Move to Trash"
+msgstr "Flytta till papperskorgen"
+
+msgid "Get Info"
+msgstr "Visa info"
+
+msgid "Rename"
+msgstr "Byt namn"
+
+msgid "Copy “%s”"
+msgstr "Kopiera ”%s”"
+
+msgid "New Folder"
+msgstr "Ny mapp"
+
+msgid "Paste"
+msgstr "Klistra in"
+
+msgid "Show Desktop Folder"
+msgstr "Visa skrivbordsmappen"
+
+msgid "Sort By"
+msgstr "Sortera efter"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Kind"
+msgstr "Typ"
+
+msgid "Date Modified"
+msgstr "Ändringsdatum"
+
+msgid "Size"
+msgstr "Storlek"
+
+msgid "Change Wallpaper…"
+msgstr "Ändra bakgrundsbild…"
+
+msgid "Display Settings…"
+msgstr "Skärminställningar…"
+
+msgid "New Window"
+msgstr "Nytt fönster"
+
+msgid "Show All Windows"
+msgstr "Visa alla fönster"
+
+msgid "Hide"
+msgstr "Göm"
+
+msgid "Show"
+msgstr "Visa"
+
+msgid "Quit"
+msgstr "Avsluta"
+
+msgid "Options"
+msgstr "Alternativ"
+
+msgid "Remove from Dock"
+msgstr "Ta bort från Dock"
+
+msgid "Keep in Dock"
+msgstr "Behåll i Dock"
+
+msgid "Open at Login"
+msgstr "Öppna vid inloggning"
+
+msgid "The login setting could not be changed"
+msgstr "Inloggningsinställningen kunde inte ändras"
+
+msgid "Show in Files"
+msgstr "Visa i Filer"
+
+msgid "Apps"
+msgstr "Appar"
+
+msgid "Downloads"
+msgstr "Hämtade filer"
+
+msgid "Nothing downloaded yet"
+msgstr "Inget har hämtats än"
+
+msgid "Open in Files"
+msgstr "Öppna i Filer"
+
+msgid "Trash"
+msgstr "Papperskorgen"
+
+msgid "Empty Trash"
+msgstr "Töm papperskorgen"
+
+msgid "Turn Hiding Off"
+msgstr "Stäng av gömning"
+
+msgid "Turn Hiding On"
+msgstr "Slå på gömning"
+
+msgid "Turn Magnification Off"
+msgstr "Stäng av förstoring"
+
+msgid "Turn Magnification On"
+msgstr "Slå på förstoring"
+
+msgid "Position on Screen"
+msgstr "Placering på skärmen"
+
+msgid "Left"
+msgstr "Vänster"
+
+msgid "Bottom"
+msgstr "Nederkant"
+
+msgid "Right"
+msgstr "Höger"
+
+msgid "Dock Settings…"
+msgstr "Dock-inställningar…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "Menyer och appar visas på %s efter en omstart."
+
+msgid "Restart to change the language?"
+msgstr "Vill du starta om för att byta språk?"
+
+msgid "Not Now"
+msgstr "Inte nu"
+
+msgid "Restart…"
+msgstr "Starta om…"
+
+msgid "All"
+msgstr "Alla"
+
+msgid "Utilities"
+msgstr "Verktyg"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Office"
+msgstr "Kontor"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Audio & Video"
+msgstr "Ljud och video"
+
+msgid "Games"
+msgstr "Spel"
+
+msgid "Development"
+msgstr "Utveckling"
+
+msgid "System"
+msgstr "System"
+
+msgid "Search apps"
+msgstr "Sök efter appar"
+
+msgid "No app with this name"
+msgstr "Ingen app med det namnet"
+
+msgid "App"
+msgstr "App"
+
+msgid "File"
+msgstr "Arkiv"
+
+msgid "Edit"
+msgstr "Redigera"
+
+msgid "View"
+msgstr "Innehåll"
+
+msgid "Go"
+msgstr "Gå"
+
+msgid "Window"
+msgstr "Fönster"
+
+msgid "Help"
+msgstr "Hjälp"
+
+msgid "Search"
+msgstr "Sök"
+
+msgid "About This Computer"
+msgstr "Om den här datorn"
+
+msgid "System Settings…"
+msgstr "Systeminställningar…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "Tvångsavsluta…"
+
+msgid "Sleep"
+msgstr "Vila"
+
+msgid "Shut Down…"
+msgstr "Stäng av…"
+
+msgid "Lock Screen"
+msgstr "Lås skärmen"
+
+msgid "Log Out %s…"
+msgstr "Logga ut %s…"
+
+msgid "Recent Items"
+msgstr "Senaste objekt"
+
+msgid "About %s"
+msgstr "Om %s"
+
+msgid "Settings…"
+msgstr "Inställningar…"
+
+msgid "Empty Trash…"
+msgstr "Töm papperskorgen…"
+
+msgid "Hide %s"
+msgstr "Göm %s"
+
+msgid "Hide Others"
+msgstr "Göm övriga"
+
+msgid "Show All"
+msgstr "Visa alla"
+
+msgid "Quit %s"
+msgstr "Avsluta %s"
+
+msgid "New Tab"
+msgstr "Ny flik"
+
+msgid "Open Location…"
+msgstr "Öppna plats…"
+
+msgid "Open…"
+msgstr "Öppna…"
+
+msgid "Close Window"
+msgstr "Stäng fönster"
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Print…"
+msgstr "Skriv ut…"
+
+msgid "Undo"
+msgstr "Ångra"
+
+msgid "Redo"
+msgstr "Gör om"
+
+msgid "Cut"
+msgstr "Klipp ut"
+
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "Select All"
+msgstr "Markera allt"
+
+msgid "Find…"
+msgstr "Sök…"
+
+msgid "as Icons"
+msgstr "som symboler"
+
+msgid "as List"
+msgstr "som lista"
+
+msgid "Show Hidden Files"
+msgstr "Visa gömda filer"
+
+msgid "Show Sidebar"
+msgstr "Visa sidofält"
+
+msgid "Actual Size"
+msgstr "Verklig storlek"
+
+msgid "Zoom In"
+msgstr "Zooma in"
+
+msgid "Zoom Out"
+msgstr "Zooma ut"
+
+msgid "Exit Full Screen"
+msgstr "Avsluta helskärmsläge"
+
+msgid "Enter Full Screen"
+msgstr "Använd helskärmsläge"
+
+msgid "Back"
+msgstr "Bakåt"
+
+msgid "Forward"
+msgstr "Framåt"
+
+msgid "Enclosing Folder"
+msgstr "Överordnad mapp"
+
+msgid "Recents"
+msgstr "Senaste"
+
+msgid "Home"
+msgstr "Hem"
+
+msgid "Desktop"
+msgstr "Skrivbord"
+
+msgid "Documents"
+msgstr "Dokument"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Go to Folder…"
+msgstr "Gå till mapp…"
+
+msgid "Minimize"
+msgstr "Minimera"
+
+msgid "Zoom"
+msgstr "Zooma"
+
+msgid "Center"
+msgstr "Centrera"
+
+msgid "Move & Resize"
+msgstr "Flytta och ändra storlek"
+
+msgid "Top"
+msgstr "Överkant"
+
+msgid "Top Left"
+msgstr "Överst till vänster"
+
+msgid "Top Right"
+msgstr "Överst till höger"
+
+msgid "Bottom Left"
+msgstr "Nederst till vänster"
+
+msgid "Bottom Right"
+msgstr "Nederst till höger"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "%s Hjälp"
+
+msgid "Keyboard Shortcuts"
+msgstr "Kortkommandon"
+
+msgid "PharOS Help"
+msgstr "PharOS Hjälp"
+
+msgid "Search the Web for Help"
+msgstr "Sök efter hjälp på webben"
+
+msgid "No New Notifications"
+msgstr "Inga nya notiser"
+
+msgid "Notifications"
+msgstr "Notiser"
+
+msgid "Press Return to copy"
+msgstr "Tryck på returtangenten för att kopiera"
+
+msgid "Search the web for “%s”"
+msgstr "Sök på webben efter ”%s”"
+
+msgid "Battery"
+msgstr "Batteri"
+
+msgid "Network"
+msgstr "Nätverk"
+
+msgid "Sound"
+msgstr "Ljud"
+
+msgid "Battery Settings…"
+msgstr "Batteriinställningar…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "Inga nätverk hittades"
+
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi-inställningar…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "Nätverksinställningar…"
+
+msgid "Output"
+msgstr "Utmatning"
+
+msgid "Sound Settings…"
+msgstr "Ljudinställningar…"
+
+msgid "Force Quit Applications"
+msgstr "Tvångsavsluta program"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Om en app inte svarar markerar du den och klickar på Tvångsavsluta."
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Force Quit"
+msgstr "Tvångsavsluta"
+
+msgid "General"
+msgstr "Allmänt"
+
+msgid "Position on screen"
+msgstr "Placering på skärmen"
+
+msgid "Magnification"
+msgstr "Förstoring"
+
+msgid "Magnified size"
+msgstr "Förstorad storlek"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Göm och visa Dock automatiskt"
+
+msgid "Animate opening apps"
+msgstr "Animera när appar öppnas"
+
+msgid "Show indicators for open apps"
+msgstr "Visa indikatorer för öppna appar"
+
+msgid "Show items on the desktop"
+msgstr "Visa objekt på skrivbordet"
+
+msgid "Give all app icons the same shape"
+msgstr "Ge alla appsymboler samma form"
+
+msgid "Favorites"
+msgstr "Favoriter"
+
+msgid "Locations"
+msgstr "Platser"
+
+msgid "Desktop & Dock"
+msgstr "Skrivbord och Dock"
+
+msgid "Energy"
+msgstr "Energi"
+
+msgid "Screen Time"
+msgstr "Skärmtid"
+
+msgid "Internet Accounts"
+msgstr "Internetkonton"
+
+msgid "Users & Groups"
+msgstr "Användare och grupper"
+
+msgid "Printers & Scanners"
+msgstr "Skrivare och skannrar"
+
+msgid "Show the search field"
+msgstr "Visa sökfältet"
+
+msgid "Hide the app in front"
+msgstr "Göm appen längst fram"
+
+msgid "Hide the other apps"
+msgstr "Göm de andra apparna"
+
+msgid "Quit the app in front"
+msgstr "Avsluta appen längst fram"
+
+msgid "Close the window"
+msgstr "Stäng fönstret"
+
+msgid "Force quit apps"
+msgstr "Tvångsavsluta appar"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Slå på eller stäng av gömning av Dock"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopiera %d objekt"
+msgstr[1] "Kopiera %d objekt"

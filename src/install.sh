@@ -18,9 +18,14 @@ mkdir -p "$keep" "$ext" "$conf/gtk-4.0" "$conf/gtk-3.0" "$data/icons" "$data/app
 remember() {
   grep -q "^$1 $2 " "$keep/previous-settings" 2>/dev/null || printf '%s %s %s\n' "$1" "$2" "$(gsettings get "$1" "$2")" >> "$keep/previous-settings"
 }
+# what this script set the last time; a value that is different by now was chosen by the user and stays
+mine="$keep/applied-settings"; touch "$mine"
 put() {
   gsettings writable "$1" "$2" >/dev/null 2>&1 || return 0
-  remember "$1" "$2"; gsettings set "$1" "$2" "$3" || true
+  local now last; now="$(gsettings get "$1" "$2")"; last="$(grep -F -- "$1 $2 " "$mine" | head -1)"
+  [ -z "$last" ] || [ "$last" = "$1 $2 $now" ] || return 0
+  remember "$1" "$2"; gsettings set "$1" "$2" "$3" || return 0
+  { grep -vF -- "$1 $2 " "$mine" || true; printf '%s %s %s\n' "$1" "$2" "$(gsettings get "$1" "$2")"; } > "$mine.new"; mv "$mine.new" "$mine"
 }
 for k in "$B picture-uri" "$B picture-uri-dark" "$B picture-options" "$S enabled-extensions" "$S disable-user-extensions"; do remember $k; done
 
@@ -45,7 +50,7 @@ for v in 4.0 3.0; do
   [ -e "$css" ] && ! grep -q PharOS "$css" && [ ! -e "$keep/gtk-$v.css.before" ] && cp "$css" "$keep/gtk-$v.css.before" || true
 done
 run="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
-cp -f "$src/gtk-4.0/pharos-solid.css" "$conf/gtk-4.0/pharos-solid.css"
+cp -f "$src"/gtk-4.0/pharos-*.css "$conf/gtk-4.0/"
 sed "s#@RUNTIME@#$run#" "$src/gtk-4.0/gtk.css" > "$conf/gtk-4.0/gtk.css"
 cp -f "$src/gtk-3.0/gtk.css" "$conf/gtk-3.0/gtk.css"
 # windows opened before the next login already get the right background
@@ -65,6 +70,14 @@ done
 
 # ---- apps that carry the name of the distribution are listed without it, and a few get their usual Turkish name
 grep -ls '^X-PharOS-Renamed=' "$data/applications/"*.desktop 2>/dev/null | while read -r f; do rm -f "$f"; done || true
+# not on a Mac, so not among the apps here; nothing is uninstalled
+for n in org.gnome.Tour org.fedoraproject.MediaWriter org.freedesktop.GnomeAbrt org.gnome.Boxes org.gnome.Shell.Extensions; do
+  [ -e "/usr/share/applications/$n.desktop" ] && [ ! -e "$data/applications/$n.desktop" ] || continue
+  sed -e '/^NoDisplay=/d' -e '0,/^\[Desktop Entry\]/ s//[Desktop Entry]\nX-PharOS-Renamed=true\nNoDisplay=true/' "/usr/share/applications/$n.desktop" > "$data/applications/$n.desktop"
+done
+# after a change of language the folders keep their names, without a question at every login
+unit="$conf/systemd/user/user-dirs-update-gtk.service"
+if [ -e /usr/lib/systemd/user/user-dirs-update-gtk.service ] && [ ! -e "$unit" ] && [ ! -L "$unit" ]; then mkdir -p "$conf/systemd/user"; ln -s /dev/null "$unit"; touch "$keep/folder-question-off"; fi
 for f in /usr/share/applications/*.desktop; do
   own="$data/applications/${f##*/}"
   LC_ALL=C.UTF-8 grep -qE '^Name(\[[^]]*\])?=.*Fedora|^Name\[tr\]=(Uçbirim|Çevrim İçi Hesaplar|Kablosuz|Sağlık)$' "$f" && [ ! -e "$own" ] || continue
@@ -107,11 +120,12 @@ fi
 keep="$HOME/.local/share/pharos"
 while read -r s k v; do gsettings set "$s" "$k" "$v"; done < "$keep/previous-settings"
 rm -rf "$HOME/.local/share/gnome-shell/extensions/desktop@pharos" "$HOME/.local/share/icons/PharOS" "$HOME/.cache/pharos"
-rm -f "$HOME/.config/gtk-4.0/pharos-solid.css" "$XDG_RUNTIME_DIR/pharos-glass.css" "$HOME/.local/share/applications/org.pharos.Password.desktop" "$HOME/.local/share/org.gnome.Ptyxis/palettes/PharOS.palette"
+rm -f "$HOME/.config/gtk-4.0/pharos-solid.css" "$HOME/.config/gtk-4.0/pharos-apps.css" "$XDG_RUNTIME_DIR/pharos-glass.css" "$HOME/.local/share/applications/org.pharos.Password.desktop" "$HOME/.local/share/org.gnome.Ptyxis/palettes/PharOS.palette"
 for v in 4.0 3.0; do
   rm -f "$HOME/.config/gtk-$v/gtk.css"
   [ -e "$keep/gtk-$v.css.before" ] && cp "$keep/gtk-$v.css.before" "$HOME/.config/gtk-$v/gtk.css"
 done
+[ -e "$HOME/.local/share/pharos/folder-question-off" ] && rm -f "$HOME/.config/systemd/user/user-dirs-update-gtk.service" "$HOME/.local/share/pharos/folder-question-off"
 grep -ls '^X-PharOS-Renamed=' "$HOME/.local/share/applications/"*.desktop 2>/dev/null | while read -r f; do rm -f "$f"; done
 for d in "$HOME"/.config/mozilla/firefox/*/chrome "$HOME"/.mozilla/firefox/*/chrome; do
   [ -d "$d" ] && rm -f "$d"/pharos.css "$d"/pharos-pages.css && sed -i '/^@import url("pharos/d' "$d"/user*.css

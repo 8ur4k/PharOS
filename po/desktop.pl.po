@@ -1,0 +1,531 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Untitled Folder"
+msgstr "Nowy folder"
+
+msgid "The folder could not be created"
+msgstr "Nie udało się utworzyć folderu"
+
+msgid "The name could not be changed"
+msgstr "Nie udało się zmienić nazwy"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "Nie udało się przenieść „%s” do Kosza"
+
+msgid "The files could not be moved"
+msgstr "Nie udało się przenieść plików"
+
+msgid "Open"
+msgstr "Otwórz"
+
+msgid "Move to Trash"
+msgstr "Przenieś do Kosza"
+
+msgid "Get Info"
+msgstr "Informacje"
+
+msgid "Rename"
+msgstr "Zmień nazwę"
+
+msgid "Copy “%s”"
+msgstr "Kopiuj „%s”"
+
+msgid "New Folder"
+msgstr "Nowy folder"
+
+msgid "Paste"
+msgstr "Wklej"
+
+msgid "Show Desktop Folder"
+msgstr "Pokaż folder Biurko"
+
+msgid "Sort By"
+msgstr "Sortuj według"
+
+msgid "Name"
+msgstr "Nazwa"
+
+msgid "Kind"
+msgstr "Rodzaj"
+
+msgid "Date Modified"
+msgstr "Data modyfikacji"
+
+msgid "Size"
+msgstr "Wielkość"
+
+msgid "Change Wallpaper…"
+msgstr "Zmień tapetę…"
+
+msgid "Display Settings…"
+msgstr "Ustawienia monitorów…"
+
+msgid "New Window"
+msgstr "Nowe okno"
+
+msgid "Show All Windows"
+msgstr "Pokaż wszystkie okna"
+
+msgid "Hide"
+msgstr "Ukryj"
+
+msgid "Show"
+msgstr "Pokaż"
+
+msgid "Quit"
+msgstr "Zakończ"
+
+msgid "Options"
+msgstr "Opcje"
+
+msgid "Remove from Dock"
+msgstr "Usuń z Docka"
+
+msgid "Keep in Dock"
+msgstr "Zatrzymaj w Docku"
+
+msgid "Open at Login"
+msgstr "Otwieraj podczas logowania"
+
+msgid "The login setting could not be changed"
+msgstr "Nie udało się zmienić ustawienia logowania"
+
+msgid "Show in Files"
+msgstr "Pokaż w Plikach"
+
+msgid "Apps"
+msgstr "Aplikacje"
+
+msgid "Downloads"
+msgstr "Pobrane"
+
+msgid "Nothing downloaded yet"
+msgstr "Nic jeszcze nie pobrano"
+
+msgid "Open in Files"
+msgstr "Otwórz w Plikach"
+
+msgid "Trash"
+msgstr "Kosz"
+
+msgid "Empty Trash"
+msgstr "Opróżnij Kosz"
+
+msgid "Turn Hiding Off"
+msgstr "Wyłącz ukrywanie"
+
+msgid "Turn Hiding On"
+msgstr "Włącz ukrywanie"
+
+msgid "Turn Magnification Off"
+msgstr "Wyłącz powiększanie"
+
+msgid "Turn Magnification On"
+msgstr "Włącz powiększanie"
+
+msgid "Position on Screen"
+msgstr "Położenie na ekranie"
+
+msgid "Left"
+msgstr "Po lewej"
+
+msgid "Bottom"
+msgstr "Na dole"
+
+msgid "Right"
+msgstr "Po prawej"
+
+msgid "Dock Settings…"
+msgstr "Ustawienia Docka…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "Po ponownym uruchomieniu menu i aplikacje będą wyświetlane w języku: %s."
+
+msgid "Restart to change the language?"
+msgstr "Uruchomić ponownie, aby zmienić język?"
+
+msgid "Not Now"
+msgstr "Nie teraz"
+
+msgid "Restart…"
+msgstr "Uruchom ponownie…"
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "Utilities"
+msgstr "Narzędzia"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Office"
+msgstr "Biuro"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Audio & Video"
+msgstr "Dźwięk i wideo"
+
+msgid "Games"
+msgstr "Gry"
+
+msgid "Development"
+msgstr "Programowanie"
+
+msgid "System"
+msgstr "System"
+
+msgid "Search apps"
+msgstr "Szukaj aplikacji"
+
+msgid "No app with this name"
+msgstr "Brak aplikacji o tej nazwie"
+
+msgid "App"
+msgstr "Aplikacja"
+
+msgid "File"
+msgstr "Plik"
+
+msgid "Edit"
+msgstr "Edycja"
+
+msgid "View"
+msgstr "Widok"
+
+msgid "Go"
+msgstr "Idź"
+
+msgid "Window"
+msgstr "Okno"
+
+msgid "Help"
+msgstr "Pomoc"
+
+msgid "Search"
+msgstr "Szukaj"
+
+msgid "About This Computer"
+msgstr "Ten komputer"
+
+msgid "System Settings…"
+msgstr "Ustawienia systemowe…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "Wymuś koniec…"
+
+msgid "Sleep"
+msgstr "Uśpij"
+
+msgid "Shut Down…"
+msgstr "Wyłącz…"
+
+msgid "Lock Screen"
+msgstr "Zablokuj ekran"
+
+msgid "Log Out %s…"
+msgstr "Wyloguj %s…"
+
+msgid "Recent Items"
+msgstr "Ostatnio używane"
+
+msgid "About %s"
+msgstr "%s – informacje"
+
+msgid "Settings…"
+msgstr "Ustawienia…"
+
+msgid "Empty Trash…"
+msgstr "Opróżnij Kosz…"
+
+msgid "Hide %s"
+msgstr "Ukryj %s"
+
+msgid "Hide Others"
+msgstr "Ukryj pozostałe"
+
+msgid "Show All"
+msgstr "Pokaż wszystko"
+
+msgid "Quit %s"
+msgstr "Zakończ %s"
+
+msgid "New Tab"
+msgstr "Nowa karta"
+
+msgid "Open Location…"
+msgstr "Otwórz adres…"
+
+msgid "Open…"
+msgstr "Otwórz…"
+
+msgid "Close Window"
+msgstr "Zamknij okno"
+
+msgid "Save"
+msgstr "Zachowaj"
+
+msgid "Print…"
+msgstr "Drukuj…"
+
+msgid "Undo"
+msgstr "Cofnij"
+
+msgid "Redo"
+msgstr "Przywróć"
+
+msgid "Cut"
+msgstr "Wytnij"
+
+msgid "Copy"
+msgstr "Kopiuj"
+
+msgid "Select All"
+msgstr "Zaznacz wszystko"
+
+msgid "Find…"
+msgstr "Znajdź…"
+
+msgid "as Icons"
+msgstr "jako ikony"
+
+msgid "as List"
+msgstr "jako lista"
+
+msgid "Show Hidden Files"
+msgstr "Pokaż ukryte pliki"
+
+msgid "Show Sidebar"
+msgstr "Pokaż pasek boczny"
+
+msgid "Actual Size"
+msgstr "Rzeczywista wielkość"
+
+msgid "Zoom In"
+msgstr "Powiększ"
+
+msgid "Zoom Out"
+msgstr "Pomniejsz"
+
+msgid "Exit Full Screen"
+msgstr "Wyłącz pełny ekran"
+
+msgid "Enter Full Screen"
+msgstr "Włącz pełny ekran"
+
+msgid "Back"
+msgstr "Wstecz"
+
+msgid "Forward"
+msgstr "Dalej"
+
+msgid "Enclosing Folder"
+msgstr "Folder nadrzędny"
+
+msgid "Recents"
+msgstr "Ostatnie"
+
+msgid "Home"
+msgstr "Dom"
+
+msgid "Desktop"
+msgstr "Biurko"
+
+msgid "Documents"
+msgstr "Dokumenty"
+
+msgid "Pictures"
+msgstr "Obrazy"
+
+msgid "Go to Folder…"
+msgstr "Idź do folderu…"
+
+msgid "Minimize"
+msgstr "Minimalizuj"
+
+msgid "Zoom"
+msgstr "Zmień wielkość"
+
+msgid "Center"
+msgstr "Wyśrodkuj"
+
+msgid "Move & Resize"
+msgstr "Przesuń i zmień wielkość"
+
+msgid "Top"
+msgstr "Na górze"
+
+msgid "Top Left"
+msgstr "Lewy górny róg"
+
+msgid "Top Right"
+msgstr "Prawy górny róg"
+
+msgid "Bottom Left"
+msgstr "Lewy dolny róg"
+
+msgid "Bottom Right"
+msgstr "Prawy dolny róg"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "%s – pomoc"
+
+msgid "Keyboard Shortcuts"
+msgstr "Skróty klawiszowe"
+
+msgid "PharOS Help"
+msgstr "Pomoc PharOS"
+
+msgid "Search the Web for Help"
+msgstr "Szukaj pomocy w Internecie"
+
+msgid "No New Notifications"
+msgstr "Brak nowych powiadomień"
+
+msgid "Notifications"
+msgstr "Powiadomienia"
+
+msgid "Press Return to copy"
+msgstr "Naciśnij Return, aby skopiować"
+
+msgid "Search the web for “%s”"
+msgstr "Szukaj „%s” w Internecie"
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "Network"
+msgstr "Sieć"
+
+msgid "Sound"
+msgstr "Dźwięk"
+
+msgid "Battery Settings…"
+msgstr "Ustawienia baterii…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "Nie znaleziono sieci"
+
+msgid "Wi-Fi Settings…"
+msgstr "Ustawienia Wi-Fi…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "Ustawienia sieci…"
+
+msgid "Output"
+msgstr "Wyjście"
+
+msgid "Sound Settings…"
+msgstr "Ustawienia dźwięku…"
+
+msgid "Force Quit Applications"
+msgstr "Wymuś zakończenie aplikacji"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Jeśli aplikacja nie odpowiada, wybierz ją i kliknij w Wymuś koniec."
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Force Quit"
+msgstr "Wymuś koniec"
+
+msgid "General"
+msgstr "Ogólne"
+
+msgid "Position on screen"
+msgstr "Położenie na ekranie"
+
+msgid "Magnification"
+msgstr "Powiększenie"
+
+msgid "Magnified size"
+msgstr "Wielkość po powiększeniu"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Automatycznie ukrywaj i pokazuj Dock"
+
+msgid "Animate opening apps"
+msgstr "Animuj otwieranie aplikacji"
+
+msgid "Show indicators for open apps"
+msgstr "Pokazuj wskaźniki otwartych aplikacji"
+
+msgid "Show items on the desktop"
+msgstr "Pokazuj rzeczy na biurku"
+
+msgid "Give all app icons the same shape"
+msgstr "Nadaj wszystkim ikonom aplikacji ten sam kształt"
+
+msgid "Favorites"
+msgstr "Ulubione"
+
+msgid "Locations"
+msgstr "Miejsca"
+
+msgid "Desktop & Dock"
+msgstr "Biurko i Dock"
+
+msgid "Energy"
+msgstr "Energia"
+
+msgid "Screen Time"
+msgstr "Czas przed ekranem"
+
+msgid "Internet Accounts"
+msgstr "Konta internetowe"
+
+msgid "Users & Groups"
+msgstr "Użytkownicy i grupy"
+
+msgid "Printers & Scanners"
+msgstr "Drukarki i skanery"
+
+msgid "Show the search field"
+msgstr "Pokaż pole wyszukiwania"
+
+msgid "Hide the app in front"
+msgstr "Ukryj aktywną aplikację"
+
+msgid "Hide the other apps"
+msgstr "Ukryj pozostałe aplikacje"
+
+msgid "Quit the app in front"
+msgstr "Zakończ aktywną aplikację"
+
+msgid "Close the window"
+msgstr "Zamknij okno"
+
+msgid "Force quit apps"
+msgstr "Wymuś zakończenie aplikacji"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Włącz lub wyłącz ukrywanie Docka"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopiuj %d rzecz"
+msgstr[1] "Kopiuj %d rzeczy"
+msgstr[2] "Kopiuj %d rzeczy"

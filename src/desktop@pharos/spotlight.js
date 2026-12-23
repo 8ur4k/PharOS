@@ -14,9 +14,21 @@ import {EASE, Signals, openUri} from './util.js';
 const WIDTH = 660, FIELD = 56, ROW = 44, MOST = 9;
 const PER_SOURCE = {'org.gnome.Nautilus.desktop': 5, 'org.gnome.Settings.desktop': 3};
 
+// Numbers the way the language writes them: 1.234,5 here is 1,234.5 there. The other sign
+// counts as thousands only where it stands before groups of three.
+const POINT = (1.5).toLocaleString().includes(',') ? ',' : '.';
+function plainNumbers(text, point = POINT) {
+    const other = point === ',' ? '.' : ',';
+    return text.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, d => d.charCodeAt(0) & 15).replace(/\u066b/g, '.').replace(/\u066c/g, '')
+        .replace(/[\d.,]+/g, n => {
+            const groups = new RegExp(`^\\d{1,3}(\\${other}\\d{3})+(\\${point}\\d*)?$`).test(n);
+            return (groups ? n.replaceAll(other, '') : n).replaceAll(',', '.');
+        });
+}
+
 // 2+3*4, 15%, (1,5+2)^2: null when it is not a sum
-export function calculate(text) {
-    const s = text.replace(/\s+/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '.').replace(/=$/, '');
+export function calculate(text, point = POINT) {
+    const s = plainNumbers(text.replace(/\s+/g, ''), point).replace(/×/g, '*').replace(/÷/g, '/').replace(/=$/, '');
     if (!/^[\d.+\-*/()%^]+$/.test(s) || !/\d/.test(s) || !/\d[+\-*/%^]|\)/.test(s))
         return null;
     let i = 0;

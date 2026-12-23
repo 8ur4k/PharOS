@@ -1,0 +1,25 @@
+/* Settings and Files, arranged by system/apps/pharos-apps.c. The classes exist nowhere else. */
+
+/* Settings: the list, with a coloured tile for each entry */
+.pharos-settings .navigation-sidebar { padding: 2px 8px 10px; }
+.pharos-settings .navigation-sidebar > row { min-height: 0; padding: 0 2px; border-radius: 9px; margin: 0; }
+.pharos-settings searchbar > revealer > box { padding: 0 10px 8px; background: none; border: none; box-shadow: none; }
+.pharos-settings searchbar entry { min-height: 28px; border-radius: 9px; }
+separator.pharos-gap { background: none; min-height: 12px; }
+image.pharos-tile {
+  -gtk-icon-size: 14px; min-width: 22px; min-height: 22px; padding: 0; border-radius: 6px;
+  color: #ffffff; background-image: linear-gradient(to bottom, #9a96a6, #757183);
+}
+image.pharos-blue { background-image: linear-gradient(to bottom, #4aa3ff, #1b74f0); }
+image.pharos-green { background-image: linear-gradient(to bottom, #5ad97a, #28ad4e); }
+image.pharos-black { background-image: linear-gradient(to bottom, #4a4654, #1f1c28); }
+image.pharos-red { background-image: linear-gradient(to bottom, #ff6a61, #ec3a33); }
+image.pharos-pink { background-image: linear-gradient(to bottom, #ff6390, #ee2f62); }
+image.pharos-indigo { background-image: linear-gradient(to bottom, #8583f0, #5b57d6); }
+image.pharos-orange { background-image: linear-gradient(to bottom, #ffb04a, #f58a12); }
+
+/* Files: a quiet sidebar with small headings, the name of the folder in the bar */
+label.pharos-section { font-size: 0.82em; font-weight: 700; opacity: 0.55; padding: 12px 14px 4px; }
+.pharos-files placessidebar row image:first-child { color: var(--accent-color); }
+.pharos-files placessidebar row { min-height: 28px; border-radius: 8px; }
+label.pharos-folder { font-weight: 800; font-size: 1.08em; padding: 0 8px; }

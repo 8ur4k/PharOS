@@ -1,0 +1,530 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: el\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Untitled Folder"
+msgstr "Φάκελος χωρίς τίτλο"
+
+msgid "The folder could not be created"
+msgstr "Δεν ήταν δυνατή η δημιουργία του φακέλου"
+
+msgid "The name could not be changed"
+msgstr "Δεν ήταν δυνατή η αλλαγή του ονόματος"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "Δεν ήταν δυνατή η μετακίνηση του «%s» στον Κάδο"
+
+msgid "The files could not be moved"
+msgstr "Δεν ήταν δυνατή η μετακίνηση των αρχείων"
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Move to Trash"
+msgstr "Μετακίνηση στον Κάδο"
+
+msgid "Get Info"
+msgstr "Πληροφορίες"
+
+msgid "Rename"
+msgstr "Μετονομασία"
+
+msgid "Copy “%s”"
+msgstr "Αντιγραφή «%s»"
+
+msgid "New Folder"
+msgstr "Νέος φάκελος"
+
+msgid "Paste"
+msgstr "Επικόλληση"
+
+msgid "Show Desktop Folder"
+msgstr "Εμφάνιση φακέλου γραφείου εργασίας"
+
+msgid "Sort By"
+msgstr "Ταξινόμηση κατά"
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "Kind"
+msgstr "Είδος"
+
+msgid "Date Modified"
+msgstr "Ημερομηνία τροποποίησης"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Change Wallpaper…"
+msgstr "Αλλαγή ταπετσαρίας…"
+
+msgid "Display Settings…"
+msgstr "Ρυθμίσεις οθονών…"
+
+msgid "New Window"
+msgstr "Νέο παράθυρο"
+
+msgid "Show All Windows"
+msgstr "Εμφάνιση όλων των παραθύρων"
+
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+msgid "Show"
+msgstr "Εμφάνιση"
+
+msgid "Quit"
+msgstr "Τερματισμός"
+
+msgid "Options"
+msgstr "Επιλογές"
+
+msgid "Remove from Dock"
+msgstr "Αφαίρεση από το Dock"
+
+msgid "Keep in Dock"
+msgstr "Διατήρηση στο Dock"
+
+msgid "Open at Login"
+msgstr "Άνοιγμα κατά τη σύνδεση"
+
+msgid "The login setting could not be changed"
+msgstr "Δεν ήταν δυνατή η αλλαγή της ρύθμισης σύνδεσης"
+
+msgid "Show in Files"
+msgstr "Εμφάνιση στα Αρχεία"
+
+msgid "Apps"
+msgstr "Εφαρμογές"
+
+msgid "Downloads"
+msgstr "Λήψεις"
+
+msgid "Nothing downloaded yet"
+msgstr "Δεν έχει γίνει ακόμη καμία λήψη"
+
+msgid "Open in Files"
+msgstr "Άνοιγμα στα Αρχεία"
+
+msgid "Trash"
+msgstr "Κάδος"
+
+msgid "Empty Trash"
+msgstr "Άδειασμα Κάδου"
+
+msgid "Turn Hiding Off"
+msgstr "Απενεργοποίηση απόκρυψης"
+
+msgid "Turn Hiding On"
+msgstr "Ενεργοποίηση απόκρυψης"
+
+msgid "Turn Magnification Off"
+msgstr "Απενεργοποίηση μεγέθυνσης"
+
+msgid "Turn Magnification On"
+msgstr "Ενεργοποίηση μεγέθυνσης"
+
+msgid "Position on Screen"
+msgstr "Θέση στην οθόνη"
+
+msgid "Left"
+msgstr "Αριστερά"
+
+msgid "Bottom"
+msgstr "Κάτω"
+
+msgid "Right"
+msgstr "Δεξιά"
+
+msgid "Dock Settings…"
+msgstr "Ρυθμίσεις Dock…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "Γλώσσα μενού και εφαρμογών μετά την επανεκκίνηση: %s."
+
+msgid "Restart to change the language?"
+msgstr "Επανεκκίνηση για αλλαγή της γλώσσας;"
+
+msgid "Not Now"
+msgstr "Όχι τώρα"
+
+msgid "Restart…"
+msgstr "Επανεκκίνηση…"
+
+msgid "All"
+msgstr "Όλες"
+
+msgid "Utilities"
+msgstr "Βοηθήματα"
+
+msgid "Internet"
+msgstr "Διαδίκτυο"
+
+msgid "Office"
+msgstr "Γραφείο"
+
+msgid "Graphics"
+msgstr "Γραφικά"
+
+msgid "Audio & Video"
+msgstr "Ήχος και βίντεο"
+
+msgid "Games"
+msgstr "Παιχνίδια"
+
+msgid "Development"
+msgstr "Ανάπτυξη"
+
+msgid "System"
+msgstr "Σύστημα"
+
+msgid "Search apps"
+msgstr "Αναζήτηση εφαρμογών"
+
+msgid "No app with this name"
+msgstr "Καμία εφαρμογή με αυτό το όνομα"
+
+msgid "App"
+msgstr "Εφαρμογή"
+
+msgid "File"
+msgstr "Αρχείο"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "View"
+msgstr "Προβολή"
+
+msgid "Go"
+msgstr "Μετάβαση"
+
+msgid "Window"
+msgstr "Παράθυρο"
+
+msgid "Help"
+msgstr "Βοήθεια"
+
+msgid "Search"
+msgstr "Αναζήτηση"
+
+msgid "About This Computer"
+msgstr "Πληροφορίες για αυτόν τον υπολογιστή"
+
+msgid "System Settings…"
+msgstr "Ρυθμίσεις συστήματος…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "Αναγκαστικός τερματισμός…"
+
+msgid "Sleep"
+msgstr "Ύπνος"
+
+msgid "Shut Down…"
+msgstr "Τερματισμός λειτουργίας…"
+
+msgid "Lock Screen"
+msgstr "Κλείδωμα οθόνης"
+
+msgid "Log Out %s…"
+msgstr "Αποσύνδεση %s…"
+
+msgid "Recent Items"
+msgstr "Πρόσφατα στοιχεία"
+
+msgid "About %s"
+msgstr "Πληροφορίες για %s"
+
+msgid "Settings…"
+msgstr "Ρυθμίσεις…"
+
+msgid "Empty Trash…"
+msgstr "Άδειασμα Κάδου…"
+
+msgid "Hide %s"
+msgstr "Απόκρυψη %s"
+
+msgid "Hide Others"
+msgstr "Απόκρυψη άλλων"
+
+msgid "Show All"
+msgstr "Εμφάνιση όλων"
+
+msgid "Quit %s"
+msgstr "Τερματισμός %s"
+
+msgid "New Tab"
+msgstr "Νέα καρτέλα"
+
+msgid "Open Location…"
+msgstr "Άνοιγμα τοποθεσίας…"
+
+msgid "Open…"
+msgstr "Άνοιγμα…"
+
+msgid "Close Window"
+msgstr "Κλείσιμο παραθύρου"
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Print…"
+msgstr "Εκτύπωση…"
+
+msgid "Undo"
+msgstr "Αναίρεση"
+
+msgid "Redo"
+msgstr "Επανάληψη"
+
+msgid "Cut"
+msgstr "Αποκοπή"
+
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+msgid "Select All"
+msgstr "Επιλογή όλων"
+
+msgid "Find…"
+msgstr "Εύρεση…"
+
+msgid "as Icons"
+msgstr "ως εικονίδια"
+
+msgid "as List"
+msgstr "ως λίστα"
+
+msgid "Show Hidden Files"
+msgstr "Εμφάνιση κρυφών αρχείων"
+
+msgid "Show Sidebar"
+msgstr "Εμφάνιση πλαϊνής στήλης"
+
+msgid "Actual Size"
+msgstr "Πραγματικό μέγεθος"
+
+msgid "Zoom In"
+msgstr "Μεγέθυνση"
+
+msgid "Zoom Out"
+msgstr "Σμίκρυνση"
+
+msgid "Exit Full Screen"
+msgstr "Έξοδος από πλήρη οθόνη"
+
+msgid "Enter Full Screen"
+msgstr "Είσοδος σε πλήρη οθόνη"
+
+msgid "Back"
+msgstr "Πίσω"
+
+msgid "Forward"
+msgstr "Μπροστά"
+
+msgid "Enclosing Folder"
+msgstr "Περιέχων φάκελος"
+
+msgid "Recents"
+msgstr "Πρόσφατα"
+
+msgid "Home"
+msgstr "Αφετηρία"
+
+msgid "Desktop"
+msgstr "Γραφείο εργασίας"
+
+msgid "Documents"
+msgstr "Έγγραφα"
+
+msgid "Pictures"
+msgstr "Εικόνες"
+
+msgid "Go to Folder…"
+msgstr "Μετάβαση σε φάκελο…"
+
+msgid "Minimize"
+msgstr "Ελαχιστοποίηση"
+
+msgid "Zoom"
+msgstr "Ζουμ"
+
+msgid "Center"
+msgstr "Κεντράρισμα"
+
+msgid "Move & Resize"
+msgstr "Μετακίνηση και αλλαγή μεγέθους"
+
+msgid "Top"
+msgstr "Πάνω"
+
+msgid "Top Left"
+msgstr "Πάνω αριστερά"
+
+msgid "Top Right"
+msgstr "Πάνω δεξιά"
+
+msgid "Bottom Left"
+msgstr "Κάτω αριστερά"
+
+msgid "Bottom Right"
+msgstr "Κάτω δεξιά"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "Βοήθεια %s"
+
+msgid "Keyboard Shortcuts"
+msgstr "Συντομεύσεις πληκτρολογίου"
+
+msgid "PharOS Help"
+msgstr "Βοήθεια PharOS"
+
+msgid "Search the Web for Help"
+msgstr "Αναζήτηση βοήθειας στον Ιστό"
+
+msgid "No New Notifications"
+msgstr "Δεν υπάρχουν νέες γνωστοποιήσεις"
+
+msgid "Notifications"
+msgstr "Γνωστοποιήσεις"
+
+msgid "Press Return to copy"
+msgstr "Πατήστε Return για αντιγραφή"
+
+msgid "Search the web for “%s”"
+msgstr "Αναζήτηση «%s» στον Ιστό"
+
+msgid "Battery"
+msgstr "Μπαταρία"
+
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgid "Sound"
+msgstr "Ήχος"
+
+msgid "Battery Settings…"
+msgstr "Ρυθμίσεις μπαταρίας…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "Δεν βρέθηκαν δίκτυα"
+
+msgid "Wi-Fi Settings…"
+msgstr "Ρυθμίσεις Wi-Fi…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "Ρυθμίσεις δικτύου…"
+
+msgid "Output"
+msgstr "Έξοδος"
+
+msgid "Sound Settings…"
+msgstr "Ρυθμίσεις ήχου…"
+
+msgid "Force Quit Applications"
+msgstr "Αναγκαστικός τερματισμός εφαρμογών"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Αν μια εφαρμογή δεν αποκρίνεται, επιλέξτε την και κάντε κλικ στο «Αναγκαστικός τερματισμός»."
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Force Quit"
+msgstr "Αναγκαστικός τερματισμός"
+
+msgid "General"
+msgstr "Γενικά"
+
+msgid "Position on screen"
+msgstr "Θέση στην οθόνη"
+
+msgid "Magnification"
+msgstr "Μεγέθυνση"
+
+msgid "Magnified size"
+msgstr "Μέγεθος μετά τη μεγέθυνση"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Αυτόματη απόκρυψη και εμφάνιση του Dock"
+
+msgid "Animate opening apps"
+msgstr "Κίνηση κατά το άνοιγμα εφαρμογών"
+
+msgid "Show indicators for open apps"
+msgstr "Εμφάνιση ενδείξεων για ανοιχτές εφαρμογές"
+
+msgid "Show items on the desktop"
+msgstr "Εμφάνιση στοιχείων στο γραφείο εργασίας"
+
+msgid "Give all app icons the same shape"
+msgstr "Ίδιο σχήμα για όλα τα εικονίδια εφαρμογών"
+
+msgid "Favorites"
+msgstr "Αγαπημένα"
+
+msgid "Locations"
+msgstr "Τοποθεσίες"
+
+msgid "Desktop & Dock"
+msgstr "Γραφείο εργασίας και Dock"
+
+msgid "Energy"
+msgstr "Ενέργεια"
+
+msgid "Screen Time"
+msgstr "Χρόνος επί οθόνης"
+
+msgid "Internet Accounts"
+msgstr "Λογαριασμοί διαδικτύου"
+
+msgid "Users & Groups"
+msgstr "Χρήστες και ομάδες"
+
+msgid "Printers & Scanners"
+msgstr "Εκτυπωτές και σαρωτές"
+
+msgid "Show the search field"
+msgstr "Εμφάνιση πεδίου αναζήτησης"
+
+msgid "Hide the app in front"
+msgstr "Απόκρυψη της μπροστινής εφαρμογής"
+
+msgid "Hide the other apps"
+msgstr "Απόκρυψη των άλλων εφαρμογών"
+
+msgid "Quit the app in front"
+msgstr "Τερματισμός της μπροστινής εφαρμογής"
+
+msgid "Close the window"
+msgstr "Κλείσιμο του παραθύρου"
+
+msgid "Force quit apps"
+msgstr "Αναγκαστικός τερματισμός εφαρμογών"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Ενεργοποίηση ή απενεργοποίηση απόκρυψης του Dock"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Αντιγραφή %d στοιχείου"
+msgstr[1] "Αντιγραφή %d στοιχείων"

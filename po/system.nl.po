@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: nl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Use at least %d characters"
+msgstr "Gebruik minimaal %d tekens"
+
+msgid "Don’t use your user name in the password"
+msgstr "Gebruik je gebruikersnaam niet in het wachtwoord"
+
+msgid "This password is easy to guess. Use a wider mix of characters"
+msgstr "Dit wachtwoord is makkelijk te raden. Gebruik meer verschillende tekens"
+
+msgid "Add letters. A password of digits alone is easy to guess"
+msgstr "Voeg letters toe. Een wachtwoord met alleen cijfers is makkelijk te raden"
+
+msgid "This password is very common. Choose another one"
+msgstr "Dit wachtwoord komt veel voor. Kies een ander"
+
+msgid "This account has no password. Anyone who turns on this computer can use it."
+msgstr "Deze account heeft geen wachtwoord. Iedereen die deze computer aanzet, kan hem gebruiken."
+
+msgid "Password"
+msgstr "Wachtwoord"
+
+msgid "Set a new password"
+msgstr "Stel een nieuw wachtwoord in"
+
+msgid "New password"
+msgstr "Nieuw wachtwoord"
+
+msgid "Verify new password"
+msgstr "Bevestig nieuw wachtwoord"
+
+msgid "Set Password"
+msgstr "Stel wachtwoord in"
+
+msgid "Your account is protected with a password"
+msgstr "Je account is beveiligd met een wachtwoord"
+
+msgid "Change password"
+msgstr "Wijzig wachtwoord"
+
+msgid "Opens the Users page in Settings"
+msgstr "Opent de pagina ‘Gebruikers’ in Instellingen"
+
+msgid "For development"
+msgstr "Voor ontwikkeling"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
+msgstr "Zonder wachtwoord kan iedereen deze computer gebruiken en kunnen apps zonder te vragen beheerderstoegang krijgen. Stel weer een wachtwoord in als je klaar bent."
+
+msgid "Remove password…"
+msgstr "Verwijder wachtwoord…"
+
+msgid "Your account information couldn’t be loaded"
+msgstr "Je accountgegevens konden niet worden geladen"
+
+msgid "The passwords don’t match"
+msgstr "De wachtwoorden komen niet overeen"
+
+msgid "The passwords match"
+msgstr "De wachtwoorden komen overeen"
+
+msgid "Enter the password again to verify it"
+msgstr "Voer het wachtwoord nogmaals in om het te bevestigen"
+
+msgid "Your password was set. You’ll need it the next time you log in."
+msgstr "Je wachtwoord is ingesteld. Je hebt het nodig als je weer inlogt."
+
+msgid "The password couldn’t be set. Your account still has no password."
+msgstr "Het wachtwoord kon niet worden ingesteld. Je account heeft nog steeds geen wachtwoord."
+
+msgid "Remove the password?"
+msgstr "Wachtwoord verwijderen?"
+
+msgid "Your account will have no password. Enter your current password to confirm."
+msgstr "Je account heeft straks geen wachtwoord. Voer je huidige wachtwoord in om te bevestigen."
+
+msgid "Cancel"
+msgstr "Annuleer"
+
+msgid "Remove"
+msgstr "Verwijder"
+
+msgid "Password removed"
+msgstr "Wachtwoord verwijderd"
+
+msgid "The password couldn’t be removed. Your current password still works."
+msgstr "Het wachtwoord kon niet worden verwijderd. Je huidige wachtwoord werkt nog."
+
+msgid "Set, change or remove the password of your account"
+msgstr "Het wachtwoord van je account instellen, wijzigen of verwijderen"
+
+msgid "password;login;"
+msgstr "wachtwoord;inloggen;aanmelden;"
+
+msgid "PharOS couldn’t be installed"
+msgstr "PharOS kon niet worden geïnstalleerd"
+
+msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
+msgstr "De schijf kon niet worden gelezen. Verwijder de schijf, plaats hem opnieuw en begin opnieuw."
+
+msgid "Start the installation from the PharOS disc."
+msgstr "Start de installatie vanaf de PharOS-schijf."
+
+msgid "PharOS is installed"
+msgstr "PharOS is geïnstalleerd"
+
+msgid "Restart your computer to finish."
+msgstr "Start je computer opnieuw op om te voltooien."
+
+msgid "PharOS was only partly installed"
+msgstr "PharOS is maar gedeeltelijk geïnstalleerd"
+
+msgid "Some steps couldn’t be completed. Details: %s"
+msgstr "Sommige stappen konden niet worden voltooid. Details: %s"
+
+msgid "The installation wasn’t completed"
+msgstr "De installatie is niet voltooid"
+
+msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
+msgstr "Het bureaublad is klaar, maar het systeemgedeelte is niet geïnstalleerd. Voer het installatieprogramma opnieuw uit vanaf de schijf."
+
+msgid "Installing updates. Don’t turn off your computer."
+msgstr "Updates worden geïnstalleerd. Zet je computer niet uit."
+
+msgid "Installing updates  %"
+msgstr "Updates worden geïnstalleerd  %"
+
+msgid "   Don’t turn off your computer."
+msgstr "   Zet je computer niet uit."

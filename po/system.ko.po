@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Use at least %d characters"
+msgstr "%d자 이상 사용하십시오"
+
+msgid "Don’t use your user name in the password"
+msgstr "암호에 사용자 이름을 사용하지 마십시오"
+
+msgid "This password is easy to guess. Use a wider mix of characters"
+msgstr "이 암호는 추측하기 쉽습니다. 더 다양한 문자를 사용하십시오"
+
+msgid "Add letters. A password of digits alone is easy to guess"
+msgstr "문자를 추가하십시오. 숫자로만 된 암호는 추측하기 쉽습니다"
+
+msgid "This password is very common. Choose another one"
+msgstr "이 암호는 매우 흔합니다. 다른 암호를 선택하십시오"
+
+msgid "This account has no password. Anyone who turns on this computer can use it."
+msgstr "이 계정에는 암호가 없습니다. 이 컴퓨터를 켜는 사람은 누구나 사용할 수 있습니다."
+
+msgid "Password"
+msgstr "암호"
+
+msgid "Set a new password"
+msgstr "새로운 암호 설정"
+
+msgid "New password"
+msgstr "새로운 암호"
+
+msgid "Verify new password"
+msgstr "새로운 암호 확인"
+
+msgid "Set Password"
+msgstr "암호 설정"
+
+msgid "Your account is protected with a password"
+msgstr "사용자의 계정은 암호로 보호됨"
+
+msgid "Change password"
+msgstr "암호 변경"
+
+msgid "Opens the Users page in Settings"
+msgstr "설정에서 사용자 페이지를 엽니다"
+
+msgid "For development"
+msgstr "개발용"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
+msgstr "암호가 없으면 누구나 이 컴퓨터를 사용할 수 있고 앱이 묻지 않고 관리자 권한을 얻을 수 있습니다. 작업을 마치면 다시 암호를 설정하십시오."
+
+msgid "Remove password…"
+msgstr "암호 제거…"
+
+msgid "Your account information couldn’t be loaded"
+msgstr "계정 정보를 불러올 수 없음"
+
+msgid "The passwords don’t match"
+msgstr "암호가 일치하지 않음"
+
+msgid "The passwords match"
+msgstr "암호가 일치함"
+
+msgid "Enter the password again to verify it"
+msgstr "확인하려면 암호를 다시 입력하십시오"
+
+msgid "Your password was set. You’ll need it the next time you log in."
+msgstr "암호가 설정되었습니다. 다음에 로그인할 때 필요합니다."
+
+msgid "The password couldn’t be set. Your account still has no password."
+msgstr "암호를 설정할 수 없습니다. 계정에 아직 암호가 없습니다."
+
+msgid "Remove the password?"
+msgstr "암호를 제거하겠습니까?"
+
+msgid "Your account will have no password. Enter your current password to confirm."
+msgstr "계정에 암호가 없게 됩니다. 확인하려면 현재 암호를 입력하십시오."
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "Password removed"
+msgstr "암호가 제거됨"
+
+msgid "The password couldn’t be removed. Your current password still works."
+msgstr "암호를 제거할 수 없습니다. 현재 암호는 계속 사용할 수 있습니다."
+
+msgid "Set, change or remove the password of your account"
+msgstr "계정의 암호 설정, 변경 또는 제거"
+
+msgid "password;login;"
+msgstr "암호;비밀번호;로그인;"
+
+msgid "PharOS couldn’t be installed"
+msgstr "PharOS를 설치할 수 없음"
+
+msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
+msgstr "디스크를 읽을 수 없습니다. 추출한 다음 다시 삽입하고 처음부터 시작하십시오."
+
+msgid "Start the installation from the PharOS disc."
+msgstr "PharOS 디스크에서 설치를 시작하십시오."
+
+msgid "PharOS is installed"
+msgstr "PharOS가 설치됨"
+
+msgid "Restart your computer to finish."
+msgstr "완료하려면 컴퓨터를 재시동하십시오."
+
+msgid "PharOS was only partly installed"
+msgstr "PharOS가 일부만 설치됨"
+
+msgid "Some steps couldn’t be completed. Details: %s"
+msgstr "일부 단계를 완료할 수 없습니다. 세부사항: %s"
+
+msgid "The installation wasn’t completed"
+msgstr "설치가 완료되지 않음"
+
+msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
+msgstr "데스크탑은 준비되었지만 시스템 부분이 설치되지 않았습니다. 디스크에서 설치 프로그램을 다시 실행하십시오."
+
+msgid "Installing updates. Don’t turn off your computer."
+msgstr "업데이트 설치 중. 컴퓨터를 끄지 마십시오."
+
+msgid "Installing updates  %"
+msgstr "업데이트 설치 중  %"
+
+msgid "   Don’t turn off your computer."
+msgstr "   컴퓨터를 끄지 마십시오."

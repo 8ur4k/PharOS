@@ -35,7 +35,6 @@ stage { color: $ink; }
   .pharos-bar-logo { icon-size: 17px; margin: 0 2px; }
   .pharos-bar-app { font-weight: 700; }
   .panel-status-indicators-box, .panel-status-menu-box { spacing: 2px; }
-  .pharos-gone { margin: 0; padding: 0; }
 }
 @mixin bar($letters, $veil) {
   .panel-button, .panel-button .clock { color: $letters !important; }
@@ -144,6 +143,28 @@ stage { color: $ink; }
 .calendar .calendar-month-header { .pager-button, .calendar-month-label { background-color: transparent !important; &:hover { background-color: w(.12) !important; } } }
 .icon-button.flat, .button.flat { background-color: transparent; border-color: transparent; &:hover { background-color: w(.12); } &:active { background-color: w(.20); } }
 .calendar .calendar-day-heading { color: $dim; background-color: transparent !important; }
+
+.pharos-notes {
+  .datemenu-popover { border-radius: 24px; padding: 10px; }
+  #calendarArea { padding: 0; spacing: 8px; }
+  .message-list { width: 24em; border-width: 0; &:ltr, &:rtl { margin: 0; padding: 0; } }
+  .message-view { &:ltr, &:rtl { margin: 0; } .message { margin-bottom: 8px !important; border-radius: 18px; } }
+  .message-list-controls { padding: 4px 6px 8px 8px; spacing: 6px; }
+  .message-list-clear-button { padding: 3px 12px; font-size: 12.5px; min-height: 0; }
+  .datemenu-calendar-column { spacing: 0; &:ltr, &:rtl { margin: 0; } }
+  // a small month on a card of its own
+  .calendar { @include plate; border-radius: 18px; padding: 8px 12px 10px 12px; &:hover { background-color: $card; }
+    .calendar-month-header .pager-button { height: 24px; width: 24px; padding: 0; }
+    .calendar-month-header .calendar-month-label { padding: 3px 0; font-size: 13px; }
+    .calendar-day { height: 24px; width: 24px; min-height: 0; margin: 0 10px; font-size: 12px; font-weight: 500; }
+    .calendar-day-heading { margin: 0; padding: 2px 0; font-size: 11px; } }
+}
+.pharos-notes-title { font-size: 13.5px; font-weight: 700; color: $ink; }
+
+// --- network, sound, battery
+.pharos-status-title { font-weight: 700; &:hover, &:focus, &:selected { background-color: transparent !important; color: $ink !important; } }
+.pharos-status-value, .pharos-status-note { color: $dim; font-weight: 400; }
+.pharos-status-slider { padding: 6px 10px; &:hover, &:focus, &:selected { background-color: transparent !important; color: $ink !important; } }
 
 .notification-banner { background-color: transparent; border: none; box-shadow: none; border-radius: 22px; margin: 8px 10px; &:hover, &:focus { background-color: w(.05); } }
 

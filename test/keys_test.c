@@ -13,4 +13,9 @@ focus='t';T("term cmd c",CM,KEY_C,-KEY_C,-CM);T("term ctrl c",KEY_LEFTCTRL,KEY_C
 T("cmd shift left",KEY_LEFTSHIFT,CM,KEY_LEFT,-KEY_LEFT,-CM,-KEY_LEFTSHIFT);T("cmd bs",CM,KEY_BACKSPACE,-KEY_BACKSPACE,KEY_C,-KEY_C,-CM);
 T("opt left",KEY_LEFTALT,KEY_LEFT,-KEY_LEFT,-KEY_LEFTALT);T("opt q",KEY_LEFTALT,KEY_Q,-KEY_Q,-KEY_LEFTALT);T("opt tab",KEY_LEFTALT,KEY_TAB,-KEY_TAB,-KEY_LEFTALT);
 T("ctrl up",KEY_LEFTCTRL,KEY_UP,-KEY_UP,-KEY_LEFTCTRL);T("cmd opt esc",CM,KEY_LEFTALT,KEY_ESC,-KEY_ESC,-KEY_LEFTALT,-CM);T("cmd shift 4",CM,KEY_LEFTSHIFT,KEY_4,-KEY_4,-KEY_LEFTSHIFT,-CM);T("cmd ctrl f",CM,KEY_LEFTCTRL,KEY_F,-KEY_F,-CM,-KEY_LEFTCTRL);
-focus='f';T("files cmd up",CM,KEY_UP,-KEY_UP,-CM);T("files cmd bs",CM,KEY_BACKSPACE,-KEY_BACKSPACE,-CM);focus='p';T("rollover",KEY_C,KEY_W,-KEY_C,-KEY_W);T("cmd late c",KEY_C,CM,-KEY_C,-CM);return emitted;}
+focus='f';T("files cmd up",CM,KEY_UP,-KEY_UP,-CM);T("files cmd bs",CM,KEY_BACKSPACE,-KEY_BACKSPACE,-CM);focus='p';T("rollover",KEY_C,KEY_W,-KEY_C,-KEY_W);T("cmd late c",KEY_C,CM,-KEY_C,-CM);
+puts("-- shortcuts told by the desktop: cmd k, opt cmd d, ctrl k; space is taken away");
+{FILE*f=fopen(KEYS,"w");fprintf(f,"%d %d %d .",KEY_K*16+8,KEY_D*16+10,KEY_K*16+1);fclose(f);read_keys();}
+T("cmd k",CM,KEY_K,-KEY_K,-CM);T("cmd space",CM,KEY_SPACE,-KEY_SPACE,-CM);T("opt cmd d",KEY_LEFTALT,CM,KEY_D,-KEY_D,-CM,-KEY_LEFTALT);T("cmd c",CM,KEY_C,-KEY_C,-CM);
+{FILE*f=fopen(KEYS,"w");fprintf(f,"%d %d",KEY_C*16+8,KEY_C*16+9);fclose(f);read_keys();}T("cut off: cmd c",CM,KEY_C,-KEY_C,-CM);
+focus='k';T("capture cmd shift c",CM,KEY_LEFTSHIFT,KEY_C,-KEY_C,-KEY_LEFTSHIFT,-CM);T("capture opt left",KEY_LEFTALT,KEY_LEFT,-KEY_LEFT,-KEY_LEFTALT);return emitted;}

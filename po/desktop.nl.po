@@ -1,0 +1,530 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: nl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Untitled Folder"
+msgstr "Naamloze map"
+
+msgid "The folder could not be created"
+msgstr "De map kon niet worden aangemaakt"
+
+msgid "The name could not be changed"
+msgstr "De naam kon niet worden gewijzigd"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "‘%s’ kon niet naar de prullenmand worden verplaatst"
+
+msgid "The files could not be moved"
+msgstr "De bestanden konden niet worden verplaatst"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Move to Trash"
+msgstr "Verplaats naar prullenmand"
+
+msgid "Get Info"
+msgstr "Toon info"
+
+msgid "Rename"
+msgstr "Wijzig naam"
+
+msgid "Copy “%s”"
+msgstr "Kopieer ‘%s’"
+
+msgid "New Folder"
+msgstr "Nieuwe map"
+
+msgid "Paste"
+msgstr "Plak"
+
+msgid "Show Desktop Folder"
+msgstr "Toon bureaubladmap"
+
+msgid "Sort By"
+msgstr "Sorteer op"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Kind"
+msgstr "Soort"
+
+msgid "Date Modified"
+msgstr "Bewerkingsdatum"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Change Wallpaper…"
+msgstr "Wijzig achtergrond…"
+
+msgid "Display Settings…"
+msgstr "Beeldscherminstellingen…"
+
+msgid "New Window"
+msgstr "Nieuw venster"
+
+msgid "Show All Windows"
+msgstr "Toon alle vensters"
+
+msgid "Hide"
+msgstr "Verberg"
+
+msgid "Show"
+msgstr "Toon"
+
+msgid "Quit"
+msgstr "Stop"
+
+msgid "Options"
+msgstr "Opties"
+
+msgid "Remove from Dock"
+msgstr "Verwijder uit Dock"
+
+msgid "Keep in Dock"
+msgstr "Behoud in Dock"
+
+msgid "Open at Login"
+msgstr "Open bij inloggen"
+
+msgid "The login setting could not be changed"
+msgstr "De inloginstelling kon niet worden gewijzigd"
+
+msgid "Show in Files"
+msgstr "Toon in Bestanden"
+
+msgid "Apps"
+msgstr "Apps"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Nothing downloaded yet"
+msgstr "Nog niets gedownload"
+
+msgid "Open in Files"
+msgstr "Open in Bestanden"
+
+msgid "Trash"
+msgstr "Prullenmand"
+
+msgid "Empty Trash"
+msgstr "Leeg prullenmand"
+
+msgid "Turn Hiding Off"
+msgstr "Zet verbergen uit"
+
+msgid "Turn Hiding On"
+msgstr "Zet verbergen aan"
+
+msgid "Turn Magnification Off"
+msgstr "Zet vergroting uit"
+
+msgid "Turn Magnification On"
+msgstr "Zet vergroting aan"
+
+msgid "Position on Screen"
+msgstr "Positie op scherm"
+
+msgid "Left"
+msgstr "Links"
+
+msgid "Bottom"
+msgstr "Onder"
+
+msgid "Right"
+msgstr "Rechts"
+
+msgid "Dock Settings…"
+msgstr "Dock-instellingen…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "Menu’s en apps worden na opnieuw opstarten in het %s weergegeven."
+
+msgid "Restart to change the language?"
+msgstr "Opnieuw opstarten om de taal te wijzigen?"
+
+msgid "Not Now"
+msgstr "Niet nu"
+
+msgid "Restart…"
+msgstr "Start opnieuw op…"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Utilities"
+msgstr "Hulpprogramma’s"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Office"
+msgstr "Kantoor"
+
+msgid "Graphics"
+msgstr "Grafisch"
+
+msgid "Audio & Video"
+msgstr "Audio en video"
+
+msgid "Games"
+msgstr "Spellen"
+
+msgid "Development"
+msgstr "Ontwikkeling"
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "Search apps"
+msgstr "Zoek apps"
+
+msgid "No app with this name"
+msgstr "Geen app met deze naam"
+
+msgid "App"
+msgstr "App"
+
+msgid "File"
+msgstr "Archief"
+
+msgid "Edit"
+msgstr "Wijzig"
+
+msgid "View"
+msgstr "Weergave"
+
+msgid "Go"
+msgstr "Ga"
+
+msgid "Window"
+msgstr "Venster"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Search"
+msgstr "Zoek"
+
+msgid "About This Computer"
+msgstr "Over deze computer"
+
+msgid "System Settings…"
+msgstr "Systeeminstellingen…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "Stop geforceerd…"
+
+msgid "Sleep"
+msgstr "Sluimer"
+
+msgid "Shut Down…"
+msgstr "Zet uit…"
+
+msgid "Lock Screen"
+msgstr "Vergrendel scherm"
+
+msgid "Log Out %s…"
+msgstr "Log uit %s…"
+
+msgid "Recent Items"
+msgstr "Recente onderdelen"
+
+msgid "About %s"
+msgstr "Over %s"
+
+msgid "Settings…"
+msgstr "Instellingen…"
+
+msgid "Empty Trash…"
+msgstr "Leeg prullenmand…"
+
+msgid "Hide %s"
+msgstr "Verberg %s"
+
+msgid "Hide Others"
+msgstr "Verberg andere"
+
+msgid "Show All"
+msgstr "Toon alles"
+
+msgid "Quit %s"
+msgstr "Stop %s"
+
+msgid "New Tab"
+msgstr "Nieuw tabblad"
+
+msgid "Open Location…"
+msgstr "Open locatie…"
+
+msgid "Open…"
+msgstr "Open…"
+
+msgid "Close Window"
+msgstr "Sluit venster"
+
+msgid "Save"
+msgstr "Bewaar"
+
+msgid "Print…"
+msgstr "Druk af…"
+
+msgid "Undo"
+msgstr "Herstel"
+
+msgid "Redo"
+msgstr "Opnieuw"
+
+msgid "Cut"
+msgstr "Knip"
+
+msgid "Copy"
+msgstr "Kopieer"
+
+msgid "Select All"
+msgstr "Selecteer alles"
+
+msgid "Find…"
+msgstr "Zoek…"
+
+msgid "as Icons"
+msgstr "als symbolen"
+
+msgid "as List"
+msgstr "als lijst"
+
+msgid "Show Hidden Files"
+msgstr "Toon verborgen bestanden"
+
+msgid "Show Sidebar"
+msgstr "Toon navigatiekolom"
+
+msgid "Actual Size"
+msgstr "Ware grootte"
+
+msgid "Zoom In"
+msgstr "Zoom in"
+
+msgid "Zoom Out"
+msgstr "Zoom uit"
+
+msgid "Exit Full Screen"
+msgstr "Schakel schermvullende weergave uit"
+
+msgid "Enter Full Screen"
+msgstr "Schakel schermvullende weergave in"
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "Forward"
+msgstr "Vooruit"
+
+msgid "Enclosing Folder"
+msgstr "Bovenliggende map"
+
+msgid "Recents"
+msgstr "Recent"
+
+msgid "Home"
+msgstr "Thuis"
+
+msgid "Desktop"
+msgstr "Bureaublad"
+
+msgid "Documents"
+msgstr "Documenten"
+
+msgid "Pictures"
+msgstr "Afbeeldingen"
+
+msgid "Go to Folder…"
+msgstr "Ga naar map…"
+
+msgid "Minimize"
+msgstr "Minimaliseer"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Center"
+msgstr "Centreer"
+
+msgid "Move & Resize"
+msgstr "Verplaats en wijzig grootte"
+
+msgid "Top"
+msgstr "Boven"
+
+msgid "Top Left"
+msgstr "Linksboven"
+
+msgid "Top Right"
+msgstr "Rechtsboven"
+
+msgid "Bottom Left"
+msgstr "Linksonder"
+
+msgid "Bottom Right"
+msgstr "Rechtsonder"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "%s Help"
+
+msgid "Keyboard Shortcuts"
+msgstr "Toetscombinaties"
+
+msgid "PharOS Help"
+msgstr "PharOS Help"
+
+msgid "Search the Web for Help"
+msgstr "Zoek hulp op het web"
+
+msgid "No New Notifications"
+msgstr "Geen nieuwe meldingen"
+
+msgid "Notifications"
+msgstr "Meldingen"
+
+msgid "Press Return to copy"
+msgstr "Druk op Return om te kopiëren"
+
+msgid "Search the web for “%s”"
+msgstr "Zoek op het web naar ‘%s’"
+
+msgid "Battery"
+msgstr "Batterij"
+
+msgid "Network"
+msgstr "Netwerk"
+
+msgid "Sound"
+msgstr "Geluid"
+
+msgid "Battery Settings…"
+msgstr "Batterij-instellingen…"
+
+msgid "Wi-Fi"
+msgstr "Wifi"
+
+msgid "No Networks Found"
+msgstr "Geen netwerken gevonden"
+
+msgid "Wi-Fi Settings…"
+msgstr "Wifi-instellingen…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "Netwerkinstellingen…"
+
+msgid "Output"
+msgstr "Uitvoer"
+
+msgid "Sound Settings…"
+msgstr "Geluidsinstellingen…"
+
+msgid "Force Quit Applications"
+msgstr "Stop apps geforceerd"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Als een app niet reageert, selecteer je deze en klik je op ‘Stop geforceerd’."
+
+msgid "Cancel"
+msgstr "Annuleer"
+
+msgid "Force Quit"
+msgstr "Stop geforceerd"
+
+msgid "General"
+msgstr "Algemeen"
+
+msgid "Position on screen"
+msgstr "Positie op scherm"
+
+msgid "Magnification"
+msgstr "Vergroting"
+
+msgid "Magnified size"
+msgstr "Vergrote grootte"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Dock automatisch verbergen en tonen"
+
+msgid "Animate opening apps"
+msgstr "Openen van apps animeren"
+
+msgid "Show indicators for open apps"
+msgstr "Aanduidingen voor geopende apps tonen"
+
+msgid "Show items on the desktop"
+msgstr "Onderdelen op het bureaublad tonen"
+
+msgid "Give all app icons the same shape"
+msgstr "Alle appsymbolen dezelfde vorm geven"
+
+msgid "Favorites"
+msgstr "Favorieten"
+
+msgid "Locations"
+msgstr "Locaties"
+
+msgid "Desktop & Dock"
+msgstr "Bureaublad en Dock"
+
+msgid "Energy"
+msgstr "Energie"
+
+msgid "Screen Time"
+msgstr "Schermtijd"
+
+msgid "Internet Accounts"
+msgstr "Internetaccounts"
+
+msgid "Users & Groups"
+msgstr "Gebruikers en groepen"
+
+msgid "Printers & Scanners"
+msgstr "Printers en scanners"
+
+msgid "Show the search field"
+msgstr "Zoekveld tonen"
+
+msgid "Hide the app in front"
+msgstr "Voorste app verbergen"
+
+msgid "Hide the other apps"
+msgstr "Andere apps verbergen"
+
+msgid "Quit the app in front"
+msgstr "Voorste app stoppen"
+
+msgid "Close the window"
+msgstr "Venster sluiten"
+
+msgid "Force quit apps"
+msgstr "Apps geforceerd stoppen"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Verbergen van Dock in- of uitschakelen"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopieer %d onderdeel"
+msgstr[1] "Kopieer %d onderdelen"

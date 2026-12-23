@@ -1,0 +1,529 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Untitled Folder"
+msgstr "名称未設定フォルダ"
+
+msgid "The folder could not be created"
+msgstr "フォルダを作成できませんでした"
+
+msgid "The name could not be changed"
+msgstr "名前を変更できませんでした"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "“%s”をゴミ箱に入れられませんでした"
+
+msgid "The files could not be moved"
+msgstr "ファイルを移動できませんでした"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Move to Trash"
+msgstr "ゴミ箱に入れる"
+
+msgid "Get Info"
+msgstr "情報を見る"
+
+msgid "Rename"
+msgstr "名前を変更"
+
+msgid "Copy “%s”"
+msgstr "“%s”をコピー"
+
+msgid "New Folder"
+msgstr "新規フォルダ"
+
+msgid "Paste"
+msgstr "ペースト"
+
+msgid "Show Desktop Folder"
+msgstr "デスクトップフォルダを表示"
+
+msgid "Sort By"
+msgstr "表示順序"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Kind"
+msgstr "種類"
+
+msgid "Date Modified"
+msgstr "変更日"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Change Wallpaper…"
+msgstr "壁紙を変更…"
+
+msgid "Display Settings…"
+msgstr "ディスプレイ設定…"
+
+msgid "New Window"
+msgstr "新規ウインドウ"
+
+msgid "Show All Windows"
+msgstr "すべてのウインドウを表示"
+
+msgid "Hide"
+msgstr "非表示"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Options"
+msgstr "オプション"
+
+msgid "Remove from Dock"
+msgstr "Dockから削除"
+
+msgid "Keep in Dock"
+msgstr "Dockに追加"
+
+msgid "Open at Login"
+msgstr "ログイン時に開く"
+
+msgid "The login setting could not be changed"
+msgstr "ログイン時の設定を変更できませんでした"
+
+msgid "Show in Files"
+msgstr "“ファイル”に表示"
+
+msgid "Apps"
+msgstr "アプリ"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Nothing downloaded yet"
+msgstr "ダウンロードした項目はありません"
+
+msgid "Open in Files"
+msgstr "“ファイル”で開く"
+
+msgid "Trash"
+msgstr "ゴミ箱"
+
+msgid "Empty Trash"
+msgstr "ゴミ箱を空にする"
+
+msgid "Turn Hiding Off"
+msgstr "自動的に非表示にしない"
+
+msgid "Turn Hiding On"
+msgstr "自動的に非表示にする"
+
+msgid "Turn Magnification Off"
+msgstr "拡大をオフにする"
+
+msgid "Turn Magnification On"
+msgstr "拡大をオンにする"
+
+msgid "Position on Screen"
+msgstr "画面上の位置"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Bottom"
+msgstr "下"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Dock Settings…"
+msgstr "Dock設定…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "再起動後、メニューとアプリが%sで表示されます。"
+
+msgid "Restart to change the language?"
+msgstr "言語を変更するために再起動しますか？"
+
+msgid "Not Now"
+msgstr "今はしない"
+
+msgid "Restart…"
+msgstr "再起動…"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "Utilities"
+msgstr "ユーティリティ"
+
+msgid "Internet"
+msgstr "インターネット"
+
+msgid "Office"
+msgstr "オフィス"
+
+msgid "Graphics"
+msgstr "グラフィック"
+
+msgid "Audio & Video"
+msgstr "オーディオとビデオ"
+
+msgid "Games"
+msgstr "ゲーム"
+
+msgid "Development"
+msgstr "開発"
+
+msgid "System"
+msgstr "システム"
+
+msgid "Search apps"
+msgstr "アプリを検索"
+
+msgid "No app with this name"
+msgstr "この名前のアプリはありません"
+
+msgid "App"
+msgstr "アプリ"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "View"
+msgstr "表示"
+
+msgid "Go"
+msgstr "移動"
+
+msgid "Window"
+msgstr "ウインドウ"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "About This Computer"
+msgstr "このコンピュータについて"
+
+msgid "System Settings…"
+msgstr "システム設定…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "強制終了…"
+
+msgid "Sleep"
+msgstr "スリープ"
+
+msgid "Shut Down…"
+msgstr "システム終了…"
+
+msgid "Lock Screen"
+msgstr "画面をロック"
+
+msgid "Log Out %s…"
+msgstr "%sをログアウト…"
+
+msgid "Recent Items"
+msgstr "最近使った項目"
+
+msgid "About %s"
+msgstr "%sについて"
+
+msgid "Settings…"
+msgstr "設定…"
+
+msgid "Empty Trash…"
+msgstr "ゴミ箱を空にする…"
+
+msgid "Hide %s"
+msgstr "%sを非表示"
+
+msgid "Hide Others"
+msgstr "ほかを非表示"
+
+msgid "Show All"
+msgstr "すべてを表示"
+
+msgid "Quit %s"
+msgstr "%sを終了"
+
+msgid "New Tab"
+msgstr "新規タブ"
+
+msgid "Open Location…"
+msgstr "場所を開く…"
+
+msgid "Open…"
+msgstr "開く…"
+
+msgid "Close Window"
+msgstr "ウインドウを閉じる"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Print…"
+msgstr "プリント…"
+
+msgid "Undo"
+msgstr "取り消す"
+
+msgid "Redo"
+msgstr "やり直す"
+
+msgid "Cut"
+msgstr "カット"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Select All"
+msgstr "すべてを選択"
+
+msgid "Find…"
+msgstr "検索…"
+
+msgid "as Icons"
+msgstr "アイコン"
+
+msgid "as List"
+msgstr "リスト"
+
+msgid "Show Hidden Files"
+msgstr "不可視ファイルを表示"
+
+msgid "Show Sidebar"
+msgstr "サイドバーを表示"
+
+msgid "Actual Size"
+msgstr "実際のサイズ"
+
+msgid "Zoom In"
+msgstr "拡大"
+
+msgid "Zoom Out"
+msgstr "縮小"
+
+msgid "Exit Full Screen"
+msgstr "フルスクリーンを解除"
+
+msgid "Enter Full Screen"
+msgstr "フルスクリーンにする"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Forward"
+msgstr "進む"
+
+msgid "Enclosing Folder"
+msgstr "内包しているフォルダ"
+
+msgid "Recents"
+msgstr "最近の項目"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Documents"
+msgstr "書類"
+
+msgid "Pictures"
+msgstr "ピクチャ"
+
+msgid "Go to Folder…"
+msgstr "フォルダへ移動…"
+
+msgid "Minimize"
+msgstr "しまう"
+
+msgid "Zoom"
+msgstr "拡大／縮小"
+
+msgid "Center"
+msgstr "中央に配置"
+
+msgid "Move & Resize"
+msgstr "移動とサイズ変更"
+
+msgid "Top"
+msgstr "上"
+
+msgid "Top Left"
+msgstr "左上"
+
+msgid "Top Right"
+msgstr "右上"
+
+msgid "Bottom Left"
+msgstr "左下"
+
+msgid "Bottom Right"
+msgstr "右下"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "%sヘルプ"
+
+msgid "Keyboard Shortcuts"
+msgstr "キーボードショートカット"
+
+msgid "PharOS Help"
+msgstr "PharOSヘルプ"
+
+msgid "Search the Web for Help"
+msgstr "Webでヘルプを検索"
+
+msgid "No New Notifications"
+msgstr "新しい通知はありません"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Press Return to copy"
+msgstr "Returnキーを押してコピー"
+
+msgid "Search the web for “%s”"
+msgstr "“%s”をWebで検索"
+
+msgid "Battery"
+msgstr "バッテリー"
+
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "Sound"
+msgstr "サウンド"
+
+msgid "Battery Settings…"
+msgstr "バッテリー設定…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "ネットワークが見つかりません"
+
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi設定…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "ネットワーク設定…"
+
+msgid "Output"
+msgstr "出力"
+
+msgid "Sound Settings…"
+msgstr "サウンド設定…"
+
+msgid "Force Quit Applications"
+msgstr "アプリケーションの強制終了"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "アプリが応答しない場合は、アプリを選択して“強制終了”をクリックしてください。"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Force Quit"
+msgstr "強制終了"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Position on screen"
+msgstr "画面上の位置"
+
+msgid "Magnification"
+msgstr "拡大"
+
+msgid "Magnified size"
+msgstr "拡大時のサイズ"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Dockを自動的に表示/非表示"
+
+msgid "Animate opening apps"
+msgstr "アプリを開くときにアニメーションで表示"
+
+msgid "Show indicators for open apps"
+msgstr "開いているアプリのインジケータを表示"
+
+msgid "Show items on the desktop"
+msgstr "デスクトップに項目を表示"
+
+msgid "Give all app icons the same shape"
+msgstr "すべてのアプリアイコンを同じ形にする"
+
+msgid "Favorites"
+msgstr "よく使う項目"
+
+msgid "Locations"
+msgstr "場所"
+
+msgid "Desktop & Dock"
+msgstr "デスクトップとDock"
+
+msgid "Energy"
+msgstr "エネルギー"
+
+msgid "Screen Time"
+msgstr "スクリーンタイム"
+
+msgid "Internet Accounts"
+msgstr "インターネットアカウント"
+
+msgid "Users & Groups"
+msgstr "ユーザとグループ"
+
+msgid "Printers & Scanners"
+msgstr "プリンタとスキャナ"
+
+msgid "Show the search field"
+msgstr "検索フィールドを表示"
+
+msgid "Hide the app in front"
+msgstr "手前のアプリを隠す"
+
+msgid "Hide the other apps"
+msgstr "ほかのアプリを隠す"
+
+msgid "Quit the app in front"
+msgstr "手前のアプリを終了"
+
+msgid "Close the window"
+msgstr "ウインドウを閉じる"
+
+msgid "Force quit apps"
+msgstr "アプリを強制終了"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Dockの自動非表示をオン/オフにする"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d項目をコピー"

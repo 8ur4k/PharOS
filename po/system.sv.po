@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: sv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Use at least %d characters"
+msgstr "Använd minst %d tecken"
+
+msgid "Don’t use your user name in the password"
+msgstr "Använd inte ditt användarnamn i lösenordet"
+
+msgid "This password is easy to guess. Use a wider mix of characters"
+msgstr "Lösenordet är lätt att gissa. Använd fler olika tecken"
+
+msgid "Add letters. A password of digits alone is easy to guess"
+msgstr "Lägg till bokstäver. Ett lösenord med bara siffror är lätt att gissa"
+
+msgid "This password is very common. Choose another one"
+msgstr "Lösenordet är mycket vanligt. Välj ett annat"
+
+msgid "This account has no password. Anyone who turns on this computer can use it."
+msgstr "Kontot har inget lösenord. Alla som slår på datorn kan använda det."
+
+msgid "Password"
+msgstr "Lösenord"
+
+msgid "Set a new password"
+msgstr "Ange ett nytt lösenord"
+
+msgid "New password"
+msgstr "Nytt lösenord"
+
+msgid "Verify new password"
+msgstr "Bekräfta nytt lösenord"
+
+msgid "Set Password"
+msgstr "Ange lösenord"
+
+msgid "Your account is protected with a password"
+msgstr "Ditt konto skyddas av ett lösenord"
+
+msgid "Change password"
+msgstr "Ändra lösenord"
+
+msgid "Opens the Users page in Settings"
+msgstr "Öppnar sidan Användare i Inställningar"
+
+msgid "For development"
+msgstr "För utveckling"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
+msgstr "Utan lösenord kan vem som helst använda datorn, och appar kan få administratörsbehörighet utan att fråga. Ange ett lösenord igen när du är klar."
+
+msgid "Remove password…"
+msgstr "Ta bort lösenord…"
+
+msgid "Your account information couldn’t be loaded"
+msgstr "Din kontoinformation kunde inte läsas in"
+
+msgid "The passwords don’t match"
+msgstr "Lösenorden stämmer inte överens"
+
+msgid "The passwords match"
+msgstr "Lösenorden stämmer överens"
+
+msgid "Enter the password again to verify it"
+msgstr "Ange lösenordet igen för att bekräfta det"
+
+msgid "Your password was set. You’ll need it the next time you log in."
+msgstr "Lösenordet har angetts. Du behöver det nästa gång du loggar in."
+
+msgid "The password couldn’t be set. Your account still has no password."
+msgstr "Lösenordet kunde inte anges. Ditt konto har fortfarande inget lösenord."
+
+msgid "Remove the password?"
+msgstr "Vill du ta bort lösenordet?"
+
+msgid "Your account will have no password. Enter your current password to confirm."
+msgstr "Ditt konto får inget lösenord. Ange ditt nuvarande lösenord för att bekräfta."
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Password removed"
+msgstr "Lösenordet har tagits bort"
+
+msgid "The password couldn’t be removed. Your current password still works."
+msgstr "Lösenordet kunde inte tas bort. Ditt nuvarande lösenord fungerar fortfarande."
+
+msgid "Set, change or remove the password of your account"
+msgstr "Ange, ändra eller ta bort lösenordet för ditt konto"
+
+msgid "password;login;"
+msgstr "lösenord;inloggning;"
+
+msgid "PharOS couldn’t be installed"
+msgstr "PharOS kunde inte installeras"
+
+msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
+msgstr "Skivan kunde inte läsas. Mata ut den, sätt in den igen och börja om."
+
+msgid "Start the installation from the PharOS disc."
+msgstr "Starta installationen från PharOS-skivan."
+
+msgid "PharOS is installed"
+msgstr "PharOS har installerats"
+
+msgid "Restart your computer to finish."
+msgstr "Starta om datorn för att slutföra."
+
+msgid "PharOS was only partly installed"
+msgstr "PharOS installerades bara delvis"
+
+msgid "Some steps couldn’t be completed. Details: %s"
+msgstr "Vissa steg kunde inte slutföras. Detaljer: %s"
+
+msgid "The installation wasn’t completed"
+msgstr "Installationen slutfördes inte"
+
+msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
+msgstr "Skrivbordet är klart, men systemdelen har inte installerats. Kör installationsprogrammet från skivan igen."
+
+msgid "Installing updates. Don’t turn off your computer."
+msgstr "Installerar uppdateringar. Stäng inte av datorn."
+
+msgid "Installing updates  %"
+msgstr "Installerar uppdateringar  %"
+
+msgid "   Don’t turn off your computer."
+msgstr "   Stäng inte av datorn."

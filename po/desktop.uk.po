@@ -1,0 +1,531 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Untitled Folder"
+msgstr "Папка без назви"
+
+msgid "The folder could not be created"
+msgstr "Не вдалося створити папку"
+
+msgid "The name could not be changed"
+msgstr "Не вдалося змінити назву"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "Не вдалося перемістити «%s» у Смітник"
+
+msgid "The files could not be moved"
+msgstr "Не вдалося перемістити файли"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Move to Trash"
+msgstr "Перемістити в Смітник"
+
+msgid "Get Info"
+msgstr "Властивості"
+
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgid "Copy “%s”"
+msgstr "Скопіювати «%s»"
+
+msgid "New Folder"
+msgstr "Нова папка"
+
+msgid "Paste"
+msgstr "Вставити"
+
+msgid "Show Desktop Folder"
+msgstr "Показати папку робочого столу"
+
+msgid "Sort By"
+msgstr "Сортувати за"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Kind"
+msgstr "Тип"
+
+msgid "Date Modified"
+msgstr "Дата змінення"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Change Wallpaper…"
+msgstr "Змінити шпалери…"
+
+msgid "Display Settings…"
+msgstr "Параметри дисплеїв…"
+
+msgid "New Window"
+msgstr "Нове вікно"
+
+msgid "Show All Windows"
+msgstr "Показати всі вікна"
+
+msgid "Hide"
+msgstr "Сховати"
+
+msgid "Show"
+msgstr "Показати"
+
+msgid "Quit"
+msgstr "Завершити"
+
+msgid "Options"
+msgstr "Параметри"
+
+msgid "Remove from Dock"
+msgstr "Вилучити з Dock"
+
+msgid "Keep in Dock"
+msgstr "Залишити в Dock"
+
+msgid "Open at Login"
+msgstr "Відкривати під час входу"
+
+msgid "The login setting could not be changed"
+msgstr "Не вдалося змінити параметр входу"
+
+msgid "Show in Files"
+msgstr "Показати у Файлах"
+
+msgid "Apps"
+msgstr "Програми"
+
+msgid "Downloads"
+msgstr "Завантаження"
+
+msgid "Nothing downloaded yet"
+msgstr "Ще нічого не завантажено"
+
+msgid "Open in Files"
+msgstr "Відкрити у Файлах"
+
+msgid "Trash"
+msgstr "Смітник"
+
+msgid "Empty Trash"
+msgstr "Спорожнити Смітник"
+
+msgid "Turn Hiding Off"
+msgstr "Вимкнути приховування"
+
+msgid "Turn Hiding On"
+msgstr "Увімкнути приховування"
+
+msgid "Turn Magnification Off"
+msgstr "Вимкнути збільшення"
+
+msgid "Turn Magnification On"
+msgstr "Увімкнути збільшення"
+
+msgid "Position on Screen"
+msgstr "Розташування на екрані"
+
+msgid "Left"
+msgstr "Ліворуч"
+
+msgid "Bottom"
+msgstr "Унизу"
+
+msgid "Right"
+msgstr "Праворуч"
+
+msgid "Dock Settings…"
+msgstr "Параметри Dock…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "Після перезапуску мова меню та програм: %s."
+
+msgid "Restart to change the language?"
+msgstr "Перезапустити, щоб змінити мову?"
+
+msgid "Not Now"
+msgstr "Не зараз"
+
+msgid "Restart…"
+msgstr "Перезапустити…"
+
+msgid "All"
+msgstr "Усі"
+
+msgid "Utilities"
+msgstr "Утиліти"
+
+msgid "Internet"
+msgstr "Інтернет"
+
+msgid "Office"
+msgstr "Офіс"
+
+msgid "Graphics"
+msgstr "Графіка"
+
+msgid "Audio & Video"
+msgstr "Аудіо й відео"
+
+msgid "Games"
+msgstr "Ігри"
+
+msgid "Development"
+msgstr "Розробка"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Search apps"
+msgstr "Шукати програми"
+
+msgid "No app with this name"
+msgstr "Немає програми з такою назвою"
+
+msgid "App"
+msgstr "Програма"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Edit"
+msgstr "Редагувати"
+
+msgid "View"
+msgstr "Перегляд"
+
+msgid "Go"
+msgstr "Перехід"
+
+msgid "Window"
+msgstr "Вікно"
+
+msgid "Help"
+msgstr "Довідка"
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "About This Computer"
+msgstr "Про цей комп’ютер"
+
+msgid "System Settings…"
+msgstr "Системні параметри…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "Завершити примусово…"
+
+msgid "Sleep"
+msgstr "Режим сну"
+
+msgid "Shut Down…"
+msgstr "Вимкнути…"
+
+msgid "Lock Screen"
+msgstr "Замкнути екран"
+
+msgid "Log Out %s…"
+msgstr "Завершити сеанс %s…"
+
+msgid "Recent Items"
+msgstr "Недавні елементи"
+
+msgid "About %s"
+msgstr "Про програму «%s»"
+
+msgid "Settings…"
+msgstr "Параметри…"
+
+msgid "Empty Trash…"
+msgstr "Спорожнити Смітник…"
+
+msgid "Hide %s"
+msgstr "Сховати %s"
+
+msgid "Hide Others"
+msgstr "Сховати інші"
+
+msgid "Show All"
+msgstr "Показати все"
+
+msgid "Quit %s"
+msgstr "Завершити %s"
+
+msgid "New Tab"
+msgstr "Нова вкладка"
+
+msgid "Open Location…"
+msgstr "Відкрити адресу…"
+
+msgid "Open…"
+msgstr "Відкрити…"
+
+msgid "Close Window"
+msgstr "Закрити вікно"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Print…"
+msgstr "Друкувати…"
+
+msgid "Undo"
+msgstr "Скасувати"
+
+msgid "Redo"
+msgstr "Повторити"
+
+msgid "Cut"
+msgstr "Вирізати"
+
+msgid "Copy"
+msgstr "Скопіювати"
+
+msgid "Select All"
+msgstr "Вибрати все"
+
+msgid "Find…"
+msgstr "Знайти…"
+
+msgid "as Icons"
+msgstr "як іконки"
+
+msgid "as List"
+msgstr "як список"
+
+msgid "Show Hidden Files"
+msgstr "Показати приховані файли"
+
+msgid "Show Sidebar"
+msgstr "Показати бічну панель"
+
+msgid "Actual Size"
+msgstr "Реальний розмір"
+
+msgid "Zoom In"
+msgstr "Збільшити"
+
+msgid "Zoom Out"
+msgstr "Зменшити"
+
+msgid "Exit Full Screen"
+msgstr "Вийти з повноекранного режиму"
+
+msgid "Enter Full Screen"
+msgstr "Перейти в повноекранний режим"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Forward"
+msgstr "Вперед"
+
+msgid "Enclosing Folder"
+msgstr "Батьківська папка"
+
+msgid "Recents"
+msgstr "Недавні"
+
+msgid "Home"
+msgstr "Домівка"
+
+msgid "Desktop"
+msgstr "Робочий стіл"
+
+msgid "Documents"
+msgstr "Документи"
+
+msgid "Pictures"
+msgstr "Зображення"
+
+msgid "Go to Folder…"
+msgstr "Перейти до папки…"
+
+msgid "Minimize"
+msgstr "Мінімізувати"
+
+msgid "Zoom"
+msgstr "Масштабувати"
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Move & Resize"
+msgstr "Перемістити та змінити розмір"
+
+msgid "Top"
+msgstr "Угорі"
+
+msgid "Top Left"
+msgstr "Угорі ліворуч"
+
+msgid "Top Right"
+msgstr "Угорі праворуч"
+
+msgid "Bottom Left"
+msgstr "Унизу ліворуч"
+
+msgid "Bottom Right"
+msgstr "Унизу праворуч"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "Довідка %s"
+
+msgid "Keyboard Shortcuts"
+msgstr "Клавіатурні скорочення"
+
+msgid "PharOS Help"
+msgstr "Довідка PharOS"
+
+msgid "Search the Web for Help"
+msgstr "Шукати допомогу в інтернеті"
+
+msgid "No New Notifications"
+msgstr "Немає нових сповіщень"
+
+msgid "Notifications"
+msgstr "Сповіщення"
+
+msgid "Press Return to copy"
+msgstr "Натисніть Return, щоб скопіювати"
+
+msgid "Search the web for “%s”"
+msgstr "Шукати «%s» в інтернеті"
+
+msgid "Battery"
+msgstr "Акумулятор"
+
+msgid "Network"
+msgstr "Мережа"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Battery Settings…"
+msgstr "Параметри акумулятора…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "Мереж не знайдено"
+
+msgid "Wi-Fi Settings…"
+msgstr "Параметри Wi-Fi…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "Параметри мережі…"
+
+msgid "Output"
+msgstr "Вихід"
+
+msgid "Sound Settings…"
+msgstr "Параметри звуку…"
+
+msgid "Force Quit Applications"
+msgstr "Примусове завершення програм"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Якщо програма не відповідає, виберіть її та клацніть «Завершити примусово»."
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Force Quit"
+msgstr "Завершити примусово"
+
+msgid "General"
+msgstr "Загальні"
+
+msgid "Position on screen"
+msgstr "Розташування на екрані"
+
+msgid "Magnification"
+msgstr "Збільшення"
+
+msgid "Magnified size"
+msgstr "Збільшений розмір"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Автоматично ховати та показувати Dock"
+
+msgid "Animate opening apps"
+msgstr "Анімувати відкривання програм"
+
+msgid "Show indicators for open apps"
+msgstr "Показувати індикатори відкритих програм"
+
+msgid "Show items on the desktop"
+msgstr "Показувати елементи на робочому столі"
+
+msgid "Give all app icons the same shape"
+msgstr "Надати всім іконкам програм однакову форму"
+
+msgid "Favorites"
+msgstr "Обране"
+
+msgid "Locations"
+msgstr "Місця"
+
+msgid "Desktop & Dock"
+msgstr "Робочий стіл і Dock"
+
+msgid "Energy"
+msgstr "Енергія"
+
+msgid "Screen Time"
+msgstr "Екранний час"
+
+msgid "Internet Accounts"
+msgstr "Інтернет-облікові записи"
+
+msgid "Users & Groups"
+msgstr "Користувачі та групи"
+
+msgid "Printers & Scanners"
+msgstr "Принтери та сканери"
+
+msgid "Show the search field"
+msgstr "Показати поле пошуку"
+
+msgid "Hide the app in front"
+msgstr "Сховати активну програму"
+
+msgid "Hide the other apps"
+msgstr "Сховати інші програми"
+
+msgid "Quit the app in front"
+msgstr "Завершити активну програму"
+
+msgid "Close the window"
+msgstr "Закрити вікно"
+
+msgid "Force quit apps"
+msgstr "Примусово завершити програми"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Увімкнути або вимкнути приховування Dock"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Скопіювати %d елемент"
+msgstr[1] "Скопіювати %d елементи"
+msgstr[2] "Скопіювати %d елементів"

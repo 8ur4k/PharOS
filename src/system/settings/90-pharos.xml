@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<KeyListEntries group="system" schema="org.gnome.shell.extensions.pharos" name="PharOS" package="pharos-desktop">
+  <KeyListEntry name="spotlight" description="Show the search field"/>
+  <KeyListEntry name="hide-app" description="Hide the app in front"/>
+  <KeyListEntry name="hide-others" description="Hide the other apps"/>
+  <KeyListEntry name="quit-app" description="Quit the app in front"/>
+  <KeyListEntry name="close-window" description="Close the window"/>
+  <KeyListEntry name="force-quit" description="Force quit apps"/>
+  <KeyListEntry name="dock-hiding" description="Turn Dock hiding on or off"/>
+</KeyListEntries>

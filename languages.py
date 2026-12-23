@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Keeps every language whole. build.sh stops when this finds something wrong.
+
+Collects each text of PharOS from the source and compares it with po/desktop.*.po and
+po/system.*.po: nothing may be missing, left over, empty, or lose a placeholder. A language is
+either complete or not there at all; then PharOS speaks English, never a mixture.
+
+  python3 languages.py          check
+  python3 languages.py list     print the texts
+"""
+import glob
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+JS = re.compile(r"""\b_\(\s*'((?:[^'\\]|\\.)*)'""")
+PLURAL = re.compile(r"""ngettext\('((?:[^'\\]|\\.)*)'""")
+C = re.compile(r'''\b(?:T|rename_to)\("([^"]*)"''')
+NAMES = re.compile(r'''\{"[a-z-]+", "([^"]+)"\}''')
+SH = re.compile(r"""\bt '([^']*)'""")
+
+
+def read(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+
+def texts():
+    desktop, system = {}, {}
+    for f in sorted(glob.glob('src/desktop@pharos/*.js') + glob.glob('src/system/login@pharos/*.js')):
+        for m in JS.findall(read(f)) + PLURAL.findall(read(f)):
+            desktop.setdefault(m.replace("\\'", "'"), f)
+    f = 'src/system/apps/pharos-apps.c'
+    for m in C.findall(read(f)) + NAMES.findall(read(f)):
+        desktop.setdefault(m, f)
+    for f in glob.glob('src/desktop@pharos/schemas/*.xml'):
+        for k in ET.parse(f).getroot().iter('key'):
+            if k.get('type') == 'as':
+                desktop.setdefault(k.findtext('summary'), f)
+    for m in JS.findall(read('src/apps/password.js')):
+        system.setdefault(m.replace("\\'", "'"), 'src/apps/password.js')
+    for line in read('po/org.pharos.Password.desktop.in').splitlines():
+        m = re.match(r'(Name|Comment|Keywords|GenericName)=(.+)', line)
+        if m:
+            system.setdefault(m[2], 'po/org.pharos.Password.desktop.in')
+    for f in ('src/install.sh', 'src/system/install-system.sh'):
+        for m in SH.findall(read(f)):
+            system.setdefault(m, f)
+    return {'desktop': desktop, 'system': system}
+
+
+def entries(path):
+    """msgid -> msgstr of a simple .po file"""
+    found, now, part = {}, None, None
+    for line in read(path).splitlines() + ['msgid ""']:
+        m = re.match(r'(msgid|msgstr)?(?:\[0\])?\s*"(.*)"$', line)
+        if not m:
+            part = None if line.startswith(('msgid_plural', 'msgstr[')) else part
+            continue
+        if m[1] == 'msgid':
+            if now:
+                if now[0] in found:
+                    sys.exit(f'{path}: twice: {now[0]}')
+                found[now[0]] = now[1]
+            now, part = ['', ''], 0
+        elif m[1] == 'msgstr':
+            part = 1
+        if part is None:
+            continue
+        now[part] += re.sub(r'\\(.)', lambda e: {'n': '\n', 't': '\t'}.get(e[1], e[1]), m[2])
+    found.pop('', None)
+    return found
+
+
+def main():
+    all_, wrong = texts(), []
+    if sys.argv[1:] == ['list']:
+        for kind in all_:
+            print(f'# {kind}', *all_[kind], sep='\n')
+        return
+    langs = {k: {re.search(r'\.([^.]+)\.po$', f)[1] for f in glob.glob(f'po/{k}.*.po')} for k in all_}
+    for lang in langs['desktop'] ^ langs['system']:
+        wrong.append(f'{lang}: desktop and system belong together, one is missing')
+    marks = re.compile(r'%(?:\d\$)?[sd]|%')
+    for kind, want in all_.items():
+        for path in sorted(glob.glob(f'po/{kind}.*.po')):
+            have = entries(path)
+            wrong += [f'{path}: missing: {t}' for t in want if not have.get(t)]
+            wrong += [f'{path}: no longer used: {t}' for t in have if t not in want]
+            for text, said in have.items():
+                if sorted(marks.findall(text)) != sorted(marks.findall(said)):
+                    wrong.append(f'{path}: placeholder: {text} > {said}')
+                if text.endswith(';') and not said.endswith(';'):
+                    wrong.append(f'{path}: a list ends with a semicolon: {text}')
+                if '�' in said:
+                    wrong.append(f'{path}: broken letter: {said}')
+    if wrong:
+        sys.exit('\n'.join(wrong))
+    print(f'{len(langs["desktop"])} languages, {sum(map(len, all_.values()))} texts each: whole')
+
+
+main()

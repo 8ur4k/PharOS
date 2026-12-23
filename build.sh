@@ -4,7 +4,7 @@ set -e; cd "$(dirname "$0")"
 # Styles and the key daemon need tools that are not everywhere. They are built only when their source has changed.
 same() { grep -qxF "$1 $(cat $2 | sha256sum | cut -c1-64)" built.txt; }
 built() { { grep -v "^$1 " built.txt || true; echo "$1 $(cat $2 | sha256sum | cut -c1-64)"; } > built.new; mv built.new built.txt; }
-scss=$(find scss -name '*.scss' | LC_ALL=C sort); keys=src/system/keys/pharos-keys.c
+scss=$(find scss -name '*.scss' | LC_ALL=C sort); keys=src/system/keys/pharos-keys.c; apps=src/system/apps/pharos-apps.c
 if ! same scss "$scss"; then
   # Sass 2 no longer knows the colour functions of the GNOME styles
   for v in dark light; do npx sass@1 --no-source-map -q --style=expanded scss/$v.scss $v.new.css; mv $v.new.css src/desktop@pharos/stylesheet-$v.css; done
@@ -14,6 +14,13 @@ if ! same keys "$keys"; then
   for t in aarch64 x86_64; do python3 -m ziglang cc -target $t-linux-musl -static -O2 -s -o src/system/keys/pharos-keys.$t $keys; done
   built keys "$keys"
 fi
+if ! same apps "$apps"; then
+  # the libraries it calls come with Settings and Files, so they stay open here
+  for t in aarch64 x86_64; do python3 -m ziglang cc -target $t-linux-gnu.2.34 -shared -fPIC -O2 -s -Wl,-z,lazy -Wl,-z,undefs -Wl,--allow-shlib-undefined -o src/system/apps/pharos-apps.$t.so $apps; done
+  built apps "$apps"
+fi
+# no language may be left with a hole
+python3 languages.py
 for po in po/*.*.po; do
   name=${po##*/}; lang=${name#*.}; lang=${lang%.po}
   case $name in desktop.*) out=src/desktop@pharos/locale/$lang/LC_MESSAGES/pharos-desktop.mo ;; *) out=src/locale/$lang/LC_MESSAGES/pharos.mo ;; esac
@@ -24,8 +31,10 @@ for po in po/gnome/*.po; do
   name=${po##*/}; name=${name%.po}; lang=${name##*.}; [ $lang = tr ] && lang=tr_TR
   mkdir -p src/system/locale/$lang/LC_MESSAGES; msgfmt --check-format -o src/system/locale/$lang/LC_MESSAGES/${name%.*}.mo $po
 done
-msgfmt --desktop --template=po/org.pharos.Password.desktop.in -l tr -o src/apps/org.pharos.Password.desktop po/system.tr.po
+linguas=$(mktemp -d); for po in po/system.*.po; do l=${po#po/system.}; cp $po "$linguas/$l"; echo "${l%.po}"; done > "$linguas/LINGUAS"
+msgfmt --desktop --template=po/org.pharos.Password.desktop.in -d "$linguas" -o src/apps/org.pharos.Password.desktop; rm -r "$linguas"
 glib-compile-schemas --strict src/desktop@pharos/schemas
+mkdir -p src/system/settings; python3 shortcuts.py src/desktop@pharos/schemas/*.gschema.xml > src/system/settings/90-pharos.xml
 find src -name .DS_Store -delete; find src -name __pycache__ -prune -exec rm -r {} +
 (cd src && rm -f contents.sha256 && find . -type f ! -name contents.sha256 -print0 | sort -z | xargs -0 sha256sum > contents.sha256)
 [ -n "$1" ] || exit 0

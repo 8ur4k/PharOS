@@ -1,0 +1,531 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "Untitled Folder"
+msgstr "Složka bez názvu"
+
+msgid "The folder could not be created"
+msgstr "Složku se nepodařilo vytvořit"
+
+msgid "The name could not be changed"
+msgstr "Název se nepodařilo změnit"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "„%s“ se nepodařilo přesunout do koše"
+
+msgid "The files could not be moved"
+msgstr "Soubory se nepodařilo přesunout"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Move to Trash"
+msgstr "Přesunout do koše"
+
+msgid "Get Info"
+msgstr "Informace"
+
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgid "Copy “%s”"
+msgstr "Kopírovat „%s“"
+
+msgid "New Folder"
+msgstr "Nová složka"
+
+msgid "Paste"
+msgstr "Vložit"
+
+msgid "Show Desktop Folder"
+msgstr "Zobrazit složku Plocha"
+
+msgid "Sort By"
+msgstr "Řadit podle"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Kind"
+msgstr "Druh"
+
+msgid "Date Modified"
+msgstr "Datum změny"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Change Wallpaper…"
+msgstr "Změnit tapetu…"
+
+msgid "Display Settings…"
+msgstr "Nastavení monitorů…"
+
+msgid "New Window"
+msgstr "Nové okno"
+
+msgid "Show All Windows"
+msgstr "Zobrazit všechna okna"
+
+msgid "Hide"
+msgstr "Skrýt"
+
+msgid "Show"
+msgstr "Zobrazit"
+
+msgid "Quit"
+msgstr "Ukončit"
+
+msgid "Options"
+msgstr "Volby"
+
+msgid "Remove from Dock"
+msgstr "Odstranit z Docku"
+
+msgid "Keep in Dock"
+msgstr "Ponechat v Docku"
+
+msgid "Open at Login"
+msgstr "Otevřít při přihlášení"
+
+msgid "The login setting could not be changed"
+msgstr "Nastavení přihlášení se nepodařilo změnit"
+
+msgid "Show in Files"
+msgstr "Zobrazit v Souborech"
+
+msgid "Apps"
+msgstr "Aplikace"
+
+msgid "Downloads"
+msgstr "Stahování"
+
+msgid "Nothing downloaded yet"
+msgstr "Zatím nic nestaženo"
+
+msgid "Open in Files"
+msgstr "Otevřít v Souborech"
+
+msgid "Trash"
+msgstr "Koš"
+
+msgid "Empty Trash"
+msgstr "Vysypat koš"
+
+msgid "Turn Hiding Off"
+msgstr "Vypnout skrývání"
+
+msgid "Turn Hiding On"
+msgstr "Zapnout skrývání"
+
+msgid "Turn Magnification Off"
+msgstr "Vypnout zvětšení"
+
+msgid "Turn Magnification On"
+msgstr "Zapnout zvětšení"
+
+msgid "Position on Screen"
+msgstr "Umístění na obrazovce"
+
+msgid "Left"
+msgstr "Vlevo"
+
+msgid "Bottom"
+msgstr "Dole"
+
+msgid "Right"
+msgstr "Vpravo"
+
+msgid "Dock Settings…"
+msgstr "Nastavení Docku…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "Jazyk nabídek a aplikací po restartu: %s."
+
+msgid "Restart to change the language?"
+msgstr "Restartovat, aby se změnil jazyk?"
+
+msgid "Not Now"
+msgstr "Teď ne"
+
+msgid "Restart…"
+msgstr "Restartovat…"
+
+msgid "All"
+msgstr "Vše"
+
+msgid "Utilities"
+msgstr "Utility"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Office"
+msgstr "Kancelář"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Audio & Video"
+msgstr "Zvuk a video"
+
+msgid "Games"
+msgstr "Hry"
+
+msgid "Development"
+msgstr "Vývoj"
+
+msgid "System"
+msgstr "Systém"
+
+msgid "Search apps"
+msgstr "Hledat aplikace"
+
+msgid "No app with this name"
+msgstr "Žádná aplikace s tímto názvem"
+
+msgid "App"
+msgstr "Aplikace"
+
+msgid "File"
+msgstr "Soubor"
+
+msgid "Edit"
+msgstr "Úpravy"
+
+msgid "View"
+msgstr "Zobrazení"
+
+msgid "Go"
+msgstr "Otevřít"
+
+msgid "Window"
+msgstr "Okno"
+
+msgid "Help"
+msgstr "Nápověda"
+
+msgid "Search"
+msgstr "Hledat"
+
+msgid "About This Computer"
+msgstr "O tomto počítači"
+
+msgid "System Settings…"
+msgstr "Nastavení systému…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "Vynutit ukončení…"
+
+msgid "Sleep"
+msgstr "Uspat"
+
+msgid "Shut Down…"
+msgstr "Vypnout…"
+
+msgid "Lock Screen"
+msgstr "Uzamknout obrazovku"
+
+msgid "Log Out %s…"
+msgstr "Odhlásit uživatele %s…"
+
+msgid "Recent Items"
+msgstr "Poslední položky"
+
+msgid "About %s"
+msgstr "O aplikaci %s"
+
+msgid "Settings…"
+msgstr "Nastavení…"
+
+msgid "Empty Trash…"
+msgstr "Vysypat koš…"
+
+msgid "Hide %s"
+msgstr "Skrýt %s"
+
+msgid "Hide Others"
+msgstr "Skrýt ostatní"
+
+msgid "Show All"
+msgstr "Zobrazit vše"
+
+msgid "Quit %s"
+msgstr "Ukončit %s"
+
+msgid "New Tab"
+msgstr "Nový panel"
+
+msgid "Open Location…"
+msgstr "Otevřít adresu…"
+
+msgid "Open…"
+msgstr "Otevřít…"
+
+msgid "Close Window"
+msgstr "Zavřít okno"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Print…"
+msgstr "Tisknout…"
+
+msgid "Undo"
+msgstr "Odvolat akci"
+
+msgid "Redo"
+msgstr "Opakovat akci"
+
+msgid "Cut"
+msgstr "Vyjmout"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Select All"
+msgstr "Vybrat vše"
+
+msgid "Find…"
+msgstr "Najít…"
+
+msgid "as Icons"
+msgstr "jako ikony"
+
+msgid "as List"
+msgstr "jako seznam"
+
+msgid "Show Hidden Files"
+msgstr "Zobrazit skryté soubory"
+
+msgid "Show Sidebar"
+msgstr "Zobrazit boční panel"
+
+msgid "Actual Size"
+msgstr "Skutečná velikost"
+
+msgid "Zoom In"
+msgstr "Zvětšit"
+
+msgid "Zoom Out"
+msgstr "Zmenšit"
+
+msgid "Exit Full Screen"
+msgstr "Vypnout režim celé obrazovky"
+
+msgid "Enter Full Screen"
+msgstr "Zapnout režim celé obrazovky"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Forward"
+msgstr "Vpřed"
+
+msgid "Enclosing Folder"
+msgstr "Nadřazená složka"
+
+msgid "Recents"
+msgstr "Poslední"
+
+msgid "Home"
+msgstr "Domů"
+
+msgid "Desktop"
+msgstr "Plocha"
+
+msgid "Documents"
+msgstr "Dokumenty"
+
+msgid "Pictures"
+msgstr "Obrázky"
+
+msgid "Go to Folder…"
+msgstr "Otevřít složku…"
+
+msgid "Minimize"
+msgstr "Minimalizovat"
+
+msgid "Zoom"
+msgstr "Změnit velikost"
+
+msgid "Center"
+msgstr "Na střed"
+
+msgid "Move & Resize"
+msgstr "Přesunout a změnit velikost"
+
+msgid "Top"
+msgstr "Nahoře"
+
+msgid "Top Left"
+msgstr "Vlevo nahoře"
+
+msgid "Top Right"
+msgstr "Vpravo nahoře"
+
+msgid "Bottom Left"
+msgstr "Vlevo dole"
+
+msgid "Bottom Right"
+msgstr "Vpravo dole"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "Nápověda %s"
+
+msgid "Keyboard Shortcuts"
+msgstr "Klávesové zkratky"
+
+msgid "PharOS Help"
+msgstr "Nápověda PharOS"
+
+msgid "Search the Web for Help"
+msgstr "Hledat nápovědu na webu"
+
+msgid "No New Notifications"
+msgstr "Žádná nová oznámení"
+
+msgid "Notifications"
+msgstr "Oznámení"
+
+msgid "Press Return to copy"
+msgstr "Stisknutím klávesy Return zkopírujete"
+
+msgid "Search the web for “%s”"
+msgstr "Hledat „%s“ na webu"
+
+msgid "Battery"
+msgstr "Baterie"
+
+msgid "Network"
+msgstr "Síť"
+
+msgid "Sound"
+msgstr "Zvuk"
+
+msgid "Battery Settings…"
+msgstr "Nastavení baterie…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "Nenalezeny žádné sítě"
+
+msgid "Wi-Fi Settings…"
+msgstr "Nastavení Wi-Fi…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "Nastavení sítě…"
+
+msgid "Output"
+msgstr "Výstup"
+
+msgid "Sound Settings…"
+msgstr "Nastavení zvuku…"
+
+msgid "Force Quit Applications"
+msgstr "Vynucené ukončení aplikací"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Pokud aplikace neodpovídá, vyberte ji a klikněte na Vynutit ukončení."
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Force Quit"
+msgstr "Vynutit ukončení"
+
+msgid "General"
+msgstr "Obecné"
+
+msgid "Position on screen"
+msgstr "Umístění na obrazovce"
+
+msgid "Magnification"
+msgstr "Zvětšení"
+
+msgid "Magnified size"
+msgstr "Zvětšená velikost"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Automaticky skrývat a zobrazovat Dock"
+
+msgid "Animate opening apps"
+msgstr "Animovat otevírání aplikací"
+
+msgid "Show indicators for open apps"
+msgstr "Zobrazovat indikátory otevřených aplikací"
+
+msgid "Show items on the desktop"
+msgstr "Zobrazovat položky na ploše"
+
+msgid "Give all app icons the same shape"
+msgstr "Dát všem ikonám aplikací stejný tvar"
+
+msgid "Favorites"
+msgstr "Oblíbené"
+
+msgid "Locations"
+msgstr "Umístění"
+
+msgid "Desktop & Dock"
+msgstr "Plocha a Dock"
+
+msgid "Energy"
+msgstr "Energie"
+
+msgid "Screen Time"
+msgstr "Čas u obrazovky"
+
+msgid "Internet Accounts"
+msgstr "Internetové účty"
+
+msgid "Users & Groups"
+msgstr "Uživatelé a skupiny"
+
+msgid "Printers & Scanners"
+msgstr "Tiskárny a skenery"
+
+msgid "Show the search field"
+msgstr "Zobrazit vyhledávací pole"
+
+msgid "Hide the app in front"
+msgstr "Skrýt aplikaci v popředí"
+
+msgid "Hide the other apps"
+msgstr "Skrýt ostatní aplikace"
+
+msgid "Quit the app in front"
+msgstr "Ukončit aplikaci v popředí"
+
+msgid "Close the window"
+msgstr "Zavřít okno"
+
+msgid "Force quit apps"
+msgstr "Vynutit ukončení aplikací"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Zapnout nebo vypnout skrývání Docku"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopírovat %d položku"
+msgstr[1] "Kopírovat %d položky"
+msgstr[2] "Kopírovat %d položek"

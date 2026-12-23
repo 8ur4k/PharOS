@@ -1,0 +1,5 @@
+#!/bin/sh
+# Starts Settings or Files (whichever this file is called as) with the PharOS arrangement.
+lib=/usr/local/libexec/pharos/pharos-apps.so
+[ -r $lib ] && export LD_PRELOAD="$lib${LD_PRELOAD:+:$LD_PRELOAD}"
+exec "/usr/bin/${0##*/}" "$@"

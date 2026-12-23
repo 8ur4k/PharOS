@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Use at least %d characters"
+msgstr "Használjon legalább %d karaktert"
+
+msgid "Don’t use your user name in the password"
+msgstr "Ne használja a felhasználónevét a jelszóban"
+
+msgid "This password is easy to guess. Use a wider mix of characters"
+msgstr "Ez a jelszó könnyen kitalálható. Használjon változatosabb karaktereket"
+
+msgid "Add letters. A password of digits alone is easy to guess"
+msgstr "Adjon hozzá betűket. A csak számokból álló jelszó könnyen kitalálható"
+
+msgid "This password is very common. Choose another one"
+msgstr "Ez a jelszó nagyon gyakori. Válasszon másikat"
+
+msgid "This account has no password. Anyone who turns on this computer can use it."
+msgstr "Ennek a fióknak nincs jelszava. Bárki használhatja, aki bekapcsolja ezt a számítógépet."
+
+msgid "Password"
+msgstr "Jelszó"
+
+msgid "Set a new password"
+msgstr "Új jelszó beállítása"
+
+msgid "New password"
+msgstr "Új jelszó"
+
+msgid "Verify new password"
+msgstr "Új jelszó megerősítése"
+
+msgid "Set Password"
+msgstr "Jelszó beállítása"
+
+msgid "Your account is protected with a password"
+msgstr "Fiókját jelszó védi"
+
+msgid "Change password"
+msgstr "Jelszó módosítása"
+
+msgid "Opens the Users page in Settings"
+msgstr "Megnyitja a Felhasználók oldalt a Beállításokban"
+
+msgid "For development"
+msgstr "Fejlesztéshez"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
+msgstr "Jelszó nélkül bárki használhatja ezt a számítógépet, és az appok kérdés nélkül rendszergazdai hozzáférést kaphatnak. Ha végzett, állítson be újra jelszót."
+
+msgid "Remove password…"
+msgstr "Jelszó eltávolítása…"
+
+msgid "Your account information couldn’t be loaded"
+msgstr "Fiókja adatait nem sikerült betölteni"
+
+msgid "The passwords don’t match"
+msgstr "A jelszavak nem egyeznek"
+
+msgid "The passwords match"
+msgstr "A jelszavak egyeznek"
+
+msgid "Enter the password again to verify it"
+msgstr "Az ellenőrzéshez írja be újra a jelszót"
+
+msgid "Your password was set. You’ll need it the next time you log in."
+msgstr "A jelszó beállítva. A következő bejelentkezéskor szüksége lesz rá."
+
+msgid "The password couldn’t be set. Your account still has no password."
+msgstr "A jelszót nem sikerült beállítani. Fiókjának továbbra sincs jelszava."
+
+msgid "Remove the password?"
+msgstr "Eltávolítja a jelszót?"
+
+msgid "Your account will have no password. Enter your current password to confirm."
+msgstr "Fiókjának nem lesz jelszava. A megerősítéshez írja be jelenlegi jelszavát."
+
+msgid "Cancel"
+msgstr "Mégsem"
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Password removed"
+msgstr "Jelszó eltávolítva"
+
+msgid "The password couldn’t be removed. Your current password still works."
+msgstr "A jelszót nem sikerült eltávolítani. Jelenlegi jelszava továbbra is működik."
+
+msgid "Set, change or remove the password of your account"
+msgstr "Fiókja jelszavának beállítása, módosítása vagy eltávolítása"
+
+msgid "password;login;"
+msgstr "jelszó;bejelentkezés;"
+
+msgid "PharOS couldn’t be installed"
+msgstr "A PharOS telepítése nem sikerült"
+
+msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
+msgstr "A lemezt nem sikerült beolvasni. Adja ki, helyezze be újra, és kezdje elölről."
+
+msgid "Start the installation from the PharOS disc."
+msgstr "Indítsa a telepítést a PharOS lemezről."
+
+msgid "PharOS is installed"
+msgstr "A PharOS telepítve van"
+
+msgid "Restart your computer to finish."
+msgstr "A befejezéshez indítsa újra a számítógépet."
+
+msgid "PharOS was only partly installed"
+msgstr "A PharOS csak részben lett telepítve"
+
+msgid "Some steps couldn’t be completed. Details: %s"
+msgstr "Néhány lépést nem sikerült végrehajtani. Részletek: %s"
+
+msgid "The installation wasn’t completed"
+msgstr "A telepítés nem fejeződött be"
+
+msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
+msgstr "Az íróasztal kész, de a rendszerrész nincs telepítve. Futtassa újra a telepítőt a lemezről."
+
+msgid "Installing updates. Don’t turn off your computer."
+msgstr "Frissítések telepítése. Ne kapcsolja ki a számítógépet."
+
+msgid "Installing updates  %"
+msgstr "Frissítések telepítése  %"
+
+msgid "   Don’t turn off your computer."
+msgstr "   Ne kapcsolja ki a számítógépet."

@@ -57,6 +57,29 @@ for f in "$src"/locale/*/LC_MESSAGES/*.mo; do
 done
 later "grep -laF 'Project-Id-Version: PharOS' /usr/share/locale/{tr_TR,en_US}/LC_MESSAGES/*.mo 2>/dev/null | while read -r f; do rm -f \"\$f\"; done"
 
+say "shortcuts in Settings"
+data=/usr/local/share; schemas=$data/glib-2.0/schemas; own=org.gnome.shell.extensions.pharos.gschema.xml
+install -Dm644 "$src/settings/90-pharos.xml" $data/gnome-control-center/keybindings/90-pharos.xml
+install -Dm644 "$src/../desktop@pharos/schemas/$own" $schemas/$own
+glib-compile-schemas $schemas || echo "WARNING: the shortcuts are not listed in Settings"
+rm -f /usr/share/locale/*/LC_MESSAGES/pharos-desktop.mo
+for f in "$src"/../desktop@pharos/locale/*/LC_MESSAGES/pharos-desktop.mo; do install -Dm644 "$f" "/usr/share/locale/${f#*/locale/}"; done
+later "rm -f $data/gnome-control-center/keybindings/90-pharos.xml $schemas/$own /usr/share/locale/*/LC_MESSAGES/pharos-desktop.mo; glib-compile-schemas $schemas"
+
+say "Settings and Files"
+# both keep their own files; these start them with the arrangement of PharOS
+if [ -e "$src/apps/pharos-apps.$(uname -m).so" ]; then
+  install -Dm755 "$src/apps/pharos-apps.$(uname -m).so" $lib/pharos-apps.new; mv -f $lib/pharos-apps.new $lib/pharos-apps.so
+  for n in nautilus gnome-control-center; do
+    [ -x /usr/bin/$n ] && { [ ! -e /usr/local/bin/$n ] || grep -qF pharos-apps.so /usr/local/bin/$n; } || { echo "WARNING: $n keeps its own arrangement"; continue; }
+    install -Dm755 "$src/apps/start" /usr/local/bin/$n; later "rm -f /usr/local/bin/$n"
+    grep -lE "^Exec=(/usr/bin/)?$n( |\$)" /usr/share/dbus-1/services/*.service | while read -r f; do
+      own=$data/dbus-1/services/${f##*/}; mkdir -p "${own%/*}"
+      sed -E "s#^Exec=(/usr/bin/)?$n#Exec=/usr/local/bin/$n#; /^SystemdService=/d" "$f" > "$own"; chmod 644 "$own"; later "rm -f $own"
+    done
+  done
+else echo "WARNING: no arrangement of Settings and Files for $(uname -m)"; fi
+
 say "name and logo"
 for s in "" -text -text-dark; do
   install -Dm644 "$src/logo/pharos-logo$s.svg" /usr/share/icons/hicolor/scalable/apps/pharos-logo$s.svg
@@ -112,6 +135,8 @@ script() { ls /usr/lib64/plymouth/script.so /usr/lib/*/plymouth/script.so 2>/dev
 if [ -n "$(script)" ]; then
   old=$(plymouth-set-default-theme 2>/dev/null); case "$old" in ""|pharos) ;; *) [ -e $keep/backup/plymouth ] || echo "$old" > $keep/backup/plymouth ;; esac
   th=/usr/share/plymouth/themes/pharos; rm -rf $th; mkdir -p $th; cp "$src"/plymouth/* $th/; chown -R root:root $th; chmod 755 $th; chmod 644 $th/*
+  # the font of the boot screen knows Latin, Greek and Cyrillic letters only
+  case "$lang" in ar*|fa*|he*|hi*|ja*|ko*|th*|zh*) lang=C.UTF-8 ;; esac
   sed -i -e "s|@UPDATING@|$(t 'Installing updates. Don’t turn off your computer.')|" -e "s|@UPDATING_PERCENT@|$(t 'Installing updates  %')|" -e "s|@KEEP_ON@|$(t '   Don’t turn off your computer.')|" $th/pharos.script
   plymouth-set-default-theme pharos && dracut -f && echo "boot screen is ready" || { echo "WARNING: boot screen not installed, going back"; plymouth-set-default-theme "${old:-bgrt}"; dracut -f; }
   # the light turns until the desktop has the screen
@@ -132,7 +157,7 @@ if [ -n "$(script)" ]; then
   fi
   later "plymouth-set-default-theme \$(cat $keep/backup/plymouth 2>/dev/null || echo bgrt); rm -rf $th; dracut -f"
 fi
-command -v restorecon >/dev/null && restorecon -R $ext $base $lib $units $shell /usr/share/plymouth/themes /usr/share/icons/hicolor /usr/share/pixmaps /usr/share/locale/tr_TR /usr/share/locale/en_US /etc/dconf /etc/os-release $keep 2>/dev/null
+command -v restorecon >/dev/null && restorecon -R $data/gnome-control-center $data/dbus-1 /usr/local/bin $schemas /usr/share/locale $ext $base $lib $units $shell /usr/share/plymouth/themes /usr/share/icons/hicolor /usr/share/pixmaps /etc/dconf /etc/os-release $keep 2>/dev/null
 systemctl daemon-reload; systemctl restart pharos-keys.service || echo "WARNING: the key daemon did not start"
 say "done"; sleep 0.2; ! grep -q "^WARNING" $keep/install.log || exit 3
 exit 0

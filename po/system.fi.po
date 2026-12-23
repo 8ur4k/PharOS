@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: fi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Use at least %d characters"
+msgstr "Käytä vähintään %d merkkiä"
+
+msgid "Don’t use your user name in the password"
+msgstr "Älä käytä salasanassa käyttäjätunnustasi"
+
+msgid "This password is easy to guess. Use a wider mix of characters"
+msgstr "Tämä salasana on helppo arvata. Käytä monipuolisemmin eri merkkejä"
+
+msgid "Add letters. A password of digits alone is easy to guess"
+msgstr "Lisää kirjaimia. Pelkistä numeroista koostuva salasana on helppo arvata"
+
+msgid "This password is very common. Choose another one"
+msgstr "Tämä salasana on hyvin yleinen. Valitse toinen"
+
+msgid "This account has no password. Anyone who turns on this computer can use it."
+msgstr "Tällä tilillä ei ole salasanaa. Kuka tahansa tietokoneen käynnistävä voi käyttää sitä."
+
+msgid "Password"
+msgstr "Salasana"
+
+msgid "Set a new password"
+msgstr "Aseta uusi salasana"
+
+msgid "New password"
+msgstr "Uusi salasana"
+
+msgid "Verify new password"
+msgstr "Vahvista uusi salasana"
+
+msgid "Set Password"
+msgstr "Aseta salasana"
+
+msgid "Your account is protected with a password"
+msgstr "Tilisi on suojattu salasanalla"
+
+msgid "Change password"
+msgstr "Vaihda salasana"
+
+msgid "Opens the Users page in Settings"
+msgstr "Avaa Käyttäjät-sivun Asetuksissa"
+
+msgid "For development"
+msgstr "Kehittämistä varten"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
+msgstr "Ilman salasanaa kuka tahansa voi käyttää tätä tietokonetta, ja apit voivat saada ylläpito-oikeudet kysymättä. Aseta salasana uudelleen, kun olet valmis."
+
+msgid "Remove password…"
+msgstr "Poista salasana…"
+
+msgid "Your account information couldn’t be loaded"
+msgstr "Tilisi tietoja ei voitu ladata"
+
+msgid "The passwords don’t match"
+msgstr "Salasanat eivät täsmää"
+
+msgid "The passwords match"
+msgstr "Salasanat täsmäävät"
+
+msgid "Enter the password again to verify it"
+msgstr "Vahvista salasana kirjoittamalla se uudelleen"
+
+msgid "Your password was set. You’ll need it the next time you log in."
+msgstr "Salasana on asetettu. Tarvitset sitä, kun kirjaudut seuraavan kerran."
+
+msgid "The password couldn’t be set. Your account still has no password."
+msgstr "Salasanaa ei voitu asettaa. Tililläsi ei edelleenkään ole salasanaa."
+
+msgid "Remove the password?"
+msgstr "Poistetaanko salasana?"
+
+msgid "Your account will have no password. Enter your current password to confirm."
+msgstr "Tilillesi ei jää salasanaa. Vahvista kirjoittamalla nykyinen salasanasi."
+
+msgid "Cancel"
+msgstr "Kumoa"
+
+msgid "Remove"
+msgstr "Poista"
+
+msgid "Password removed"
+msgstr "Salasana poistettu"
+
+msgid "The password couldn’t be removed. Your current password still works."
+msgstr "Salasanaa ei voitu poistaa. Nykyinen salasanasi toimii edelleen."
+
+msgid "Set, change or remove the password of your account"
+msgstr "Aseta, vaihda tai poista tilisi salasana"
+
+msgid "password;login;"
+msgstr "salasana;kirjautuminen;"
+
+msgid "PharOS couldn’t be installed"
+msgstr "PharOSia ei voitu asentaa"
+
+msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
+msgstr "Levyä ei voitu lukea. Poista se asemasta, aseta se uudelleen ja aloita alusta."
+
+msgid "Start the installation from the PharOS disc."
+msgstr "Aloita asennus PharOS-levyltä."
+
+msgid "PharOS is installed"
+msgstr "PharOS on asennettu"
+
+msgid "Restart your computer to finish."
+msgstr "Viimeistele käynnistämällä tietokone uudelleen."
+
+msgid "PharOS was only partly installed"
+msgstr "PharOS asennettiin vain osittain"
+
+msgid "Some steps couldn’t be completed. Details: %s"
+msgstr "Joitakin vaiheita ei voitu suorittaa. Lisätietoja: %s"
+
+msgid "The installation wasn’t completed"
+msgstr "Asennusta ei suoritettu loppuun"
+
+msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
+msgstr "Työpöytä on valmis, mutta järjestelmäosaa ei ole asennettu. Suorita asennusohjelma levyltä uudelleen."
+
+msgid "Installing updates. Don’t turn off your computer."
+msgstr "Asennetaan päivityksiä. Älä sammuta tietokonetta."
+
+msgid "Installing updates  %"
+msgstr "Asennetaan päivityksiä  %"
+
+msgid "   Don’t turn off your computer."
+msgstr "   Älä sammuta tietokonetta."

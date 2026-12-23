@@ -1,0 +1,530 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: da\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Untitled Folder"
+msgstr "Unavngiven mappe"
+
+msgid "The folder could not be created"
+msgstr "Mappen kunne ikke oprettes"
+
+msgid "The name could not be changed"
+msgstr "Navnet kunne ikke ændres"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "“%s” kunne ikke flyttes til papirkurven"
+
+msgid "The files could not be moved"
+msgstr "Arkiverne kunne ikke flyttes"
+
+msgid "Open"
+msgstr "Åbn"
+
+msgid "Move to Trash"
+msgstr "Flyt til papirkurv"
+
+msgid "Get Info"
+msgstr "Vis info"
+
+msgid "Rename"
+msgstr "Omdøb"
+
+msgid "Copy “%s”"
+msgstr "Kopier “%s”"
+
+msgid "New Folder"
+msgstr "Ny mappe"
+
+msgid "Paste"
+msgstr "Indsæt"
+
+msgid "Show Desktop Folder"
+msgstr "Vis mappen Skrivebord"
+
+msgid "Sort By"
+msgstr "Sorter efter"
+
+msgid "Name"
+msgstr "Navn"
+
+msgid "Kind"
+msgstr "Type"
+
+msgid "Date Modified"
+msgstr "Ændringsdato"
+
+msgid "Size"
+msgstr "Størrelse"
+
+msgid "Change Wallpaper…"
+msgstr "Skift baggrund…"
+
+msgid "Display Settings…"
+msgstr "Skærmindstillinger…"
+
+msgid "New Window"
+msgstr "Nyt vindue"
+
+msgid "Show All Windows"
+msgstr "Vis alle vinduer"
+
+msgid "Hide"
+msgstr "Skjul"
+
+msgid "Show"
+msgstr "Vis"
+
+msgid "Quit"
+msgstr "Slut"
+
+msgid "Options"
+msgstr "Muligheder"
+
+msgid "Remove from Dock"
+msgstr "Fjern fra Dock"
+
+msgid "Keep in Dock"
+msgstr "Behold i Dock"
+
+msgid "Open at Login"
+msgstr "Åbn ved login"
+
+msgid "The login setting could not be changed"
+msgstr "Loginindstillingen kunne ikke ændres"
+
+msgid "Show in Files"
+msgstr "Vis i Filer"
+
+msgid "Apps"
+msgstr "Apps"
+
+msgid "Downloads"
+msgstr "Overførsler"
+
+msgid "Nothing downloaded yet"
+msgstr "Intet er hentet endnu"
+
+msgid "Open in Files"
+msgstr "Åbn i Filer"
+
+msgid "Trash"
+msgstr "Papirkurv"
+
+msgid "Empty Trash"
+msgstr "Tøm papirkurv"
+
+msgid "Turn Hiding Off"
+msgstr "Slå skjulning fra"
+
+msgid "Turn Hiding On"
+msgstr "Slå skjulning til"
+
+msgid "Turn Magnification Off"
+msgstr "Slå forstørrelse fra"
+
+msgid "Turn Magnification On"
+msgstr "Slå forstørrelse til"
+
+msgid "Position on Screen"
+msgstr "Placering på skærm"
+
+msgid "Left"
+msgstr "Venstre"
+
+msgid "Bottom"
+msgstr "Nederst"
+
+msgid "Right"
+msgstr "Højre"
+
+msgid "Dock Settings…"
+msgstr "Dock-indstillinger…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "Menuer og apps vises på %s efter en genstart."
+
+msgid "Restart to change the language?"
+msgstr "Vil du genstarte for at skifte sprog?"
+
+msgid "Not Now"
+msgstr "Ikke nu"
+
+msgid "Restart…"
+msgstr "Genstart…"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Utilities"
+msgstr "Hjælpeprogrammer"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Office"
+msgstr "Kontor"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Audio & Video"
+msgstr "Lyd og video"
+
+msgid "Games"
+msgstr "Spil"
+
+msgid "Development"
+msgstr "Udvikling"
+
+msgid "System"
+msgstr "System"
+
+msgid "Search apps"
+msgstr "Søg efter apps"
+
+msgid "No app with this name"
+msgstr "Ingen app med dette navn"
+
+msgid "App"
+msgstr "App"
+
+msgid "File"
+msgstr "Arkiv"
+
+msgid "Edit"
+msgstr "Rediger"
+
+msgid "View"
+msgstr "Oversigt"
+
+msgid "Go"
+msgstr "Gå"
+
+msgid "Window"
+msgstr "Vindue"
+
+msgid "Help"
+msgstr "Hjælp"
+
+msgid "Search"
+msgstr "Søg"
+
+msgid "About This Computer"
+msgstr "Om denne computer"
+
+msgid "System Settings…"
+msgstr "Systemindstillinger…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "Tving til at slutte…"
+
+msgid "Sleep"
+msgstr "Vågeblus"
+
+msgid "Shut Down…"
+msgstr "Luk ned…"
+
+msgid "Lock Screen"
+msgstr "Lås skærm"
+
+msgid "Log Out %s…"
+msgstr "Log %s ud…"
+
+msgid "Recent Items"
+msgstr "Seneste emner"
+
+msgid "About %s"
+msgstr "Om %s"
+
+msgid "Settings…"
+msgstr "Indstillinger…"
+
+msgid "Empty Trash…"
+msgstr "Tøm papirkurv…"
+
+msgid "Hide %s"
+msgstr "Skjul %s"
+
+msgid "Hide Others"
+msgstr "Skjul andre"
+
+msgid "Show All"
+msgstr "Vis alle"
+
+msgid "Quit %s"
+msgstr "Slut %s"
+
+msgid "New Tab"
+msgstr "Ny fane"
+
+msgid "Open Location…"
+msgstr "Åbn adresse…"
+
+msgid "Open…"
+msgstr "Åbn…"
+
+msgid "Close Window"
+msgstr "Luk vindue"
+
+msgid "Save"
+msgstr "Arkiver"
+
+msgid "Print…"
+msgstr "Udskriv…"
+
+msgid "Undo"
+msgstr "Fortryd"
+
+msgid "Redo"
+msgstr "Gentag"
+
+msgid "Cut"
+msgstr "Klip"
+
+msgid "Copy"
+msgstr "Kopier"
+
+msgid "Select All"
+msgstr "Vælg alt"
+
+msgid "Find…"
+msgstr "Find…"
+
+msgid "as Icons"
+msgstr "som symboler"
+
+msgid "as List"
+msgstr "som liste"
+
+msgid "Show Hidden Files"
+msgstr "Vis skjulte arkiver"
+
+msgid "Show Sidebar"
+msgstr "Vis indholdsoversigt"
+
+msgid "Actual Size"
+msgstr "Faktisk størrelse"
+
+msgid "Zoom In"
+msgstr "Zoom ind"
+
+msgid "Zoom Out"
+msgstr "Zoom ud"
+
+msgid "Exit Full Screen"
+msgstr "Slå fuld skærm fra"
+
+msgid "Enter Full Screen"
+msgstr "Slå fuld skærm til"
+
+msgid "Back"
+msgstr "Tilbage"
+
+msgid "Forward"
+msgstr "Frem"
+
+msgid "Enclosing Folder"
+msgstr "Overordnet mappe"
+
+msgid "Recents"
+msgstr "Seneste"
+
+msgid "Home"
+msgstr "Hjem"
+
+msgid "Desktop"
+msgstr "Skrivebord"
+
+msgid "Documents"
+msgstr "Dokumenter"
+
+msgid "Pictures"
+msgstr "Billeder"
+
+msgid "Go to Folder…"
+msgstr "Gå til mappe…"
+
+msgid "Minimize"
+msgstr "Minimer"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Center"
+msgstr "Centrer"
+
+msgid "Move & Resize"
+msgstr "Flyt og skift størrelse"
+
+msgid "Top"
+msgstr "Øverst"
+
+msgid "Top Left"
+msgstr "Øverst til venstre"
+
+msgid "Top Right"
+msgstr "Øverst til højre"
+
+msgid "Bottom Left"
+msgstr "Nederst til venstre"
+
+msgid "Bottom Right"
+msgstr "Nederst til højre"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "Hjælp til %s"
+
+msgid "Keyboard Shortcuts"
+msgstr "Tastaturgenveje"
+
+msgid "PharOS Help"
+msgstr "Hjælp til PharOS"
+
+msgid "Search the Web for Help"
+msgstr "Søg efter hjælp på nettet"
+
+msgid "No New Notifications"
+msgstr "Ingen nye notifikationer"
+
+msgid "Notifications"
+msgstr "Notifikationer"
+
+msgid "Press Return to copy"
+msgstr "Tryk på Retur for at kopiere"
+
+msgid "Search the web for “%s”"
+msgstr "Søg efter “%s” på nettet"
+
+msgid "Battery"
+msgstr "Batteri"
+
+msgid "Network"
+msgstr "Netværk"
+
+msgid "Sound"
+msgstr "Lyd"
+
+msgid "Battery Settings…"
+msgstr "Batteriindstillinger…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "Ingen netværk fundet"
+
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi-indstillinger…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "Netværksindstillinger…"
+
+msgid "Output"
+msgstr "Output"
+
+msgid "Sound Settings…"
+msgstr "Lydindstillinger…"
+
+msgid "Force Quit Applications"
+msgstr "Tving programmer til at slutte"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Hvis en app ikke svarer, skal du vælge den og klikke på Tving til at slutte."
+
+msgid "Cancel"
+msgstr "Annuller"
+
+msgid "Force Quit"
+msgstr "Tving til at slutte"
+
+msgid "General"
+msgstr "Generelt"
+
+msgid "Position on screen"
+msgstr "Placering på skærm"
+
+msgid "Magnification"
+msgstr "Forstørrelse"
+
+msgid "Magnified size"
+msgstr "Forstørret størrelse"
+
+msgid "Automatically hide and show the Dock"
+msgstr "Skjul og vis automatisk Dock"
+
+msgid "Animate opening apps"
+msgstr "Animer apps, når de åbnes"
+
+msgid "Show indicators for open apps"
+msgstr "Vis indikatorer for åbne apps"
+
+msgid "Show items on the desktop"
+msgstr "Vis emner på skrivebordet"
+
+msgid "Give all app icons the same shape"
+msgstr "Giv alle appsymboler samme form"
+
+msgid "Favorites"
+msgstr "Favoritter"
+
+msgid "Locations"
+msgstr "Lokaliteter"
+
+msgid "Desktop & Dock"
+msgstr "Skrivebord og Dock"
+
+msgid "Energy"
+msgstr "Energi"
+
+msgid "Screen Time"
+msgstr "Skærmtid"
+
+msgid "Internet Accounts"
+msgstr "Internetkonti"
+
+msgid "Users & Groups"
+msgstr "Brugere og grupper"
+
+msgid "Printers & Scanners"
+msgstr "Printere og scannere"
+
+msgid "Show the search field"
+msgstr "Vis søgefeltet"
+
+msgid "Hide the app in front"
+msgstr "Skjul den forreste app"
+
+msgid "Hide the other apps"
+msgstr "Skjul de andre apps"
+
+msgid "Quit the app in front"
+msgstr "Slut den forreste app"
+
+msgid "Close the window"
+msgstr "Luk vinduet"
+
+msgid "Force quit apps"
+msgstr "Tving apps til at slutte"
+
+msgid "Turn Dock hiding on or off"
+msgstr "Slå skjulning af Dock til eller fra"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "Kopier %d emne"
+msgstr[1] "Kopier %d emner"

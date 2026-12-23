@@ -9,8 +9,10 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 
 ## What you get
 
-- **Dock** with autohide, optional magnification, bouncing icons, Downloads and Trash. It can sit at the bottom, left or right.
-- **Menu bar** with menus for the app in front.
+- **Dock** with Files at the left end, autohide, optional magnification, bouncing icons, Downloads and Trash. It can sit at the bottom, left or right.
+- **Menu bar** with menus for the app in front, separate network, sound, battery and control center items, and notifications with a small calendar behind the clock.
+- **Settings and Files** in the order and layout Mac users know. The apps are GNOME's own; a small library rearranges them when they start.
+- **Shortcuts** listed and changeable in Settings > Keyboard.
 - **Search** (<kbd>Cmd</kbd> <kbd>Space</kbd>) for apps, settings, files and quick sums.
 - **Apps panel** with a search field, separate from the GNOME overview.
 - **Desktop files** with previews, sorting, drag and drop and renaming in place.
@@ -28,11 +30,11 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 
 ## Status
 
-The current version is 2.1.4. This is a personal project at an early stage.
+The current version is 2.2.0. This is a personal project at an early stage.
 
 - It is made for **Fedora 45 with GNOME 51**. The shell extensions declare GNOME 51 only.
 - It has been used on one setup: an aarch64 virtual machine in UTM on an Apple silicon Mac. A key daemon for x86_64 is included, but PharOS has **not been tested on real hardware**.
-- The interface is in English and Turkish.
+- The interface is in English, Arabic, Chinese (simplified and traditional), Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Swedish, Turkish and Ukrainian. Only English and Turkish have been in daily use; corrections to the others are welcome.
 - Dragging a file from the desktop into an open window does not work yet.
 
 > [!WARNING]
@@ -63,13 +65,13 @@ Run both scripts, then restart:
 
 ## Build
 
-The build has only been run on Linux. It needs `bash`, Node.js (`npx sass`), gettext (`msgfmt`), Python 3 with the `ziglang` package, `glib-compile-schemas` and `genisoimage`.
+The build runs on Linux and macOS. It needs `bash`, Node.js (`npx sass`), gettext (`msgfmt`), Python 3 with the `ziglang` package, `glib-compile-schemas` and, on Linux, `genisoimage`.
 
 ```bash
 bash build.sh PharOS.iso
 ```
 
-This generates the stylesheets, translations, key daemon and checksums inside `src/`, then writes the disc. Do not edit those generated files by hand.
+This checks the translations, generates the stylesheets, key daemon, app library and checksums inside `src/`, then writes the disc. Do not edit those generated files by hand.
 
 ## Layout
 
@@ -80,10 +82,12 @@ This generates the stylesheets, translations, key daemon and checksums inside `s
 | `src/system/install-system.sh` | Installer for the system part, started through `pkexec` |
 | `src/desktop@pharos/` | GNOME Shell extension: dock, menu bar, search, desktop files, glass |
 | `src/system/` | Login and lock screen, boot screens, key daemon, logo |
+| `src/system/apps/` | Library that rearranges Settings and Files |
 | `src/firefox/`, `src/gtk-*`, `src/icons/` | Styles and icon theme |
 | `src/tools/` | Diagnostic report and frame timing |
 | `scss/` | Shell styles, on top of GNOME Shell's own Sass |
 | `po/` | Translations |
+| `languages.py`, `shortcuts.py` | Check of all languages, list of shortcuts for Settings |
 | `test/` | Development scripts for a GNOME chroot and a QEMU image that are not included; the paths need adapting |
 
 ## About the key daemon

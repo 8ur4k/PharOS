@@ -1,5 +1,5 @@
 // The menu bar: the PharOS menu, the name of the app in front and its menus on the left;
-// status, search, control centre and the clock on the right.
+// battery, network, sound, search, control centre and the clock on the right (status.js, notifications.js).
 import Clutter from 'gi://Clutter';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
@@ -15,6 +15,8 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as SystemActions from 'resource:///org/gnome/shell/misc/systemActions.js';
 
 import {Signals, findApp, kindOf, openUri, run, typeKeys, visibleWindows} from './util.js';
+import {NotificationCentre} from './notifications.js';
+import {Status} from './status.js';
 import {FILES} from './windows.js';
 
 const RECENT = GLib.build_filenamev([GLib.get_user_data_dir(), 'recently-used.xbel']);
@@ -63,8 +65,9 @@ const BarButton = GObject.registerClass({GTypeName: 'PharosBarButton'}, class ex
 const words = (text, style = '') => new St.Label({text, y_align: Clutter.ActorAlign.CENTER, style_class: `pharos-bar-label ${style}`});
 
 export class MenuBar {
-    constructor(dir, windows, {spotlight}) {
+    constructor(dir, windows, {spotlight, shortcuts}) {
         this._dir = dir;
+        this._keys = shortcuts;
         this._windows = windows;
         this._signals = new Signals();
         this._groups = new Map();
@@ -116,20 +119,11 @@ export class MenuBar {
         panel.addToStatusArea('pharosSearch', find, this._before('quickSettings'), 'right');
         this._buttons = [...left.map(l => l[1]), find];
 
-        // one glyph stands for the whole control centre; its parts arrive a little after start
-        const quick = panel.statusArea.quickSettings;
-        this._centre = icon('control-center');
-        quick._indicators.add_child(this._centre);
-        const ready = () => {
-            quick._indicators.set_child_above_sibling(this._centre, null);
-            if (this._power || !quick._system)
-                return;
-            this._power = quick._system._indicator;
-            this._power.connectObject('notify::icon-name', () => this._hidePower(), this);
-            this._hidePower();
-        };
-        quick._indicators.connectObject('child-added', (_b, child) => child !== this._centre && ready(), this);
-        ready();
+        this._status = new Status(icon('control-center'), (name, child, fill) => new BarButton(name, child, fill));
+        for (const [name, button] of Object.entries(this._status.buttons))
+            panel.addToStatusArea(`pharos-${name}`, button, this._before('pharosSearch'), 'right');
+        this._buttons.push(...Object.values(this._status.buttons));
+        this._notes = new NotificationCentre();
 
         const look = this._look = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
         this._clock = Object.keys(CLOCK_KEYS).map(k => [k, look.get_boolean(k)]);
@@ -149,17 +143,6 @@ export class MenuBar {
     _before(role) {
         const box = Main.panel._rightBox;
         return Math.max(0, box.get_children().indexOf(Main.panel.statusArea[role].container));
-    }
-
-    // the plain power sign says nothing on a computer without a battery
-    _hidePower() {
-        const plain = this._power.icon_name === 'system-shutdown-symbolic';
-        this._power.opacity = plain ? 0 : 255;
-        this._power.set_width(plain ? 0 : -1);
-        if (plain)
-            this._power.add_style_class_name('pharos-gone');
-        else
-            this._power.remove_style_class_name('pharos-gone');
     }
 
     // white or dark letters, whichever the wallpaper under the bar calls for
@@ -236,14 +219,14 @@ export class MenuBar {
         menu.rule();
         this._recent(menu);
         menu.rule();
-        menu.item(_('Force Quit…'), '⌥⌘⎋', () => this._windows.askForceQuit());
+        menu.item(_('Force Quit…'), this._keys.hint('pharos', 'force-quit'), () => this._windows.askForceQuit());
         menu.rule();
         menu.item(_('Sleep'), null, () => act.activateSuspend(), act.canSuspend);
         menu.item(_('Restart…'), null, () => act.activateRestart(), act.canRestart);
         menu.item(_('Shut Down…'), null, () => act.activatePowerOff(), act.canPowerOff);
         menu.rule();
-        menu.item(_('Lock Screen'), '⌃⌘Q', () => act.activateLockScreen(), act.canLockScreen);
-        menu.item(_('Log Out %s…').format(name === 'Unknown' ? GLib.get_user_name() : name), null, () => act.activateLogout(), act.canLogout);
+        menu.item(_('Lock Screen'), this._keys.hint('media', 'screensaver'), () => act.activateLockScreen(), act.canLockScreen);
+        menu.item(_('Log Out %s…').format(name === 'Unknown' ? GLib.get_user_name() : name), this._keys.hint('media', 'logout'), () => act.activateLogout(), act.canLogout);
     }
 
     _recent(menu) {
@@ -288,12 +271,12 @@ export class MenuBar {
             menu.item(_('Empty Trash…'), null, () => emptyTrash());
             menu.rule();
         }
-        menu.item(_('Hide %s').format(name), '⌘H', () => this._windows.hide(app), shown);
-        menu.item(_('Hide Others'), '⌥⌘H', () => this._windows.hideOthers());
+        menu.item(_('Hide %s').format(name), this._keys.hint('pharos', 'hide-app'), () => this._windows.hide(app), shown);
+        menu.item(_('Hide Others'), this._keys.hint('pharos', 'hide-others'), () => this._windows.hideOthers());
         menu.item(_('Show All'), null, () => this._windows.showAll(), this._windows._hidden.size > 0);
         if (!files) {
             menu.rule();
-            menu.item(_('Quit %s').format(name), '⌘Q', () => this._windows.quit(app));
+            menu.item(_('Quit %s').format(name), this._keys.hint('pharos', 'quit-app'), () => this._windows.quit(app));
         }
     }
 
@@ -316,7 +299,7 @@ export class MenuBar {
             menu.item(_('Open…'), '⌘O', open);
         if (!menu.isEmpty())
             menu.rule();
-        menu.item(_('Close Window'), tabbed ? '⇧⌘W' : '⌘W', () => win.delete(global.get_current_time()), !!win?.can_close());
+        menu.item(_('Close Window'), tabbed ? '⇧⌘W' : this._keys.hint('pharos', 'close-window'), () => win.delete(global.get_current_time()), !!win?.can_close());
         const save = this._own('win.save', 'app.save') ?? (kind === 'editor' ? key('ctrl+s') : null);
         if (save)
             menu.item(_('Save'), '⌘S', save);
@@ -358,7 +341,7 @@ export class MenuBar {
             menu.rule();
         }
         const full = win?.is_fullscreen();
-        menu.item(full ? _('Exit Full Screen') : _('Enter Full Screen'), '⌃⌘F', () => (full ? win.unmake_fullscreen() : win.make_fullscreen()), !!win?.resizeable);
+        menu.item(full ? _('Exit Full Screen') : _('Enter Full Screen'), this._keys.hint('wm', 'toggle-fullscreen'), () => (full ? win.unmake_fullscreen() : win.make_fullscreen()), !!win?.resizeable);
     }
 
     _go(menu) {
@@ -381,7 +364,7 @@ export class MenuBar {
 
     _window(menu) {
         const win = global.display.focus_window, app = this._windows.current(), W = this._windows, fit = !!win?.resizeable;
-        menu.item(_('Minimize'), '⌘M', () => win.minimize(), !!win?.can_minimize());
+        menu.item(_('Minimize'), this._keys.hint('wm', 'minimize'), () => win.minimize(), !!win?.can_minimize());
         menu.item(_('Zoom'), null, () => W.zoom(win), !!win?.can_maximize());
         menu.item(_('Center'), null, () => W.center(win), !!win && !win.is_maximized());
         menu.rule();
@@ -425,13 +408,10 @@ export class MenuBar {
     destroy() {
         this._ticket = null;
         this._signals.clear();
+        this._notes.destroy();
+        this._status.destroy();
         for (const b of this._buttons)
             b.destroy();
-        this._centre.destroy();
-        Main.panel.statusArea.quickSettings._indicators.disconnectObject(this);
-        this._power?.disconnectObject(this);
-        this._power?.set({opacity: 255, width: -1});
-        this._power?.remove_style_class_name('pharos-gone');
         this._clock.forEach(([k, v]) => this._look.set_boolean(k, v));
         Main.panel.remove_style_class_name('pharos-bar');
         Main.panel.remove_style_class_name('pharos-on-dark');

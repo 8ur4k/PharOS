@@ -1,4 +1,4 @@
-// The PharOS dock: apps | divider | Downloads, Trash.
+// The PharOS dock: Files, Apps, then the apps | divider | Downloads, Trash.
 // Lives off screen until the pointer reaches the edge. Never reserves space, so
 // every native measurement (overview, maximised windows) stays stock.
 import Clutter from 'gi://Clutter';
@@ -17,7 +17,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {emptyTrash} from './menubar.js';
-import {launchContext, openUri} from './util.js';
+import {findApp, launchContext, openUri} from './util.js';
+import {FILES} from './windows.js';
 
 const EDGE_GAP = 7;
 const DWELL = 70;        // ms at the edge before the dock comes up
@@ -177,13 +178,18 @@ class PharosDockItem extends St.Button {
 
 const AppItem = GObject.registerClass(
 class PharosDockAppItem extends Item {
-    _init(dock, app) {
+    // fixed: always there, always in the same place
+    _init(dock, app, fixed = false) {
         super._init(dock, app.get_name());
         this.app = app;
+        this.fixed = fixed;
         this.connect('clicked', (_b, button) => this._activate(button));
         app.connectObject(
             'notify::state', () => this.sync(),
             'windows-changed', () => dock.syncGeometry(), this);
+        this.sync();
+        if (fixed)
+            return;
         this._draggable = DND.makeDraggable(this);
         this._draggable.connect('drag-begin', () => {
             this.opacity = 0;
@@ -195,7 +201,6 @@ class PharosDockAppItem extends Item {
         };
         this._draggable.connect('drag-cancelled', () => dock.dragLeft(this, this._draggable._dragActor));
         this._draggable.connect('drag-end', done);
-        this.sync();
     }
 
     makeIcon(size) {
@@ -203,7 +208,7 @@ class PharosDockAppItem extends Item {
     }
 
     sync() {
-        this.dot.visible = this.app.state !== Shell.AppState.STOPPED && this.dock.settings.get_boolean('dock-dots');
+        this.dot.visible = (this.fixed || this.app.state !== Shell.AppState.STOPPED) && this.dock.settings.get_boolean('dock-dots');
     }
 
     // files dropped on an app open in it
@@ -274,6 +279,30 @@ class PharosDockAppItem extends Item {
         }
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
+        const options = this.fixed ? null : this._options(menu, id, info);
+
+        menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        if (running) {
+            menu.addAction(_('Show All Windows'), () => Main.overview.show());
+            if (wins.some(w => !w.minimized))
+                menu.addAction(_('Hide'), () => this.dock.windows.hide(app));
+            else if (wins.length)
+                menu.addAction(_('Show'), () => wins.forEach(w => w.unminimize()));
+            if (!this.fixed)
+                menu.addAction(_('Quit'), () => app.request_quit());
+        } else {
+            menu.addAction(_('Open'), () => this._activate(Clutter.BUTTON_PRIMARY));
+        }
+        // keep one text edge: room for the tick everywhere
+        for (const list of [wins.length ? menu : null, options?.menu]) {
+            for (const it of list?._getMenuItems() ?? []) {
+                if (it._ornament === PopupMenu.Ornament.HIDDEN)
+                    it.setOrnament?.(PopupMenu.Ornament.NONE);
+            }
+        }
+    }
+
+    _options(menu, id, info) {
         const options = new PopupMenu.PopupSubMenuMenuItem(_('Options'));
         menu.addMenuItem(options);
         const favs = AppFavorites.getAppFavorites();
@@ -302,25 +331,7 @@ class PharosDockAppItem extends Item {
             login.setOrnament(auto ? PopupMenu.Ornament.CHECK : PopupMenu.Ornament.NONE);
             options.menu.addAction(_('Show in Files'), () => showInFiles(info.get_filename()));
         }
-
-        menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-        if (running) {
-            menu.addAction(_('Show All Windows'), () => Main.overview.show());
-            if (wins.some(w => !w.minimized))
-                menu.addAction(_('Hide'), () => this.dock.windows.hide(app));
-            else if (wins.length)
-                menu.addAction(_('Show'), () => wins.forEach(w => w.unminimize()));
-            menu.addAction(_('Quit'), () => app.request_quit());
-        } else {
-            menu.addAction(_('Open'), () => this._activate(Clutter.BUTTON_PRIMARY));
-        }
-        // keep one text edge: room for the tick everywhere
-        for (const list of wins.length ? [menu, options.menu] : [options.menu]) {
-            for (const it of list._getMenuItems()) {
-                if (it._ornament === PopupMenu.Ornament.HIDDEN)
-                    it.setOrnament?.(PopupMenu.Ornament.NONE);
-            }
-        }
+        return options;
     }
 });
 
@@ -571,11 +582,13 @@ export class Dock {
         }};
         DND.addDragMonitor(this._dragMonitor);
 
+        const files = findApp(FILES);
+        this.filesItem = files ? new AppItem(this, files, true) : null;
         this.appsItem = new AppsItem(this);
         this.divider = new Divider(this);
         this.downloads = new DownloadsItem(this);
         this.trash = new TrashItem(this);
-        for (const i of [this.appsItem, this.divider, this.downloads, this.trash]) {
+        for (const i of this._ends().flat()) {
             this.actor.add_child(i);
             i.appear(false);
         }
@@ -663,7 +676,7 @@ export class Dock {
         } else if (key === 'dock-magnify' || key === 'dock-magnify-size') {
             this.reloadIcons();
         } else if (key === 'dock-dots') {
-            this._apps.forEach(i => i.sync());
+            [this.filesItem, ...this._apps.values()].forEach(i => i?.sync());
         }
         this._coverStockDash();
         this.place();
@@ -699,7 +712,18 @@ export class Dock {
         const leaving = this._items().filter(i => i._leaving);
         for (const l of leaving)
             apps.splice(Math.min(l.rank ?? 99, apps.length), 0, l);
-        return [this.appsItem, ...apps, this.divider, this.downloads, this.trash];
+        const [first, last] = this._ends();
+        return [...first, ...apps, ...last];
+    }
+
+    // what never moves, left and right of the apps
+    _ends() {
+        return [[this.filesItem, this.appsItem].filter(i => i), [this.divider, this.downloads, this.trash]];
+    }
+
+    // the icon of an app, wherever it stands
+    _iconOf(app) {
+        return app?.get_id() === FILES ? this.filesItem : this._apps.get(app?.get_id());
     }
 
     // change the order, then let everyone glide from where they were
@@ -749,8 +773,8 @@ export class Dock {
     refresh(animate = true) {
         if (this.dragging)
             return;
-        const favs = AppFavorites.getAppFavorites().getFavorites();
-        const running = Shell.AppSystem.get_default().get_running().filter(a => !favs.includes(a) && this._settled(a));
+        const favs = AppFavorites.getAppFavorites().getFavorites().filter(a => a.get_id() !== FILES);
+        const running = Shell.AppSystem.get_default().get_running().filter(a => a.get_id() !== FILES && !favs.includes(a) && this._settled(a));
         const known = [...this._apps.keys()];
         running.sort((a, b) => (known.indexOf(a.get_id()) + 1 || 999) - (known.indexOf(b.get_id()) + 1 || 999));
         const want = [...favs, ...running];
@@ -891,7 +915,9 @@ export class Dock {
     syncGeometry() {
         if (!this._m || !this._S)
             return;
-        for (const it of this._apps.values()) {
+        for (const it of [this.filesItem, ...this._apps.values()]) {
+            if (!it)
+                continue;
             const r = new Mtk.Rectangle({x: this._m.x + it.x, y: this._m.y + it.y, width: Math.max(1, it.width), height: Math.max(1, it.height)});
             const key = [r.x, r.y, r.width].join();
             for (const w of it.app.get_windows()) {
@@ -1061,11 +1087,11 @@ export class Dock {
     // start an app from the panel; if it lives in the dock, let it hop there
     attend(app, win) {
         let hops = 0;
-        this._apps.get(app?.get_id())?.bounce(() => ++hops < 3 && !win.has_focus());
+        this._iconOf(app)?.bounce(() => ++hops < 3 && !win.has_focus());
     }
 
     launchFrom(app) {
-        const item = this._apps.get(app.get_id());
+        const item = this._iconOf(app);
         if (item)
             item.emit('clicked', Clutter.BUTTON_PRIMARY);
         else
@@ -1200,7 +1226,7 @@ export class Dock {
 
     _accepts(source) {
         const {app} = source ?? {};
-        return app instanceof Shell.App && !!app.get_app_info() && !app.is_window_backed();
+        return app instanceof Shell.App && app.get_id() !== FILES && !!app.get_app_info() && !app.is_window_backed();
     }
 
     handleDragOver(source) {
@@ -1223,7 +1249,11 @@ export class Dock {
     acceptDrop(source) {
         if (!this._accepts(source))
             return false;
-        const favs = AppFavorites.getAppFavorites(), id = source.app.get_id(), pos = this._dropRank(source);
+        const favs = AppFavorites.getAppFavorites(), id = source.app.get_id();
+        // Files may be among the favorites, but it has its own place here
+        const others = favs.getFavorites().map(a => a.get_id()).filter(i => i !== id);
+        const next = others.filter(i => i !== FILES)[this._dropRank(source)];
+        const pos = next ? others.indexOf(next) : others.length;
         if (favs.isFavorite(id))
             favs.moveFavoriteToPos(id, pos);
         else

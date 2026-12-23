@@ -1,0 +1,534 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "Untitled Folder"
+msgstr "مجلد بلا عنوان"
+
+msgid "The folder could not be created"
+msgstr "تعذر إنشاء المجلد"
+
+msgid "The name could not be changed"
+msgstr "تعذر تغيير الاسم"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "تعذر نقل \"%s\" إلى سلة المهملات"
+
+msgid "The files could not be moved"
+msgstr "تعذر نقل الملفات"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Move to Trash"
+msgstr "نقل إلى سلة المهملات"
+
+msgid "Get Info"
+msgstr "معلومات"
+
+msgid "Rename"
+msgstr "إعادة تسمية"
+
+msgid "Copy “%s”"
+msgstr "نسخ \"%s\""
+
+msgid "New Folder"
+msgstr "مجلد جديد"
+
+msgid "Paste"
+msgstr "لصق"
+
+msgid "Show Desktop Folder"
+msgstr "إظهار مجلد سطح المكتب"
+
+msgid "Sort By"
+msgstr "الفرز حسب"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Kind"
+msgstr "النوع"
+
+msgid "Date Modified"
+msgstr "تاريخ التعديل"
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Change Wallpaper…"
+msgstr "تغيير خلفية الشاشة…"
+
+msgid "Display Settings…"
+msgstr "إعدادات شاشات العرض…"
+
+msgid "New Window"
+msgstr "نافذة جديدة"
+
+msgid "Show All Windows"
+msgstr "إظهار كل النوافذ"
+
+msgid "Hide"
+msgstr "إخفاء"
+
+msgid "Show"
+msgstr "إظهار"
+
+msgid "Quit"
+msgstr "إنهاء"
+
+msgid "Options"
+msgstr "الخيارات"
+
+msgid "Remove from Dock"
+msgstr "إزالة من Dock"
+
+msgid "Keep in Dock"
+msgstr "إبقاء في Dock"
+
+msgid "Open at Login"
+msgstr "فتح عند تسجيل الدخول"
+
+msgid "The login setting could not be changed"
+msgstr "تعذر تغيير إعداد تسجيل الدخول"
+
+msgid "Show in Files"
+msgstr "إظهار في الملفات"
+
+msgid "Apps"
+msgstr "التطبيقات"
+
+msgid "Downloads"
+msgstr "التنزيلات"
+
+msgid "Nothing downloaded yet"
+msgstr "لم يتم تنزيل أي شيء بعد"
+
+msgid "Open in Files"
+msgstr "فتح في الملفات"
+
+msgid "Trash"
+msgstr "سلة المهملات"
+
+msgid "Empty Trash"
+msgstr "إفراغ سلة المهملات"
+
+msgid "Turn Hiding Off"
+msgstr "إيقاف الإخفاء"
+
+msgid "Turn Hiding On"
+msgstr "تشغيل الإخفاء"
+
+msgid "Turn Magnification Off"
+msgstr "إيقاف التكبير"
+
+msgid "Turn Magnification On"
+msgstr "تشغيل التكبير"
+
+msgid "Position on Screen"
+msgstr "الموضع على الشاشة"
+
+msgid "Left"
+msgstr "اليسار"
+
+msgid "Bottom"
+msgstr "الأسفل"
+
+msgid "Right"
+msgstr "اليمين"
+
+msgid "Dock Settings…"
+msgstr "إعدادات Dock…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "ستظهر القوائم والتطبيقات باللغة %s بعد إعادة التشغيل."
+
+msgid "Restart to change the language?"
+msgstr "هل تريد إعادة التشغيل لتغيير اللغة؟"
+
+msgid "Not Now"
+msgstr "ليس الآن"
+
+msgid "Restart…"
+msgstr "إعادة التشغيل…"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Utilities"
+msgstr "الأدوات المساعدة"
+
+msgid "Internet"
+msgstr "الإنترنت"
+
+msgid "Office"
+msgstr "المكتب"
+
+msgid "Graphics"
+msgstr "الرسومات"
+
+msgid "Audio & Video"
+msgstr "الصوت والفيديو"
+
+msgid "Games"
+msgstr "الألعاب"
+
+msgid "Development"
+msgstr "التطوير"
+
+msgid "System"
+msgstr "النظام"
+
+msgid "Search apps"
+msgstr "البحث في التطبيقات"
+
+msgid "No app with this name"
+msgstr "لا يوجد تطبيق بهذا الاسم"
+
+msgid "App"
+msgstr "التطبيق"
+
+msgid "File"
+msgstr "ملف"
+
+msgid "Edit"
+msgstr "تحرير"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Go"
+msgstr "انتقال"
+
+msgid "Window"
+msgstr "نافذة"
+
+msgid "Help"
+msgstr "مساعدة"
+
+msgid "Search"
+msgstr "بحث"
+
+msgid "About This Computer"
+msgstr "حول هذا الكمبيوتر"
+
+msgid "System Settings…"
+msgstr "إعدادات النظام…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "فرض الإنهاء…"
+
+msgid "Sleep"
+msgstr "إسبات"
+
+msgid "Shut Down…"
+msgstr "إيقاف التشغيل…"
+
+msgid "Lock Screen"
+msgstr "قفل الشاشة"
+
+msgid "Log Out %s…"
+msgstr "تسجيل خروج %s…"
+
+msgid "Recent Items"
+msgstr "العناصر الحديثة"
+
+msgid "About %s"
+msgstr "حول %s"
+
+msgid "Settings…"
+msgstr "الإعدادات…"
+
+msgid "Empty Trash…"
+msgstr "إفراغ سلة المهملات…"
+
+msgid "Hide %s"
+msgstr "إخفاء %s"
+
+msgid "Hide Others"
+msgstr "إخفاء الآخرين"
+
+msgid "Show All"
+msgstr "إظهار الكل"
+
+msgid "Quit %s"
+msgstr "إنهاء %s"
+
+msgid "New Tab"
+msgstr "علامة تبويب جديدة"
+
+msgid "Open Location…"
+msgstr "فتح الموقع…"
+
+msgid "Open…"
+msgstr "فتح…"
+
+msgid "Close Window"
+msgstr "إغلاق النافذة"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Print…"
+msgstr "طباعة…"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Redo"
+msgstr "تكرار"
+
+msgid "Cut"
+msgstr "قص"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Select All"
+msgstr "تحديد الكل"
+
+msgid "Find…"
+msgstr "بحث…"
+
+msgid "as Icons"
+msgstr "كأيقونات"
+
+msgid "as List"
+msgstr "كقائمة"
+
+msgid "Show Hidden Files"
+msgstr "إظهار الملفات المخفية"
+
+msgid "Show Sidebar"
+msgstr "إظهار الشريط الجانبي"
+
+msgid "Actual Size"
+msgstr "الحجم الفعلي"
+
+msgid "Zoom In"
+msgstr "تكبير"
+
+msgid "Zoom Out"
+msgstr "تصغير"
+
+msgid "Exit Full Screen"
+msgstr "إنهاء ملء الشاشة"
+
+msgid "Enter Full Screen"
+msgstr "تشغيل ملء الشاشة"
+
+msgid "Back"
+msgstr "رجوع"
+
+msgid "Forward"
+msgstr "التالي"
+
+msgid "Enclosing Folder"
+msgstr "المجلد المحتوي"
+
+msgid "Recents"
+msgstr "الحديثة"
+
+msgid "Home"
+msgstr "المنزل"
+
+msgid "Desktop"
+msgstr "سطح المكتب"
+
+msgid "Documents"
+msgstr "المستندات"
+
+msgid "Pictures"
+msgstr "الصور"
+
+msgid "Go to Folder…"
+msgstr "انتقال إلى مجلد…"
+
+msgid "Minimize"
+msgstr "تصغير النافذة"
+
+msgid "Zoom"
+msgstr "تكبير/تصغير"
+
+msgid "Center"
+msgstr "توسيط"
+
+msgid "Move & Resize"
+msgstr "نقل وتغيير الحجم"
+
+msgid "Top"
+msgstr "الأعلى"
+
+msgid "Top Left"
+msgstr "أعلى اليسار"
+
+msgid "Top Right"
+msgstr "أعلى اليمين"
+
+msgid "Bottom Left"
+msgstr "أسفل اليسار"
+
+msgid "Bottom Right"
+msgstr "أسفل اليمين"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "مساعدة %s"
+
+msgid "Keyboard Shortcuts"
+msgstr "اختصارات لوحة المفاتيح"
+
+msgid "PharOS Help"
+msgstr "مساعدة PharOS"
+
+msgid "Search the Web for Help"
+msgstr "البحث عن مساعدة على الويب"
+
+msgid "No New Notifications"
+msgstr "لا توجد إشعارات جديدة"
+
+msgid "Notifications"
+msgstr "الإشعارات"
+
+msgid "Press Return to copy"
+msgstr "اضغط على Return للنسخ"
+
+msgid "Search the web for “%s”"
+msgstr "البحث عن \"%s\" على الويب"
+
+msgid "Battery"
+msgstr "البطارية"
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "Sound"
+msgstr "الصوت"
+
+msgid "Battery Settings…"
+msgstr "إعدادات البطارية…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "لم يتم العثور على شبكات"
+
+msgid "Wi-Fi Settings…"
+msgstr "إعدادات Wi-Fi…"
+
+msgid "Ethernet"
+msgstr "إيثرنت"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "إعدادات الشبكة…"
+
+msgid "Output"
+msgstr "الإخراج"
+
+msgid "Sound Settings…"
+msgstr "إعدادات الصوت…"
+
+msgid "Force Quit Applications"
+msgstr "فرض إنهاء التطبيقات"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "إذا لم يستجب أحد التطبيقات، فاختره ثم انقر على \"فرض الإنهاء\"."
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Force Quit"
+msgstr "فرض الإنهاء"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Position on screen"
+msgstr "الموضع على الشاشة"
+
+msgid "Magnification"
+msgstr "التكبير"
+
+msgid "Magnified size"
+msgstr "الحجم بعد التكبير"
+
+msgid "Automatically hide and show the Dock"
+msgstr "إخفاء Dock وإظهاره تلقائيًا"
+
+msgid "Animate opening apps"
+msgstr "تحريك التطبيقات عند فتحها"
+
+msgid "Show indicators for open apps"
+msgstr "إظهار مؤشرات للتطبيقات المفتوحة"
+
+msgid "Show items on the desktop"
+msgstr "إظهار العناصر على سطح المكتب"
+
+msgid "Give all app icons the same shape"
+msgstr "جعل كل أيقونات التطبيقات بالشكل نفسه"
+
+msgid "Favorites"
+msgstr "المفضلة"
+
+msgid "Locations"
+msgstr "المواقع"
+
+msgid "Desktop & Dock"
+msgstr "سطح المكتب و Dock"
+
+msgid "Energy"
+msgstr "الطاقة"
+
+msgid "Screen Time"
+msgstr "مدة استخدام الجهاز"
+
+msgid "Internet Accounts"
+msgstr "حسابات الإنترنت"
+
+msgid "Users & Groups"
+msgstr "المستخدمون والمجموعات"
+
+msgid "Printers & Scanners"
+msgstr "الطابعات والماسحات الضوئية"
+
+msgid "Show the search field"
+msgstr "إظهار حقل البحث"
+
+msgid "Hide the app in front"
+msgstr "إخفاء التطبيق الأمامي"
+
+msgid "Hide the other apps"
+msgstr "إخفاء التطبيقات الأخرى"
+
+msgid "Quit the app in front"
+msgstr "إنهاء التطبيق الأمامي"
+
+msgid "Close the window"
+msgstr "إغلاق النافذة"
+
+msgid "Force quit apps"
+msgstr "فرض إنهاء التطبيقات"
+
+msgid "Turn Dock hiding on or off"
+msgstr "تشغيل إخفاء Dock أو إيقافه"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "نسخ %d عنصر"
+msgstr[1] "نسخ %d عنصر"
+msgstr[2] "نسخ %d عنصر"
+msgstr[3] "نسخ %d عناصر"
+msgstr[4] "نسخ %d عنصرًا"
+msgstr[5] "نسخ %d عنصر"

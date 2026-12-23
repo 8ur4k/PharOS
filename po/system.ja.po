@@ -1,0 +1,135 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Use at least %d characters"
+msgstr "%d文字以上にしてください"
+
+msgid "Don’t use your user name in the password"
+msgstr "パスワードにユーザ名を使わないでください"
+
+msgid "This password is easy to guess. Use a wider mix of characters"
+msgstr "このパスワードは簡単に推測されます。もっといろいろな文字を組み合わせてください"
+
+msgid "Add letters. A password of digits alone is easy to guess"
+msgstr "文字を追加してください。数字だけのパスワードは簡単に推測されます"
+
+msgid "This password is very common. Choose another one"
+msgstr "このパスワードはとてもよく使われています。別のものを選んでください"
+
+msgid "This account has no password. Anyone who turns on this computer can use it."
+msgstr "このアカウントにはパスワードがありません。このコンピュータの電源を入れた人は誰でも使えます。"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Set a new password"
+msgstr "新しいパスワードを設定"
+
+msgid "New password"
+msgstr "新しいパスワード"
+
+msgid "Verify new password"
+msgstr "新しいパスワードの確認"
+
+msgid "Set Password"
+msgstr "パスワードを設定"
+
+msgid "Your account is protected with a password"
+msgstr "アカウントはパスワードで保護されています"
+
+msgid "Change password"
+msgstr "パスワードを変更"
+
+msgid "Opens the Users page in Settings"
+msgstr "“設定”の“ユーザ”ページを開きます"
+
+msgid "For development"
+msgstr "開発用"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
+msgstr "パスワードがないと、誰でもこのコンピュータを使うことができ、アプリは確認なしで管理者権限を取得できます。作業が終わったら、もう一度パスワードを設定してください。"
+
+msgid "Remove password…"
+msgstr "パスワードを削除…"
+
+msgid "Your account information couldn’t be loaded"
+msgstr "アカウント情報を読み込めませんでした"
+
+msgid "The passwords don’t match"
+msgstr "パスワードが一致しません"
+
+msgid "The passwords match"
+msgstr "パスワードが一致しました"
+
+msgid "Enter the password again to verify it"
+msgstr "確認のためにパスワードをもう一度入力してください"
+
+msgid "Your password was set. You’ll need it the next time you log in."
+msgstr "パスワードを設定しました。次回のログイン時に必要になります。"
+
+msgid "The password couldn’t be set. Your account still has no password."
+msgstr "パスワードを設定できませんでした。アカウントにはまだパスワードがありません。"
+
+msgid "Remove the password?"
+msgstr "パスワードを削除しますか？"
+
+msgid "Your account will have no password. Enter your current password to confirm."
+msgstr "アカウントのパスワードがなくなります。確認のために現在のパスワードを入力してください。"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Password removed"
+msgstr "パスワードを削除しました"
+
+msgid "The password couldn’t be removed. Your current password still works."
+msgstr "パスワードを削除できませんでした。現在のパスワードは引き続き使えます。"
+
+msgid "Set, change or remove the password of your account"
+msgstr "アカウントのパスワードを設定、変更、削除します"
+
+msgid "password;login;"
+msgstr "パスワード;ログイン;"
+
+msgid "PharOS couldn’t be installed"
+msgstr "PharOSをインストールできませんでした"
+
+msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
+msgstr "ディスクを読み込めませんでした。取り出して入れ直し、最初からやり直してください。"
+
+msgid "Start the installation from the PharOS disc."
+msgstr "PharOSディスクからインストールを開始してください。"
+
+msgid "PharOS is installed"
+msgstr "PharOSがインストールされました"
+
+msgid "Restart your computer to finish."
+msgstr "コンピュータを再起動すると完了します。"
+
+msgid "PharOS was only partly installed"
+msgstr "PharOSは一部だけインストールされました"
+
+msgid "Some steps couldn’t be completed. Details: %s"
+msgstr "完了できなかった手順があります。詳細: %s"
+
+msgid "The installation wasn’t completed"
+msgstr "インストールは完了しませんでした"
+
+msgid "The desktop is ready, but the system part isn’t installed. Run the installer from the disc again."
+msgstr "デスクトップの準備はできましたが、システム部分がインストールされていません。ディスクからもう一度インストーラを実行してください。"
+
+msgid "Installing updates. Don’t turn off your computer."
+msgstr "アップデートをインストール中です。コンピュータの電源を切らないでください。"
+
+msgid "Installing updates  %"
+msgstr "アップデートをインストール中  %"
+
+msgid "   Don’t turn off your computer."
+msgstr "   コンピュータの電源を切らないでください。"

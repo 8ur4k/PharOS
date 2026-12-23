@@ -7,7 +7,10 @@
  * keyboards back at once.
  *
  * The desktop writes what kind of window has the focus to FOCUS:
- * t = terminal, f = files, b = app with tabs, p = anything else.
+ * t = terminal, f = files, b = app with tabs, p = anything else,
+ * k = Settings is waiting for a new shortcut: Command is Super, whatever comes with it.
+ * To KEYS it writes which keys it listens to itself, as numbers: code * 16 + modifiers
+ * (1 Control, 2 Option, 4 Shift, 8 Command). So a shortcut changed in Settings works at once.
  */
 #include <dirent.h>
 #include <errno.h>
@@ -25,6 +28,9 @@
 #include <unistd.h>
 
 #define FOCUS "/run/pharos/focus"
+#ifndef KEYS
+#define KEYS "/run/pharos/keys"
+#endif
 #define NAME "PharOS keyboard"
 #define MAXDEV 32
 #define BIT(a, n) ((a)[(n) / 8] >> ((n) % 8) & 1)
@@ -39,6 +45,8 @@ static int ndev, out = -1, emitted, switching;
 static char focus = 'p';
 static unsigned short sent[KEY_CNT];                /* physical key -> code it was sent as */
 static int cmd, ctrl, alt, altgr, shift;            /* how many of each are held */
+static unsigned short desk[KEY_CNT];                /* key -> modifiers it is a desktop shortcut with, one bit for each mixture */
+static int told;                                    /* the desktop has said what it listens to */
 static volatile sig_atomic_t stop;
 
 static void put(int type, int code, int value) {
@@ -69,20 +77,26 @@ static int types(int c) {
         (c >= KEY_SEMICOLON && c <= KEY_GRAVE) || c == KEY_BACKSLASH || (c >= KEY_COMMA && c <= KEY_SLASH) || c == KEY_102ND;
 }
 
+/* does the desktop listen to this key? Until it has said so, the usual ones count */
+static int desktop(int c, int mods) {
+    const int mix = (mods & CTRL ? 1 : 0) | (mods & ALT ? 2 : 0) | (mods & SHIFT ? 4 : 0) | (mods & META ? 8 : 0);
+    if (told) return desk[c] >> mix & 1;
+    return mods & META && (c == KEY_SPACE || c == KEY_Q || c == KEY_H || c == KEY_W || (c == KEY_M && !(mods & ALT)) ||
+        (c == KEY_ESC && mods & ALT) || (mods & CTRL && c == KEY_F) || (mods & SHIFT && c >= KEY_3 && c <= KEY_5));
+}
+
 /* what a key means with the modifiers held now; returns the code, sets the modifiers */
 static int translate(int c, int *mods) {
     const int s = shift ? SHIFT : 0;
     *mods = held();
     if (cmd) {
-        const int more = (ctrl ? CTRL : 0) | (alt ? ALT : 0) | s;
+        const int more = (ctrl ? CTRL : 0) | (alt || altgr ? ALT : 0) | s;
+        if (focus == 'k') { *mods = META | more; return c; }
         if (switching || c == KEY_TAB) { switching = 1; *mods = META | s; return c; }
         if (c == KEY_GRAVE || c == KEY_102ND) { switching = 1; *mods = META | s; return KEY_GRAVE; }
-        if (c == KEY_SPACE || c == KEY_Q || c == KEY_H || (c == KEY_M && !alt) || (c == KEY_ESC && alt) ||
-            (ctrl && c == KEY_F) || (shift && c >= KEY_3 && c <= KEY_5) || (c == KEY_W && focus == 'p')) {
-            *mods = META | more;
-            return c;
-        }
-        if (ctrl || alt) { *mods = CTRL | more; return c; }
+        /* in an app with tabs, Command-W closes the tab */
+        if (desktop(c, META | more) && !(c == KEY_W && !more && focus != 'p')) { *mods = META | more; return c; }
+        if (ctrl || alt || altgr) { *mods = CTRL | more; return c; }
         switch (c) {
         case KEY_LEFT: *mods = s; return KEY_HOME;
         case KEY_RIGHT: *mods = s; return KEY_END;
@@ -101,6 +115,8 @@ static int translate(int c, int *mods) {
         if (focus == 't' && letter(c)) *mods = CTRL | SHIFT;
         return c;
     }
+    if (focus == 'k') { *mods = (*mods & ~ALTGR) | (altgr ? ALT : 0); return c; }
+    if ((ctrl || alt || altgr) && desktop(c, (*mods & ~ALTGR) | (altgr ? ALT : 0))) { *mods = (*mods & ~ALTGR) | (altgr ? ALT : 0); return c; }
     if (ctrl && !alt && (c == KEY_LEFT || c == KEY_RIGHT || c == KEY_UP || c == KEY_DOWN)) {
         *mods = CTRL | META | s;
         return c;
@@ -204,8 +220,28 @@ static void read_focus(void) {
     char c;
     int fd = open(FOCUS, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
     if (fd < 0) return;
-    if (read(fd, &c, 1) == 1 && strchr("tfbp", c)) focus = c;
+    if (read(fd, &c, 1) == 1 && strchr("tfbpk", c)) focus = c;
     close(fd);
+}
+
+static void read_keys(void) {
+    static char text[16384];
+    unsigned short fresh[KEY_CNT] = {0};
+    size_t n = 0;
+    ssize_t r;
+    int number = 0, digits = 0, any = 0;
+    const int fd = open(KEYS, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+    if (fd < 0) return;
+    while (n < sizeof text && (r = read(fd, text + n, sizeof text - n)) > 0) n += r;
+    close(fd);
+    /* only a list that is closed by a dot is complete */
+    for (size_t i = 0; i < n; i++) {
+        if (text[i] >= '0' && text[i] <= '9' && digits < 5) { number = number * 10 + text[i] - '0'; digits++; continue; }
+        if (digits && number / 16 > 0 && number / 16 < KEY_CNT) { fresh[number / 16] |= 1 << number % 16; any = 1; }
+        number = digits = 0;
+        if (text[i] == '.') { if (any) { memcpy(desk, fresh, sizeof desk); told = 1; } return; }
+        if (text[i] != ' ') return;
+    }
 }
 
 static int create(void) {
@@ -232,7 +268,9 @@ int main(void) {
     note = inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
     inotify_add_watch(note, "/dev/input", IN_CREATE | IN_ATTRIB);
     inotify_add_watch(note, FOCUS, IN_CLOSE_WRITE | IN_MODIFY);
+    inotify_add_watch(note, KEYS, IN_CLOSE_WRITE);
     read_focus();
+    read_keys();
     if ((dir = opendir("/dev/input"))) {
         while ((d = readdir(dir))) add(d->d_name);
         closedir(dir);
@@ -258,7 +296,7 @@ int main(void) {
             ssize_t r = read(note, buf, sizeof buf);
             for (char *b = buf; r > 0 && b < buf + r;) {
                 struct inotify_event *v = (void *)b;
-                if (v->len) add(v->name); else read_focus();
+                if (v->len) add(v->name); else { read_focus(); read_keys(); }
                 b += sizeof *v + v->len;
             }
             waiting = 1;

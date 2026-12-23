@@ -1,0 +1,530 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Untitled Folder"
+msgstr "Névtelen mappa"
+
+msgid "The folder could not be created"
+msgstr "A mappát nem sikerült létrehozni"
+
+msgid "The name could not be changed"
+msgstr "A nevet nem sikerült módosítani"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "„%s” áthelyezése a Kukába nem sikerült"
+
+msgid "The files could not be moved"
+msgstr "A fájlokat nem sikerült áthelyezni"
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Move to Trash"
+msgstr "Áthelyezés a Kukába"
+
+msgid "Get Info"
+msgstr "Infó megjelenítése"
+
+msgid "Rename"
+msgstr "Átnevezés"
+
+msgid "Copy “%s”"
+msgstr "„%s” másolása"
+
+msgid "New Folder"
+msgstr "Új mappa"
+
+msgid "Paste"
+msgstr "Beillesztés"
+
+msgid "Show Desktop Folder"
+msgstr "Íróasztal mappa megjelenítése"
+
+msgid "Sort By"
+msgstr "Rendezés"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Kind"
+msgstr "Típus"
+
+msgid "Date Modified"
+msgstr "Módosítás dátuma"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Change Wallpaper…"
+msgstr "Háttérkép módosítása…"
+
+msgid "Display Settings…"
+msgstr "Kijelzőbeállítások…"
+
+msgid "New Window"
+msgstr "Új ablak"
+
+msgid "Show All Windows"
+msgstr "Összes ablak megjelenítése"
+
+msgid "Hide"
+msgstr "Elrejtés"
+
+msgid "Show"
+msgstr "Megjelenítés"
+
+msgid "Quit"
+msgstr "Kilépés"
+
+msgid "Options"
+msgstr "Beállítások"
+
+msgid "Remove from Dock"
+msgstr "Eltávolítás a Dockból"
+
+msgid "Keep in Dock"
+msgstr "Megtartás a Dockban"
+
+msgid "Open at Login"
+msgstr "Megnyitás bejelentkezéskor"
+
+msgid "The login setting could not be changed"
+msgstr "A bejelentkezési beállítást nem sikerült módosítani"
+
+msgid "Show in Files"
+msgstr "Megjelenítés a Fájlokban"
+
+msgid "Apps"
+msgstr "Appok"
+
+msgid "Downloads"
+msgstr "Letöltések"
+
+msgid "Nothing downloaded yet"
+msgstr "Még nincs letöltés"
+
+msgid "Open in Files"
+msgstr "Megnyitás a Fájlokban"
+
+msgid "Trash"
+msgstr "Kuka"
+
+msgid "Empty Trash"
+msgstr "Kuka ürítése"
+
+msgid "Turn Hiding Off"
+msgstr "Elrejtés kikapcsolása"
+
+msgid "Turn Hiding On"
+msgstr "Elrejtés bekapcsolása"
+
+msgid "Turn Magnification Off"
+msgstr "Nagyítás kikapcsolása"
+
+msgid "Turn Magnification On"
+msgstr "Nagyítás bekapcsolása"
+
+msgid "Position on Screen"
+msgstr "Hely a képernyőn"
+
+msgid "Left"
+msgstr "Bal oldalon"
+
+msgid "Bottom"
+msgstr "Alul"
+
+msgid "Right"
+msgstr "Jobb oldalon"
+
+msgid "Dock Settings…"
+msgstr "Dock beállításai…"
+
+msgid "Menus and apps will be shown in %s after a restart."
+msgstr "A menük és az appok nyelve újraindítás után: %s."
+
+msgid "Restart to change the language?"
+msgstr "Újraindítja a nyelv módosításához?"
+
+msgid "Not Now"
+msgstr "Most nem"
+
+msgid "Restart…"
+msgstr "Újraindítás…"
+
+msgid "All"
+msgstr "Összes"
+
+msgid "Utilities"
+msgstr "Segédprogramok"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Office"
+msgstr "Iroda"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Audio & Video"
+msgstr "Hang és videó"
+
+msgid "Games"
+msgstr "Játékok"
+
+msgid "Development"
+msgstr "Fejlesztés"
+
+msgid "System"
+msgstr "Rendszer"
+
+msgid "Search apps"
+msgstr "Appok keresése"
+
+msgid "No app with this name"
+msgstr "Nincs ilyen nevű app"
+
+msgid "App"
+msgstr "App"
+
+msgid "File"
+msgstr "Fájl"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "View"
+msgstr "Nézet"
+
+msgid "Go"
+msgstr "Ugrás"
+
+msgid "Window"
+msgstr "Ablak"
+
+msgid "Help"
+msgstr "Súgó"
+
+msgid "Search"
+msgstr "Keresés"
+
+msgid "About This Computer"
+msgstr "A számítógép névjegye"
+
+msgid "System Settings…"
+msgstr "Rendszerbeállítások…"
+
+msgid "App Store…"
+msgstr "App Store…"
+
+msgid "Force Quit…"
+msgstr "Kényszerített kilépés…"
+
+msgid "Sleep"
+msgstr "Altatás"
+
+msgid "Shut Down…"
+msgstr "Kikapcsolás…"
+
+msgid "Lock Screen"
+msgstr "Képernyő zárolása"
+
+msgid "Log Out %s…"
+msgstr "%s kijelentkeztetése…"
+
+msgid "Recent Items"
+msgstr "Legutóbbi elemek"
+
+msgid "About %s"
+msgstr "%s névjegye"
+
+msgid "Settings…"
+msgstr "Beállítások…"
+
+msgid "Empty Trash…"
+msgstr "Kuka ürítése…"
+
+msgid "Hide %s"
+msgstr "%s elrejtése"
+
+msgid "Hide Others"
+msgstr "Többi elrejtése"
+
+msgid "Show All"
+msgstr "Összes megjelenítése"
+
+msgid "Quit %s"
+msgstr "Kilépés: %s"
+
+msgid "New Tab"
+msgstr "Új lap"
+
+msgid "Open Location…"
+msgstr "Hely megnyitása…"
+
+msgid "Open…"
+msgstr "Megnyitás…"
+
+msgid "Close Window"
+msgstr "Ablak bezárása"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Print…"
+msgstr "Nyomtatás…"
+
+msgid "Undo"
+msgstr "Visszavonás"
+
+msgid "Redo"
+msgstr "Ismétlés"
+
+msgid "Cut"
+msgstr "Kivágás"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Select All"
+msgstr "Összes kijelölése"
+
+msgid "Find…"
+msgstr "Keresés…"
+
+msgid "as Icons"
+msgstr "ikonként"
+
+msgid "as List"
+msgstr "listaként"
+
+msgid "Show Hidden Files"
+msgstr "Rejtett fájlok megjelenítése"
+
+msgid "Show Sidebar"
+msgstr "Oldalsáv megjelenítése"
+
+msgid "Actual Size"
+msgstr "Tényleges méret"
+
+msgid "Zoom In"
+msgstr "Nagyítás"
+
+msgid "Zoom Out"
+msgstr "Kicsinyítés"
+
+msgid "Exit Full Screen"
+msgstr "Kilépés a teljes képernyős módból"
+
+msgid "Enter Full Screen"
+msgstr "Teljes képernyős mód"
+
+msgid "Back"
+msgstr "Vissza"
+
+msgid "Forward"
+msgstr "Előre"
+
+msgid "Enclosing Folder"
+msgstr "Tartalmazó mappa"
+
+msgid "Recents"
+msgstr "Legutóbbiak"
+
+msgid "Home"
+msgstr "Saját mappa"
+
+msgid "Desktop"
+msgstr "Íróasztal"
+
+msgid "Documents"
+msgstr "Dokumentumok"
+
+msgid "Pictures"
+msgstr "Képek"
+
+msgid "Go to Folder…"
+msgstr "Ugrás mappához…"
+
+msgid "Minimize"
+msgstr "Kis méret"
+
+msgid "Zoom"
+msgstr "Méretezés"
+
+msgid "Center"
+msgstr "Középre"
+
+msgid "Move & Resize"
+msgstr "Áthelyezés és átméretezés"
+
+msgid "Top"
+msgstr "Felül"
+
+msgid "Top Left"
+msgstr "Bal felső"
+
+msgid "Top Right"
+msgstr "Jobb felső"
+
+msgid "Bottom Left"
+msgstr "Bal alsó"
+
+msgid "Bottom Right"
+msgstr "Jobb alsó"
+
+msgid "Mission Control"
+msgstr "Mission Control"
+
+msgid "%s Help"
+msgstr "%s súgó"
+
+msgid "Keyboard Shortcuts"
+msgstr "Billentyűparancsok"
+
+msgid "PharOS Help"
+msgstr "PharOS súgó"
+
+msgid "Search the Web for Help"
+msgstr "Segítség keresése a weben"
+
+msgid "No New Notifications"
+msgstr "Nincsenek új értesítések"
+
+msgid "Notifications"
+msgstr "Értesítések"
+
+msgid "Press Return to copy"
+msgstr "Másoláshoz nyomja meg a Return billentyűt"
+
+msgid "Search the web for “%s”"
+msgstr "„%s” keresése a weben"
+
+msgid "Battery"
+msgstr "Akkumulátor"
+
+msgid "Network"
+msgstr "Hálózat"
+
+msgid "Sound"
+msgstr "Hang"
+
+msgid "Battery Settings…"
+msgstr "Akkumulátor-beállítások…"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "No Networks Found"
+msgstr "Nem található hálózat"
+
+msgid "Wi-Fi Settings…"
+msgstr "Wi-Fi-beállítások…"
+
+msgid "Ethernet"
+msgstr "Ethernet"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Network Settings…"
+msgstr "Hálózati beállítások…"
+
+msgid "Output"
+msgstr "Kimenet"
+
+msgid "Sound Settings…"
+msgstr "Hangbeállítások…"
+
+msgid "Force Quit Applications"
+msgstr "Alkalmazások kényszerített bezárása"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Ha egy app nem válaszol, jelölje ki, és kattintson a Kényszerített kilépés gombra."
+
+msgid "Cancel"
+msgstr "Mégsem"
+
+msgid "Force Quit"
+msgstr "Kényszerített kilépés"
+
+msgid "General"
+msgstr "Általános"
+
+msgid "Position on screen"
+msgstr "Hely a képernyőn"
+
+msgid "Magnification"
+msgstr "Nagyítás"
+
+msgid "Magnified size"
+msgstr "Nagyított méret"
+
+msgid "Automatically hide and show the Dock"
+msgstr "A Dock automatikus elrejtése és megjelenítése"
+
+msgid "Animate opening apps"
+msgstr "Appok megnyitásának animálása"
+
+msgid "Show indicators for open apps"
+msgstr "Megnyitott appok jelzése"
+
+msgid "Show items on the desktop"
+msgstr "Elemek megjelenítése az íróasztalon"
+
+msgid "Give all app icons the same shape"
+msgstr "Minden appikon azonos alakú legyen"
+
+msgid "Favorites"
+msgstr "Kedvencek"
+
+msgid "Locations"
+msgstr "Helyek"
+
+msgid "Desktop & Dock"
+msgstr "Íróasztal és Dock"
+
+msgid "Energy"
+msgstr "Energia"
+
+msgid "Screen Time"
+msgstr "Képernyőidő"
+
+msgid "Internet Accounts"
+msgstr "Internetes fiókok"
+
+msgid "Users & Groups"
+msgstr "Felhasználók és csoportok"
+
+msgid "Printers & Scanners"
+msgstr "Nyomtatók és szkennerek"
+
+msgid "Show the search field"
+msgstr "Keresőmező megjelenítése"
+
+msgid "Hide the app in front"
+msgstr "Az elöl lévő app elrejtése"
+
+msgid "Hide the other apps"
+msgstr "A többi app elrejtése"
+
+msgid "Quit the app in front"
+msgstr "Kilépés az elöl lévő appból"
+
+msgid "Close the window"
+msgstr "Az ablak bezárása"
+
+msgid "Force quit apps"
+msgstr "Appok kényszerített bezárása"
+
+msgid "Turn Dock hiding on or off"
+msgstr "A Dock elrejtésének be- vagy kikapcsolása"
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d elem másolása"
+msgstr[1] "%d elem másolása"

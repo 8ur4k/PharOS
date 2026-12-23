@@ -11,11 +11,13 @@
     <key name="icon-plates" type="b"><default>true</default></key>
     <key name="desktop-icons" type="b"><default>true</default></key>
     <key name="desktop-sort" type="s"><choices><choice value="name"/><choice value="kind"/><choice value="date"/><choice value="size"/></choices><default>'name'</default></key>
-    <key name="spotlight" type="as"><default>['&lt;Super&gt;space']</default></key>
-    <key name="hide-app" type="as"><default>['&lt;Super&gt;h']</default></key>
-    <key name="hide-others" type="as"><default>['&lt;Alt&gt;&lt;Super&gt;h']</default></key>
-    <key name="quit-app" type="as"><default>['&lt;Super&gt;q']</default></key>
-    <key name="close-window" type="as"><default>['&lt;Super&gt;w']</default></key>
-    <key name="force-quit" type="as"><default>['&lt;Alt&gt;&lt;Super&gt;Escape']</default></key>
+    <!-- shortcuts: the summary is what Settings > Keyboard shows (shortcuts.py) -->
+    <key name="spotlight" type="as"><default>['&lt;Super&gt;space']</default><summary>Show the search field</summary></key>
+    <key name="hide-app" type="as"><default>['&lt;Super&gt;h']</default><summary>Hide the app in front</summary></key>
+    <key name="hide-others" type="as"><default>['&lt;Alt&gt;&lt;Super&gt;h']</default><summary>Hide the other apps</summary></key>
+    <key name="quit-app" type="as"><default>['&lt;Super&gt;q']</default><summary>Quit the app in front</summary></key>
+    <key name="close-window" type="as"><default>['&lt;Super&gt;w']</default><summary>Close the window</summary></key>
+    <key name="force-quit" type="as"><default>['&lt;Alt&gt;&lt;Super&gt;Escape']</default><summary>Force quit apps</summary></key>
+    <key name="dock-hiding" type="as"><default>['&lt;Alt&gt;&lt;Super&gt;d']</default><summary>Turn Dock hiding on or off</summary></key>
   </schema>
 </schemalist>
