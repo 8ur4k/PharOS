@@ -133,3 +133,51 @@ msgstr "Asennetaan päivityksiä  %"
 
 msgid "   Don’t turn off your computer."
 msgstr "   Älä sammuta tietokonetta."
+
+msgid "Software Update"
+msgstr "Ohjelmiston päivitys"
+
+msgid "Updates for apps and system components"
+msgstr "Appien ja järjestelmän osien päivitykset"
+
+msgid "Checking for updates…"
+msgstr "Etsitään päivityksiä…"
+
+msgid "PharOS is up to date"
+msgstr "PharOS on ajan tasalla"
+
+msgid "Updates couldn’t be checked"
+msgstr "Päivityksiä ei voitu etsiä"
+
+msgid "Check your internet connection and try again."
+msgstr "Tarkista internetyhteys ja yritä uudelleen."
+
+msgid "Try Again"
+msgstr "Yritä uudelleen"
+
+msgid "PharOS %s is available"
+msgstr "PharOS %s on saatavilla"
+
+msgid "Update Now"
+msgstr "Päivitä nyt"
+
+msgid "Downloading PharOS %s…"
+msgstr "Ladataan PharOS %s…"
+
+msgid "The update couldn’t be downloaded"
+msgstr "Päivitystä ei voitu ladata"
+
+msgid "The update couldn’t be installed"
+msgstr "Päivitystä ei voitu asentaa"
+
+msgid "You can keep using your computer and try again later."
+msgstr "Voit jatkaa tietokoneen käyttöä ja yrittää myöhemmin uudelleen."
+
+msgid "Keep PharOS up to date"
+msgstr "Pidä PharOS ajan tasalla"
+
+msgid "update;upgrade;version;"
+msgstr "päivitys;päivittäminen;versio;"
+
+msgid "Restart…"
+msgstr "Käynnistä uudelleen…"

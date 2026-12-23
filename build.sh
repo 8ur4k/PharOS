@@ -33,7 +33,7 @@ for po in po/gnome/*.po po/polkit/*.po; do
   for l in $lang; do mkdir -p src/system/locale/$l/LC_MESSAGES; msgfmt --check-format -o src/system/locale/$l/LC_MESSAGES/${name%.*}.mo $po; done
 done
 linguas=$(mktemp -d); for po in po/system.*.po; do l=${po#po/system.}; cp $po "$linguas/$l"; echo "${l%.po}"; done > "$linguas/LINGUAS"
-msgfmt --desktop --template=po/org.pharos.Password.desktop.in -d "$linguas" -o src/apps/org.pharos.Password.desktop; rm -r "$linguas"
+for a in po/*.desktop.in; do n=${a##*/}; msgfmt --desktop --template=$a -d "$linguas" -o src/apps/${n%.in}; done; rm -r "$linguas"
 glib-compile-schemas --strict src/desktop@pharos/schemas
 mkdir -p src/system/settings; python3 shortcuts.py src/desktop@pharos/schemas/*.gschema.xml > src/system/settings/90-pharos.xml
 find src -name .DS_Store -delete; find src -name __pycache__ -prune -exec rm -r {} +

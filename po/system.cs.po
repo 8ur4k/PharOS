@@ -133,3 +133,51 @@ msgstr "Instalují se aktualizace  %"
 
 msgid "   Don’t turn off your computer."
 msgstr "   Nevypínejte počítač."
+
+msgid "Software Update"
+msgstr "Aktualizace softwaru"
+
+msgid "Updates for apps and system components"
+msgstr "Aktualizace aplikací a součástí systému"
+
+msgid "Checking for updates…"
+msgstr "Vyhledávání aktualizací…"
+
+msgid "PharOS is up to date"
+msgstr "PharOS je aktuální"
+
+msgid "Updates couldn’t be checked"
+msgstr "Aktualizace nelze vyhledat"
+
+msgid "Check your internet connection and try again."
+msgstr "Zkontrolujte připojení k internetu a zkuste to znovu."
+
+msgid "Try Again"
+msgstr "Zkusit znovu"
+
+msgid "PharOS %s is available"
+msgstr "K dispozici je PharOS %s"
+
+msgid "Update Now"
+msgstr "Aktualizovat"
+
+msgid "Downloading PharOS %s…"
+msgstr "Stahování PharOS %s…"
+
+msgid "The update couldn’t be downloaded"
+msgstr "Aktualizaci nelze stáhnout"
+
+msgid "The update couldn’t be installed"
+msgstr "Aktualizaci nelze nainstalovat"
+
+msgid "You can keep using your computer and try again later."
+msgstr "Počítač můžete dál používat a zkusit to znovu později."
+
+msgid "Keep PharOS up to date"
+msgstr "Udržujte PharOS aktuální"
+
+msgid "update;upgrade;version;"
+msgstr "aktualizace;upgrade;verze;"
+
+msgid "Restart…"
+msgstr "Restartovat…"

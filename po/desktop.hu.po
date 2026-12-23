@@ -531,3 +531,6 @@ msgid "Copy %d Item"
 msgid_plural "Copy %d Items"
 msgstr[0] "%d elem másolása"
 msgstr[1] "%d elem másolása"
+
+msgid "Software Update"
+msgstr "Szoftverfrissítés"

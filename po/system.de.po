@@ -133,3 +133,51 @@ msgstr "Updates werden installiert  %"
 
 msgid "   Don’t turn off your computer."
 msgstr "   Schalte den Computer nicht aus."
+
+msgid "Software Update"
+msgstr "Softwareupdate"
+
+msgid "Updates for apps and system components"
+msgstr "Updates für Apps und Systemkomponenten"
+
+msgid "Checking for updates…"
+msgstr "Nach Updates suchen …"
+
+msgid "PharOS is up to date"
+msgstr "PharOS ist auf dem neuesten Stand"
+
+msgid "Updates couldn’t be checked"
+msgstr "Es konnte nicht nach Updates gesucht werden"
+
+msgid "Check your internet connection and try again."
+msgstr "Überprüfe deine Internetverbindung und versuche es erneut."
+
+msgid "Try Again"
+msgstr "Erneut versuchen"
+
+msgid "PharOS %s is available"
+msgstr "PharOS %s ist verfügbar"
+
+msgid "Update Now"
+msgstr "Jetzt aktualisieren"
+
+msgid "Downloading PharOS %s…"
+msgstr "PharOS %s wird geladen …"
+
+msgid "The update couldn’t be downloaded"
+msgstr "Das Update konnte nicht geladen werden"
+
+msgid "The update couldn’t be installed"
+msgstr "Das Update konnte nicht installiert werden"
+
+msgid "You can keep using your computer and try again later."
+msgstr "Du kannst deinen Computer weiter verwenden und es später erneut versuchen."
+
+msgid "Keep PharOS up to date"
+msgstr "PharOS auf dem neuesten Stand halten"
+
+msgid "update;upgrade;version;"
+msgstr "Update;Aktualisierung;Upgrade;Version;"
+
+msgid "Restart…"
+msgstr "Neustart …"

@@ -133,3 +133,51 @@ msgstr "Інсталяція оновлень  %"
 
 msgid "   Don’t turn off your computer."
 msgstr "   Не вимикайте комп’ютер."
+
+msgid "Software Update"
+msgstr "Оновлення ПЗ"
+
+msgid "Updates for apps and system components"
+msgstr "Оновлення програм і компонентів системи"
+
+msgid "Checking for updates…"
+msgstr "Перевірка оновлень…"
+
+msgid "PharOS is up to date"
+msgstr "PharOS оновлено до останньої версії"
+
+msgid "Updates couldn’t be checked"
+msgstr "Не вдалося перевірити оновлення"
+
+msgid "Check your internet connection and try again."
+msgstr "Перевірте з’єднання з інтернетом і повторіть спробу."
+
+msgid "Try Again"
+msgstr "Повторити"
+
+msgid "PharOS %s is available"
+msgstr "Доступна PharOS %s"
+
+msgid "Update Now"
+msgstr "Оновити зараз"
+
+msgid "Downloading PharOS %s…"
+msgstr "Викачування PharOS %s…"
+
+msgid "The update couldn’t be downloaded"
+msgstr "Не вдалося викачати оновлення"
+
+msgid "The update couldn’t be installed"
+msgstr "Не вдалося інсталювати оновлення"
+
+msgid "You can keep using your computer and try again later."
+msgstr "Ви можете й далі користуватися комп’ютером і повторити спробу пізніше."
+
+msgid "Keep PharOS up to date"
+msgstr "Підтримуйте PharOS в актуальному стані"
+
+msgid "update;upgrade;version;"
+msgstr "оновлення;апгрейд;версія;"
+
+msgid "Restart…"
+msgstr "Перезапустити…"

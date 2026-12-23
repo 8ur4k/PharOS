@@ -1,6 +1,7 @@
 #!/bin/bash
 # Installs PharOS: first the desktop of this account, then (after asking for permission) the
 # boot, login and lock screens. Everything can be taken back with uninstall.sh in $keep.
+# "install.sh desktop" does the first half only; an update (update.sh) does the second one itself.
 set -e; umask 022
 src="$(cd "$(dirname "$0")" && pwd)"
 data="$HOME/.local/share"; conf="$HOME/.config"; keep="$data/pharos"; ext="$data/gnome-shell/extensions"
@@ -84,11 +85,13 @@ done
 install -m755 "$src/apps/after-crash" "$keep/after-crash"; rm -f "$keep/last-crash"
 mkdir -p "$conf/systemd/user/org.gnome.Shell-disable-extensions.service.d"
 printf '[Service]\nExecStart=\nExecStart=%s\n' "%h/.local/share/pharos/after-crash" > "$conf/systemd/user/org.gnome.Shell-disable-extensions.service.d/pharos.conf"
-systemctl --user daemon-reload 2>/dev/null || true
 
-# ---- the password app
-install -m755 "$src/apps/password.js" "$keep/password.js"; rm -rf "$keep/locale"; cp -r "$src/locale" "$keep/"; chmod -R u+w "$keep/locale"
-sed "s#@KEEP@#$keep#" "$src/apps/org.pharos.Password.desktop" > "$data/applications/org.pharos.Password.desktop"
+# ---- the apps for the password and for updates
+install -m755 "$src"/apps/*.js "$keep/"; rm -rf "$keep/locale"; cp -r "$src/locale" "$keep/"; chmod -R u+w "$keep/locale"
+for a in Password Update; do sed "s#@KEEP@#$keep#" "$src/apps/org.pharos.$a.desktop" > "$data/applications/org.pharos.$a.desktop"; done
+mkdir -p "$data/dbus-1/services"; sed "s#@KEEP@#$keep#" "$src/apps/org.pharos.Update.service" > "$data/dbus-1/services/org.pharos.Update.service"
+install -m644 "$src"/apps/pharos-update.{service,timer} "$conf/systemd/user/"
+systemctl --user daemon-reload; systemctl --user enable -q pharos-update.timer
 
 # ---- apply
 bash "$src/settings.sh" | while read -r s k v; do put "$s" "$k" "$v"; done
@@ -120,7 +123,7 @@ fi
 keep="$HOME/.local/share/pharos"
 while read -r s k v; do gsettings set "$s" "$k" "$v"; done < "$keep/previous-settings"
 rm -rf "$HOME/.local/share/gnome-shell/extensions/desktop@pharos" "$HOME/.local/share/icons/PharOS" "$HOME/.cache/pharos"
-rm -f "$HOME/.config/gtk-4.0/pharos-solid.css" "$HOME/.config/gtk-4.0/pharos-apps.css" "$XDG_RUNTIME_DIR/pharos-glass.css" "$HOME/.local/share/applications/org.pharos.Password.desktop" "$HOME/.local/share/org.gnome.Ptyxis/palettes/PharOS.palette"
+rm -f "$HOME/.config/gtk-4.0/pharos-solid.css" "$HOME/.config/gtk-4.0/pharos-apps.css" "$XDG_RUNTIME_DIR/pharos-glass.css" "$HOME/.local/share/applications/org.pharos."{Password,Update}.desktop "$HOME/.local/share/dbus-1/services/org.pharos.Update.service" "$HOME/.local/share/org.gnome.Ptyxis/palettes/PharOS.palette"
 for v in 4.0 3.0; do
   rm -f "$HOME/.config/gtk-$v/gtk.css"
   [ -e "$keep/gtk-$v.css.before" ] && cp "$keep/gtk-$v.css.before" "$HOME/.config/gtk-$v/gtk.css"
@@ -129,12 +132,15 @@ rm -f "$HOME/.config/systemd/user/org.gnome.Shell-disable-extensions.service.d/p
 rmdir "$HOME/.config/systemd/user/org.gnome.Shell-disable-extensions.service.d" 2>/dev/null
 [ -e "$HOME/.local/share/pharos/folder-question-off" ] && rm -f "$HOME/.config/systemd/user/user-dirs-update-gtk.service" "$HOME/.local/share/pharos/folder-question-off"
 grep -ls '^X-PharOS-Renamed=' "$HOME/.local/share/applications/"*.desktop 2>/dev/null | while read -r f; do rm -f "$f"; done
+systemctl --user disable -q --now pharos-update.timer; rm -f "$HOME/.config/systemd/user/pharos-update".{service,timer}
 for d in "$HOME"/.config/mozilla/firefox/*/chrome "$HOME"/.mozilla/firefox/*/chrome; do
   [ -d "$d" ] && rm -f "$d"/pharos.css "$d"/pharos-pages.css && sed -i '/^@import url("pharos/d' "$d"/user*.css
 done
 echo "Done. The system part: /usr/local/share/pharos/uninstall-system.sh"
 U
 } > "$keep/uninstall.sh"; chmod 755 "$keep/uninstall.sh"
+
+[ "${1:-}" != desktop ] || exit 0
 
 # ---- the system part runs straight from the read-only disc, so nobody can change it on the way
 case ",$(findmnt -no OPTIONS -T "$src" 2>/dev/null)," in

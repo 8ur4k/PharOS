@@ -133,3 +133,51 @@ msgstr "جارٍ تثبيت التحديثات  %"
 
 msgid "   Don’t turn off your computer."
 msgstr "   لا توقف تشغيل الكمبيوتر."
+
+msgid "Software Update"
+msgstr "تحديث البرامج"
+
+msgid "Updates for apps and system components"
+msgstr "تحديثات التطبيقات ومكونات النظام"
+
+msgid "Checking for updates…"
+msgstr "جارٍ التحقق من وجود تحديثات…"
+
+msgid "PharOS is up to date"
+msgstr "PharOS محدّث"
+
+msgid "Updates couldn’t be checked"
+msgstr "تعذر التحقق من وجود تحديثات"
+
+msgid "Check your internet connection and try again."
+msgstr "تحقق من اتصالك بالإنترنت وحاول مرة أخرى."
+
+msgid "Try Again"
+msgstr "حاول مرة أخرى"
+
+msgid "PharOS %s is available"
+msgstr "يتوفر PharOS %s"
+
+msgid "Update Now"
+msgstr "التحديث الآن"
+
+msgid "Downloading PharOS %s…"
+msgstr "جارٍ تنزيل PharOS %s…"
+
+msgid "The update couldn’t be downloaded"
+msgstr "تعذر تنزيل التحديث"
+
+msgid "The update couldn’t be installed"
+msgstr "تعذر تثبيت التحديث"
+
+msgid "You can keep using your computer and try again later."
+msgstr "يمكنك متابعة استخدام الكمبيوتر والمحاولة مرة أخرى لاحقًا."
+
+msgid "Keep PharOS up to date"
+msgstr "حافظ على تحديث PharOS"
+
+msgid "update;upgrade;version;"
+msgstr "تحديث;ترقية;إصدار;"
+
+msgid "Restart…"
+msgstr "إعادة التشغيل…"

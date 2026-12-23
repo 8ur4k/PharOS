@@ -3,7 +3,7 @@
 <p align="center">A Fedora GNOME desktop with Mac habits and its own look: purple glass and a gold lighthouse.</p>
 <p align="center"><img src="docs/images/lighthouse.jpg" alt="Artwork of the PharOS login screen: a lighthouse at dusk"></p>
 
-PharOS changes how an existing Fedora Workstation installation looks and behaves, from the boot screen to the desktop. The layout, the shortcuts and the small behaviours follow macOS; the artwork, icons and colours are its own. It is not a separate distribution: Fedora stays underneath and keeps delivering the updates.
+PharOS changes how an existing Fedora Workstation installation looks and behaves, from the boot screen to the desktop. The layout, the shortcuts and the small behaviours follow macOS; the artwork, icons and colours are its own. It is not a separate distribution: Fedora stays underneath and keeps delivering its updates, while PharOS brings its own from this page.
 
 The name comes from the Pharos, the lighthouse of Alexandria.
 
@@ -19,6 +19,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Genie effect** when windows are minimised into the dock and come back.
 - **Glass** drawn by a shader: live blur, refraction at the rim and a soft shadow, in dark and light.
 - **Mac keys**: a small daemon makes <kbd>Cmd</kbd>, <kbd>Option</kbd> and <kbd>Control</kbd> act the way Mac hands expect.
+- **Software Update** in Settings > General: finds new releases here, checks their signature and installs them, from the desktop down to the boot screen.
 - **Boot, login and lock screens** where the lighthouse beam opens the desktop.
 - **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style, terminal palette and a small password app.
 
@@ -30,7 +31,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 
 ## Status
 
-The current version is 2.2.0. This is a personal project at an early stage.
+This is a personal project at an early stage.
 
 - It is made for **Fedora 45 with GNOME 51**. The shell extensions declare GNOME 51 only.
 - It has been used on one setup: an aarch64 virtual machine in UTM on an Apple silicon Mac. A key daemon for x86_64 is included, but PharOS has **not been tested on real hardware**.
@@ -42,14 +43,16 @@ The current version is 2.2.0. This is a personal project at an early stage.
 
 ## Install
 
-There is no ready-made disc to download yet, so build one first (see below).
-
-1. Attach the ISO to the Fedora machine and open the disc in Files.
+1. Download the ISO from the [latest release](https://github.com/8ur4k/PharOS/releases/latest), or build it (see below), and open it on the Fedora machine: attach it as a disc, or double-click the file in Files.
 2. Right-click `install.sh` and choose **Run as a Program**.
 3. Enter your password or confirm when asked. This installs the system part.
 4. Restart.
 
-The system part only runs from the read-only disc, not from a cloned folder, so that nothing can change the files on the way. To update, eject the old disc before you attach the new one.
+The system part only runs from the read-only disc, not from a cloned folder, so that nothing can change the files on the way.
+
+### Update
+
+From 2.3.0 on, a notification tells you about a new release; **Settings > General > Software Update** installs it. Only releases signed with the [PharOS key](src/system/update/signers) and newer than the installed version are accepted. Every step of an update comes from the new release itself, so a release can change any part of PharOS, including the updater.
 
 ### Uninstall
 
@@ -73,6 +76,8 @@ bash build.sh PharOS.iso
 
 This checks the translations, generates the stylesheets, key daemon, app library and checksums inside `src/`, then writes the disc. Do not edit those generated files by hand.
 
+The version is in `src/version`. `release.sh` builds the disc, signs it and publishes the release. A fork needs its own key in `src/system/update/signers` and its own address in `src/apps/update.js`.
+
 ## Layout
 
 | Path | Contents |
@@ -80,6 +85,7 @@ This checks the translations, generates the stylesheets, key daemon, app library
 | `src/` | Exactly what goes on the disc |
 | `src/install.sh` | Installer for the user part |
 | `src/system/install-system.sh` | Installer for the system part, started through `pkexec` |
+| `src/update.sh`, `src/system/update/` | Steps of an update, and the part that checks a release before it |
 | `src/desktop@pharos/` | GNOME Shell extension: dock, menu bar, search, desktop files, glass |
 | `src/system/` | Login and lock screen, boot screens, key daemon, logo |
 | `src/system/apps/` | Library that rearranges Settings and Files |

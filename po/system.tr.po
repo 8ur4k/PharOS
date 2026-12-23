@@ -133,3 +133,51 @@ msgstr "   Bilgisayarınızı kapatmayın."
 
 msgid "The disc couldn’t be read. Eject it, insert it again, and start over."
 msgstr "Disk okunamadı. Diski çıkarıp yeniden takın ve baştan başlayın."
+
+msgid "Software Update"
+msgstr "Yazılım Güncelleme"
+
+msgid "Updates for apps and system components"
+msgstr "Uygulama ve sistem bileşeni güncellemeleri"
+
+msgid "Checking for updates…"
+msgstr "Güncellemeler denetleniyor…"
+
+msgid "PharOS is up to date"
+msgstr "PharOS güncel"
+
+msgid "Updates couldn’t be checked"
+msgstr "Güncellemeler denetlenemedi"
+
+msgid "Check your internet connection and try again."
+msgstr "İnternet bağlantınızı denetleyip yeniden deneyin."
+
+msgid "Try Again"
+msgstr "Yeniden Dene"
+
+msgid "PharOS %s is available"
+msgstr "PharOS %s kullanılabilir"
+
+msgid "Update Now"
+msgstr "Şimdi Güncelle"
+
+msgid "Downloading PharOS %s…"
+msgstr "PharOS %s indiriliyor…"
+
+msgid "The update couldn’t be downloaded"
+msgstr "Güncelleme indirilemedi"
+
+msgid "The update couldn’t be installed"
+msgstr "Güncelleme yüklenemedi"
+
+msgid "You can keep using your computer and try again later."
+msgstr "Bilgisayarınızı kullanmaya devam edebilir ve daha sonra yeniden deneyebilirsiniz."
+
+msgid "Keep PharOS up to date"
+msgstr "PharOS’u güncel tutun"
+
+msgid "update;upgrade;version;"
+msgstr "güncelleme;yükseltme;sürüm;"
+
+msgid "Restart…"
+msgstr "Yeniden Başlat…"

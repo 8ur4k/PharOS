@@ -109,7 +109,6 @@ later "sed -i 's/^title PharOS/title Fedora Linux/' /boot/loader/entries/*.conf"
 mkdir -p $base/logo; install -m644 "$src"/logo/pharos-logo-text* $base/logo/
 install -m644 "$src/boot/dark.png" "$src/boot/backdrop.js" "$src/boot/curtain.js" $base/
 for f in refresh prepare preload bridge plymouth; do install -Dm755 "$src/boot/$f" $lib/$f; done
-$lib/refresh
 shell=/etc/systemd/user; mkdir -p $shell/org.gnome.Shell@{gdm,user}.service.d
 printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/shell/theme=%s\nExecStartPre=-%s/prepare gdm\nEnvironmentFile=-%%t/pharos-curtain.env\n' $base/theme $lib > $shell/org.gnome.Shell@gdm.service.d/90-pharos.conf
 printf '[Service]\nExecStartPre=-%s/prepare user\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib > $shell/org.gnome.Shell@user.service.d/90-pharos.conf
@@ -133,6 +132,9 @@ if [ -e "$src/keys/pharos-keys.$(uname -m)" ]; then
   install -Dm755 "$src/keys/pharos-keys.$(uname -m)" $lib/pharos-keys.new; mv -f $lib/pharos-keys.new $lib/pharos-keys
   unit keys keys
 else echo "WARNING: no key daemon for $(uname -m)"; fi
+
+say "updates"
+install -Dm755 "$src/update/update" $lib/update; install -m644 "$src/update/signers" $base/signers
 
 for u in refresh bridge preload; do unit $u boot; done
 later "rm -rf $base $lib"
@@ -167,6 +169,8 @@ if [ -n "$(script)" ]; then
   fi
   later "plymouth-set-default-theme \$(cat $keep/backup/plymouth 2>/dev/null || echo bgrt); rm -rf $th; dracut -f"
 fi
+# last of all: a version that was only installed in part is offered again
+install -m644 "$src/../version" $base/version; $lib/refresh
 command -v restorecon >/dev/null && restorecon -R $data/gnome-control-center $data/dbus-1 /usr/local/bin $schemas /usr/share/locale $ext $base $lib $units $shell /usr/share/plymouth/themes /usr/share/icons/hicolor /usr/share/pixmaps /etc/dconf /etc/os-release $keep 2>/dev/null
 systemctl daemon-reload; systemctl restart pharos-keys.service || echo "WARNING: the key daemon did not start"
 say "done"; sleep 0.2; ! grep -q "^WARNING" $keep/install.log || exit 3

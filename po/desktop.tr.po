@@ -531,3 +531,6 @@ msgstr "Yazıcılar ve Tarayıcılar"
 
 msgid "Turn Dock hiding on or off"
 msgstr "Dock’u gizlemeyi aç veya kapat"
+
+msgid "Software Update"
+msgstr "Yazılım Güncelleme"

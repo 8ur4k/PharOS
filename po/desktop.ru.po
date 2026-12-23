@@ -532,3 +532,6 @@ msgid_plural "Copy %d Items"
 msgstr[0] "Скопировать %d объект"
 msgstr[1] "Скопировать %d объекта"
 msgstr[2] "Скопировать %d объектов"
+
+msgid "Software Update"
+msgstr "Обновление ПО"

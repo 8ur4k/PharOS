@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Software Update
+Comment=Keep PharOS up to date
+Exec=gjs -m "@KEEP@/update.js"
+Icon=pharos-logo
+Categories=Settings;System;
+Keywords=update;upgrade;version;
+DBusActivatable=true

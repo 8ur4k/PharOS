@@ -530,3 +530,6 @@ msgstr "启用或关闭程序坞隐藏"
 msgid "Copy %d Item"
 msgid_plural "Copy %d Items"
 msgstr[0] "拷贝%d个项目"
+
+msgid "Software Update"
+msgstr "软件更新"

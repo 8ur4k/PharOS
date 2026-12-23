@@ -532,3 +532,6 @@ msgid_plural "Copy %d Items"
 msgstr[0] "Kopírovat %d položku"
 msgstr[1] "Kopírovat %d položky"
 msgstr[2] "Kopírovat %d položek"
+
+msgid "Software Update"
+msgstr "Aktualizace softwaru"

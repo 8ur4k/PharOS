@@ -531,3 +531,6 @@ msgid "Copy %d Item"
 msgid_plural "Copy %d Items"
 msgstr[0] "%d Objekt kopieren"
 msgstr[1] "%d Objekte kopieren"
+
+msgid "Software Update"
+msgstr "Softwareupdate"

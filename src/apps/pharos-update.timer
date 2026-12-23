@@ -1,0 +1,10 @@
+[Unit]
+Description=Look for a new version of PharOS a while after login and once a day
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=3min
+OnCalendar=daily
+
+[Install]
+WantedBy=graphical-session.target

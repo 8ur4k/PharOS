@@ -37,7 +37,8 @@ extern W g_settings_new(const char *); extern W g_settings_schema_source_get_def
 extern W g_settings_schema_source_lookup(W, const char *, int); extern void g_settings_schema_unref(W);
 extern void g_settings_bind(W, const char *, W, const char *, int);
 extern char *g_settings_get_string(W, const char *); extern int g_settings_set_string(W, const char *, const char *);
-extern const char *g_app_info_get_id(W);
+extern const char *g_app_info_get_id(W); extern W g_desktop_app_info_new(const char *);
+extern int g_app_info_launch(W, void *, W, void *); extern W gtk_widget_get_display(W), gdk_display_get_app_launch_context(W);
 extern W g_list_model_get_item(W, unsigned);
 extern const char *gtk_buildable_get_buildable_id(W);
 extern W gtk_widget_get_first_child(W), gtk_widget_get_next_sibling(W), gtk_widget_get_parent(W);
@@ -255,6 +256,12 @@ static void settings_window(W window) {
 
 static void go_to(W row, void *icon) { W there = panel_row(icon); (void)row; if (there) g_signal_emit_by_name(there, "activate"); }
 
+static void open_update(W row, void *info) {
+    W context = gdk_display_get_app_launch_context(gtk_widget_get_display(row));
+    g_app_info_launch(info, NULL, context, NULL);
+    g_object_unref(context);
+}
+
 /* General: About and updates first, then the clock and the language, then access from outside */
 static void general_panel(W panel) {
     static const char *const order[] = {"datetime_row", "region_row", "*org.gnome.Settings-applications-symbolic",
@@ -269,6 +276,14 @@ static void general_panel(W panel) {
     first = adw_preferences_group_new();
     g_object_ref(about); adw_preferences_group_remove(group, about); adw_preferences_group_add(first, about); g_object_unref(about);
     adw_preferences_page_insert(page, first, 0);
+    /* our updates; the way to those of the system leads through the same window */
+    W update = g_desktop_app_info_new("org.pharos.Update.desktop");
+    if (update) {
+        W row = g_object_new(g_type_from_name("CcListRow"), "title", T("Software Update"), "icon-name", "system-update-symbolic", "show-arrow", 1, "activatable", 1, NULL);
+        ON(row, "activated", open_update, update);
+        adw_preferences_group_add(first, row);
+        hide(updates);
+    }
     for (unsigned i = 0; i < sizeof order / sizeof *order; i++) {
         W row = NULL;
         if (*order[i] == '*') {
@@ -289,7 +304,7 @@ static void general_panel(W panel) {
             g_object_set(c, "subtitle", "", NULL);
             tile(c);
         }
-    if (updates) tile(updates);
+    if (updates && !update) tile(updates);
 }
 
 /* Desktop & Dock: the Dock comes first */

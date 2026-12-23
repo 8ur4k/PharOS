@@ -1,0 +1,7 @@
+[Unit]
+Description=Look for a new version of PharOS
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/nm-online -q -t 60
+ExecStart=/usr/bin/gapplication action org.pharos.Update check

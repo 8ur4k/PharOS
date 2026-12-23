@@ -37,12 +37,14 @@ def texts():
         for k in ET.parse(f).getroot().iter('key'):
             if k.get('type') == 'as':
                 desktop.setdefault(k.findtext('summary'), f)
-    for m in JS.findall(read('src/apps/password.js')):
-        system.setdefault(m.replace("\\'", "'"), 'src/apps/password.js')
-    for line in read('po/org.pharos.Password.desktop.in').splitlines():
-        m = re.match(r'(Name|Comment|Keywords|GenericName)=(.+)', line)
-        if m:
-            system.setdefault(m[2], 'po/org.pharos.Password.desktop.in')
+    for f in glob.glob('src/apps/*.js'):
+        for m in JS.findall(read(f)):
+            system.setdefault(m.replace("\\'", "'"), f)
+    for f in glob.glob('po/*.desktop.in'):
+        for line in read(f).splitlines():
+            m = re.match(r'(Name|Comment|Keywords|GenericName)=(.+)', line)
+            if m:
+                system.setdefault(m[2], f)
     for f in ('src/install.sh', 'src/system/install-system.sh'):
         for m in SH.findall(read(f)):
             system.setdefault(m, f)

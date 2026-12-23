@@ -530,3 +530,6 @@ msgstr "Dockの自動非表示をオン/オフにする"
 msgid "Copy %d Item"
 msgid_plural "Copy %d Items"
 msgstr[0] "%d項目をコピー"
+
+msgid "Software Update"
+msgstr "ソフトウェアアップデート"

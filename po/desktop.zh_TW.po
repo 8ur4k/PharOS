@@ -530,3 +530,6 @@ msgstr "開啟或關閉 Dock 隱藏功能"
 msgid "Copy %d Item"
 msgid_plural "Copy %d Items"
 msgstr[0] "拷貝%d個項目"
+
+msgid "Software Update"
+msgstr "軟體更新"

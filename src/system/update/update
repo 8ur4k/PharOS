@@ -1,0 +1,17 @@
+#!/bin/bash
+# Installs a release that the Software Update app has downloaded. $1 is the folder with "release"
+# (version, checksum, size), its signature and the disc. Only a disc that was signed with the key
+# of PharOS and is newer than this system gets through; all further steps come from that disc.
+set -euo pipefail; cd /
+export PATH=/usr/sbin:/usr/bin; base=/usr/share/pharos
+work=$(mktemp -d /run/pharos-update.XXXXXX)
+trap 'mountpoint -q "$work/disc" && umount "$work/disc"; rm -rf "$work"' EXIT
+# checked is the copy, which nobody else can change any more
+for f in release release.sig disc.iso; do cat -- "$1/$f" > "$work/$f"; done
+ssh-keygen -Y verify -f $base/signers -I pharos -n pharos-release -s "$work/release.sig" < "$work/release"
+read -r version sum _ < "$work/release"; now=$(cat $base/version)
+[ "$version" != "$now" ] && [ "$(printf '%s\n' "$now" "$version" | sort -V | tail -1)" = "$version" ] || { echo "$version is not newer than $now"; exit 1; }
+echo "$sum  $work/disc.iso" | sha256sum --quiet -c
+umask 022; mkdir "$work/disc"; chmod 755 "$work"
+mount -o ro,nosuid,nodev "$work/disc.iso" "$work/disc"
+bash "$work/disc/update.sh"

@@ -133,3 +133,51 @@ msgstr "Instalowanie uaktualnień  %"
 
 msgid "   Don’t turn off your computer."
 msgstr "   Nie wyłączaj komputera."
+
+msgid "Software Update"
+msgstr "Uaktualnienia"
+
+msgid "Updates for apps and system components"
+msgstr "Uaktualnienia aplikacji i składników systemu"
+
+msgid "Checking for updates…"
+msgstr "Sprawdzanie uaktualnień…"
+
+msgid "PharOS is up to date"
+msgstr "PharOS jest aktualny"
+
+msgid "Updates couldn’t be checked"
+msgstr "Nie można sprawdzić uaktualnień"
+
+msgid "Check your internet connection and try again."
+msgstr "Sprawdź połączenie z Internetem i spróbuj ponownie."
+
+msgid "Try Again"
+msgstr "Spróbuj ponownie"
+
+msgid "PharOS %s is available"
+msgstr "Dostępny jest PharOS %s"
+
+msgid "Update Now"
+msgstr "Uaktualnij teraz"
+
+msgid "Downloading PharOS %s…"
+msgstr "Pobieranie PharOS %s…"
+
+msgid "The update couldn’t be downloaded"
+msgstr "Nie można pobrać uaktualnienia"
+
+msgid "The update couldn’t be installed"
+msgstr "Nie można zainstalować uaktualnienia"
+
+msgid "You can keep using your computer and try again later."
+msgstr "Możesz nadal używać komputera i spróbować ponownie później."
+
+msgid "Keep PharOS up to date"
+msgstr "Dbaj o aktualność PharOS"
+
+msgid "update;upgrade;version;"
+msgstr "uaktualnienie;aktualizacja;wersja;"
+
+msgid "Restart…"
+msgstr "Uruchom ponownie…"

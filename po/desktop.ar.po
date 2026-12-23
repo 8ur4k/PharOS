@@ -535,3 +535,6 @@ msgstr[2] "نسخ %d عنصر"
 msgstr[3] "نسخ %d عناصر"
 msgstr[4] "نسخ %d عنصرًا"
 msgstr[5] "نسخ %d عنصر"
+
+msgid "Software Update"
+msgstr "تحديث البرامج"

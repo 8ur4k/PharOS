@@ -530,3 +530,6 @@ msgstr "Dock 가리기 켜기 또는 끄기"
 msgid "Copy %d Item"
 msgid_plural "Copy %d Items"
 msgstr[0] "%d개 항목 복사"
+
+msgid "Software Update"
+msgstr "소프트웨어 업데이트"

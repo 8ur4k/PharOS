@@ -133,3 +133,51 @@ msgstr "正在安裝更新項目  %"
 
 msgid "   Don’t turn off your computer."
 msgstr "   請勿將電腦關機。"
+
+msgid "Software Update"
+msgstr "軟體更新"
+
+msgid "Updates for apps and system components"
+msgstr "App 和系統元件的更新項目"
+
+msgid "Checking for updates…"
+msgstr "正在檢查更新項目…"
+
+msgid "PharOS is up to date"
+msgstr "PharOS 已是最新版本"
+
+msgid "Updates couldn’t be checked"
+msgstr "無法檢查更新項目"
+
+msgid "Check your internet connection and try again."
+msgstr "請檢查網際網路連線，然後再試一次。"
+
+msgid "Try Again"
+msgstr "再試一次"
+
+msgid "PharOS %s is available"
+msgstr "PharOS %s 可供使用"
+
+msgid "Update Now"
+msgstr "立即更新"
+
+msgid "Downloading PharOS %s…"
+msgstr "正在下載 PharOS %s…"
+
+msgid "The update couldn’t be downloaded"
+msgstr "無法下載更新項目"
+
+msgid "The update couldn’t be installed"
+msgstr "無法安裝更新項目"
+
+msgid "You can keep using your computer and try again later."
+msgstr "你可以繼續使用電腦，稍後再試一次。"
+
+msgid "Keep PharOS up to date"
+msgstr "讓 PharOS 保持最新"
+
+msgid "update;upgrade;version;"
+msgstr "更新;升級;版本;"
+
+msgid "Restart…"
+msgstr "重新開機…"

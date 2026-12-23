@@ -28,7 +28,7 @@ fi
 
 # name: the version always comes from the vendor file
 new=$(mktemp /etc/.os-release.XXXXXX)
-sed -e 's/^NAME=.*/NAME="PharOS"/' -e 's/^PRETTY_NAME=.*/PRETTY_NAME="PharOS 1.0"/' -e 's/^LOGO=.*/LOGO=pharos-logo/' -e 's/^DEFAULT_HOSTNAME=.*/DEFAULT_HOSTNAME="pharos"/' /usr/lib/os-release > "$new"
+sed -e 's/^NAME=.*/NAME="PharOS"/' -e 's/^PRETTY_NAME=.*/PRETTY_NAME="PharOS '"$(cat $base/version)"'"/' -e 's/^LOGO=.*/LOGO=pharos-logo/' -e 's/^DEFAULT_HOSTNAME=.*/DEFAULT_HOSTNAME="pharos"/' /usr/lib/os-release > "$new"
 grep -q '^LOGO=' "$new" || echo 'LOGO=pharos-logo' >> "$new"
 if grep -q '^ID=' "$new" && grep -q '^VERSION_ID=' "$new" && ! cmp -s "$new" /etc/os-release; then
   chmod 644 "$new"; mv -f "$new" /etc/os-release; echo "name refreshed"
