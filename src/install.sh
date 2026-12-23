@@ -86,6 +86,12 @@ for f in /usr/share/applications/*.desktop; do
     -e '0,/^\[Desktop Entry\]/ s//[Desktop Entry]\nX-PharOS-Renamed=true/' "$f" > "$own"
 done
 
+# one crash does not take PharOS away for good
+install -m755 "$src/apps/after-crash" "$keep/after-crash"; rm -f "$keep/last-crash"
+mkdir -p "$conf/systemd/user/org.gnome.Shell-disable-extensions.service.d"
+printf '[Service]\nExecStart=\nExecStart=%s\n' "%h/.local/share/pharos/after-crash" > "$conf/systemd/user/org.gnome.Shell-disable-extensions.service.d/pharos.conf"
+systemctl --user daemon-reload 2>/dev/null || true
+
 # ---- the password app
 install -m755 "$src/apps/password.js" "$keep/password.js"; rm -rf "$keep/locale"; cp -r "$src/locale" "$keep/"; chmod -R u+w "$keep/locale"
 sed "s#@KEEP@#$keep#" "$src/apps/org.pharos.Password.desktop" > "$data/applications/org.pharos.Password.desktop"
@@ -125,6 +131,8 @@ for v in 4.0 3.0; do
   rm -f "$HOME/.config/gtk-$v/gtk.css"
   [ -e "$keep/gtk-$v.css.before" ] && cp "$keep/gtk-$v.css.before" "$HOME/.config/gtk-$v/gtk.css"
 done
+rm -f "$HOME/.config/systemd/user/org.gnome.Shell-disable-extensions.service.d/pharos.conf" "$keep/after-crash" "$keep/last-crash"
+rmdir "$HOME/.config/systemd/user/org.gnome.Shell-disable-extensions.service.d" 2>/dev/null
 [ -e "$HOME/.local/share/pharos/folder-question-off" ] && rm -f "$HOME/.config/systemd/user/user-dirs-update-gtk.service" "$HOME/.local/share/pharos/folder-question-off"
 grep -ls '^X-PharOS-Renamed=' "$HOME/.local/share/applications/"*.desktop 2>/dev/null | while read -r f; do rm -f "$f"; done
 for d in "$HOME"/.config/mozilla/firefox/*/chrome "$HOME"/.mozilla/firefox/*/chrome; do

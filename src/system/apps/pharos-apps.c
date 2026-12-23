@@ -23,7 +23,7 @@ typedef void (*Header)(W, W, void *);
 typedef void (*Destroy)(void *);
 
 /* the few functions used here; the programs bring the libraries along */
-extern const char *g_type_name_from_instance(W);
+extern const char *g_type_name_from_instance(W), *g_intern_string(const char *);
 extern GType g_type_from_name(const char *);
 extern W g_object_new(GType, const char *, ...);
 extern void g_object_get(W, const char *, ...), g_object_set(W, const char *, ...);
@@ -124,7 +124,7 @@ static const char *rename_to(const char *text, const char *old) {
     const char *said = T(text), *lang = setlocale(LC_MESSAGES, NULL);
     bind_textdomain_codeset("pharos-desktop", "UTF-8");
     said = T(text);
-    if (said != text && strcmp(said, text)) return said;
+    if (said != text) return said;  /* also when it is written as in English: "General" in Spanish */
     return !lang || !strncmp(lang, "en", 2) || !strcmp(lang, "C") || !strncmp(lang, "C.", 2) ? text : old;
 }
 
@@ -241,12 +241,14 @@ static void closed(W bar) { if (!gtk_search_bar_get_search_mode(bar)) g_idle_add
 
 static void settings_window(W window) {
     W bar = find(window, "GtkSearchBar", "search_bar"), button = find(window, NULL, "search_button");
-    W head = above(button, "AdwHeaderBar"), menu = find(head, "GtkMenuButton", NULL), slide = find(bar, "GtkRevealer", NULL);
+    W head = above(button, "AdwHeaderBar"), menu = find(head, "GtkMenuButton", NULL), slide = find(bar, "GtkRevealer", NULL), field;
     gtk_widget_add_css_class(window, "pharos-settings");
     if (!bar || !head) return;
     hide(button); hide(menu);
     adw_header_bar_set_show_title(head, 0);
     if (slide) g_object_set(slide, "transition-type", 0, NULL);
+    /* the short word of the Mac; GNOME's own is cut off in many languages */
+    if ((field = find(bar, NULL, "search_entry"))) g_object_set(field, "placeholder-text", T("Search"), NULL);
     gtk_search_bar_set_search_mode(bar, 1);
     ON(bar, "notify::search-mode-enabled", closed, NULL);
 }
@@ -436,6 +438,14 @@ void gtk_widget_init_template(W widget) {
     real(widget);
     if (app == SETTINGS) {
         if (is(widget, "CcWindow")) { careful(); settings_window(widget); }
+        /* it has Cancel; the close button beside it only takes the room of the title */
+        else if (is(widget, "CcLanguageChooser")) {
+            W child = NULL, head = NULL;
+            g_object_get(widget, "child", &child, NULL);  /* not in the dialog's own tree before it is shown */
+            if (child) { head = find(child, "AdwHeaderBar", NULL); g_object_unref(child); }
+            if (head) g_object_set(head, "show-start-title-buttons", 0, NULL);
+            g_object_set(widget, "content-width", 460, NULL);
+        }
         else if (is(widget, "CcSystemPanel")) general_panel(widget);
         else if (is(widget, "CcMultitaskingPanel")) dock_panel(widget);
     } else if (app == FILES && is(widget, "NautilusWindow")) { careful(); files_window(widget); }
@@ -528,6 +538,21 @@ const char *g_dpgettext2(const char *domain, const char *context, const char *id
     if (!real) real = (const char *(*)(const char *, const char *, const char *))dlsym(RTLD_NEXT, "g_dpgettext2");
     const char *sign = app != OTHER && id && context && !strcmp(context, "keyboard label") ? key_sign(id) : NULL;
     return sign ? sign : real(domain, context, id);
+}
+
+/* Chinese, Japanese and Korean name the letter for the Alt key in brackets: "About(_A)". A Mac has no such letters.
+   All of gettext ends up here, also what GTK reads from its own files. */
+char *dcgettext(const char *domain, const char *id, int category) {
+    static char *(*real)(const char *, const char *, int);
+    if (!real) real = (char *(*)(const char *, const char *, int))dlsym(RTLD_NEXT, "dcgettext");
+    char *said = real(domain, id, category), *at, text[512];
+    if (app == OTHER || !said || said == id || !(at = strstr(said, "(_")) || !at[2] || at[3] != ')') return said;
+    size_t n = at - said, rest = strlen(at + 4);
+    while (n && said[n - 1] == ' ') n--;
+    if (n + rest >= sizeof text) return said;
+    memcpy(text, said, n);
+    memcpy(text + n, at + 4, rest + 1);
+    return (char *)g_intern_string(text);
 }
 
 /* ⌘W, not ⌘+W */

@@ -34,6 +34,16 @@ export class NotificationCentre {
             part.connectObject('notify::visible', () => part.visible && part.hide(), this);
         }
 
+        // GNOME writes 01, 02 in some languages; a calendar on the Mac says 1, 2
+        const month = this._month = date._calendar, plain = month._rebuildCalendar;
+        month._rebuildCalendar = function () {
+            plain.call(this);
+            for (const day of this._buttons)
+                day.label = day.label.replace(/^[0\u0660\u06f0](?=.)/, '');
+        };
+        month._rebuildCalendar();
+        month._update();
+
         this._empty = list._messageView.connect('notify::empty', () => this._sync());
         this._sync();
 
@@ -60,6 +70,9 @@ export class NotificationCentre {
         menu.box.translation_x = 0;
         list._messageView.disconnect(this._empty);
         this._gone.forEach(part => part.disconnectObject(this));
+        delete this._month._rebuildCalendar;
+        this._month._rebuildCalendar();
+        this._month._update();
         date._date.show();
         date._displaysSection.visible = Main.sessionMode.allowSettings;
         this._title.destroy();

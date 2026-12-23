@@ -1,3 +1,4 @@
+8112bde817738eb6e2d3194f15813b911a521a50638251a32120111b09f8e9c7  ./apps/after-crash
 764dcc3d4b1ebd8f315bbb8a54eb7c934918a3b501cc725b0d7b9d9501ea633c  ./apps/org.pharos.Password.desktop
 77d94302abe2c4a1b456cabcf74c2ab5637cadea0b578e5b0a887e853a232492  ./apps/password.js
 b50580be62db6c9b1b6b36de0b102f37c21f62162480cfcd420bf186795e3230  ./backgrounds/pharos-dark.jpg
@@ -39,15 +40,15 @@ bba8e99bf401ce1d815713bad61bf4021fd7f922492b4916329c9b27649acfe7  ./desktop@phar
 643dc0c8565483892796ae27b7ae5875243bd93bc30c68a9e1ef57f3d45b615f  ./desktop@pharos/looks.js
 292bd509058330016dac0315fea8675092a2e91f13519837a529aa13e1e9b2c9  ./desktop@pharos/menubar.js
 f5b16e9c64d0824cc483106162134f83d5b107edf197df2d851af1f327ed96a6  ./desktop@pharos/metadata.json
-b2be82f868ae39c72eb39919eb800a47e42f146c0021819a8882d9f3bbc7e81d  ./desktop@pharos/notifications.js
+8bff5732bd943feedcd4181cb8205470f63d578d1b577386aa83dc805c0e1a89  ./desktop@pharos/notifications.js
 6d9aaf35bce2f6087fbd258a2219716b9da09c7724b6ddc0fdd386bda8cc5329  ./desktop@pharos/plates.js
 53ac2f550c45e5aae2b59c9107f36ecf109e1e079529489ade86e71008b659b9  ./desktop@pharos/schemas/gschemas.compiled
 60005cf48b66ac369386c0c6e4611d4f109153a76a56824324dbf68f99d2622b  ./desktop@pharos/schemas/org.gnome.shell.extensions.pharos.gschema.xml
 6bfb05c772eda72e15ad0604c766ea122edb6530118ff0b24f550586c34b66e2  ./desktop@pharos/shortcuts.js
 87f5ac3cb6526f56a076891605522c35505c10f74e3bd69d19aee71f51da91a2  ./desktop@pharos/spotlight.js
-81845f1be9f186228de4a796cb8338766944aed281aad67b6896e5a9bbc2ed73  ./desktop@pharos/status.js
-13bb7ea693159baca3643246af93d6f15d6a6d0dbfe0915ea4f30b525db7cc72  ./desktop@pharos/stylesheet-dark.css
-1fac1972f15924b4c1fb2965ab9ab13e4326899382db6e14f8dfc63bbdeafea8  ./desktop@pharos/stylesheet-light.css
+07c843e46fc2996193536089bc0bcf0bdb37e26aab4044c15b306699727ea569  ./desktop@pharos/status.js
+dfc9df2ade825242ced8c54fd33ce927469817124a342b574d1c9927e23f6cde  ./desktop@pharos/stylesheet-dark.css
+22869fc113f060fefdbf86078ab601e6f903524ed0cd68ac0f9568d43f4349b4  ./desktop@pharos/stylesheet-light.css
 e563b28295c33796ca2173d793627b8c14a3cee36f5c3a37b60cb0b3429b0c22  ./desktop@pharos/trace.js
 0bac2cbb9e089a9d34012b4825c168f57a48ffb41de8753120db468c5ead6459  ./desktop@pharos/util.js
 86e59b2e813dca1b5039eda5345934e7f739725bc8e928685118d35dfa4fbd2f  ./desktop@pharos/windows.js
@@ -899,7 +900,7 @@ f4a1cae36fa9bbf77c71c00fbd05377648cae51dac06b2e1b23e549fbb8a08c2  ./icons/PharOS
 1aaf5674707d7e5149fa4d70332097cb3bdfa93addd9bda879322e5ab16e9415  ./icons/PharOS/96x96/places/user-trash-full.png
 b93c5621e9137340e743b98b4e6225b945ff3f07ebf95181b364b23801cc530a  ./icons/PharOS/96x96/places/user-trash.png
 f5c940104790ae182114093f2b1b00f1e15aebcd24fc8ab8fdf8d2dc8a35fa93  ./icons/PharOS/index.theme
-812a0f0c19435564b5e3018060ec1a24b73775590068b3690aeabda559ea52d7  ./install.sh
+2ddcae9e0710bacbcc5dd8c845b5dc2e1b60338514403a9c8cf830a2207f5a15  ./install.sh
 c2bf73ff270b7324603c604881f3ffe949dc6ca8fb6ab1953cc38069b82dac9f  ./locale/ar/LC_MESSAGES/pharos.mo
 2023fdd01b6ec968f062343a3bf4afd978918a85f061454c1da063a54e8f7ad5  ./locale/cs/LC_MESSAGES/pharos.mo
 245dd2f6933bca823056a15beacf0010a7a4ff036edc978fa45afa3cbd70eee4  ./locale/da/LC_MESSAGES/pharos.mo
@@ -924,9 +925,9 @@ a4e835a2994fff98f83d811bd80cd2f2cefaf1670ddbba624f3e67fe6c181479  ./locale/sv/LC
 c6186cfe685e17e8d1573dc426fcc90a06c3e8f91c6bd08b2670d00567c88a90  ./locale/zh_CN/LC_MESSAGES/pharos.mo
 b54b37fc5d9bc34d79aef732835d3dc25ef4d37cf0f04ad451e5a82dfe85d7d3  ./locale/zh_TW/LC_MESSAGES/pharos.mo
 e5a82b0e1c26c9c60820d22716dda57ef951de9fa07b30296d2daa8c3864cd54  ./settings.sh
-012ba55d85f55de3772574272e5d903fd9d402c40d6d0f1bca1f7e7d55b51f7f  ./system/apps/pharos-apps.aarch64.so
-4af4524301d426d9833fb834b8ca0223a961da7402d1aa4601c868ef87dbb9d9  ./system/apps/pharos-apps.c
-814dfc4d1a478d634894ed9ace1e1d7772686648ca9a66c08a1be7258dc8a053  ./system/apps/pharos-apps.x86_64.so
+be81329f7095464275abdccca5d6d6b23dfdff2cbb64e12890e475c5327d104e  ./system/apps/pharos-apps.aarch64.so
+f76b742f784442464c4198e86e460cebe062e9cb51ab66e6cf546478461ecc81  ./system/apps/pharos-apps.c
+23d2804b6c3f5cdc4f61903450a95c5e3065148e1709317652af19b7649157c1  ./system/apps/pharos-apps.x86_64.so
 9114e5de74d26610b4f4d0459abe7cbf4b71a23a09dec169e06015b2fede0a2d  ./system/apps/start
 694d47a58acdac4f92d9ede6e1ce20b1e82ba2c155893972ee050526463fb6f4  ./system/boot/backdrop.js
 28603bb883ecb7d881e813d86ac5998776bca4ae52d5899144bf8d0b6fd46111  ./system/boot/bridge

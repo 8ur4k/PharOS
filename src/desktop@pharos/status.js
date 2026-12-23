@@ -96,6 +96,20 @@ export class Status {
             }
             see();
         }
+        // GNOME's word for the cable is too long for the tile in some languages; a Mac says Ethernet in all of them
+        const wired = quick._network._wiredToggle;
+        this._cable = {tile: wired, label: this._label(wired)};
+        const name = () => {
+            const {label} = this._cable;
+            if (label && label.text !== _('Ethernet'))
+                label.text = _('Ethernet');
+        };
+        this._cable.label?.connectObject('notify::text', name, this);
+        name();
+        // a name that is too long for its tile goes on in a second line, as on the Mac
+        this._names = quick.menu._grid.get_children().map(tile => tile._title ?? this._label(tile)).filter(label => label);
+        for (const {clutter_text: text} of this._names)
+            text.set({line_wrap: true, line_wrap_mode: Pango.WrapMode.WORD_CHAR, ellipsize: Pango.EllipsizeMode.NONE});
         for (const key of LEAVE) {
             for (const tile of quick[key]?.quickSettingsItems ?? []) {
                 this._tiles.set(tile, tile.visible);
@@ -108,6 +122,10 @@ export class Status {
                 }, this);
             }
         }
+    }
+
+    _label(tile) {
+        return tile?._box?.get_first_child()?._title ?? null;
     }
 
     _battery(menu) {
@@ -201,6 +219,12 @@ export class Status {
         for (const [tile, seen] of this._tiles) {
             tile.disconnectObject(this);
             tile.visible = seen;
+        }
+        for (const {clutter_text: text} of this._names ?? [])
+            text.set({line_wrap: false, ellipsize: Pango.EllipsizeMode.END});
+        if (this._cable?.label) {
+            this._cable.label.disconnectObject(this);
+            this._cable.label.text = this._cable.tile.title ?? '';
         }
         for (const part of this._moved) {
             part.disconnectObject(this);
