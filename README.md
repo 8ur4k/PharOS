@@ -1,9 +1,9 @@
 <p align="center"><img src="src/system/logo/pharos-logo.svg" width="112" alt="PharOS logo"></p>
 <h1 align="center">PharOS</h1>
-<p align="center">A Fedora GNOME desktop with Mac habits and its own look: purple glass and a gold lighthouse.</p>
+<p align="center">A Linux desktop system with Mac habits and its own look: purple glass and a gold lighthouse.</p>
 <p align="center"><img src="docs/images/lighthouse.jpg" alt="Artwork of the PharOS login screen: a lighthouse at dusk"></p>
 
-PharOS changes how an existing Fedora Workstation installation looks and behaves, from the boot screen to the desktop. The layout, the shortcuts and the small behaviours follow macOS; the artwork, icons and colours are its own. It is not a separate distribution: Fedora stays underneath and keeps delivering its updates, while PharOS brings its own from this page.
+PharOS is an operating system you install from its own disc. The layout, the shortcuts and the small behaviours follow macOS; the artwork, icons and colours are its own. Underneath is Fedora Linux with GNOME, which keeps delivering drivers, security fixes and apps; PharOS shows and installs all of it in one place, Software Update.
 
 The name comes from the Pharos, the lighthouse of Alexandria.
 
@@ -19,7 +19,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Genie effect** when windows are minimised into the dock and come back.
 - **Glass** drawn by a shader: live blur, refraction at the rim and a soft shadow, in dark and light.
 - **Mac keys**: a small daemon makes <kbd>Cmd</kbd>, <kbd>Option</kbd> and <kbd>Control</kbd> act the way Mac hands expect.
-- **Software Update** in Settings > General: finds new releases here, checks their signature and installs them, from the desktop down to the boot screen.
+- **Software Update** in Settings > General: new versions of PharOS and of the system underneath, checked and installed together.
 - **Boot, login and lock screens** where the lighthouse beam opens the desktop.
 - **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style, terminal palette and a small password app.
 
@@ -33,59 +33,62 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 
 This is a personal project at an early stage.
 
-- It is made for **Fedora 45 with GNOME 51**. The shell extensions declare GNOME 51 only.
+- PharOS 3 stands on **Fedora 45 with GNOME 51**.
 - It has been used on one setup: an aarch64 virtual machine in UTM on an Apple silicon Mac. A key daemon for x86_64 is included, but PharOS has **not been tested on real hardware**.
 - The interface is in English, Arabic, Chinese (simplified and traditional), Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Swedish, Turkish and Ukrainian. Only English and Turkish have been in daily use; corrections to the others are welcome.
 - A desktop file dropped on a window of Files goes into the folder shown there; dropped on another app it opens in that app. It cannot be dropped at a particular place inside a window, such as an upload field.
 
 > [!WARNING]
-> The installer changes system files, including the boot theme, kernel arguments, login screen and OS name. It also uninstalls GNOME Tour, Fedora Media Writer and Boxes; the uninstaller brings them back. Try it in a virtual machine first, or take a snapshot before you start.
+> Installing PharOS on a whole disk erases everything on it. Back up first, and try PharOS from the USB drive before you install it.
 
 ## Install
 
-1. Download the ISO from the [latest release](https://github.com/8ur4k/PharOS/releases/latest), or build it (see below), and open it on the Fedora machine: attach it as a disc, or double-click the file in Files.
-2. Right-click `install.sh` and choose **Run as a Program**.
-3. Enter your password or confirm when asked. This installs the system part.
-4. Restart.
+1. Download the disc for your computer from the [latest release](https://github.com/8ur4k/PharOS/releases/latest):
 
-The system part only runs from the read-only disc, not from a cloned folder, so that nothing can change the files on the way.
+   | Computer | File |
+   | --- | --- |
+   | PC or Mac with an Intel or AMD processor | `PharOS-…-x86_64.iso` |
+   | Intel Mac with a T2 chip (2018 to 2020) | `PharOS-…-x86_64-T2-Mac.iso` |
+   | Virtual machine on a Mac with Apple silicon | `PharOS-…-aarch64.iso` |
+
+2. Write it to a USB drive of 4 GB or more, for example with [balenaEtcher](https://etcher.balena.io). This erases the drive. A virtual machine takes the file as it is.
+3. Start the computer from the drive. On a Mac hold <kbd>Option</kbd> while it starts and choose **EFI Boot**; a Mac with a T2 chip first needs *No Security* and *Allow booting from external media* in [Startup Security Utility](https://support.apple.com/102522).
+4. Look around, then open **Install PharOS**.
+
+On a T2 Mac the Wi-Fi firmware belongs to Apple and is not on the disc. It is copied from macOS while macOS is still there; see the [t2linux guide](https://wiki.t2linux.org/guides/wifi-bluetooth/) if you want to erase macOS.
 
 ### Update
 
-From 2.3.0 on, a notification tells you about a new release; **Settings > General > Software Update** installs it. Only releases signed with the [PharOS key](src/system/update/signers) and newer than the installed version are accepted. Every step of an update comes from the new release itself, so a release can change any part of PharOS, including the updater.
-
-### Uninstall
-
-Run both scripts, then restart:
-
-```bash
-/usr/local/share/pharos/uninstall-system.sh
-```
-
-```bash
-~/.local/share/pharos/uninstall.sh
-```
+A notification tells you when something is new; **Settings > General > Software Update** installs it. PharOS itself comes from this page: only releases signed with the [PharOS key](src/system/update/signers) and newer than the installed version are accepted. The packages underneath come from Fedora and are installed at the next start.
 
 ## Build
 
 The build runs on Linux and macOS. It needs `bash`, Node.js (`npx sass`), gettext (`msgfmt`), Python 3 with the `ziglang` package, `glib-compile-schemas` and, on Linux, `genisoimage`.
 
 ```bash
-bash build.sh PharOS.iso
+bash build.sh
 ```
 
-This checks the translations, generates the stylesheets, key daemon, app library and checksums inside `src/`, then writes the disc. Do not edit those generated files by hand.
+This checks the translations and generates the stylesheets, key daemon and app library inside `src/`. Do not edit those generated files by hand. With a file name it also writes the small disc that updates an installed PharOS.
 
-The version is in `src/version`. `release.sh` builds the disc, signs it and publishes the release. A fork needs its own key in `src/system/update/signers` and its own address in `src/apps/update.js`.
+The installation discs are made by GitHub after every push that changes them ([`iso.yml`](.github/workflows/iso.yml)), or on Fedora with `kiwi-cli`, `kiwi-systemdeps` and `distribution-gpg-keys`:
+
+```bash
+sudo bash iso/build.sh PC out
+```
+
+The version is in `src/version`. `release.sh` signs and publishes a release. A fork needs its own key in `src/system/update/signers` and its own address in `src/apps/update.js`.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `src/` | Exactly what goes on the disc |
-| `src/install.sh` | Installer for the user part |
-| `src/system/install-system.sh` | Installer for the system part, started through `pkexec` |
-| `src/update.sh`, `src/system/update/` | Steps of an update, and the part that checks a release before it |
+| `iso/` | Recipe of the installation discs |
+| `src/` | PharOS itself, exactly what goes on the discs |
+| `src/update.sh` | Puts PharOS into a new system or onto an installed one |
+| `src/account` | What has to be in each home folder, checked at login |
+| `src/defaults` | Settings a new account starts with |
+| `src/system/update/` | Checks a release before it is installed |
 | `src/desktop@pharos/` | GNOME Shell extension: dock, menu bar, search, desktop files, glass |
 | `src/system/` | Login and lock screen, boot screens, key daemon, logo |
 | `src/system/apps/` | Library that rearranges Settings and Files |
@@ -103,4 +106,4 @@ The version is in `src/version`. `release.sh` builds the disc, signs it and publ
 
 PharOS is free software under the [GNU General Public License, version 2 or later](LICENSE). The shell styles build on [GNOME Shell Sass](scss/gnome-shell-sass/README.md), which is under the same license.
 
-PharOS is an independent project. It is not affiliated with or endorsed by Apple, Fedora, Red Hat, GNOME or Mozilla. All trademarks belong to their owners.
+PharOS is an independent project. It is made from Fedora Linux packages, but it is not affiliated with or endorsed by Apple, Fedora, Red Hat, GNOME or Mozilla. All trademarks belong to their owners.

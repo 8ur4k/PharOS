@@ -9,7 +9,7 @@ echo 'livesys_session="gnome"' > /etc/sysconfig/livesys
 systemctl set-default graphical.target
 
 LANG=C.UTF-8 bash /pharos/update.sh
-rm -r /pharos
+rm -r /pharos /var/log/pharos.log
 
 install -m644 /installed.ks /usr/share/anaconda/post-scripts/90-pharos.ks; rm /installed.ks
 touch -r /usr /etc/.updated /var/.updated

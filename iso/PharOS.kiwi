@@ -22,7 +22,7 @@
 	</preferences>
 	<preferences arch="x86_64">
 		<type image="iso" publisher="PharOS" volid="PharOS" application_id="PharOS" primary="true"
-			flags="dmsquash" filesystem="erofs" erofscompression="lzma,level=9" fscreateoptions="-Efragments,dedupe -C 1048576"
+			flags="dmsquash" filesystem="erofs" erofscompression="lzma,level=6" fscreateoptions="-Efragments -C 1048576"
 			mediacheck="true" firmware="uefi" efiparttable="gpt" efifatimagesize="30"
 			kernelcmdline="quiet rhgb plymouth.ignore-serial-consoles">
 			<bootloader name="grub2" grub_template="grub-x86.cfg.iso-template" console="console" timeout="5"/>
@@ -30,7 +30,7 @@
 	</preferences>
 	<preferences arch="aarch64">
 		<type image="iso" publisher="PharOS" volid="PharOS" application_id="PharOS" primary="true"
-			flags="dmsquash" filesystem="erofs" erofscompression="lzma,level=9" fscreateoptions="-Efragments,dedupe -C 1048576"
+			flags="dmsquash" filesystem="erofs" erofscompression="lzma,level=6" fscreateoptions="-Efragments -C 1048576"
 			mediacheck="true" firmware="uefi" efiparttable="gpt" efifatimagesize="30"
 			kernelcmdline="quiet rhgb plymouth.ignore-serial-consoles">
 			<bootloader name="grub2" grub_template="grub-arm.cfg.iso-template" console="console" timeout="5"/>
