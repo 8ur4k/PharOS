@@ -1,0 +1,16 @@
+#!/bin/bash
+# Reads the files of the desktop into memory while the light turns, so that it need not wait for the disk. Read only.
+export PATH=/usr/sbin:/usr/bin LC_ALL=C; shopt -s nullglob
+sh=/usr/bin/gnome-shell; [ -x $sh ] || exit 0
+{
+  echo $sh
+  ldd $sh /usr/lib64/gnome-shell/libshell-*.so /usr/lib/gnome-shell/libshell-*.so 2>/dev/null | grep -oE '/[^ :]+\.so[^ :]*'
+  for f in /usr/lib64/gnome-shell/* /usr/lib/gnome-shell/* /usr/lib64/mutter-*/* /usr/lib64/girepository-1.0/* \
+           /usr/lib64/libgallium* /usr/lib64/dri/* /usr/lib64/libEGL_mesa* /usr/lib64/libGLX_mesa* /usr/lib64/gbm/* /usr/lib64/libLLVM* \
+           /usr/share/gnome-shell/*.gresource /usr/share/gnome-shell/extensions/login@pharos/* \
+           /usr/share/gnome-shell/extensions/login@pharos/img/* /usr/share/pharos/dark.png /usr/share/pharos/curtain/* \
+           /usr/share/glib-2.0/schemas/gschemas.compiled /usr/share/mime/mime.cache /usr/libexec/gnome-session* /usr/lib/systemd/systemd; do
+    [ -f "$f" ] && echo "$f"
+  done
+} | sort -u | xargs -d '\n' cat > /dev/null 2>&1
+exit 0

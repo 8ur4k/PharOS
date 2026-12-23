@@ -1,0 +1,20 @@
+[Unit]
+Description=PharOS bridge: carries the boot light over to the desktop
+After=pharos-refresh.service systemd-tmpfiles-setup.service
+Before=gdm.service gdm3.service
+ConditionPathExists=/sys/class/tty/tty0/active
+
+[Service]
+Type=exec
+RuntimeDirectory=pharos
+RuntimeDirectoryPreserve=yes
+ExecStartPre=/bin/sh -c ': > /run/pharos/state; chmod 622 /run/pharos/state; : > /run/pharos/bridge; command -v chcon >/dev/null && chcon -R -t xdm_var_run_t /run/pharos 2>/dev/null; true'
+ExecStart=/usr/local/libexec/pharos/bridge
+ExecStopPost=/bin/rm -f /run/pharos/bridge
+CapabilityBoundingSet=CAP_KILL CAP_SYS_TTY_CONFIG CAP_SYS_ADMIN CAP_DAC_OVERRIDE CAP_FOWNER CAP_SYS_PTRACE
+# No NoNewPrivileges here: SELinux would keep the service out of its own domain and away from the screen
+ProtectHome=yes
+TimeoutStartSec=30
+
+[Install]
+WantedBy=graphical.target

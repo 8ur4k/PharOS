@@ -1,0 +1,6 @@
+#!/bin/bash
+# GDM wants to stop plymouth before anything is ready. While the bridge runs, that is its job:
+# the light turns until the desktop has the screen. Without the bridge the request goes through as it is.
+real=/usr/bin/plymouth
+case "$1" in deactivate|quit) [ -e /run/pharos/bridge ] && exit 0 ;; esac
+exec "$real" "$@"

@@ -1,0 +1,6 @@
+# The installer verifies every file under src/ against contents.sha256, so git must not touch line endings.
+src/** -text
+*.sh text eol=lf
+src/desktop@pharos/stylesheet-*.css linguist-generated
+src/contents.sha256 linguist-generated
+scss/gnome-shell-sass/** linguist-vendored

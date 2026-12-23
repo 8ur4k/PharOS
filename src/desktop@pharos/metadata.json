@@ -1,0 +1,10 @@
+{
+  "uuid": "desktop@pharos",
+  "name": "PharOS Desktop",
+  "description": "The PharOS desktop: menu bar, dock, search, desktop files and living glass.",
+  "shell-version": ["51"],
+  "version-name": "2.0",
+  "settings-schema": "org.gnome.shell.extensions.pharos",
+  "gettext-domain": "pharos-desktop",
+  "url": ""
+}

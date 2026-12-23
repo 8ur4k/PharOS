@@ -1,0 +1,24 @@
+[Unit]
+Description=Fit the PharOS parts to the installed system version
+After=local-fs.target
+Before=display-manager.service gdm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/pharos/refresh
+TimeoutStartSec=20
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ReadWritePaths=/etc /usr/share /usr/local/share/pharos
+
+[Install]
+WantedBy=graphical.target

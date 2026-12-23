@@ -1,0 +1,146 @@
+/* PharOS colours for GTK 4 apps, solid. Glass is laid over this only when it can be drawn. */
+:root {
+  --accent-bg-color: #9a25e0;
+  --accent-fg-color: #ffffff;
+  --accent-color: #7d17bd;
+  --window-bg-color: #f3e9fc;
+  --window-fg-color: #24103d;
+  --view-bg-color: #fcf8ff;
+  --view-fg-color: #24103d;
+  --headerbar-bg-color: #f3e9fc;
+  --headerbar-fg-color: #24103d;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: rgba(120, 50, 190, 0.10);
+  --sidebar-bg-color: #eadcf8;
+  --sidebar-fg-color: #24103d;
+  --sidebar-backdrop-color: #efe3fa;
+  --sidebar-border-color: rgba(120, 50, 190, 0.12);
+  --sidebar-shade-color: rgba(120, 50, 190, 0.08);
+  --secondary-sidebar-bg-color: #efe3fa;
+  --secondary-sidebar-fg-color: #24103d;
+  --secondary-sidebar-backdrop-color: #f1e6fb;
+  --card-bg-color: #fdfaff;
+  --card-fg-color: #24103d;
+  --card-shade-color: rgba(120, 50, 190, 0.10);
+  --dialog-bg-color: #f8f0fe;
+  --dialog-fg-color: #24103d;
+  --popover-bg-color: #fbf5ff;
+  --popover-fg-color: #24103d;
+  --popover-shade-color: rgba(120, 50, 190, 0.10);
+  --thumbnail-bg-color: #fffaff;
+  --thumbnail-fg-color: #24103d;
+  --overview-bg-color: #efe2fb;
+  --active-toggle-bg-color: rgba(255, 255, 255, 0.90);
+  --active-toggle-fg-color: #24103d;
+  --shade-color: rgba(120, 50, 190, 0.10);
+  --pharos-hair: rgba(255, 255, 255, 0.85);
+  --pharos-edge: rgba(130, 60, 200, 0.22);
+  --pharos-glow: linear-gradient(100deg, #d9219f, #8a35f5);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-bg-color: #a62bf0;
+    --accent-color: #e09bff;
+    --window-bg-color: #1a0c2d;
+    --window-fg-color: #f7f0ff;
+    --view-bg-color: #150926;
+    --view-fg-color: #f7f0ff;
+    --headerbar-bg-color: #1a0c2d;
+    --headerbar-fg-color: #f7f0ff;
+    --headerbar-backdrop-color: transparent;
+    --headerbar-shade-color: rgba(0, 0, 0, 0.30);
+    --sidebar-bg-color: #241139;
+    --sidebar-fg-color: #f7f0ff;
+    --sidebar-backdrop-color: #201034;
+    --sidebar-border-color: rgba(226, 198, 255, 0.09);
+    --sidebar-shade-color: rgba(0, 0, 0, 0.20);
+    --secondary-sidebar-bg-color: #201034;
+    --secondary-sidebar-fg-color: #f7f0ff;
+    --secondary-sidebar-backdrop-color: #1d0e31;
+    --card-bg-color: #2b1744;
+    --card-fg-color: #f7f0ff;
+    --card-shade-color: rgba(0, 0, 0, 0.28);
+    --dialog-bg-color: #21103a;
+    --dialog-fg-color: #f7f0ff;
+    --popover-bg-color: #26133f;
+    --popover-fg-color: #f7f0ff;
+    --popover-shade-color: rgba(0, 0, 0, 0.25);
+    --thumbnail-bg-color: #2c1648;
+    --thumbnail-fg-color: #f7f0ff;
+    --overview-bg-color: #150926;
+    --active-toggle-bg-color: rgba(214, 178, 255, 0.22);
+    --active-toggle-fg-color: #ffffff;
+    --shade-color: rgba(0, 0, 0, 0.28);
+    --pharos-hair: rgba(232, 205, 255, 0.26);
+    --pharos-edge: rgba(0, 0, 0, 0.45);
+  }
+}
+/* bright glass edge */
+window.csd:not(.maximized):not(.fullscreen) {
+  outline: 1px solid var(--pharos-hair);
+  outline-offset: -1px;
+}
+/* switches and primary buttons carry the magenta-violet light */
+switch:checked, button.suggested-action, .suggested-action > button,
+progressbar > trough > progress, scale > trough > highlight {
+  background-image: var(--pharos-glow);
+}
+popover > contents { border-radius: 18px; }
+.history-view { background-color: rgba(154, 37, 224, 0.07); }
+/* violet shadows instead of the stock black hairline */
+window.csd:not(.maximized):not(.fullscreen):not(.tiled) {
+  box-shadow: 0 1px 4px 0 rgba(70, 16, 128, 0.16), 0 12px 36px 2px rgba(50, 8, 100, 0.22);
+}
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):backdrop {
+  box-shadow: 0 1px 4px 0 rgba(70, 16, 128, 0.12), 0 8px 24px 0 rgba(50, 8, 100, 0.14);
+}
+/* Anything that lies over the app's own page is solid: there is no blur between
+   the two, so glass there would only show the text underneath. */
+dialog-host > dialog.background sheet, dialog-host > dialog.view sheet,
+floating-sheet > sheet, bottom-sheet > sheet, .overlay-pane {
+  --window-bg-color: var(--dialog-bg-color);
+  --window-fg-color: var(--dialog-fg-color);
+  background-color: var(--dialog-bg-color);
+  color: var(--dialog-fg-color);
+}
+button.opaque, menubutton.opaque, splitbutton.opaque {
+  background-color: color-mix(in srgb, var(--dialog-bg-color) 85%, var(--dialog-fg-color));
+}
+dnd tab, row.dnd, .boxed-list row.dnd { background-color: var(--popover-bg-color); }
+magnifier { background-color: var(--dialog-bg-color); }
+/* quiet text stays readable on glass */
+:root { --dim-opacity: 72%; }
+toast { background-color: var(--popover-bg-color); color: var(--popover-fg-color); box-shadow: 0 0 0 1px var(--pharos-edge), 0 6px 20px rgba(30, 6, 60, 0.30); }
+banner > revealer > widget, banner > revealer > widget:backdrop { background-color: color-mix(in srgb, var(--accent-bg-color) 26%, var(--dialog-bg-color)); }
+/* where you are and what is chosen: violet, not grey */
+.navigation-sidebar row:selected, .navigation-sidebar child:selected, .navigation-sidebar flowboxchild:selected,
+treeview.navigation-sidebar:selected, tabbar tab:selected {
+  background-color: color-mix(in srgb, var(--accent-bg-color) 20%, transparent);
+}
+treeview.view:selected, treeview.view:selected:focus, .view:selected:not(textview):not(text), .view:selected:focus:not(textview):not(text), iconview:selected {
+  background-color: color-mix(in srgb, var(--accent-bg-color) 28%, transparent);
+}
+/* Files and the file picker turn the accent grey for their lists, so the violet is spelled out */
+.nautilus-grid-view gridview > child:selected, .nautilus-list-view columnview > listview > row:selected,
+filechooser gridview > child:selected, filechooser columnview > listview > row:selected {
+  background-color: rgba(150, 84, 255, 0.30);
+}
+
+/* window buttons: three lights at the left; their signs show while the pointer is near */
+windowcontrols { border-spacing: 8px; margin: 0 6px 0 4px; }
+windowcontrols > button.close, windowcontrols > button.minimize, windowcontrols > button.maximize {
+  min-width: 13px; min-height: 13px; padding: 0; margin: 0; border: none; background: none; box-shadow: none;
+}
+windowcontrols > button > image, windowcontrols > button:hover > image, windowcontrols > button:active > image {
+  min-width: 13px; min-height: 13px; padding: 0; margin: 0; border-radius: 99px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14); transition: none;
+  color: transparent; -gtk-icon-size: 9px; -gtk-icon-shadow: none;
+}
+windowcontrols > button.close > image, windowcontrols > button.close:hover > image { background-color: #ff5f57; }
+windowcontrols > button.minimize > image, windowcontrols > button.minimize:hover > image { background-color: #febc2e; }
+windowcontrols > button.maximize > image, windowcontrols > button.maximize:hover > image { background-color: #28c840; }
+windowcontrols > button.close:active > image { background-color: #e0443e; }
+windowcontrols > button.minimize:active > image { background-color: #d89e24; }
+windowcontrols > button.maximize:active > image { background-color: #1aab29; }
+windowcontrols:hover > button > image, windowcontrols:hover > button:hover > image { color: rgba(60, 0, 0, 0.72); }
+windowcontrols:not(:hover) > button:backdrop > image { background-color: color-mix(in srgb, var(--window-fg-color) 24%, transparent); box-shadow: none; }

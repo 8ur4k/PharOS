@@ -1,0 +1,421 @@
+#!/usr/bin/python3 -IS
+"""The PharOS bridge: the lighthouse of the boot screen turns without a stop until the desktop is ready.
+
+The desktop (or the login screen) starts on a virtual terminal of its own but does not get the
+screen at once. Meanwhile an empty spare terminal is active and plymouth goes on drawing. Once the
+desktop says it is ready, the screen changes hands in one step, when the light is at a good angle.
+If anything goes wrong the screen is given to the desktop without waiting.
+
+What the desktop writes to /run/pharos/state: 1 = the shell is up, 3 = everything is ready.
+"""
+import ctypes, fcntl, glob, mmap, os, select, signal, struct, subprocess, sys, time
+
+RUN, SPARE, TURN = '/run/pharos', 12, 1.1
+KDSETMODE, KD_TEXT, KD_GRAPHICS = 0x4B3A, 0, 1
+VT_SETMODE, VT_RELDISP, VT_ACTIVATE, VT_AUTO, VT_PROCESS = 0x5602, 0x5605, 0x5606, 0, 1
+# waits are longer on very slow (test) machines
+SLOW = 15 if os.path.exists('/etc/pharos-slow') else 1
+SET_MASTER, DROP_MASTER = 0x641E, 0x641F
+PLY = '/usr/bin/plymouth'
+now = time.monotonic
+
+
+def log(text):
+    subprocess.Popen(['logger', '-t', 'PharOS', 'PharOS: ' + text])
+
+
+def read(path):
+    try:
+        with open(path) as f:
+            return f.read()
+    except OSError:
+        return ''
+
+
+def plymouthd():
+    for p in glob.glob('/proc/[0-9]*/comm'):
+        if read(p).strip() == 'plymouthd':
+            return int(p.split('/')[2])
+    return 0
+
+
+class Hand:
+    """Keeps the light turning while the screen changes hands.
+
+    Between plymouth letting go and the first frame of the desktop, plymouth's last picture stays
+    on the screen. The last turn of the light is watched and kept here, and in that moment it is
+    drawn on into the same picture. That goes through the open file of whoever may write to the
+    screen at that time, so no new owner gets in between.
+    """
+    FROM, TO = 0.62, 1.42       # the part of a turn that is kept (1 = beam level)
+
+    def __init__(self, ply):
+        self.fds, self.frames, self.last, self.used = [], [], None, None
+        self.map, self.count, self.gap, self.seen, self.why = None, 0, 0, 0, ''
+        self.fds = self.cards(ply)
+        live = []
+        for fd in self.fds:
+            crtcs = (ctypes.c_uint32 * 16)()
+            res = bytearray(struct.pack('=4Q8I', 0, ctypes.addressof(crtcs), 0, 0, 0, 16, 0, 0, 0, 0, 0, 0))
+            try:
+                fcntl.ioctl(fd, 0xC04064A0, res)
+                live = [c for c in crtcs[:struct.unpack_from('=I', res, 36)[0]] if self.shown(fd, c)]
+            except OSError as e:        # a card left over from the first moments of the boot
+                self.why = e.strerror
+                continue
+            if len(live) == 1:          # several screens: leave them alone
+                self.fd, self.crtc, self.fb = fd, live[0], self.shown(fd, live[0])
+                break
+        else:
+            raise OSError(f'no screen found ({len(self.fds)} cards, {len(live)} screens, {self.why})')
+        info = bytearray(struct.pack('=7I', self.fb, 0, 0, 0, 0, 0, 0))
+        fcntl.ioctl(fd, 0xC01C64AD, info)
+        _, w, h, pitch, bpp, _, handle = struct.unpack('=7I', info)
+        try:
+            if bpp != 32 or not handle:
+                raise OSError('unexpected framebuffer')
+            where = bytearray(struct.pack('=IIQ', handle, 0, 0))
+            fcntl.ioctl(fd, 0xC01064B3, where)
+            self.map = mmap.mmap(fd, pitch * h, offset=struct.unpack_from('=Q', where, 8)[0])
+        finally:
+            fcntl.ioctl(fd, 0x40086409, struct.pack('=II', handle, 0))
+        # the strip the light moves in (see pharos.script)
+        self.size = pitch * min(h, int(450 * max(w / 1440, h / 900)))
+        self.w, self.h = w, self.size // pitch
+        self.map[:self.size]            # the first read brings the pages in, the second one tells the speed
+        t = now()
+        self.map[:self.size]
+        if now() - t > 0.012 * SLOW:
+            raise OSError('screen memory is slow')
+
+    def cards(self, pid):
+        out, libc = [], ctypes.CDLL(None, use_errno=True)
+        try:
+            p = os.pidfd_open(pid)
+            files = os.listdir(f'/proc/{pid}/fd')
+        except OSError as e:
+            self.why = e.strerror
+            return out
+        self.why = f'{len(files)} files'
+        for f in files:
+            try:
+                # look at the device, not its name: files kept since the initramfs show another path
+                dev = os.stat(f'/proc/{pid}/fd/{f}').st_rdev
+                if os.major(dev) == 226 and os.minor(dev) < 64:
+                    fd = libc.syscall(438, p, int(f), 0)
+                    if fd >= 0:
+                        out.append(fd)
+                    else:
+                        self.why = os.strerror(ctypes.get_errno())
+            except OSError as e:
+                self.why = e.strerror
+        os.close(p)
+        return out
+
+    def shell(self, uid):
+        """The open screen files of the desktop."""
+        for c in glob.glob('/proc/[0-9]*/comm'):
+            if read(c).strip() == 'gnome-shell' and f'Uid:\t{uid}\t' in read(c[:-4] + 'status'):
+                self.fds = self.cards(int(c.split('/')[2])) + self.fds
+
+    @staticmethod
+    def shown(fd, crtc):
+        a = bytearray(104)
+        struct.pack_into('=I', a, 12, crtc)
+        fcntl.ioctl(fd, 0xC06864A1, a)
+        return struct.unpack_from('=I', a, 16)[0]
+
+    @staticmethod
+    def phase():
+        p = now() / TURN % 1
+        return p if p >= Hand.FROM else p + 1
+
+    def watch(self):
+        """Keeps every new picture plymouth draws, together with its angle."""
+        p = self.phase()
+        if p > self.TO:
+            self.last = None
+            return
+        a = self.map[:self.size]
+        if a == self.last:
+            return
+        time.sleep(0.0015)              # make sure it is not half written
+        if self.map[:self.size] != a:
+            return
+        if self.last is not None:       # nobody knows when the first one was drawn
+            self.frames = [f for f in self.frames if not p - 0.012 < f[0] < p + 0.012]
+            self.frames.append((p, a))
+            self.frames.sort(key=lambda f: f[0])
+        self.last = a
+
+    def full(self):
+        """Are there enough pictures to fill the time after the handover?"""
+        f = [0.76] + [f[0] for f in self.frames if f[0] > 0.76] + [1.36]
+        return max(b - a for a, b in zip(f, f[1:])) < 0.075
+
+    def draw(self):
+        """Draws the picture that is due. False once the desktop's first frame is there."""
+        if self.shown(self.fd, self.crtc) != self.fb:
+            return False
+        p, best = self.phase(), None
+        for f in self.frames:
+            if f[0] <= p + 0.004:
+                best = f
+        t = now()
+        if best is self.used or best is None or p - best[0] > 0.2:
+            return True
+        self.map[:self.size] = best[1]
+        clip = ctypes.create_string_buffer(struct.pack('=4H', 0, 0, self.w, self.h))
+        cmd = struct.pack('=4IQ', self.fb, 0, 0, 1, ctypes.addressof(clip))
+        for fd in self.fds:
+            try:
+                fcntl.ioctl(fd, 0xC01864B1, cmd)
+            except OSError:
+                continue
+            self.fds.remove(fd)
+            self.fds.insert(0, fd)
+            self.used = best
+            self.count += 1
+            self.gap = max(self.gap, t - self.seen)
+            self.seen = t
+            break
+        return True
+
+
+class Bridge:
+    def __init__(self, ply):
+        self.ply, self.vt, self.back, self.hold = ply, 0, SPARE, False
+        self.hand, self.watching = None, False
+        self.vt0 = os.open('/dev/tty0', os.O_RDWR | os.O_NOCTTY | os.O_CLOEXEC)
+        self.spare = os.open(f'/dev/tty{SPARE}', os.O_RDWR | os.O_NOCTTY | os.O_CLOEXEC)
+        # a terminal in graphics mode can only be left when its owner agrees
+        signal.signal(signal.SIGUSR1, lambda *_: fcntl.ioctl(self.spare, VT_RELDISP, 1))
+        signal.signal(signal.SIGUSR2, lambda *_: fcntl.ioctl(self.spare, VT_RELDISP, 2))
+        fcntl.ioctl(self.spare, VT_SETMODE, struct.pack('bbhhh', VT_PROCESS, 0, signal.SIGUSR1, signal.SIGUSR2, 0))
+        fcntl.ioctl(self.spare, KDSETMODE, KD_GRAPHICS)
+        self.act = open('/sys/class/tty/tty0/active')
+        self.poll = select.poll()
+        self.poll.register(self.act, select.POLLPRI | select.POLLERR)
+        self.beat = (int(now() / TURN) + 1) * TURN
+
+    def active(self):
+        self.act.seek(0)
+        return int(self.act.read().strip()[3:] or 0)
+
+    def go(self, vt):
+        fcntl.ioctl(self.vt0, VT_ACTIVATE, vt)
+
+    def alive(self):
+        return os.path.exists(f'/proc/{self.ply}')
+
+    def tell(self, sig):
+        # a plymouth that does not listen to these signals would quit: look first
+        for line in read(f'/proc/{self.ply}/status').splitlines():
+            if line.startswith('SigCgt:') and int(line.split()[1], 16) >> (sig - 1) & 1:
+                os.kill(self.ply, sig)
+                return True
+        return False
+
+    def step(self, limit=0.02):
+        """A short wait that also keeps the clock of the light."""
+        if self.watching:
+            limit = 0.004
+            self.safe(self.hand.watch)
+        self.poll.poll(max(1, int(min(limit, max(0.001, self.beat - 0.012 - now())) * 1000)))
+        if self.back == SPARE and now() >= self.beat - 0.012:
+            subprocess.Popen([PLY, 'update', '--status=pharos-tick'],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            self.beat = (int(now() / TURN + 0.5) + 1) * TURN
+
+    def safe(self, do, *args):
+        """If the hand gets stuck it is given up; the handover happens all the same."""
+        if self.hand:
+            try:
+                return do(*args)
+            except (OSError, ValueError, struct.error) as e:
+                log(f'gave up turning the light by hand: {e}')
+                self.hand, self.watching = None, False
+        return None
+
+    def turn(self):
+        return self.hand is not None and self.safe(self.hand.draw)
+
+    def until(self, test, seconds):
+        end = now() + seconds * SLOW
+        while now() < end:
+            if test():
+                return True
+            # the session is gone or somebody switched terminals: nothing left to do
+            if not self.alive() or self.vt and (self.active() not in (self.back, self.vt) or not owner(self.vt)):
+                return False
+            if self.hold and self.active() == self.vt:
+                self.retreat()      # GDM switched to the session once more
+            self.step()
+        return False
+
+    def retreat(self):
+        self.go(self.back)
+        end = now() + 1
+        while self.active() != self.back and now() < end:
+            time.sleep(0.002)
+        if self.back == SPARE:
+            self.tell(signal.SIGUSR2)
+
+    def free(self):
+        """Has plymouth let go of the screen?"""
+        for card in glob.glob('/dev/dri/card*'):
+            try:
+                fd = os.open(card, os.O_RDWR | os.O_CLOEXEC)
+            except OSError:
+                continue
+            try:
+                fcntl.ioctl(fd, SET_MASTER)
+                fcntl.ioctl(fd, DROP_MASTER)
+            except OSError:
+                return False
+            finally:
+                os.close(fd)
+        return True
+
+
+def fresh(vt):
+    """Was this session opened just now? (leave manual terminal switches alone)"""
+    try:
+        return time.time() - int(owner(vt).get('REALTIME', '0')) / 1e6 < 15 * SLOW
+    except ValueError:
+        return False
+
+
+def said(what):
+    return what in read(RUN + '/state')
+
+
+def owner(vt):
+    for f in glob.glob('/run/systemd/sessions/*'):
+        if not f.endswith('.ref'):
+            kv = dict(l.split('=', 1) for l in read(f).splitlines() if '=' in l)
+            if kv.get('VTNR') == str(vt) and kv.get('CLASS') in ('user', 'greeter'):
+                return kv
+    return {}
+
+
+def carry(b, vt, back, ply):
+    """back holds the screen while the session on vt gets ready; then the screen goes to vt."""
+    b.vt, b.back = 0, back
+    b.retreat()
+    b.until(lambda: owner(vt), 5)
+    b.vt, b.hold = vt, True
+    log(f'tty{vt} is getting ready out of sight, the light goes on')
+    try:
+        if b.until(lambda: said('1'), 20):
+            # let the shell see its session for a moment; the picture does not change
+            b.hold = False
+            b.go(vt)
+            b.until(lambda: owner(vt).get('ACTIVE') == '1', 1.5)
+            b.go(back)
+            b.until(lambda: b.active() == back, 1)
+            b.hold = True
+            if ply:
+                try:
+                    b.hand = Hand(b.ply)
+                    b.watching = True
+                except (OSError, ValueError, struct.error) as e:
+                    log(f'cannot turn the light by hand: {e}')
+            if b.until(lambda: said('3'), 20):
+                # a little before the next level beam, with the last turn of the light kept
+                b.until(lambda: not b.hand or b.hand.full(), 2.6)
+                b.until(lambda: 0.70 < now() / TURN % 1 < 0.80, 1.3)
+            else:
+                log('too late, handing over the screen')
+    finally:
+        b.hold = b.watching = False
+        if b.hand:
+            b.safe(b.hand.shell, owner(vt).get('UID'))
+        t = now()
+        if ply:
+            if b.hand:
+                b.hand.seen = t
+            b.tell(signal.SIGUSR1)
+            while not b.free() and now() - t < 0.5:
+                time.sleep(0.001)
+        mine = b.active() in (back, vt) and bool(owner(vt))
+        if mine:
+            b.go(vt)
+        log(f'screen is on tty{vt} ({(now() - t) * 1000:.0f} ms)' if mine else 'no session came up, screen released')
+        shown = now()
+        while mine and b.turn() and now() - shown < 0.8 * SLOW:
+            time.sleep(0.002)
+        if b.hand:
+            log(f'the bridge turned the light in between: {(now() - shown) * 1000:.0f} ms, {b.hand.count} pictures, '
+                f'longest gap {max(b.hand.gap, now() - b.hand.seen) * 1000:.0f} ms')
+            b.hand = None
+        for _ in range(60 if mine else 0):
+            if owner(vt).get('ACTIVE') == '1' and b.active() == vt:
+                break
+            time.sleep(0.05)
+            b.go(vt)
+    return mine
+
+
+def forget():
+    with open(RUN + '/state', 'w'):
+        pass
+
+
+def main():
+    signal.signal(signal.SIGCHLD, signal.SIG_IGN)
+    ply = 0
+    for _ in range(100):
+        ply = plymouthd()
+        if ply:
+            break
+        time.sleep(0.1)
+    if not ply:
+        return
+    b = Bridge(ply)
+    home = b.active()
+
+    # GDM opens either the desktop on another terminal or the login screen here
+    while b.alive() and b.active() == home and owner(home).get('CLASS') != 'greeter':
+        b.step(0.05)
+    if not b.alive() or b.active() == SPARE:
+        return
+    vt = b.active()
+    mine = carry(b, vt, SPARE, True)
+    entry = mine and owner(vt).get('CLASS') == 'greeter'
+    if not entry:
+        os.unlink(RUN + '/bridge')
+    else:
+        forget()
+    time.sleep(5)       # plymouth quits only after the light has finished opening the screen
+    signal.signal(signal.SIGCHLD, signal.SIG_DFL)
+    subprocess.run([PLY, 'quit', '--retain-splash'], check=False, timeout=10 * SLOW)
+    signal.signal(signal.SIGCHLD, signal.SIG_IGN)
+    fcntl.ioctl(b.spare, KDSETMODE, KD_TEXT)
+    fcntl.ioctl(b.spare, VT_SETMODE, struct.pack('bbhhh', VT_AUTO, 0, 0, 0, 0))
+
+    # login screen: sleep until somebody logs in, then do the same handover for the desktop
+    while entry:
+        b.act.seek(0)
+        b.act.read()
+        if b.active() == vt:
+            b.poll.poll(60000)
+        if b.active() != vt:
+            for _ in range(20):
+                if owner(b.active()):
+                    break
+                time.sleep(0.02)
+            if owner(b.active()).get('CLASS') == 'user' and owner(vt).get('CLASS') == 'greeter' and owner(b.active()).get('LEADER') and fresh(b.active()):
+                b.ply = 1
+                carry(b, b.active(), vt, False)
+            return
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    finally:
+        try:
+            os.unlink(RUN + '/bridge')
+        except OSError:
+            pass

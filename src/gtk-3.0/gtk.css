@@ -1,0 +1,12 @@
+/* PharOS: the same three window buttons in apps that still use GTK 3 */
+headerbar button.titlebutton.close, headerbar button.titlebutton.minimize, headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.close, .titlebar button.titlebutton.minimize, .titlebar button.titlebutton.maximize {
+  min-width: 13px; min-height: 13px; padding: 0; margin: 0 4px; border: none; border-radius: 99px;
+  background-image: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14); color: transparent; -gtk-icon-shadow: none; text-shadow: none;
+}
+button.titlebutton.close { background-color: #ff5f57; }
+button.titlebutton.minimize { background-color: #febc2e; }
+button.titlebutton.maximize { background-color: #28c840; }
+headerbar button.titlebutton:hover, .titlebar button.titlebutton:hover { color: rgba(60, 0, 0, 0.72); }
+headerbar button.titlebutton:backdrop, .titlebar button.titlebutton:backdrop { background-color: rgba(128, 118, 140, 0.45); }
+button.titlebutton image { min-width: 13px; min-height: 13px; padding: 0; -gtk-icon-transform: scale(0.62); }

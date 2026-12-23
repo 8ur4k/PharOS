@@ -1,0 +1,51 @@
+.pharos { background-color: transparent; }
+.pharos-clock { spacing: 0; }
+.pharos-date { font-size: 21px; font-weight: 500; color: #fff; text-align: center; }
+.pharos-time { font-size: 124px; font-weight: 300; color: #fff; text-align: center; }
+.pharos .unlock-dialog-clock-time { font-size: 124px; font-weight: 300; color: #fff; }
+.pharos .unlock-dialog-clock-date { font-size: 21px; font-weight: 500; color: #fff; }
+.pharos .unlock-dialog-clock-hint { font-size: 15px; font-weight: 500; color: #fff; padding: 7px 18px; border-radius: 99px; background-color: rgba(40, 12, 84, .5); }
+.pharos .login-dialog-prompt-entry { background-color: rgba(40, 12, 84, .55) !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .42) !important; border-radius: 999px !important; padding: 13px 22px !important; min-width: 270px; box-shadow: none !important; caret-color: #ffce7a; }
+.pharos .login-dialog-prompt-entry:focus { border-color: #ffce7a !important; }
+.pharos .login-dialog-prompt-entry StLabel.hint-text { color: rgba(255, 255, 255, .8) !important; }
+.pharos .user-widget, .pharos .user-widget-label, .pharos .login-dialog-message { color: #fff; }
+.pharos .user-icon { background-color: #ffce7a !important; color: #2a0f55 !important; }
+.pharos .login-dialog-user-list-item { border-radius: 24px; background-color: rgba(40, 12, 84, .42); color: #fff; }
+.pharos .login-dialog-user-list-item:hover, .pharos .login-dialog-user-list-item:focus, .pharos .login-dialog-user-list-item:selected { background-color: rgba(40, 12, 84, .66); box-shadow: none; }
+.pharos .login-dialog-not-listed-label { color: #fff; }
+.pharos .login-dialog-button { background-color: rgba(40, 12, 84, .5); color: #fff; }
+.pharos .login-dialog-button:hover, .pharos .login-dialog-button:focus { background-color: rgba(40, 12, 84, .75); }
+#panel.login-screen, #panel.unlock-screen { background-color: transparent; }
+#lockDialogGroup { background-color: #000; }
+.pharos .login-dialog-not-listed-button { background-color: rgba(40, 12, 84, .5); border-radius: 99px; padding: 7px 18px; }
+.pharos .login-dialog-not-listed-button:hover, .pharos .login-dialog-not-listed-button:focus { background-color: rgba(40, 12, 84, .75); }
+.pharos .login-dialog-not-listed-button .login-dialog-not-listed-label { background-color: transparent; }
+.pharos .login-dialog-prompt-layout { margin-top: 0; }
+.pharos .user-widget.vertical .user-icon { icon-size: 104px; }
+.pharos .user-widget.vertical .user-widget-label { font-size: 23px; font-weight: 600; padding-top: 8px; }
+.pharos .next-button { background-color: transparent !important; box-shadow: none !important; }
+.pharos .login-dialog-user-selection-box { padding-top: 0; }
+.pharos .unlock-dialog-clock { margin-top: 0; }
+.pharos-low .pharos-time { font-size: 92px; }
+.pharos-low .pharos-date { font-size: 17px; }
+.pharos-low .user-widget.vertical .user-icon { icon-size: 72px; }
+.pharos-low .user-widget.vertical .user-widget-label { font-size: 18px; padding-top: 0; }
+.pharos-low .user-widget.vertical { spacing: 4px; }
+.pharos-low .login-dialog-prompt-entry { padding: 9px 18px !important; min-width: 240px; }
+.pharos-low .login-dialog-prompt-entry-area { margin-top: 0; }
+.pharos-low .user-widget.vertical .user-icon StIcon { padding: 14px; }
+/* menus and questions that open over the lighthouse */
+.pharos-stage .popup-menu-content, .pharos-stage .modal-dialog { background-color: #2b1050; background-gradient-direction: vertical; background-gradient-start: #331460; background-gradient-end: #1c0a38; border: 1px solid rgba(226, 198, 255, .2); color: #fff; }
+.pharos-stage .popup-menu-arrow { color: #331460; }
+.pharos-stage .popup-menu-item { color: #fff; }
+.pharos-stage .popup-menu-item:hover, .pharos-stage .popup-menu-item:focus, .pharos-stage .popup-menu-item.selected { background-color: rgba(255, 255, 255, .12); color: #fff; }
+.pharos-stage .quick-settings .icon-button, .pharos-stage .quick-toggle, .pharos-stage .quick-toggle-has-menu .quick-toggle, .pharos-stage .quick-toggle-has-menu .quick-toggle-menu-button { background-color: rgba(255, 255, 255, .1); color: #fff; }
+.pharos-stage .quick-settings .icon-button:hover, .pharos-stage .quick-settings .icon-button:focus, .pharos-stage .quick-toggle:hover, .pharos-stage .quick-toggle:focus, .pharos-stage .quick-toggle-has-menu .quick-toggle-menu-button:hover, .pharos-stage .quick-toggle-has-menu .quick-toggle-menu-button:focus { background-color: rgba(255, 255, 255, .18); color: #fff; }
+.pharos-stage .quick-toggle:checked, .pharos-stage .quick-toggle-has-menu .quick-toggle:checked { background-gradient-direction: horizontal; background-gradient-start: #d9219f; background-gradient-end: #8a35f5; color: #fff; }
+.pharos-stage .quick-toggle-has-menu .quick-toggle:checked { background-gradient-end: #a22ed4; }
+.pharos-stage .quick-toggle-has-menu .quick-toggle-menu-button:checked { background-gradient-direction: horizontal; background-gradient-start: #a22ed4; background-gradient-end: #8a35f5; color: #fff; }
+.pharos-stage .quick-toggle-menu { background-color: #3a1a68; border: 1px solid rgba(226, 198, 255, .16); color: #fff; }
+.pharos-stage .modal-dialog-button { background-color: rgba(255, 255, 255, .12); color: #fff; }
+.pharos-stage .modal-dialog-button:hover, .pharos-stage .modal-dialog-button:focus { background-color: rgba(255, 255, 255, .2); color: #fff; }
+.pharos-stage #panel.login-screen .panel-button:hover, .pharos-stage #panel.unlock-screen .panel-button:hover, .pharos-stage #panel .panel-button:active { box-shadow: inset 0 0 0 100px rgba(255, 255, 255, .16); }
+.pharos-stage .popup-menu-content, .pharos-stage .modal-dialog { box-shadow: none; }

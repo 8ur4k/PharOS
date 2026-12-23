@@ -1,0 +1,141 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Use at least %d characters"
+msgstr "En az %d karakter olsun"
+
+msgid "Leave your user name out of it"
+msgstr "İçinde kullanıcı adın geçmesin"
+
+msgid "Too easy to guess, use more different characters"
+msgstr "Çok kolay tahmin edilir, daha çeşitli karakter kullan"
+
+msgid "Digits alone are not enough, add a few letters"
+msgstr "Yalnızca rakam olmasın, birkaç harf ekle"
+
+msgid "A very common password, choose another one"
+msgstr "Çok yaygın bir parola, başka bir tane seç"
+
+msgid "This account has no password. Anyone who turns the computer on can get in."
+msgstr "Bu hesapta parola yok. Bilgisayarı açan herkes girebilir."
+
+msgid "Password"
+msgstr "Parola"
+
+msgid "Set a new password"
+msgstr "Yeni parola koy"
+
+msgid "New password"
+msgstr "Yeni parola"
+
+msgid "New password, once more"
+msgstr "Yeni parola, bir daha"
+
+msgid "Set Password"
+msgstr "Parolayı Koy"
+
+msgid "Your account is protected by a password"
+msgstr "Hesabın parolayla korunuyor"
+
+msgid "Change password"
+msgstr "Parolayı değiştir"
+
+msgid "Opens the Users page in Settings"
+msgstr "Ayarlar’da Kullanıcılar sayfası açılır"
+
+msgid "For development"
+msgstr "Geliştirme için"
+
+msgid "Without a password anyone who turns the computer on gets in, and programs can become administrator without asking. Put it back when you are done."
+msgstr "Parola kalkarsa bilgisayarı açan herkes girer ve içindeki programlar sormadan yönetici yetkisi alabilir. İşin bitince geri koy."
+
+msgid "Remove password…"
+msgstr "Parolayı kaldır…"
+
+msgid "The account could not be read"
+msgstr "Hesap bilgisine ulaşılamadı"
+
+msgid "The two passwords are not the same"
+msgstr "İki parola aynı değil"
+
+msgid "Ready"
+msgstr "Hazır"
+
+msgid "Now type it once more"
+msgstr "Şimdi bir daha yaz"
+
+msgid "Password set. You will be asked for it from now on."
+msgstr "Parola kondu. Bundan sonra girerken sorulacak."
+
+msgid "The password could not be set, the account still has none"
+msgstr "Parola konamadı, hesap hâlâ parolasız"
+
+msgid "Remove the password?"
+msgstr "Parola kaldırılsın mı?"
+
+msgid "Your account will have no password. You will be asked for the current one to confirm."
+msgstr "Hesabın parolasız kalacak. Onaylamak için şimdiki parolan sorulacak."
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Password removed"
+msgstr "Parola kaldırıldı"
+
+msgid "Not removed, your password is still there"
+msgstr "Kaldırılmadı, parolan duruyor"
+
+msgid "PharOS is not installed"
+msgstr "PharOS kurulmadı"
+
+msgid "Start the installation from the PharOS disc."
+msgstr "Kurulumu PharOS diskinden başlat."
+
+msgid "PharOS is installed"
+msgstr "PharOS kuruldu"
+
+msgid "Everything will be in place after a restart."
+msgstr "Yeniden başlatınca hepsi yerinde olacak."
+
+msgid "PharOS is only partly installed"
+msgstr "PharOS eksik kuruldu"
+
+msgid "Some steps did not work. Details: %s"
+msgstr "Bazı adımlar olmadı. Ayrıntı: %s"
+
+msgid "PharOS stopped half way"
+msgstr "PharOS yarım kaldı"
+
+msgid "The desktop is ready, the system part is not installed. Run it from the disc again."
+msgstr "Masaüstü hazır, sistem bölümü kurulmadı. Diskten yeniden çalıştır."
+
+msgid "Set, change or remove the password of your account"
+msgstr "Hesabının parolasını koy, değiştir ya da kaldır"
+
+msgid "password;login;"
+msgstr "parola;şifre;giriş;"
+
+msgid "Updating. Do not turn off the computer."
+msgstr "Güncelleniyor. Bilgisayarı kapatma."
+
+msgid "Updating  %"
+msgstr "Güncelleniyor  %"
+
+msgid "   Do not turn off the computer."
+msgstr "   Bilgisayarı kapatma."
+
+msgid "The PharOS look has been removed"
+msgstr "PharOS görünümü kaldırıldı"
+
+msgid "Log out and in again."
+msgstr "Oturumu kapatıp aç."
+
+msgid "The disc cannot be read correctly. Eject it, insert it again and start over."
+msgstr "Disk doğru okunamıyor. Çıkarıp yeniden tak ve baştan başla."

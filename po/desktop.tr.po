@@ -1,0 +1,455 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PharOS\n"
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "Utilities"
+msgstr "Araçlar"
+
+msgid "Internet"
+msgstr "İnternet"
+
+msgid "Office"
+msgstr "Ofis"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Audio & Video"
+msgstr "Ses ve Video"
+
+msgid "Games"
+msgstr "Oyunlar"
+
+msgid "Development"
+msgstr "Geliştirme"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Remove from Dock"
+msgstr "Dock’tan Çıkar"
+
+msgid "Keep in Dock"
+msgstr "Dock’ta Tut"
+
+msgid "Search apps"
+msgstr "Uygulama ara"
+
+msgid "No app with this name"
+msgstr "Böyle bir uygulama yok"
+
+msgid "Untitled Folder"
+msgstr "Adsız Klasör"
+
+msgid "The folder could not be created"
+msgstr "Klasör oluşturulamadı"
+
+msgid "The name could not be changed"
+msgstr "Ad değiştirilemedi"
+
+msgid "“%s” could not be moved to the Trash"
+msgstr "“%s” Çöp Sepetine taşınamadı"
+
+msgid "The files could not be moved"
+msgstr "Dosyalar taşınamadı"
+
+msgid "Move to Trash"
+msgstr "Çöp Sepetine Taşı"
+
+msgid "Get Info"
+msgstr "Bilgi Ver"
+
+msgid "Rename"
+msgstr "Yeniden Adlandır"
+
+msgid "Copy “%s”"
+msgstr "“%s” Ögesini Kopyala"
+
+msgid "New Folder"
+msgstr "Yeni Klasör"
+
+msgid "Paste"
+msgstr "Yapıştır"
+
+msgid "Show Desktop Folder"
+msgstr "Masaüstü Klasörünü Göster"
+
+msgid "Sort By"
+msgstr "Sırala"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Kind"
+msgstr "Tür"
+
+msgid "Date Modified"
+msgstr "Değiştirilme Tarihi"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Change Wallpaper…"
+msgstr "Duvar Kâğıdını Değiştir…"
+
+msgid "Display Settings…"
+msgstr "Ekran Ayarları…"
+
+msgid "Force Quit Applications"
+msgstr "Uygulamalardan Çıkmaya Zorla"
+
+msgid "If an app doesn’t respond, choose it and click Force Quit."
+msgstr "Yanıt vermeyen uygulamayı seç, sonra Çıkmaya Zorla’ya tıkla."
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Force Quit"
+msgstr "Çıkmaya Zorla"
+
+msgid "New Window"
+msgstr "Yeni Pencere"
+
+msgid "Options"
+msgstr "Seçenekler"
+
+msgid "Open at Login"
+msgstr "Girişte Aç"
+
+msgid "The login setting could not be changed"
+msgstr "Girişte açma ayarı değişmedi"
+
+msgid "Show in Files"
+msgstr "Dosyalar’da Göster"
+
+msgid "Show All Windows"
+msgstr "Tüm Pencereleri Göster"
+
+msgid "Hide"
+msgstr "Gizle"
+
+msgid "Show"
+msgstr "Göster"
+
+msgid "Quit"
+msgstr "Çık"
+
+msgid "Apps"
+msgstr "Uygulamalar"
+
+msgid "Downloads"
+msgstr "İndirilenler"
+
+msgid "Nothing downloaded yet"
+msgstr "Henüz bir şey indirilmedi"
+
+msgid "Open in Files"
+msgstr "Dosyalar’da Aç"
+
+msgid "Trash"
+msgstr "Çöp Sepeti"
+
+msgid "Empty Trash"
+msgstr "Çöp Sepetini Boşalt"
+
+msgid "Turn Hiding Off"
+msgstr "Gizlemeyi Kapat"
+
+msgid "Turn Hiding On"
+msgstr "Gizlemeyi Aç"
+
+msgid "Turn Magnification Off"
+msgstr "Büyütmeyi Kapat"
+
+msgid "Turn Magnification On"
+msgstr "Büyütmeyi Aç"
+
+msgid "Position on Screen"
+msgstr "Ekrandaki Konum"
+
+msgid "Left"
+msgstr "Sol"
+
+msgid "Bottom"
+msgstr "Alt"
+
+msgid "Right"
+msgstr "Sağ"
+
+msgid "Dock Settings…"
+msgstr "Dock Ayarları…"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Press Return to copy"
+msgstr "Kopyalamak için Enter"
+
+msgid "App"
+msgstr "Uygulama"
+
+msgid "Search the web for “%s”"
+msgstr "Web’de “%s” ara"
+
+msgid "File"
+msgstr "Dosya"
+
+msgid "Edit"
+msgstr "Düzen"
+
+msgid "View"
+msgstr "Görüntü"
+
+msgid "Go"
+msgstr "Git"
+
+msgid "Window"
+msgstr "Pencere"
+
+msgid "Help"
+msgstr "Yardım"
+
+msgid "About This Computer"
+msgstr "Bu Bilgisayar Hakkında"
+
+msgid "System Settings…"
+msgstr "Sistem Ayarları…"
+
+msgid "App Store…"
+msgstr "Uygulama Mağazası…"
+
+msgid "Force Quit…"
+msgstr "Çıkmaya Zorla…"
+
+msgid "Sleep"
+msgstr "Uyku"
+
+msgid "Restart…"
+msgstr "Yeniden Başlat…"
+
+msgid "Shut Down…"
+msgstr "Bilgisayarı Kapat…"
+
+msgid "Lock Screen"
+msgstr "Ekranı Kilitle"
+
+msgid "Log Out %s…"
+msgstr "%s Oturumunu Kapat…"
+
+msgid "Recent Items"
+msgstr "Son Kullanılanlar"
+
+msgid "About %s"
+msgstr "%s Hakkında"
+
+msgid "Settings…"
+msgstr "Ayarlar…"
+
+msgid "Empty Trash…"
+msgstr "Çöp Sepetini Boşalt…"
+
+msgid "Hide %s"
+msgstr "%s Uygulamasını Gizle"
+
+msgid "Hide Others"
+msgstr "Diğerlerini Gizle"
+
+msgid "Show All"
+msgstr "Tümünü Göster"
+
+msgid "Quit %s"
+msgstr "%s Uygulamasından Çık"
+
+msgid "New Tab"
+msgstr "Yeni Sekme"
+
+msgid "Open Location…"
+msgstr "Adres Aç…"
+
+msgid "Open…"
+msgstr "Aç…"
+
+msgid "Close Window"
+msgstr "Pencereyi Kapat"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Print…"
+msgstr "Yazdır…"
+
+msgid "Undo"
+msgstr "Geri Al"
+
+msgid "Redo"
+msgstr "Yinele"
+
+msgid "Cut"
+msgstr "Kes"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Select All"
+msgstr "Tümünü Seç"
+
+msgid "Find…"
+msgstr "Bul…"
+
+msgid "as Icons"
+msgstr "Simge Olarak"
+
+msgid "as List"
+msgstr "Liste Olarak"
+
+msgid "Show Hidden Files"
+msgstr "Gizli Dosyaları Göster"
+
+msgid "Show Sidebar"
+msgstr "Kenar Çubuğunu Göster"
+
+msgid "Actual Size"
+msgstr "Gerçek Boyut"
+
+msgid "Zoom In"
+msgstr "Büyüt"
+
+msgid "Zoom Out"
+msgstr "Küçült"
+
+msgid "Exit Full Screen"
+msgstr "Tam Ekrandan Çık"
+
+msgid "Enter Full Screen"
+msgstr "Tam Ekrana Geç"
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "Forward"
+msgstr "İleri"
+
+msgid "Enclosing Folder"
+msgstr "Üst Klasör"
+
+msgid "Recents"
+msgstr "Son Kullanılanlar"
+
+msgid "Home"
+msgstr "Ev"
+
+msgid "Desktop"
+msgstr "Masaüstü"
+
+msgid "Documents"
+msgstr "Belgeler"
+
+msgid "Pictures"
+msgstr "Resimler"
+
+msgid "Go to Folder…"
+msgstr "Klasöre Git…"
+
+msgid "Minimize"
+msgstr "Simge Durumuna Küçült"
+
+msgid "Zoom"
+msgstr "Büyüt / Küçült"
+
+msgid "Center"
+msgstr "Ortala"
+
+msgid "Move & Resize"
+msgstr "Taşı ve Boyutlandır"
+
+msgid "Top"
+msgstr "Üst"
+
+msgid "Top Left"
+msgstr "Sol Üst"
+
+msgid "Top Right"
+msgstr "Sağ Üst"
+
+msgid "Bottom Left"
+msgstr "Sol Alt"
+
+msgid "Bottom Right"
+msgstr "Sağ Alt"
+
+msgid "Mission Control"
+msgstr "Pencerelere Genel Bakış"
+
+msgid "%s Help"
+msgstr "%s Yardımı"
+
+msgid "Keyboard Shortcuts"
+msgstr "Klavye Kısayolları"
+
+msgid "PharOS Help"
+msgstr "PharOS Yardımı"
+
+msgid "Search the Web for Help"
+msgstr "Yardımı Web’de Ara"
+
+msgid "Dock Settings"
+msgstr "Dock Ayarları"
+
+msgid "Size and Position"
+msgstr "Boyut ve Konum"
+
+msgid "Position on screen"
+msgstr "Ekrandaki konum"
+
+msgid "Magnification"
+msgstr "Büyütme"
+
+msgid "Magnify icons"
+msgstr "Simgeleri büyüt"
+
+msgid "While the pointer passes over them"
+msgstr "Fare üzerinden geçerken"
+
+msgid "Magnified size"
+msgstr "Büyütme boyutu"
+
+msgid "Behaviour"
+msgstr "Davranış"
+
+msgid "Hide automatically"
+msgstr "Otomatik gizle"
+
+msgid "Appears when the pointer reaches the edge of the screen. When off, it stays until a window covers it."
+msgstr "Fare ekranın kenarına gidince görünür. Kapalıyken bir pencere üstüne gelene kadar açık kalır."
+
+msgid "Bounce while opening"
+msgstr "Açılırken zıplasın"
+
+msgid "Show a dot for open apps"
+msgstr "Açık uygulamaları noktayla göster"
+
+msgid "Show files on the desktop"
+msgstr "Dosyaları masaüstünde göster"
+
+msgid "Icons"
+msgstr "Simgeler"
+
+msgid "Frame installed apps"
+msgstr "Yüklenen uygulamaları cam çerçeveye al"
+
+msgid "Icons of apps you add take the same shape as the others."
+msgstr "Sonradan kurulan uygulamaların simgeleri diğerleriyle aynı biçimde görünür."
+
+msgid "Copy %d Item"
+msgid_plural "Copy %d Items"
+msgstr[0] "%d Ögeyi Kopyala"
+msgstr[1] "%d Ögeyi Kopyala"

@@ -1,0 +1,12 @@
+#!/bin/bash
+# Runs right before the desktop shell: the opening curtain is used only if it was made for the installed version.
+lib=/usr/share/pharos/curtain
+[ -n "$XDG_RUNTIME_DIR" ] || exit 0; all=
+[ "$1" = gdm ] && [ -d /usr/share/pharos/theme ] && all=/org/gnome/shell/theme=/usr/share/pharos/theme
+env="$XDG_RUNTIME_DIR/pharos-curtain.env"; rm -f "$env"
+if [ -r $lib/layout.js ] && [ -r $lib/source ] && src=$(cat $lib/source) && [ -e "$src" ] &&
+   [ ! "$src" -nt $lib/.stamp ] && [ ! "$src" -ot $lib/.stamp ]; then
+  all="${all:+$all:}/org/gnome/shell/ui/layout.js=$lib/layout.js"
+fi
+[ -n "$all" ] && echo "G_RESOURCE_OVERLAYS=$all" > "$env"
+exit 0

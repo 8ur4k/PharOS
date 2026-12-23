@@ -1,0 +1,213 @@
+// ---- PharOS overrides -------------------------------------------------
+$dark: $variant == 'dark';
+$ink: if($dark, #f7f0ff, #24103d);
+$dim: if($dark, rgba(236,220,255,.66), rgba(54,24,92,.68));
+@function w($a) { @return if($dark, rgba(232,208,255,$a), rgba(112,48,190,$a)); }
+$hair: if($dark, rgba(226,198,255,.13), rgba(136,72,208,.15));
+$card: if($dark, rgba(214,178,255,.085), rgba(246,232,255,.72));
+$card_h: if($dark, rgba(214,178,255,.15), rgba(236,214,254,.85));
+$card_a: if($dark, rgba(214,178,255,.21), rgba(224,194,252,.95));
+$solid: if($dark, #1c0d2f, #faf4ff);
+
+@mixin glow {
+  background-color: #d9219f;
+  background-gradient-direction: horizontal;
+  background-gradient-start: #d9219f;
+  background-gradient-end: #8a35f5;
+  color: #fff;
+  border: none;
+}
+@mixin glow-hover { background-gradient-start: #e63aae; background-gradient-end: #9a4bff; }
+@mixin plate { background-gradient-direction: none; background-color: $card; border: 1px solid $hair; box-shadow: none; color: $ink;
+  &:hover, &:focus { background-color: $card_h; } &:active { background-color: $card_a; } }
+
+stage { color: $ink; }
+
+// --- menu bar: letters straight on the wallpaper
+#panel.pharos-bar {
+  background-color: transparent !important; box-shadow: none !important; height: 30px;
+  font-size: 13.5px; font-weight: 500;
+  #panelLeft, #panelCenter, #panelRight { margin: 0; padding: 0; spacing: 0; }
+  #panelLeft { margin-left: 8px; } #panelRight { margin-right: 8px; }
+  .panel-button { border: 3px solid transparent; border-radius: 9px; -natural-hpadding: 9px; -minimum-hpadding: 4px; font-weight: 500; }
+  .panel-button.clock-display .clock { border: none; padding: 0; }
+  .system-status-icon { icon-size: 15px; padding: 0; margin: 0 3px; }
+  .pharos-bar-logo { icon-size: 17px; margin: 0 2px; }
+  .pharos-bar-app { font-weight: 700; }
+  .panel-status-indicators-box, .panel-status-menu-box { spacing: 2px; }
+  .pharos-gone { margin: 0; padding: 0; }
+}
+@mixin bar($letters, $veil) {
+  .panel-button, .panel-button .clock { color: $letters !important; }
+  .panel-button:hover, .panel-button:focus { box-shadow: none !important; }
+  .panel-button.clock-display:hover .clock { box-shadow: none !important; }
+  .panel-button:active, .panel-button:checked, .panel-button.active { box-shadow: inset 0 0 0 100px $veil !important; }
+  .panel-button.clock-display:active .clock, .panel-button.clock-display:checked .clock { box-shadow: none !important; }
+}
+#panel.pharos-on-dark { @include bar(#fff, rgba(255,255,255,.20)); }
+#panel.pharos-on-light { @include bar(#1c0d2f, rgba(28,13,47,.14)); }
+
+// menus of the bar and of the desktop: small, tight, the row under the pointer in colour
+.pharos-bar-menu, .pharos-dock-menu, .background-menu, .window-menu {
+  -arrow-rise: 3px; min-width: 190px; font-size: 13.5px;
+  .popup-menu-content { border-radius: 13px; padding: 5px; }
+  .popup-menu-item { padding: 4px 10px; border-radius: 8px; spacing: 6px; min-height: 0; transition-duration: 0ms;
+    &:hover, &:focus, &:selected { background-color: $ph_accent; color: #fff; .pharos-shortcut { color: rgba(255,255,255,.85); } }
+    &:insensitive { color: w(.38); }
+    &:checked { border-radius: 8px !important; background-color: transparent; color: $ink; &:hover, &:focus { background-color: $ph_accent; color: #fff; } } }
+  .popup-sub-menu { background-color: transparent; .popup-menu-item { padding-left: 24px; } }
+  .popup-separator-menu-item { padding: 4px 10px; &:hover, &:focus { background-color: transparent; } }
+  .popup-menu-ornament { width: 14px; icon-size: 14px; }
+}
+.pharos-shortcut { color: w(.55); font-size: 13px; padding-left: 34px; }
+
+// --- search
+.pharos-find { background-color: transparent; border-radius: 28px; color: $ink; }
+.pharos-find-field { background-color: transparent !important; border: none !important; box-shadow: none !important; border-radius: 28px; padding: 0 20px; font-size: 21px; font-weight: 400; color: $ink; caret-color: if($dark, #e58bff, #a32be0); selection-background-color: if($dark, #7a35d8, #d9b0ff);
+  StLabel.hint-text { color: w(.50); } }
+.pharos-find-icon { icon-size: 21px; padding: 0 12px 0 2px; color: w(.75); }
+.pharos-find-list { padding: 6px 10px 12px 10px; border-top: 1px solid w(.12); }
+.pharos-find-row { border-radius: 14px; padding: 0 12px 0 8px; border: none; background-color: transparent; box-shadow: none; color: $ink;
+  > StBoxLayout { spacing: 10px; }
+  &:selected, &:selected:hover { background-color: $ph_accent; color: #fff; .pharos-find-detail { color: rgba(255,255,255,.80); } }
+  &:hover { background-color: transparent; } }
+.pharos-find-name { font-size: 15px; font-weight: 500; }
+.pharos-find-detail { font-size: 13px; color: w(.55); max-width: 270px; }
+
+// --- files on the desktop
+.pharos-file { padding: 2px 4px; }
+.pharos-file-picture { border-radius: 10px; padding: 4px; }
+.pharos-file-thumb { border-radius: 4px; }
+.pharos-file-name { font-size: 12.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.85); text-align: center; padding: 1px 6px; border-radius: 6px; margin-top: 2px; }
+#pharosDesktop.pharos-on-light .pharos-file-name { color: #1c0d2f; text-shadow: 0 0 4px rgba(255,255,255,.75); }
+.pharos-file:selected .pharos-file-picture { background-color: rgba(120,120,130,.38); }
+#pharosDesktop .pharos-file:selected { .pharos-file-name { background-color: rgba(120,120,130,.75); color: #fff; text-shadow: none; } }
+#pharosDesktop:active .pharos-file:selected .pharos-file-name { background-color: $ph_accent; color: #fff; }
+.pharos-file-entry { font-size: 12.5px; padding: 1px 6px; min-height: 0; border-radius: 6px; width: 100px; margin-top: 2px; text-align: center; background-color: $solid; color: $ink; border: 2px solid $ph_accent; }
+.pharos-file:drop .pharos-file-picture { background-color: rgba(120,120,130,.38); }
+#pharosDesktop .pharos-file:drop .pharos-file-name { background-color: $ph_accent; color: #fff; text-shadow: none; }
+.pharos-band { background-color: rgba(200,160,255,.18); border: 1px solid rgba(225,200,255,.65); border-radius: 3px; }
+
+// --- force quit
+.pharos-force { width: 25em; }
+.pharos-force-title { font-weight: 700; font-size: 15px; text-align: center; }
+.pharos-force-text { font-size: 13px; color: $dim; text-align: center; padding: 6px 0 12px 0; }
+.pharos-force-list { background-color: w(.07); border-radius: 14px; padding: 5px; }
+.pharos-force-row { border-radius: 9px; padding: 6px 10px; background-color: transparent; border: none; box-shadow: none; color: $ink; > StBoxLayout { spacing: 10px; } &:hover { background-color: w(.08); } &:checked { background-color: $ph_accent; color: #fff; } }
+
+// --- popovers
+.popup-menu-boxpointer { -arrow-rise: 8px; }
+.popup-menu-content { background-color: transparent; border: none; box-shadow: none; border-radius: 22px; padding: 8px; }
+.popup-menu { color: $ink; }
+.popup-menu-item { background-color: transparent; border-radius: 14px; color: $ink;
+  &:hover, &:focus, &:selected { background-color: w(.13); color: $ink; }
+  &:active { background-color: w(.20); }
+  &:checked { background-color: w(.10); border-radius: 14px 14px 0 0 !important; }
+}
+.popup-sub-menu { background-color: w(.07); border-radius: 0 0 14px 14px; border: none; .popup-menu-item { background-color: transparent; &:hover, &:focus { background-color: w(.12); } } }
+.popup-separator-menu-item .popup-separator-menu-item-separator { background-color: w(.16); }
+
+// --- quick settings
+.quick-settings { padding: 18px; border-radius: 34px;
+  .icon-button, .button { @include plate; }
+}
+.quick-toggle, .quick-toggle-has-menu .quick-toggle { @include plate; min-height: 50px;
+  &:checked { @include glow; &:hover, &:focus { @include glow-hover; } &:active { @include glow-hover; } }
+}
+.quick-toggle-has-menu .quick-toggle { border-right-width: 0; }
+.quick-toggle-has-menu .quick-toggle:checked { background-gradient-start: #d9219f; background-gradient-end: #a22ed4; }
+.quick-toggle-has-menu .quick-toggle-menu-button { @include plate; border-left-width: 0;
+  &:checked { @include glow; background-gradient-start: #a22ed4; background-gradient-end: #8a35f5; &:hover, &:focus { background-gradient-start: #b344e4; background-gradient-end: #9a4bff; } }
+}
+.quick-toggle-has-menu .quick-toggle-separator { width: 1px; background-color: w(.18); }
+.quick-toggle-has-menu:checked .quick-toggle-separator { background-color: rgba(255,255,255,.28); }
+.quick-toggle .quick-toggle-subtitle { color: $dim; }
+.quick-toggle:checked .quick-toggle-subtitle { color: rgba(255,255,255,.85); }
+.quick-toggle-menu { background-color: $solid; border: 1px solid if($dark, rgba(226,198,255,.16), rgba(140,80,210,.16)); border-radius: 24px; box-shadow: 0 12px 30px 0 rgba(20,4,40,if($dark,.45,.16));
+  .popup-menu-item { &:hover, &:focus { background-color: w(.13); } } 
+  .header .icon { background-color: w(.16); color: $ink; &.active { background-color: $ph_accent; color: #fff; } }
+}
+.slider { -slider-height: 6px; -slider-handle-radius: 9px; -slider-handle-border-width: 0;
+  -barlevel-height: 6px; -barlevel-background-color: w(.20); -barlevel-active-background-color: if($dark, #cf5cf5, #a32be0); color: if($dark, #fff, #fff); }
+.toggle-switch { background-color: w(.24); border-radius: 999px; &:checked { background-color: $ph_accent; } }
+
+// --- calendar & messages
+.datemenu-popover { border-radius: 30px; padding: 14px; }
+.message-list { border-color: w(.14); .message-list-placeholder { color: $dim; } }
+.message, .events-button, .world-clocks-button, .weather-button { @include plate; border-radius: 20px; }
+.message:second-in-stack, .message:lower-in-stack { background-color: if($dark, #251239, #f3e8fd); }
+.datemenu-today-button, .calendar { background-color: transparent; border: none; box-shadow: none; }
+.datemenu-today-button { border-radius: 18px; &:hover, &:focus { background-color: w(.10); } }
+.calendar .calendar-day { background-color: transparent; color: $ink; &:hover, &:focus { background-color: w(.14); }
+  &.calendar-weekend { color: $dim; } &.calendar-other-month { color: w(.42); }
+  &.calendar-today { @include glow; color: #fff !important; &:hover, &:focus { @include glow-hover; } } }
+.calendar .calendar-month-header { .pager-button, .calendar-month-label { background-color: transparent !important; &:hover { background-color: w(.12) !important; } } }
+.icon-button.flat, .button.flat { background-color: transparent; border-color: transparent; &:hover { background-color: w(.12); } &:active { background-color: w(.20); } }
+.calendar .calendar-day-heading { color: $dim; background-color: transparent !important; }
+
+.notification-banner { background-color: transparent; border: none; box-shadow: none; border-radius: 22px; margin: 8px 10px; &:hover, &:focus { background-color: w(.05); } }
+
+// --- OSD / switcher
+.osd-window { margin: 38px 10px 0 0; } // under the right end of the menu bar
+.osd-window, .resize-popup { background-color: transparent; border: none; box-shadow: none; color: $ink;
+  .level { -barlevel-background-color: w(.22); -barlevel-active-background-color: if($dark, #dd7cff, #a32be0); } }
+.switcher-list { background-color: transparent; border: none; box-shadow: none; border-radius: 32px; color: $ink;
+  .item-box { border-radius: 22px; background-color: transparent; color: $ink; &:selected, &:highlighted { background-color: w(.18); } } }
+
+// --- dialogs: glass would sit under the dimmer, so these are lacquered instead
+.modal-dialog { border-radius: 30px; border: 1px solid if($dark, rgba(226,198,255,.18), rgba(255,255,255,.9));
+  background-color: if($dark, #2c1547, #fffaff); background-gradient-direction: vertical; background-gradient-start: if($dark, #2c1547, #fffaff); background-gradient-end: if($dark, #170a28, #f2e6fd);
+  color: $ink; box-shadow: 0 24px 60px 0 rgba(20,4,40,if($dark,.55,.22)); }
+.modal-dialog .modal-dialog-button { @include plate; border-radius: 999px; background-color: w(.12);
+  &:hover, &:focus { background-color: w(.20); } &:default { @include glow; &:hover, &:focus { @include glow-hover; } } }
+
+// --- overview
+#overviewGroup { background-color: if($dark, #0d0518, #efe2fb); }
+.search-entry { @include plate; border-radius: 999px; min-height: 26px; &:focus { border: 1px solid if($dark, #d77bff, #a32be0); box-shadow: none !important; } }
+.dash-background { background-color: $card; border: 1px solid $hair; border-radius: 28px; box-shadow: none; margin-bottom: 12px; padding: 10px; }
+.search-section-content { background-color: $card; border: 1px solid $hair; border-radius: 26px; color: $ink; }
+// radius must match BACKGROUND_CORNER_RADIUS_PIXELS; the glow keeps the neighbouring workspace readable
+.workspace-background { border-radius: 30px; box-shadow: 0 2px 16px 2px if($dark, rgba(196,120,255,.34), rgba(96,30,170,.24)); background-color: transparent; }
+.window-caption { background-color: $solid; color: $ink; border-radius: 999px; border: 1px solid $hair; }
+.window-close { @include glow; border-radius: 999px; }
+.app-folder-dialog { background-color: if($dark, rgba(30,14,50,.94), rgba(250,244,255,.95)); border: 1px solid $hair; border-radius: 40px; }
+.overview-tile, .app-well-app .overview-icon, .grid-search-result { border-radius: 22px; }
+.overview-tile { background-color: transparent; color: $ink; &:hover, &:focus, &:selected { background-color: w(.13); } &:active { background-color: w(.20); } }
+.app-folder { background-color: $card; border: 1px solid $hair; }
+.page-indicator .page-indicator-icon { background-color: $ink; }
+
+// --- dock and overview dash
+#dash .dash-background { background-color: $card; border: 1px solid $hair; border-radius: 30px; box-shadow: none; }
+#dash .dash-item-container .show-apps, #dash .dash-item-container .overview-tile, #dash .dash-item-container .grid-search-result {
+  .overview-icon { background-color: transparent; color: $ink; border-radius: 18px; transition-duration: 160ms; }
+  &:hover .overview-icon, &:focus .overview-icon { background-color: w(.15); box-shadow: none !important; }
+  &:active .overview-icon, &:checked .overview-icon { background-color: w(.24); }
+}
+#dash .app-grid-running-dot { background-color: if($dark, #ef9bff, #a32be0); width: 14px; height: 4px; border-radius: 4px; offset-y: -10px; }
+.dash-separator { background-color: w(.22); }
+.dash-label { background-color: $solid; color: $ink; border: 1px solid $hair; border-radius: 999px; padding: 6px 14px; box-shadow: 0 6px 18px 0 rgba(20,4,40,if($dark,.4,.14)); }
+
+// --- the dock
+.pharos-dock-bar { background-color: transparent; border: none; }
+.pharos-dock-item { padding: 0; margin: 0; border: none; background-color: transparent; box-shadow: none; &:active { opacity: 1; } }
+.pharos-dock-dot { background-color: if($dark, #f3b4ff, #8d1fcf); border-radius: 99px; }
+.pharos-dock-line { background-color: if($dark, rgba(255,235,255,.30), rgba(70,16,120,.26)); }
+.pharos-dock-menu { min-width: 200px; max-width: 340px; }
+.pharos-stack-item { max-width: 320px; .popup-menu-icon { icon-size: 24px; } }
+
+// --- apps panel
+.pharos-launch-field { background-color: transparent !important; border: none !important; box-shadow: none !important; border-radius: 27px; padding: 0 20px; font-size: 17px; font-weight: 500; color: $ink; caret-color: if($dark, #e58bff, #a32be0); selection-background-color: if($dark, #7a35d8, #d9b0ff);
+  StLabel.hint-text { color: w(.55); } }
+.pharos-launch-find { icon-size: 19px; padding: 0 12px 0 2px; color: w(.75); }
+.pharos-launch-sheet { background-color: transparent; border-radius: 34px; padding: 16px 6px 10px 22px; color: $ink; }
+.pharos-launch-scroll StScrollBar { padding: 4px 0; min-width: 6px; StBin#trough { background-color: transparent; } StButton#vhandle { background-color: w(.28); border-radius: 99px; min-width: 6px; margin: 0; border: none; &:hover { background-color: w(.45); } } }
+.pharos-launch-chips { spacing: 6px; padding: 0 4px 12px 4px; }
+.pharos-launch-chip { border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 500; background-color: w(.07); color: $ink; border: none; box-shadow: none; transition-duration: 120ms;
+  &:hover { background-color: w(.14); } &:checked { background-color: if($dark, rgba(255,255,255,.92), #2a1244); color: if($dark, #23102f, #fff); } }
+.pharos-launch-tile { border-radius: 20px; padding: 0; border: none; background-color: transparent; box-shadow: none; transition-duration: 100ms;
+  &:hover, &:selected { background-color: w(.10); } &:active { background-color: w(.16); } }
+.pharos-launch-label { font-size: 12.5px; font-weight: 500; max-width: 100px; margin-top: 6px; color: $ink; text-align: center; }
+.pharos-launch-rule { background-color: w(.14); }
+.pharos-launch-none { color: w(.6); text-align: center; font-size: 15px; }
+// room for long button labels
+.end-session-dialog { width: 30em; }

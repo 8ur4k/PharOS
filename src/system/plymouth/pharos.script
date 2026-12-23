@@ -1,0 +1,109 @@
+# PharOS. Plan: 1440x900, lamp at 1010,142, water at 676.
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+W = Window.GetWidth(); H = Window.GetHeight(); X = Window.GetX(); Y = Window.GetY();
+k = W / 1440; if (H / 900 > k) k = H / 900;
+ox = X + (W - 1440 * k) / 2;
+mode = Plymouth.GetMode();
+closing = 0; if (mode == "shutdown" || mode == "reboot") closing = 1;
+
+tower = Sprite(Image("tower.png").Scale(Math.Int(580 * k), Math.Int(676 * k)));
+tower.SetX(ox + 720 * k); tower.SetZ(1);
+sea = Sprite(Image("black.png").Scale(W, Math.Int(H - 676 * k) + 2));
+sea.SetX(X); sea.SetY(Y + Math.Int(676 * k)); sea.SetZ(5);
+mist = Sprite(Image("mist.png").Scale(W, Math.Int(44 * k)));
+mist.SetX(X); mist.SetY(Y + Math.Int(676 * k) - Math.Int(44 * k)); mist.SetZ(5);
+light = Sprite(); light.SetX(ox + 490 * k); light.SetZ(3);
+calm = Sprite(Image("calm.png").Scale(Math.Int(180 * k), Math.Int(180 * k)));
+calm.SetX(ox + 920 * k); calm.SetZ(2);
+N = 60; have = 0; tick = 0; shown = -1; rest = 0; left = 1; turn = 0; rate = 1; push = 0; beat = 0;
+
+fun place(up) {
+  tower.SetY(Y + up * k);
+  light.SetY(Y + (up - 60) * k);
+  calm.SetY(Y + (up + 52) * k);
+}
+if (closing) place(0); else place(536);
+
+fun refresh() {
+  global.tick++;
+  t = global.tick / 50;
+  on = 1;
+  if (closing) {
+    p = t / 2.4; if (p > 1) p = 1;
+    place(p * p * p * 640);
+    on = 1 - p;
+  } else if (t < 2) {
+    p = t / 1.9; if (p > 1) p = 1;
+    q = 1 - p;
+    place(q * q * q * 536);
+    on = 0.25 + t * 2; if (on > 1) on = 1;
+  }
+  # half a turn is 1.1 s. The desktop keeps the same clock: each "tik" is the moment the
+  # beam should be level, and the small difference is made up over the next half turn.
+  global.turn += (global.rate + global.push) / 55;
+  global.beat++;
+  f = Math.Int((global.turn - Math.Int(global.turn)) * N) % N;
+  # the pictures between the pictures join one by one, once the first thirty are there
+  if (f % 2 && !global.beam[f] && (k > 2.1 || global.have < 30 || global.tick % 4)) f = f - 1;
+  if (f != global.shown) {
+    # each picture is prepared the first time it is needed, so nothing waits
+    if (!global.beam[f]) {
+      global.beam[f] = Image("beam-" + f + ".png").Scale(Math.Int(950 * k), Math.Int(502 * k));
+      global.have++;
+    }
+    light.SetImage(global.beam[f]);
+    global.shown = f;
+  }
+  # the next program takes over: the beams fade while still turning, the lamp keeps glowing
+  if (global.rest) {
+    global.left -= 0.07; if (global.left < 0) global.left = 0;
+    e = global.left * global.left * (3 - 2 * global.left);
+    on = on * e;
+  }
+  light.SetOpacity(on);
+}
+Plymouth.SetRefreshFunction(refresh);
+
+Plymouth.SetUpdateStatusFunction(fun(status) {
+  if (status == "pharos-rest") global.rest = 1;
+  if (status == "pharos-tick") {
+    miss = global.turn - Math.Int(global.turn + 0.5);
+    if (global.beat < 80) { # two beats in a row: the pace of this computer is known too
+      global.rate -= miss * 0.4;
+      if (global.rate < 0.7) global.rate = 0.7;
+      if (global.rate > 1.6) global.rate = 1.6;
+    }
+    global.push = 0 - miss;
+    if (global.push > 0.3) global.push = 0.3;
+    if (global.push < -0.3) global.push = -0.3;
+    global.beat = 0;
+  }
+});
+
+# words, only when the computer has something to say
+note = Sprite(); note.SetZ(10);
+fun say(text) {
+  if (text == "") { note.SetOpacity(0); return; }
+  i = Image.Text(text, 0.92, 0.88, 1, 1, "Sans 13");
+  note.SetImage(i); note.SetOpacity(1);
+  note.SetX(X + W / 2 - i.GetWidth() / 2); note.SetY(Y + H * 0.86);
+}
+# while updating, package names in English are noise: only the share that is done
+updating = 0;
+fun tell(text) {
+  if (text.CharAt(0) == "[") {
+    if (!global.updating) say("@UPDATING@");
+    global.updating = 1;
+  }
+  if (!global.updating) say(text);
+}
+Plymouth.SetMessageFunction(tell);
+Plymouth.SetHideMessageFunction(fun(text) { if (!global.updating) say(""); });
+Plymouth.SetDisplayPasswordFunction(fun(prompt, bullets) {
+  dots = ""; for (i = 0; i < bullets; i++) dots += "•";
+  if (bullets == 0) say(prompt); else say(dots);
+});
+Plymouth.SetDisplayQuestionFunction(fun(prompt, entry) { say(prompt + " " + entry); });
+Plymouth.SetDisplayNormalFunction(fun() { say(""); });
+Plymouth.SetSystemUpdateFunction(fun(progress) { global.updating = 1; say("@UPDATING_PERCENT@" + progress + "@KEEP_ON@"); });

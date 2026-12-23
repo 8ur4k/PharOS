@@ -1,0 +1,97 @@
+<p align="center"><img src="src/system/logo/pharos-logo.svg" width="112" alt="PharOS logo"></p>
+<h1 align="center">PharOS</h1>
+<p align="center">A Fedora GNOME desktop with Mac habits and its own look: purple glass and a gold lighthouse.</p>
+<p align="center"><img src="docs/images/lighthouse.jpg" alt="Artwork of the PharOS login screen: a lighthouse at dusk"></p>
+
+PharOS changes how an existing Fedora Workstation installation looks and behaves, from the boot screen to the desktop. The layout, the shortcuts and the small behaviours follow macOS; the artwork, icons and colours are its own. It is not a separate distribution: Fedora stays underneath and keeps delivering the updates.
+
+The name comes from the Pharos, the lighthouse of Alexandria.
+
+## What you get
+
+- **Dock** with autohide, optional magnification, bouncing icons, Downloads and Trash. It can sit at the bottom, left or right.
+- **Menu bar** with menus for the app in front.
+- **Search** (<kbd>Cmd</kbd> <kbd>Space</kbd>) for apps, settings, files and quick sums.
+- **Apps panel** with a search field, separate from the GNOME overview.
+- **Desktop files** with previews, sorting, drag and drop and renaming in place.
+- **Genie effect** when windows are minimised into the dock and come back.
+- **Glass** drawn by a shader: live blur, refraction at the rim and a soft shadow, in dark and light.
+- **Mac keys**: a small daemon makes <kbd>Cmd</kbd>, <kbd>Option</kbd> and <kbd>Control</kbd> act the way Mac hands expect.
+- **Boot, login and lock screens** where the lighthouse beam opens the desktop.
+- **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style, terminal palette and a small password app.
+
+<p align="center"><img src="docs/images/icons.png" alt="Twelve icons from the PharOS icon theme"></p>
+
+| Dark wallpaper | Light wallpaper |
+| --- | --- |
+| ![Dark wallpaper](docs/images/wallpaper-dark.jpg) | ![Light wallpaper](docs/images/wallpaper-light.jpg) |
+
+## Status
+
+The current version is 2.1.2. This is a personal project at an early stage.
+
+- It is made for **Fedora 45 with GNOME 51**. The shell extensions declare GNOME 51 only.
+- It has been used on one setup: an aarch64 virtual machine in UTM on an Apple silicon Mac. A key daemon for x86_64 is included, but PharOS has **not been tested on real hardware**.
+- The interface is in English and Turkish.
+- Dragging a file from the desktop into an open window does not work yet.
+
+> [!WARNING]
+> The installer changes system files, including the boot theme, kernel arguments, login screen and OS name. Try it in a virtual machine first, or take a snapshot before you start.
+
+## Install
+
+There is no ready-made disc to download yet, so build one first (see below).
+
+1. Attach the ISO to the Fedora machine and open the disc in Files.
+2. Right-click `install.sh` and choose **Run as a Program**.
+3. Enter your password or confirm when asked. This installs the system part.
+4. Restart.
+
+The system part only runs from the read-only disc, not from a cloned folder, so that nothing can change the files on the way. To update, eject the old disc before you attach the new one.
+
+### Uninstall
+
+Run both scripts, then restart:
+
+```bash
+/usr/local/share/pharos/uninstall-system.sh
+```
+
+```bash
+~/.local/share/pharos/uninstall.sh
+```
+
+## Build
+
+The build has only been run on Linux. It needs `bash`, Node.js (`npx sass`), gettext (`msgfmt`), Python 3 with the `ziglang` package, `glib-compile-schemas` and `genisoimage`.
+
+```bash
+bash build.sh PharOS.iso
+```
+
+This generates the stylesheets, translations, key daemon and checksums inside `src/`, then writes the disc. Do not edit those generated files by hand.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `src/` | Exactly what goes on the disc |
+| `src/install.sh` | Installer for the user part |
+| `src/system/install-system.sh` | Installer for the system part, started through `pkexec` |
+| `src/desktop@pharos/` | GNOME Shell extension: dock, menu bar, search, desktop files, glass |
+| `src/system/` | Login and lock screen, boot screens, key daemon, logo |
+| `src/firefox/`, `src/gtk-*`, `src/icons/` | Styles and icon theme |
+| `src/tools/` | Diagnostic report and frame timing |
+| `scss/` | Shell styles, on top of GNOME Shell's own Sass |
+| `po/` | Translations |
+| `test/` | Development scripts for a GNOME chroot and a QEMU image that are not included; the paths need adapting |
+
+## About the key daemon
+
+`pharos-keys` runs as a system service and reads the keyboard so that it can translate shortcuts. It does not store, log or send keystrokes, and its service has no network access. The source is one file: [`pharos-keys.c`](src/system/keys/pharos-keys.c).
+
+## License
+
+PharOS is free software under the [GNU General Public License, version 2 or later](LICENSE). The shell styles build on [GNOME Shell Sass](scss/gnome-shell-sass/README.md), which is under the same license.
+
+PharOS is an independent project. It is not affiliated with or endorsed by Apple, Fedora, Red Hat, GNOME or Mozilla. All trademarks belong to their owners.

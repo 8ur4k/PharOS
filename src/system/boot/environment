@@ -1,0 +1,7 @@
+#!/bin/bash
+# Environment of the user session. On a virtual machine every new OpenGL client stops the whole
+# screen for almost a second, because all of them share one queue to the host's graphics card.
+# Apps there draw on the processor instead: opening one no longer costs a single frame
+# (tools/measure.sh shows it). On a real computer nothing changes.
+systemd-detect-virt --quiet --vm && echo GSK_RENDERER=cairo
+exit 0

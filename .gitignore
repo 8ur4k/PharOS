@@ -1,0 +1,12 @@
+# private working notes
+/CLAUDE.md
+/CLAUDE.local.md
+/.claude/
+/docs/STATUS.md
+/docs/archive/
+
+# build output and leftovers
+*.iso
+node_modules/
+__pycache__/
+.DS_Store

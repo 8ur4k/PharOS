@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=PharOS
+Description=The lighthouse rises, its light turns
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/pharos
+ScriptFile=/usr/share/plymouth/themes/pharos/pharos.script

@@ -1,0 +1,85 @@
+import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import Shell from 'gi://Shell';
+
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+
+export const EASE = Clutter.AnimationMode.EASE_OUT_CUBIC;
+
+// remembers what it connected to, and lets go of all of it at once
+export class Signals {
+    constructor() {
+        this._list = [];
+    }
+
+    on(object, signal, handler) {
+        this._list.push([object, object.connect(signal, handler)]);
+    }
+
+    clear() {
+        for (const [object, id] of this._list)
+            object.disconnect(id);
+        this._list = [];
+    }
+}
+
+export const launchContext = () => global.create_app_launch_context(0, -1);
+
+export function openUri(uri) {
+    Gio.AppInfo.launch_default_for_uri_async(uri, launchContext(), null, (_o, res) => {
+        try {
+            Gio.AppInfo.launch_default_for_uri_finish(res);
+        } catch (e) {
+            Main.notifyError(e.message, '');
+        }
+    });
+    Main.overview.hide();
+}
+
+export function run(...argv) {
+    try {
+        Gio.Subprocess.new(argv, Gio.SubprocessFlags.NONE);
+    } catch (e) {
+        Main.notifyError(e.message, '');
+    }
+}
+
+let keyboard = null;
+const MODIFIERS = {ctrl: Clutter.KEY_Control_L, shift: Clutter.KEY_Shift_L, alt: Clutter.KEY_Alt_L};
+
+// Types a shortcut into the focused window, as if it came from a keyboard.
+// 'ctrl+shift+c': modifiers first, then the name of the key.
+export function typeKeys(combo) {
+    keyboard ??= global.stage.context.get_backend().get_default_seat().create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
+    const parts = combo.split('+'), key = Clutter[`KEY_${parts.pop()}`];
+    const all = [...parts.map(p => MODIFIERS[p]), key];
+    // the menu has to give the keyboard back to the window first
+    GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, 60, () => {
+        const now = GLib.get_monotonic_time();
+        all.forEach((k, n) => keyboard.notify_keyval(now + n, k, Clutter.KeyState.PRESSED));
+        all.reverse().forEach((k, n) => keyboard.notify_keyval(now + 10 + n, k, Clutter.KeyState.RELEASED));
+    });
+}
+
+export function dropKeyboard() {
+    keyboard = null;
+}
+
+// what kind of app this is, as far as shortcuts are concerned
+export function kindOf(app) {
+    const id = (app?.get_id() ?? '').toLowerCase();
+    if (/ptyxis|terminal|console|konsole|kitty|alacritty|wezterm|foot|ghostty/.test(id))
+        return 'terminal';
+    if (/nautilus/.test(id))
+        return 'files';
+    if (/firefox|chrom|brave|epiphany|vivaldi|opera|edge|zen/.test(id))
+        return 'browser';
+    if (/texteditor|gedit|code|builder|zed|sublime/.test(id))
+        return 'editor';
+    return 'plain';
+}
+
+export const findApp = id => Shell.AppSystem.get_default().lookup_app(id);
+
+export const visibleWindows = app => app.get_windows().filter(w => !w.skip_taskbar);

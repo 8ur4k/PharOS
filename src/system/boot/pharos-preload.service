@@ -1,0 +1,22 @@
+[Unit]
+Description=Read the PharOS desktop into memory
+DefaultDependencies=no
+After=local-fs.target
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=exec
+ExecStart=/usr/local/libexec/pharos/preload
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+Nice=5
+TimeoutStopSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=sysinit.target

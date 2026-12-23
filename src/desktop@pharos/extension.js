@@ -1,0 +1,407 @@
+import Clutter from 'gi://Clutter';
+import Cogl from 'gi://Cogl';
+import GLib from 'gi://GLib';
+import Meta from 'gi://Meta';
+import Shell from 'gi://Shell';
+import St from 'gi://St';
+
+import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Background from 'resource:///org/gnome/shell/ui/background.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {WindowDimmer} from 'resource:///org/gnome/shell/ui/windowManager.js';
+
+import {Desktop} from './desktop.js';
+import {Dock} from './dock.js';
+import {Genie} from './genie.js';
+import {Glass} from './glass.js';
+import {Launcher} from './launcher.js';
+import {LOOKS} from './looks.js';
+import {MenuBar} from './menubar.js';
+import {Plates} from './plates.js';
+import {Spotlight} from './spotlight.js';
+import {Trace} from './trace.js';
+import {dropKeyboard} from './util.js';
+import {Windows} from './windows.js';
+
+// style class -> material
+const SURFACES = {
+    'popup-menu-content': 'menu',
+    'notification-banner': 'menu',
+    'osd-window': 'bar',
+    'switcher-list': 'menu',
+    'resize-popup': 'bar',
+};
+
+function findSurface(actor, depth = 0) {
+    if (actor instanceof St.Widget) {
+        for (const c in SURFACES) {
+            if (actor.has_style_class_name(c))
+                return [actor, SURFACES[c]];
+        }
+    }
+    if (depth < 7) {
+        for (const child of actor.get_children()) {
+            const f = findSurface(child, depth + 1);
+            if (f)
+                return f;
+        }
+    }
+    return null;
+}
+
+// GTK 4 apps take their colours from us and are see-through, whoever made them.
+const gtk4 = new Map();     // pid -> bool
+function usesGtk4(win) {
+    if ((win.get_gtk_application_id() ?? win.get_wm_class() ?? '').startsWith('org.gnome.'))
+        return true;
+    const pid = win.get_pid();
+    if (pid <= 0)
+        return false;
+    if (!gtk4.has(pid)) {
+        if (gtk4.size > 200)
+            gtk4.clear();
+        let is = false;
+        try {
+            is = new TextDecoder().decode(GLib.file_get_contents(`/proc/${pid}/maps`)[1]).includes('/libgtk-4.so');
+        } catch {
+            // not ours to look into; such a process does not read our colours either
+        }
+        gtk4.set(pid, is);
+    }
+    return gtk4.get(pid);
+}
+
+// Apps read this when they start. Without it they fall back to solid colours, so
+// a window can never be see-through with nothing behind it.
+const GLASS_CSS = GLib.build_filenamev([GLib.get_user_runtime_dir(), 'pharos-glass.css']);
+
+const radiusOf = w => w.get_theme_node().get_border_radius(St.Corner.TOPLEFT);
+
+export default class PharosDesktop extends Extension {
+    enable() {
+        this._signals = [];
+
+        // Log in to the desktop itself rather than to the overview.
+        if (Main.layoutManager._startingUp) {
+            const mode = Main.sessionMode, had = mode.hasOverview;
+            mode.hasOverview = false;
+            const id = Main.layoutManager.connect('startup-complete', () => {
+                mode.hasOverview = had;
+                Main.layoutManager.disconnect(id);
+            });
+        }
+        this._tracked = new Map();   // target actor -> {glass, kind}
+        this._windows = new Map();   // Meta.WindowActor -> glass
+        this._lookup = new WeakMap();
+
+        // The shell normally stays dark in both styles; let it follow the user.
+        this._oldScheme = Main.sessionMode.colorScheme;
+        Main.sessionMode.colorScheme = 'prefer-light';
+
+        const settings = St.Settings.get();
+        this._variant = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
+        this._on(settings, 'notify::color-scheme', () => this._syncVariant());
+
+        // Our own copy of the wallpaper. The desktop's copy is culled wherever an
+        // opaque window covers it, which would leave dark holes in the glass.
+        this._bgGroup = new Meta.BackgroundGroup({opacity: 0});
+        Main.layoutManager.uiGroup.insert_child_at_index(this._bgGroup, 0);
+        this._syncBackgrounds();
+        this._on(Main.layoutManager, 'monitors-changed', () => this._syncBackgrounds());
+        const bg = this._bgGroup;
+
+        // Overview: the wallpaper itself, melted.
+        this._melt = new Glass({
+            source: bg, pad: 6,
+            look: {...this._look('window'), blur: 90},
+        });
+        this._oversize(this._melt);
+        Main.layoutManager.overviewGroup.insert_child_at_index(this._melt, 0);
+        this._melt.show();
+
+        this._settings = this.getSettings();
+        this._plates = new Plates(this.dir, this._settings);
+        this._dock = new Dock(this._settings, () => this.openPreferences());
+        this._dockGlass = new Glass({source: global.window_group, look: this._look('dock'), pad: 34});
+        Main.layoutManager.uiGroup.insert_child_below(this._dockGlass, this._dock.actor);
+
+        this._launcher = new Launcher(this._dock);
+        this._launcherGlass = this._launcher.surfaces.map(target => {
+            const glass = new Glass({source: global.window_group, look: this._look('menu'), pad: 44});
+            Main.layoutManager.uiGroup.insert_child_below(glass, this._launcher.actor);
+            return {target, glass};
+        });
+
+        this._genie = new Genie(this._dock);
+        this._windowRules = this._dock.windows = new Windows(this._settings, this._genie);
+        this._windowRules.onAttention = (app, win) => this._dock.attend(app, win);
+        this._spotlight = new Spotlight(this._dock);
+        this._spotlightGlass = new Glass({source: global.window_group, look: this._look('menu'), pad: 44});
+        Main.layoutManager.uiGroup.insert_child_below(this._spotlightGlass, this._spotlight.actor);
+        this._menuBar = new MenuBar(this.dir, this._windowRules, {spotlight: () => this._spotlight.toggle()});
+        this._desktop = this._menuBar.desktop = new Desktop(this._settings, this._windowRules);
+        Main.wm.addKeybinding('spotlight', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
+            Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP, () => this._spotlight.toggle());
+        this._corner();
+        this._trace = new Trace();
+
+        // Quick settings dims itself behind a submenu. At stock strength that turns
+        // light glass grey, so the light style uses a gentler step.
+        const qs = Main.panel.statusArea.quickSettings.menu;
+        this._qs = qs;
+        qs._setDimmed = dim => {
+            const v = 127 * (dim ? (this._variant === 'light' ? 0.90 : 0.62) : 1);
+            qs._boxPointer.ease_property('@effects.dim.brightness',
+                new Cogl.Color({red: v, green: v, blue: v, alpha: 255}), {
+                    mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+                    duration: 200,
+                    onStopped: () => (qs._dimEffect.enabled = dim),
+                });
+            qs._dimEffect.enabled = true;
+        };
+
+        // The step back behind a dialog: full strength turns light glass to mud.
+        this._inject = new InjectionManager();
+        const self = this;
+        this._inject.overrideMethod(WindowDimmer.prototype, 'setDimmed', original => function (dimmed, animate) {
+            original.call(this, dimmed, animate);
+            if (!dimmed || self._variant !== 'light')
+                return;
+            this.actor.ease_property(`@effects.${this.name}.brightness`, new Cogl.Color({red: 116, green: 112, blue: 119, alpha: 255}), {
+                mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+                duration: animate ? 250 : 0,
+                onStopped: () => this._syncEnabled(true),
+            });
+        });
+
+        this._on(global.window_manager, 'map', (_wm, a) => this._addWindow(a));
+        for (const a of global.get_window_actors())
+            this._addWindow(a);
+
+        this._on(global.stage, 'before-paint', () => this._tick());
+        settings.notify('color-scheme');
+        global.stage.queue_redraw();
+        try {
+            GLib.file_set_contents(GLASS_CSS, GLib.file_get_contents(this.dir.get_child('glass.css').get_path())[1]);
+        } catch (e) {
+            logError(e, 'PharOS');
+        }
+    }
+
+    disable() {
+        // locking also lands here; the glass is back before anyone can see the apps
+        if (!Main.sessionMode.isLocked)
+            GLib.unlink(GLASS_CSS);
+        for (const [o, id] of this._signals)
+            o.disconnect(id);
+        this._signals = [];
+        this._inject.clear();
+        this._inject = null;
+        for (const {glass} of this._tracked.values())
+            glass.destroy();
+        this._tracked.clear();
+        for (const [a, w] of this._windows) {
+            for (const [o, id] of w.ids)
+                o.disconnect(id);
+            w.glass.destroy();
+        }
+        this._windows.clear();
+        Main.wm.removeKeybinding('spotlight');
+        this._desktop.destroy();
+        this._menuBar.destroy();
+        this._spotlightGlass.destroy();
+        this._spotlight.destroy();
+        this._windowRules.destroy();
+        this._genie.destroy();
+        this._desktop = this._menuBar = this._spotlight = this._spotlightGlass = this._windowRules = this._genie = null;
+        this._corner(false);
+        this._trace.destroy();
+        this._trace = null;
+        dropKeyboard();
+        for (const {glass} of this._launcherGlass)
+            glass.destroy();
+        this._launcher.destroy();
+        this._launcher = this._launcherGlass = null;
+        this._dockGlass.destroy();
+        this._dock.destroy();
+        this._plates.destroy();
+        this._settings = this._plates = null;
+        this._melt.destroy();
+        delete this._qs._setDimmed;
+        this._qs = null;
+        for (const b of this._bgManagers)
+            b.destroy();
+        this._bgGroup.destroy();
+        this._dock = this._dockGlass = this._melt = this._lookup = this._bgManagers = this._bgGroup = null;
+        Main.sessionMode.colorScheme = this._oldScheme;
+        St.Settings.get().notify('color-scheme');
+    }
+
+    // volume and brightness show up small, under the right end of the menu bar
+    _corner(on = true) {
+        const A = Clutter.ActorAlign, all = () => {
+            for (const w of Main.osdWindowManager._osdWindows) {
+                w?.set({x_align: on ? A.END : A.CENTER, y_align: on ? A.START : A.END, translation_y: 0});
+                w?.disconnectObject(this);
+                if (on) {
+                    // below a notification, if one is there
+                    w?.connectObject('show', () => {
+                        const {_banner: banner, _bannerBin: bin} = Main.messageTray;
+                        w.translation_y = banner ? bin.height : 0;
+                    }, this);
+                }
+            }
+        };
+        all();
+        if (on)
+            this._on(Main.layoutManager, 'monitors-changed', all);
+        // the search field of the overview shows itself once there is something in it
+        const {searchEntry: entry} = Main.overview;
+        if (!entry)
+            return;
+        entry.opacity = on && !entry.text ? 0 : 255;
+        if (on)
+            this._on(entry.clutter_text, 'text-changed', () => entry.ease({opacity: entry.text ? 255 : 0, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD}));
+    }
+
+    _syncBackgrounds() {
+        for (const b of this._bgManagers ?? [])
+            b.destroy();
+        this._bgManagers = Main.layoutManager.monitors.map((_m, monitorIndex) =>
+            new Background.BackgroundManager({container: this._bgGroup, monitorIndex}));
+    }
+
+    // Stretch the wallpaper copy a touch, so a wide blur never reaches past the
+    // screen edge, where there is nothing but grey.
+    _oversize(glass) {
+        glass._clone.set_pivot_point(0.5, 0.5);
+        glass._clone.set_scale(1.04, 1.04);
+    }
+
+    _on(obj, sig, fn) {
+        this._signals.push([obj, obj.connect(sig, fn)]);
+    }
+
+    _look(kind) {
+        return LOOKS[this._variant][kind];
+    }
+
+    _syncVariant() {
+        this._variant = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
+        this._spotlightGlass.setLook(this._look('menu'));
+        this._dockGlass.setLook(this._look('dock'));
+        for (const {glass} of this._launcherGlass)
+            glass.setLook(this._look('menu'));
+        this._melt.setLook({...this._look('window'), blur: 90});
+        for (const {glass, kind} of this._tracked.values())
+            glass.setLook(this._look(kind));
+        for (const {glass} of this._windows.values())
+            glass.setLook(this._look('window'));
+    }
+
+    // Runs only on frames the shell is already drawing.
+    _tick() {
+        const {uiGroup, panelBox, overviewGroup} = Main.layoutManager;
+        this._melt.place(0, 0, global.stage.width, global.stage.height, 0);
+
+        this._dock.sync();
+        const dashBg = this._dock.background;
+        const behind = Main.overview.visible ? this._bgGroup : global.window_group;
+        if (this._dockGlass._clone.source !== behind)
+            this._dockGlass._clone.source = behind;
+        this._dockGlass.onCanvas(...this._dock.canvas);
+        this._follow(dashBg, this._dockGlass, this._dock.radius);
+        for (const {target, glass} of this._launcherGlass) {
+            if (target.mapped)
+                glass.onCanvas(...this._launcher.canvasOf(target));
+            this._follow(target, glass);
+        }
+
+        if (this._spotlight.actor.visible)
+            this._spotlightGlass.onCanvas(...this._spotlight.canvas);
+        this._follow(this._spotlight.surface, this._spotlightGlass);
+
+        const seen = new Set();
+        for (const top of uiGroup.get_children()) {
+            if (!top.visible || top === global.window_group || top === panelBox ||
+                top === overviewGroup || top === this._bgGroup || top === this._dock.actor || top === this._launcher.actor || top === this._spotlight.actor || top instanceof Glass)
+                continue;
+            let hit = this._lookup.get(top);
+            if (!hit || !hit[0].get_stage()) {
+                hit = findSurface(top);
+                if (!hit)
+                    continue;
+                this._lookup.set(top, hit);
+                hit[0].connect('destroy', () => this._lookup?.delete(top));
+            }
+            const [target, kind] = hit;
+            if (!target.mapped)
+                continue;
+            seen.add(target);
+            let t = this._tracked.get(target);
+            if (!t) {
+                const glass = new Glass({source: global.window_group, look: this._look(kind), pad: 44});
+                uiGroup.insert_child_below(glass, top);
+                t = {glass, kind};
+                this._tracked.set(target, t);
+                target.connect('destroy', () => {
+                    if (this._tracked.get(target) === t) {
+                        this._tracked.delete(target);
+                        glass.destroy();
+                    }
+                });
+            }
+            this._follow(target, t.glass);
+        }
+        for (const [target, {glass}] of this._tracked) {
+            if (!seen.has(target)) {
+                glass.destroy();
+                this._tracked.delete(target);
+            }
+        }
+    }
+
+    _follow(target, glass, radius = null) {
+        const alpha = target.mapped ? target.get_paint_opacity() : 0;
+        const [w, h] = target.get_transformed_size();
+        const show = alpha > 2 && w > 4 && h > 4;
+        if (glass.visible !== show)
+            glass.visible = show;
+        if (!show)
+            return;
+        const [x, y] = target.get_transformed_position();
+        glass.place(x, y, w, h, Math.min(radius ?? radiusOf(target), h / 2));
+        if (glass.opacity !== alpha)
+            glass.opacity = alpha;
+    }
+
+    // Glass inside GTK 4 windows, under the client's translucent surface.
+    _addWindow(actor) {
+        const win = actor.meta_window;
+        if (!win || this._windows.has(actor) ||
+            ![Meta.WindowType.NORMAL, Meta.WindowType.DIALOG, Meta.WindowType.MODAL_DIALOG, Meta.WindowType.UTILITY].includes(win.get_window_type()))
+            return;
+        if (!usesGtk4(win))
+            return;
+        const glass = new Glass({
+            source: this._bgGroup,
+            look: this._look('window'), pad: 6,
+        });
+        this._oversize(glass);
+        actor.insert_child_at_index(glass, 0);
+        const sync = () => {
+            const f = win.get_frame_rect(), b = win.get_buffer_rect();
+            const flat = win.is_fullscreen() || win.get_maximize_flags() !== 0;
+            const k = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+            glass.place(f.x - b.x, f.y - b.y, f.width, f.height, flat ? 0 : 15 * k, f.x, f.y);
+            glass.show();
+        };
+        const ids = [
+            [win, win.connect('position-changed', sync)],
+            [win, win.connect('size-changed', sync)],
+            [actor, actor.connect('destroy', () => this._windows.delete(actor))],
+        ];
+        this._windows.set(actor, {glass, ids});
+        sync();
+    }
+}

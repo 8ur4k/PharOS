@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.pharos" path="/org/gnome/shell/extensions/pharos/">
+    <key name="dock-size" type="i"><range min="28" max="112"/><default>54</default></key>
+    <key name="dock-autohide" type="b"><default>true</default></key>
+    <key name="dock-magnify" type="b"><default>false</default></key>
+    <key name="dock-magnify-size" type="i"><range min="40" max="160"/><default>92</default></key>
+    <key name="dock-position" type="s"><choices><choice value="left"/><choice value="bottom"/><choice value="right"/></choices><default>'bottom'</default></key>
+    <key name="dock-bounce" type="b"><default>true</default></key>
+    <key name="dock-dots" type="b"><default>true</default></key>
+    <key name="icon-plates" type="b"><default>true</default></key>
+    <key name="desktop-icons" type="b"><default>true</default></key>
+    <key name="desktop-sort" type="s"><choices><choice value="name"/><choice value="kind"/><choice value="date"/><choice value="size"/></choices><default>'name'</default></key>
+    <key name="spotlight" type="as"><default>['&lt;Super&gt;space']</default></key>
+    <key name="hide-app" type="as"><default>['&lt;Super&gt;h']</default></key>
+    <key name="hide-others" type="as"><default>['&lt;Alt&gt;&lt;Super&gt;h']</default></key>
+    <key name="quit-app" type="as"><default>['&lt;Super&gt;q']</default></key>
+    <key name="close-window" type="as"><default>['&lt;Super&gt;w']</default></key>
+    <key name="force-quit" type="as"><default>['&lt;Alt&gt;&lt;Super&gt;Escape']</default></key>
+  </schema>
+</schemalist>

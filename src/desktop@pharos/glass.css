@@ -1,0 +1,81 @@
+/* PharOS glass: exists only while the desktop can draw the blur behind windows.
+   Written by the pharos extension, imported last by ~/.config/gtk-4.0/gtk.css */
+:root {
+  --accent-bg-color: #9a25e0;
+  --accent-fg-color: #ffffff;
+  --accent-color: #7d17bd;
+  --window-bg-color: rgba(252, 246, 255, 0.38);
+  --window-fg-color: #24103d;
+  --view-bg-color: rgba(255, 255, 255, 0.52);
+  --view-fg-color: #24103d;
+  --headerbar-bg-color: rgba(255, 255, 255, 0.10);
+  --headerbar-fg-color: #24103d;
+  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: rgba(120, 50, 190, 0.10);
+  --sidebar-bg-color: rgba(255, 255, 255, 0.24);
+  --sidebar-fg-color: #24103d;
+  --sidebar-backdrop-color: rgba(255, 255, 255, 0.16);
+  --sidebar-border-color: rgba(120, 50, 190, 0.12);
+  --sidebar-shade-color: rgba(120, 50, 190, 0.08);
+  --secondary-sidebar-bg-color: rgba(255, 255, 255, 0.18);
+  --secondary-sidebar-fg-color: #24103d;
+  --secondary-sidebar-backdrop-color: rgba(255, 255, 255, 0.14);
+  --card-bg-color: rgba(255, 255, 255, 0.56);
+  --card-fg-color: #24103d;
+  --card-shade-color: rgba(120, 50, 190, 0.10);
+  --dialog-bg-color: #f8f0fe;
+  --dialog-fg-color: #24103d;
+  --popover-bg-color: #fbf5ff;
+  --popover-fg-color: #24103d;
+  --popover-shade-color: rgba(120, 50, 190, 0.10);
+  --thumbnail-bg-color: #fffaff;
+  --thumbnail-fg-color: #24103d;
+  --overview-bg-color: #efe2fb;
+  --active-toggle-bg-color: rgba(255, 255, 255, 0.90);
+  --active-toggle-fg-color: #24103d;
+  --shade-color: rgba(120, 50, 190, 0.10);
+  --pharos-hair: rgba(255, 255, 255, 0.85);
+  --pharos-edge: rgba(130, 60, 200, 0.22);
+  --pharos-glow: linear-gradient(100deg, #d9219f, #8a35f5);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-bg-color: #a62bf0;
+    --accent-color: #e09bff;
+    --window-bg-color: rgba(20, 9, 36, 0.40);
+    --window-fg-color: #f7f0ff;
+    --view-bg-color: rgba(12, 5, 24, 0.42);
+    --view-fg-color: #f7f0ff;
+    --headerbar-bg-color: rgba(220, 180, 255, 0.03);
+    --headerbar-fg-color: #f7f0ff;
+    --headerbar-backdrop-color: transparent;
+    --headerbar-shade-color: rgba(0, 0, 0, 0.30);
+    --sidebar-bg-color: rgba(200, 150, 255, 0.07);
+    --sidebar-fg-color: #f7f0ff;
+    --sidebar-backdrop-color: rgba(200, 150, 255, 0.05);
+    --sidebar-border-color: rgba(226, 198, 255, 0.09);
+    --sidebar-shade-color: rgba(0, 0, 0, 0.20);
+    --secondary-sidebar-bg-color: rgba(200, 150, 255, 0.05);
+    --secondary-sidebar-fg-color: #f7f0ff;
+    --secondary-sidebar-backdrop-color: rgba(200, 150, 255, 0.04);
+    --card-bg-color: rgba(214, 178, 255, 0.09);
+    --card-fg-color: #f7f0ff;
+    --card-shade-color: rgba(0, 0, 0, 0.28);
+    --dialog-bg-color: #21103a;
+    --dialog-fg-color: #f7f0ff;
+    --popover-bg-color: #26133f;
+    --popover-fg-color: #f7f0ff;
+    --popover-shade-color: rgba(0, 0, 0, 0.25);
+    --thumbnail-bg-color: #2c1648;
+    --thumbnail-fg-color: #f7f0ff;
+    --overview-bg-color: #150926;
+    --active-toggle-bg-color: rgba(214, 178, 255, 0.22);
+    --active-toggle-fg-color: #ffffff;
+    --shade-color: rgba(0, 0, 0, 0.28);
+    --pharos-hair: rgba(232, 205, 255, 0.26);
+    --pharos-edge: rgba(0, 0, 0, 0.45);
+  }
+}
+/* editors: let the page be glass too, whatever the colour scheme paints */
+textview.sourceview, textview.sourceview > text, textview.sourceview > border,
+textview.GtkSourceView, textview.GtkSourceView > text { background-color: transparent; }
