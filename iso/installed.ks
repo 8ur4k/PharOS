@@ -1,6 +1,6 @@
 # Runs in the new system at the end of its installation.
 %post
-grubby --update-kernel=ALL --args=plymouth.ignore-serial-consoles
+grubby --update-kernel=ALL --args="rhgb quiet plymouth.ignore-serial-consoles"
 # the installer has done its work
 dnf remove -y 'anaconda*' livesys-scripts dracut-live
 rm -f /etc/dracut.conf.d/90-disc.conf
