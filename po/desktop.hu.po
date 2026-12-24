@@ -534,3 +534,6 @@ msgstr[1] "%d elem másolása"
 
 msgid "Software Update"
 msgstr "Szoftverfrissítés"
+
+msgid "Software Update is trying to install new software."
+msgstr "A Szoftverfrissítés új szoftvert próbál telepíteni."

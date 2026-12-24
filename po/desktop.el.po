@@ -534,3 +534,6 @@ msgstr[1] "Αντιγραφή %d στοιχείων"
 
 msgid "Software Update"
 msgstr "Ενημέρωση λογισμικού"
+
+msgid "Software Update is trying to install new software."
+msgstr "Η «Ενημέρωση λογισμικού» προσπαθεί να εγκαταστήσει νέο λογισμικό."

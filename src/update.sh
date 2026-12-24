@@ -34,6 +34,7 @@ mkdir -p /usr/share/icons/PharOS/cursors
 for n in wait watch progress left_ptr_watch; do ln -s ../../Adwaita/cursors/default /usr/share/icons/PharOS/cursors/$n; done
 gtk-update-icon-cache -q -f /usr/share/icons/PharOS
 fresh "$src/backgrounds" /usr/share/backgrounds/pharos
+mkdir -p /usr/share/gnome-background-properties; mv /usr/share/backgrounds/pharos/pharos.xml /usr/share/gnome-background-properties/
 for d in gtk-3.0 gtk-4.0 firefox terminal apps locale; do fresh "$src/$d" $base/$d; done
 install -m755 "$src/account" $lib/account
 install -m755 "$src/apps/after-crash" $lib/after-crash; rm $base/apps/after-crash
@@ -46,6 +47,8 @@ printf '[Service]\nExecStart=\nExecStart=%s/after-crash\n' $lib > $user/org.gnom
 # after a change of language the folders keep their names, without a question at every login
 ln -sfn /dev/null $user/user-dirs-update-gtk.service
 install -Dm644 "$src/defaults" /etc/dconf/db/local.d/90-pharos
+# the assistant that greets a new computer looks the same
+printf 'user-db:user\nsystem-db:local\nfile-db:/usr/share/gnome-initial-setup/initial-setup-dconf-defaults\n' > /etc/dconf/profile/gnome-initial-setup
 
 say "login and lock screens"
 fresh "$sys/login@pharos" $exts/login@pharos
@@ -71,7 +74,7 @@ dconf update || echo "WARNING: the settings of PharOS are not in place"
 say "wording"
 # Better words for texts of GNOME itself. They lie in the folders of the country (tr_TR, en_US), which
 # gettext asks first; whatever is not in there still comes from the untouched files of the system.
-# polkit-1 only exists in the languages polkit itself lacks.
+# (polkit-1 is what older versions of PharOS had put there.)
 grep -laF 'Project-Id-Version: PharOS' /usr/share/locale/{{tr_TR,en_US,ar_*}/LC_MESSAGES/*,*/LC_MESSAGES/polkit-1}.mo 2>/dev/null | while read -r f; do rm -f "$f"; done
 for f in "$sys"/locale/*/LC_MESSAGES/*.mo; do
   to=/usr/share/locale/${f#"$sys"/locale/}
@@ -129,6 +132,7 @@ else echo "WARNING: no key daemon for $(uname -m)"; fi
 
 say "updates"
 install -m755 "$sys/update/update" $lib/update; install -m644 "$sys/update/signers" $base/signers
+install -m644 "$sys/update/org.pharos.update.policy" /usr/share/polkit-1/actions/
 for u in refresh bridge preload; do unit $u boot; done
 install -m644 "$sys/boot/pharos-bootscreen.service" $units/
 
@@ -147,7 +151,7 @@ rm -rf /usr/local/share/pharos
 # last of all: a version that was only installed in part is offered again
 install -m644 "$src/version" $base/version; $lib/refresh
 if running; then
-  restorecon -R $data /usr/local/bin /usr/share/locale $exts $base $lib $units $user /usr/share/plymouth/themes /usr/share/icons /usr/share/pixmaps /usr/share/backgrounds /usr/share/applications /usr/share/dbus-1 /etc/dconf /etc/os-release
+  restorecon -R $data /usr/local/bin /usr/share/locale $exts $base $lib $units $user /usr/share/plymouth/themes /usr/share/icons /usr/share/pixmaps /usr/share/backgrounds /usr/share/applications /usr/share/dbus-1 /usr/share/polkit-1/actions /etc/dconf /etc/os-release
   systemctl daemon-reload; systemctl restart pharos-keys.service || echo "WARNING: the key daemon did not start"
 fi
 say "done"; sleep 0.2; ! grep -q "^WARNING" $log || exit 3

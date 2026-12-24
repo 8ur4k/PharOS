@@ -77,15 +77,20 @@
 		<namedCollection name="guest-desktop-agents"/>
 		<namedCollection name="workstation-product-environment"/>
 		<package name="plymouth-plugin-script"/>
-		<!-- logos without the name of Fedora -->
+		<!-- logos and pictures without the name of Fedora -->
 		<package name="generic-logos"/>
 		<ignore name="fedora-logos"/>
+		<ignore name="f45-backgrounds*"/>
+		<ignore name="desktop-backgrounds-gnome"/>
+		<ignore name="fedora-workstation-backgrounds"/>
 		<!-- what a Mac does not have, see src/update.sh -->
 		<ignore name="gnome-tour"/>
 		<ignore name="gnome-boxes"/>
 		<ignore name="mediawriter"/>
 		<ignore name="gnome-shell-extension-background-logo"/>
 		<!-- the disc has to stay below the 2 GB that GitHub allows for one file -->
+		<ignore name="cpp"/>
+		<ignore name="ibus-typing-booster"/>
 		<ignore name="java-*"/>
 		<ignore name="libreoffice*"/>
 		<ignore name="podman"/>
@@ -93,6 +98,8 @@
 		<ignore name="skopeo"/>
 		<ignore name="toolbox"/>
 		<ignore name="unoconv"/>
+		<ignore name="qcom-firmware" arch="aarch64"/>
+		<ignore name="kernel-uki-dtbloader" arch="aarch64"/>
 		<ignore name="python3-boto3"/>
 		<ignore name="gfs2-utils"/>
 		<ignore name="reiserfs-utils"/>

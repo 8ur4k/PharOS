@@ -535,3 +535,6 @@ msgstr[2] "Скопіювати %d елементів"
 
 msgid "Software Update"
 msgstr "Оновлення ПЗ"
+
+msgid "Software Update is trying to install new software."
+msgstr "Програма «Оновлення ПЗ» намагається інсталювати нове програмне забезпечення."

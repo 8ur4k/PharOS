@@ -208,6 +208,8 @@ function due() {
 
 const check = new Gio.SimpleAction({name: 'check'});
 check.connect('activate', async () => {
+    if (app.active_window)
+        return;
     app.hold();
     try {
         const release = await newest();

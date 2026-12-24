@@ -534,3 +534,6 @@ msgstr "Dock’u gizlemeyi aç veya kapat"
 
 msgid "Software Update"
 msgstr "Yazılım Güncelleme"
+
+msgid "Software Update is trying to install new software."
+msgstr "Yazılım Güncelleme, yeni yazılım yüklemeye çalışıyor."

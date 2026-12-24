@@ -534,3 +534,6 @@ msgstr[1] "%d Objekte kopieren"
 
 msgid "Software Update"
 msgstr "Softwareupdate"
+
+msgid "Software Update is trying to install new software."
+msgstr "„Softwareupdate“ versucht, neue Software zu installieren."

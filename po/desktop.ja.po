@@ -533,3 +533,6 @@ msgstr[0] "%d項目をコピー"
 
 msgid "Software Update"
 msgstr "ソフトウェアアップデート"
+
+msgid "Software Update is trying to install new software."
+msgstr "“ソフトウェアアップデート”が新しいソフトウェアをインストールしようとしています。"

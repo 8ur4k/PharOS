@@ -535,3 +535,6 @@ msgstr[2] "Kopiuj %d rzeczy"
 
 msgid "Software Update"
 msgstr "Uaktualnienia"
+
+msgid "Software Update is trying to install new software."
+msgstr "Uaktualnienia próbują zainstalować nowe oprogramowanie."

@@ -37,6 +37,9 @@ def texts():
         for k in ET.parse(f).getroot().iter('key'):
             if k.get('type') == 'as':
                 desktop.setdefault(k.findtext('summary'), f)
+    f = 'src/system/update/org.pharos.update.policy'
+    for m in re.findall(r'gettext-domain="pharos-desktop">([^<]+)<', read(f)):
+        desktop.setdefault(m, f)
     for f in glob.glob('src/apps/*.js'):
         for m in JS.findall(read(f)):
             system.setdefault(m.replace("\\'", "'"), f)

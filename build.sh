@@ -27,7 +27,7 @@ for po in po/*.*.po; do
   mkdir -p ${out%/*}; msgfmt --check-format -o $out $po
 done
 rm -rf src/system/locale
-for po in po/gnome/*.po po/polkit/*.po; do
+for po in po/gnome/*.po; do
   name=${po##*/}; name=${name%.po}; lang=${name##*.}; 
   case $lang in tr) lang=tr_TR ;; ar) lang="ar_AE ar_BH ar_DZ ar_EG ar_IQ ar_JO ar_KW ar_LB ar_LY ar_MA ar_OM ar_QA ar_SA ar_SD ar_SY ar_TN ar_YE" ;; esac
   for l in $lang; do mkdir -p src/system/locale/$l/LC_MESSAGES; msgfmt --check-format -o src/system/locale/$l/LC_MESSAGES/${name%.*}.mo $po; done

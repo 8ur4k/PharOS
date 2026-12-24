@@ -533,3 +533,6 @@ msgstr[0] "拷贝%d个项目"
 
 msgid "Software Update"
 msgstr "软件更新"
+
+msgid "Software Update is trying to install new software."
+msgstr "“软件更新”正在尝试安装新软件。"
