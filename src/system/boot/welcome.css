@@ -1,0 +1,6 @@
+/* The first page of the assistant that greets a new computer: the lighthouse instead of GNOME's drawing */
+.welcome-header-box {
+  background: url("file:///usr/share/gnome-shell/extensions/login@pharos/img/lit.jpg") center 12% / cover;
+}
+.welcome-header-box picture { margin: 30px; opacity: 0; }
+.welcome-status-page { padding: 30px; }

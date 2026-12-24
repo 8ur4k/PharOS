@@ -47,8 +47,9 @@ printf '[Service]\nExecStart=\nExecStart=%s/after-crash\n' $lib > $user/org.gnom
 # after a change of language the folders keep their names, without a question at every login
 ln -sfn /dev/null $user/user-dirs-update-gtk.service
 install -Dm644 "$src/defaults" /etc/dconf/db/local.d/90-pharos
-# the assistant that greets a new computer looks the same
+# the assistant that greets a new computer looks the same and does not ask about sources of software
 printf 'user-db:user\nsystem-db:local\nfile-db:/usr/share/gnome-initial-setup/initial-setup-dconf-defaults\n' > /etc/dconf/profile/gnome-initial-setup
+mkdir -p /etc/gnome-initial-setup; printf '[pages]\nexisting_user_only=language;keyboard\nskip=software\n' > /etc/gnome-initial-setup/vendor.conf
 
 say "login and lock screens"
 fresh "$sys/login@pharos" $exts/login@pharos
@@ -114,9 +115,10 @@ gtk-update-icon-cache -q -f /usr/share/icons/hicolor
 # Parts that depend on the installed version are made by "refresh", now and at every boot
 # after an update. The ID in os-release stays: updates and apps go by it.
 mkdir -p $base/logo $data/applications; install -m644 "$sys"/logo/pharos-logo-text* $base/logo/
-install -m644 "$sys/boot/dark.png" "$sys/boot/backdrop.js" "$sys/boot/curtain.js" $base/
+install -m644 "$sys/boot/dark.png" "$sys/boot/backdrop.js" "$sys/boot/curtain.js" "$sys/boot/welcome.css" $base/
 for f in refresh prepare preload bridge plymouth; do install -m755 "$sys/boot/$f" $lib/$f; done
-mkdir -p $user/org.gnome.Shell@{gdm,user}.service.d
+mkdir -p $user/{org.gnome.Shell@{gdm,user},gnome-initial-setup}.service.d
+printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/initial-setup/gis-welcome-page.css=%s/welcome.css\n' $base > $user/gnome-initial-setup.service.d/90-pharos.conf
 printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/shell/theme=%s\nExecStartPre=-%s/prepare gdm\nEnvironmentFile=-%%t/pharos-curtain.env\n' $base/theme $lib > $user/org.gnome.Shell@gdm.service.d/90-pharos.conf
 printf '[Service]\nExecStartPre=-%s/account\nExecStartPre=-%s/prepare user\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib $lib > $user/org.gnome.Shell@user.service.d/90-pharos.conf
 # under two names, so that one of them is read after the file of the distribution

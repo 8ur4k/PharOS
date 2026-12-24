@@ -10,7 +10,7 @@ bash build.sh
 [ -z "$(git status --porcelain)" ] || { echo "Commit everything first."; exit 1; }
 git fetch -q origin main; [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "Push main first."; exit 1; }
 # the last commit that changed what is on the discs
-run=$(gh run list --workflow iso.yml --branch main --status success --commit "$(git log -1 --format=%H -- src iso .github/workflows/iso.yml)" --json databaseId -q '.[0].databaseId')
+run=$(gh run list --workflow iso.yml --status success --commit "$(git log -1 --format=%H -- src iso .github/workflows/iso.yml)" --json databaseId -q '.[0].databaseId')
 [ -n "$run" ] || { echo "GitHub has not made the discs of this version yet."; exit 1; }
 out=$(mktemp -d); trap 'rm -rf "$out"' EXIT
 gh run download "$run" --dir "$out/discs"; mv "$out"/discs/*/*.iso "$out/"; rm -r "$out/discs"

@@ -9,6 +9,8 @@ echo 'livesys_session="gnome"' > /etc/sysconfig/livesys
 systemctl set-default graphical.target
 
 LANG=C.UTF-8 bash /pharos/update.sh
+# drivers of NVIDIA, Chrome and all of Flathub can be found in Software
+fedora-third-party enable
 
 # the installer and the welcome of the disc wear the look of PharOS
 branding=/usr/share/cockpit/branding/fedora-45
