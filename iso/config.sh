@@ -12,4 +12,6 @@ LANG=C.UTF-8 bash /pharos/update.sh
 rm -r /pharos /var/log/pharos.log
 
 install -m644 /installed.ks /usr/share/anaconda/post-scripts/90-pharos.ks; rm /installed.ks
+# the disc starts with an initial system of its own, and an installed computer gets a new one
+rm -f /boot/initramfs-* /boot/*rescue*
 touch -r /usr /etc/.updated /var/.updated

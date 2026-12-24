@@ -26,6 +26,14 @@
 			mediacheck="true" firmware="uefi" efiparttable="gpt" efifatimagesize="30"
 			kernelcmdline="quiet rhgb plymouth.ignore-serial-consoles">
 			<bootloader name="grub2" grub_template="grub-x86.cfg.iso-template" console="console" timeout="5"/>
+			<!-- these come from the disc a moment later; their firmware would double the size of the start -->
+			<initrd action="omit">
+				<dracut driver="amdgpu"/>
+				<dracut driver="i915"/>
+				<dracut driver="nouveau"/>
+				<dracut driver="radeon"/>
+				<dracut driver="xe"/>
+			</initrd>
 		</type>
 	</preferences>
 	<preferences arch="aarch64">
@@ -34,6 +42,14 @@
 			mediacheck="true" firmware="uefi" efiparttable="gpt" efifatimagesize="30"
 			kernelcmdline="quiet rhgb plymouth.ignore-serial-consoles">
 			<bootloader name="grub2" grub_template="grub-arm.cfg.iso-template" console="console" timeout="5"/>
+			<!-- these come from the disc a moment later; their firmware would double the size of the start -->
+			<initrd action="omit">
+				<dracut driver="amdgpu"/>
+				<dracut driver="i915"/>
+				<dracut driver="nouveau"/>
+				<dracut driver="radeon"/>
+				<dracut driver="xe"/>
+			</initrd>
 		</type>
 	</preferences>
 	<users>
@@ -86,7 +102,12 @@
 		<ignore name="mediawriter"/>
 		<ignore name="gnome-shell-extension-background-logo"/>
 		<!-- the disc has to stay below the 2 GB that GitHub allows for one file -->
+		<ignore name="git-core-doc"/>
+		<ignore name="java-25-openjdk-headless"/>
+		<ignore name="podman"/>
 		<ignore name="qemu-user-static"/>
+		<ignore name="skopeo"/>
+		<ignore name="toolbox"/>
 		<ignore name="python3-boto3"/>
 		<ignore name="gfs2-utils"/>
 		<ignore name="reiserfs-utils"/>
