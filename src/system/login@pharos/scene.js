@@ -1,24 +1,38 @@
-// The lighthouse. Until its beam passes, nothing on the screen exists.
+// The lighthouse: the shore behind the login and lock screens, and the light that opens the desktop.
 // Drawn on a 1440x900 plan, scaled to cover the monitor.
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
+import GdkPixbuf from 'gi://GdkPixbuf';
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
-import Shell from 'gi://Shell';
 import St from 'gi://St';
 
-const LX = 1010, LY = 142, WATER = 676, PI = Math.PI;
+const LX = 1010, LY = 142, HILL = 605, PI = Math.PI;
 const GOLD = [255 / 255, 206 / 255, 122 / 255];
+const IMG = Gio.File.new_for_uri(import.meta.url).get_parent().get_child('img');
+
+// One turn of the light, in ms. In the first half it passes in front, from left to right. In most
+// of the second half it shines away from us and only the lamp glows: whatever could make the
+// picture stand still for a moment is done then (see boot/bridge, which knows this number too).
+export const PERIOD = 2800;
+export const DARK = 0.56;
 
 // angle between "straight left of the lamp" and this pixel, 0..PI, same above and below
 const COMMON = `
-uniform vec2 ph_size; uniform vec2 ph_lamp; uniform float ph_k; uniform float ph_a;
+uniform vec2 ph_size; uniform vec2 ph_lamp; uniform float ph_a;
 float ph_phi(vec2 d) { return acos(clamp(-d.x / max(length(d), 0.001), -1.0, 1.0)); }
 `;
 
 const effect = (name, decl, code) => GObject.registerClass({GTypeName: name}, class extends Clutter.ShaderEffect {
-    set(v) {
-        for (const [k, a] of Object.entries(v))
+    // values measured from the lamp, which stands at a place of the actor
+    put(lamp, values) {
+        // The picture an effect works on has the pixels of the screen, not those of the actor (twice
+        // as many on a fine display), and a small margin around it.
+        const [w, h] = this.actor.get_size(), [ok, tw, th] = this.get_target_size();
+        const fine = ok ? Math.max(1, Math.round(tw / w)) : 1, W = ok ? tw / fine : w, H = ok ? th / fine : h;
+        const all = {ph_size: [W, H], ph_lamp: [lamp[0] + (W - w) / 2, lamp[1] + (H - h) / 2], ...values};
+        for (const [k, a] of Object.entries(all))
             this.set_uniform_float(k, a.length, a);
         this.queue_repaint();
     }
@@ -30,16 +44,7 @@ const effect = (name, decl, code) => GObject.registerClass({GTypeName: name}, cl
     }
 });
 
-// ph_slice 0: everything the beam has passed. 1: only the strip it is on now.
-const Reveal = effect('PharosReveal', 'uniform float ph_slice; uniform float ph_gain;', `
-vec2 uv = cogl_tex_coord0_in.xy;
-float phi = ph_phi(uv * ph_size - ph_lamp);
-float open = 1.0 - smoothstep(ph_a - 0.157, ph_a + 0.157, phi);
-float strip = 1.0 - smoothstep(0.0, 0.30, abs(phi - ph_a));
-cogl_color_out = texture2D(cogl_sampler0, uv) * mix(open, strip, ph_slice) * ph_gain * cogl_color_in.a;
-`);
-
-// The dark picture itself, gone wherever the beam has passed: what lies under it appears.
+// The dark picture, gone wherever the beam has passed: what lies under it appears.
 const Veil = effect('PharosVeil', '', `
 vec2 uv = cogl_tex_coord0_in.xy;
 float open = 1.0 - smoothstep(ph_a - 0.157, ph_a + 0.157, ph_phi(uv * ph_size - ph_lamp));
@@ -47,29 +52,25 @@ cogl_color_out = texture2D(cogl_sampler0, uv) * (1.0 - open) * cogl_color_in.a;
 `);
 
 const Light = effect('PharosLight', `
-uniform vec3 ph_gold; uniform vec4 ph_b1; uniform vec4 ph_b2; uniform vec2 ph_reach; uniform vec3 ph_mix; // front, lamp, flare
-float ph_beam(vec2 d, vec4 b, float reach) {
-  float along = dot(d, b.xy), across = abs(d.x * b.y - d.y * b.x);
-  if (along < 0.0) return 0.0;
-  float w = 5.0 * ph_k + along * b.z;
-  float x = across / w;
-  return b.w * exp(-x * x * 2.6) * (1.0 - smoothstep(0.12, 1.0, along / reach)) ;
-}`, `
+uniform float ph_k; uniform vec3 ph_gold; uniform vec4 ph_beam; uniform float ph_reach; uniform vec3 ph_mix; // front, lamp, flare
+`, `
 vec2 d = cogl_tex_coord0_in.xy * ph_size - ph_lamp;
-float r = length(d), phi = ph_phi(d);
+float r = length(d), along = dot(d, ph_beam.xy), t = ph_phi(d) - ph_a;
 vec3 c = vec3(0.0);
-float b = ph_beam(d, ph_b1, ph_reach.x) + ph_beam(d, ph_b2, ph_reach.y);
-c += mix(ph_gold, vec3(1.0), clamp(1.0 - r / (520.0 * ph_k), 0.0, 1.0) * 0.6) * b;
-float t = phi - ph_a;
+if (along > 0.0) {
+  float x = abs(d.x * ph_beam.y - d.y * ph_beam.x) / (5.0 * ph_k + along * ph_beam.z);
+  c += mix(ph_gold, vec3(1.0), clamp(1.0 - r / (520.0 * ph_k), 0.0, 1.0) * 0.6)
+    * ph_beam.w * exp(-x * x * 2.6) * (1.0 - smoothstep(0.12, 1.0, along / ph_reach));
+}
 float front = t > 0.0 ? 1.0 - smoothstep(0.0, 0.2, t) : 1.0 - smoothstep(0.0, 0.62, -t);
 c += mix(ph_gold, vec3(1.0), 0.05) * front * front * 0.5 * ph_mix.x;
-float R = (90.0 + 700.0 * ph_mix.z) * ph_k, g = clamp(1.0 - r / R, 0.0, 1.0);
+float g = clamp(1.0 - r / ((90.0 + 700.0 * ph_mix.z) * ph_k), 0.0, 1.0);
 c += mix(ph_gold, vec3(1.0), g * g) * g * g * g * ph_mix.y;
 c += (fract(sin(dot(d, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 200.0 * step(0.004, c.r);
 cogl_color_out = vec4(clamp(c, 0.0, 1.0), 0.0) * cogl_color_in.a;
 `);
 
-// a beam of the lamp seen from the shore: direction, spread and how far it shows
+// the beam of the lamp seen from the shore: direction, spread and how far it shows
 function project(th) {
     const VX = 860, VY = 600, Z = 900, dx = -Math.cos(th), dz = Math.sin(th);
     let e = null;
@@ -79,233 +80,159 @@ function project(th) {
             break;
         e = [VX + (LX + t * dx - VX) / k - LX, VY + (LY + t * 0.02 - VY) / k - LY, (5 + t * 0.062) / k];
     }
-    const len = Math.hypot(e[0], e[1]) || 1, dir = [e[0] / len, e[1] / len], reach = Math.max(260, len);
-    // near: how far it shows on the boot screen, whose pictures are smaller
-    const near = Math.min(reach, 500 / Math.max(Math.abs(dir[0]), 0.001), dir[1] > 0.001 ? 290 / dir[1] : 1e9);
-    return {dir, spread: Math.min(0.5, e[2] / len), reach, near};
+    const len = Math.hypot(e[0], e[1]) || 1;
+    return {dir: [e[0] / len, e[1] / len], spread: Math.min(0.5, e[2] / len), reach: Math.max(260, len)};
 }
 
 const soft = x => (x = Math.max(0, Math.min(1, x)), x * x * (3 - 2 * x));
+const now = () => GLib.get_monotonic_time() / 1000;
 
-export class Scene {
-    // bare: only the dark tower, laid over something that is to be revealed
-    constructor(dir, monitor, {bare = false} = {}) {
-        this._bare = bare;
-        const {width: W, height: H} = monitor;
-        const k = this.k = Math.max(W / 1440, H / 900), ox = (W - 1440 * k) / 2;
-        this.lamp = [ox + LX * k, LY * k];
-        this.size = [W, H];
-        const url = n => `url("file://${dir.get_child('img').get_child(n).get_path()}")`;
-        const sf = St.ThemeContext.get_for_stage(global.stage).scale_factor, px = v => `${(v / sf).toFixed(2)}px`;
-        const full = n => `background-image: ${url(n)}; background-size: ${px(1440 * k)} ${px(900 * k)}; background-position: ${px(ox)} 0;`;
+// A piece of the plan as an actor. The lamp keeps its share of the width, so a monitor that is
+// taller than the plan loses more of the empty sea than of the lighthouse.
+function plan({width: W, height: H}) {
+    const k = Math.max(W / 1440, H / 900), left = (W / 1440 - k) * LX;
+    const sf = St.ThemeContext.get_for_stage(global.stage).scale_factor, px = v => `${(v / sf).toFixed(2)}px`;
+    const piece = (file, x, y, w, h) => {
+        const a = new St.Widget({style: `background-image: url("${IMG.get_child(file).get_uri()}"); background-size: ${px(w * k)} ${px(h * k)};`});
+        a.set_size(w * k, h * k);
+        a.set_position(left + x * k, y * k);
+        return a;
+    };
+    const box = (name, h = H) => {
+        const a = new St.Widget({name, layout_manager: new Clutter.FixedLayout(), clip_to_allocation: true});
+        a.set_size(W, h);
+        return a;
+    };
+    return {k, lamp: [left + LX * k, LY * k], piece, box};
+}
 
-        this.actor = new St.Widget({name: 'pharosScene', reactive: false, layout_manager: new Clutter.FixedLayout(), clip_to_allocation: true, style: 'background-color: #000;'});
-        this.actor.set_size(W, H);
-        const sea = new St.Widget({layout_manager: new Clutter.FixedLayout(), clip_to_allocation: true});
-        sea.set_size(W, WATER * k);
-        const tower = new St.Widget({style: `background-image: ${url('tower.png')}; background-size: ${px(580 * k)} ${px(676 * k)};`});
-        tower.set_size(580 * k, 676 * k);
-        tower.set_position(ox + 720 * k, 0);
-        sea.add_child(tower);
-        this.actor.add_child(sea);
-        this._lit = new St.Widget({style: full('lit.jpg'), visible: false});
-        this._lit.set_size(W, H);
+// What the boot screen shows (plymouth/pharos.script), at the same place and in the same size.
+export function logo(monitor) {
+    const {width: W, height: H} = monitor, side = Math.floor(Math.min(H, W * 0.625) * 0.42);
+    const actor = new St.Widget({style: 'background-color: #000;', reactive: true, layout_manager: new Clutter.FixedLayout()});
+    actor.set_size(W, H);
+    // read at once: the very first frame has to show it
+    const fine = Math.ceil(global.display.get_monitor_scale(monitor.index));
+    const pic = GdkPixbuf.Pixbuf.new_from_file_at_size(IMG.get_child('logo.png').get_path(), side * fine, side * fine);
+    const content = St.ImageContent.new_with_preferred_size(side, side);
+    content.set_bytes(global.stage.context.get_backend().get_cogl_context(),
+        pic.read_pixel_bytes(), Cogl.PixelFormat.RGBA_8888, pic.width, pic.height, pic.rowstride);
+    const image = new Clutter.Actor({content});
+    image.set_size(side, side);
+    image.set_position(Math.floor((W - side) / 2), Math.floor((H - side) / 2));
+    actor.add_child(image);
+    return actor;
+}
+
+// The picture of the login and lock screens.
+export class Shore {
+    constructor(monitor) {
+        const {k, piece, box} = plan(monitor);
+        this.actor = box('pharosShore');
+        this.actor.add_child(piece('shore.jpg', 0, 0, 1440, 900));
+        const sky = box(null, HILL * k);
+        this._tower = piece('tower-lit.png', 720, 0, 580, 606);
+        this._down = HILL * k;
+        sky.add_child(this._tower);
+        this.actor.add_child(sky);
+        this._lit = piece('idle.jpg', 0, 0, 1440, 900);
         this.actor.add_child(this._lit);
-        this._idle = new St.Widget({style: full('idle.jpg'), opacity: 0});
-        this._idle.set_size(W, H);
-        this.actor.add_child(this._idle);
-        // sits above the interface
-        this.light = new St.Widget({name: 'pharosLight', reactive: false, visible: false});
-        this.light.set_size(W, H);
-        Shell.util_set_hidden_from_pick(this.light, true);
-        this.playing = false;
-        this.actor.connect('destroy', () => {
-            this._stop();
-            this.light.destroy();
+    }
+
+    // the lighthouse comes up from behind the hill and lights its lamp
+    rise() {
+        this._tower.remove_all_transitions();
+        this._lit.remove_all_transitions();
+        this._lit.opacity = 0;
+        this._tower.translation_y = this._down;
+        this._tower.ease({translation_y: 0, duration: 1500, mode: Clutter.AnimationMode.EASE_OUT_CUBIC});
+        this._lit.ease({opacity: 255, delay: 1250, duration: 700, mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD});
+    }
+}
+
+// The dark, with the light turning in it. It turns until it may open the screen, and the next time
+// it passes in front, whatever lies under it appears behind the beam.
+export class Beam {
+    // origin: the moment a turn began. Two programs with the same origin show the same picture.
+    constructor(monitor, origin) {
+        const {k, lamp, piece, box} = plan(monitor);
+        this._k = k;
+        this._lamp = lamp;
+        this._origin = origin;
+        this.actor = box('pharosBeam');
+        this.actor.reactive = true;
+        this._dark = box(null);
+        this._dark.style = 'background-color: #000;';
+        this._dark.add_child(piece('tower.png', 720, 0, 580, 676));
+        this._veil = new Veil({enabled: false});
+        this._dark.add_effect(this._veil);
+        this.actor.add_child(this._dark);
+        const light = box(null);
+        this._light = new Light();
+        light.add_effect(this._light);
+        this.actor.add_child(light);
+        this._began = 0;
+        this._clock = new Clutter.Timeline({actor: this.actor, duration: 1000, repeat_count: -1});
+        this._clock.connect('new-frame', () => this._frame());
+        this.actor.connect('notify::mapped', () => {
+            if (this.actor.mapped)
+                this._clock.start();
+            else
+                this._clock.stop();
         });
-        this.still();
+        this.actor.connect('destroy', () => this._clock.stop());
+        this._pause();
     }
 
-    now() {
-        return GLib.get_monotonic_time() / 1000;
+    open(done) {
+        this._done = done;
     }
 
-    // the lamp as seen from inside an actor's own picture
-    _where(actor, effect) {
-        const [w, h] = actor.get_size(), [ok, tw, th] = effect.get_target_size();
-        const [x, y] = actor.get_transformed_position(), [sx, sy] = this.actor.get_transformed_position();
-        const W = ok && tw ? tw : w, H = ok && th ? th : h;
-        return {
-            ph_size: [Math.max(1, W), Math.max(1, H)],
-            ph_lamp: [this.lamp[0] - (x - sx) + (W - w) / 2, this.lamp[1] - (y - sy) + (H - h) / 2],
-        };
+    // whether part of what lies under it can be seen already
+    get passing() {
+        return !!this._began;
     }
 
-    // finished picture, nothing running
-    still() {
-        this._stop();
-        this._idle.remove_all_transitions();
-        this._idle.opacity = 255;
-        this.light.hide();
-        this.shown = true;
-        if (this._bare)
-            this.actor.hide();
-    }
-
-    // Lights out, softly, for the program that draws next: the tower and its glowing lamp stay.
-    rest() {
-        this.play({calm: true, ready: () => false, fade: 450, pulse: false});
-    }
-
-    // The lights go down and the beams come up, turning by the clock, for as long as it takes.
-    turn() {
-        this.play({join: true, ready: () => false, fade: 450});
-    }
-
-    _stop() {
-        if (this._guard)
-            GLib.source_remove(this._guard);
-        this._guard = 0;
-        this._clock?.stop();
-        this._clock = null;
-        this.live = false;
-        for (const [a, e] of this._fx ?? [])
-            a.remove_effect(e);
-        this._fx = [];
-        this._lit.visible = false;
-        this.light.clear_effects();
-        this.playing = false;
-    }
-
-    // ready(): the interface may be shown.
-    // ui: the actors that must stay unseen until the beam reaches them.
-    play({ui = [], ready = () => true, each = null, start = PI, speed = 1, done = null, calm = false, fade = 0, pulse = true, join = false} = {}) {
-        this._stop();
-        this.playing = true;
-        this.shown = false;
-        const base = {ph_size: this.size, ph_lamp: this.lamp, ph_k: [this.k]};
-        let veil = null;
-        if (this._bare) {
-            veil = new Veil();
-            this.actor.add_effect(veil);
-            this._fx.push([this.actor, veil]);
+    _frame() {
+        const at = now(), turn = ((at - this._origin) / PERIOD % 1 + 1) % 1;
+        // only a pass that can be shown from its beginning opens the screen
+        if (this._done && !this._began && turn < 0.03)
+            this._began = at - turn * PERIOD;
+        const th = (this._began ? (at - this._began) / PERIOD : turn) * 2 * PI;
+        const rest = th > PI && this._began ? 1 - (th - PI) / PI * PERIOD / 1200 : 1;
+        if (rest > 0) {
+            this._draw(th, rest);
+        } else {
+            this._clock.stop();
+            this._done();
         }
-        const covers = [this._lit, ...ui].map(a => {
-            const e = new Reveal();
-            a.add_effect(e);
-            this._fx.push([a, e]);
-            e.set({...base, ph_a: [-1], ph_slice: [0], ph_gain: [0]});
-            return [a, e];
-        });
-        const light = new Light();
-        this.light.add_effect(light);
-        this.light.show();
-        this._idle.remove_all_transitions();
-        if (fade)
-            this._idle.ease({opacity: 0, duration: fade, mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD});
-        else
-            this._idle.opacity = 0;
-        this._lit.visible = !this._bare;
-        // calm: the lamp only glows, exactly as the picture before left it, until everything
-        // is ready and the computer has caught its breath. Then one unbroken turn.
-        let resting = calm, steady = 0, born = 0, since = 0;
-        const W = PI * 2 / 2200;
-        let last = this.now(), t = 0, th = start, going = false, end = 0;
-        const clock = this._clock = new Clutter.Timeline({actor: this.actor, duration: 1000, repeat_count: -1});
-        // join: take over from the boot screen in full flight. Both read the angle off the
-        // same clock and look the same, so nobody can tell when one became the other.
-        let begun = 0, pace = 1;
-        const frame = this._frame = () => {
-            const now = this.now(), dt = Math.min(50, now - last);
-            t += dt;
-            each?.();
-            if (resting) {
-                steady = now - last < 45 ? steady + 1 : 0;
-                if (ready())
-                    since ||= now;
-                if (since && (steady > 3 || now - since > 700)) {
-                    resting = false;
-                    born = now;
-                }
-            }
-            last = now;
-            if (join && !going)
-                th = now % 1100 / 1100 * PI;
-            const on = resting ? 0 : calm ? soft((now - born) / 650) : join && fade ? soft(t / fade) : 1;
-            const a = (th % (2 * PI) + 2 * PI) % (2 * PI), ahead = a > 0 && a < PI && (t > 60 || join) && !resting;
-            // a pass only counts as the reveal if it can be shown from its very beginning
-            if (!going && ahead && a < 0.35 && ready() && this._veiled === undefined) {
-                going = true;
-                begun = now;
-            }
-            if (going)
-                pace += (0.68 - pace) * Math.min(1, dt / 260);
-            const m = !join ? 1 : going ? soft((now - begun) / 450) : 0;
-            th += dt * speed * W * (join ? 1 : on) * pace;
-            // while it waits the lamp breathes, so the picture is never a dead one
-            const breath = resting && pulse ? (1 - Math.cos(t / 1600 * PI)) / 2 : on;
-            this._glow = (this._glow ?? 0) + (breath - (this._glow ?? 0)) * Math.min(1, dt / 160);
-            let k = 1, front = 0, slice = [0, 0];
-            if (going && !end) {
-                front = Math.min(1, a * 4) * Math.min(1, (PI - a) * 1.6) * (join ? soft((now - begun) / 260) : 1);
-                slice = [0, 1];
-                if (a > PI - 0.16 || !ahead) {
-                    end = now;
-                    if (!this._bare)
-                        this._idle.ease({opacity: 255, duration: 700, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
-                }
-            } else if (!end && ahead && !join) {
-                front = 0.55 * Math.sin(a);
-                slice = [1, 0.75 * Math.sin(a)];
-            }
-            if (end) {
-                k = Math.max(0, 1 - (now - end) / 700);
-                slice = [0, 1];
-            }
-            covers.forEach(([a_, e], i) => e.set({
-                ...this._where(a_, e), ph_a: [end ? 9 : a], ph_slice: [slice[0]], ph_gain: [slice[0] && i ? 0 : slice[1]],
-            }));
-            veil?.set({...this._where(this.actor, veil), ph_a: [end ? 9 : this._veiled ? 1.5 : going ? a : -1]});
-            const f = join && !going ? 0 : Math.pow(Math.max(0, Math.sin(a)), 14), b1 = project(th), b2 = project(th + PI);
-            light.set({
-                ...base, ph_a: [a], ph_gold: GOLD,
-                ph_b1: [...b1.dir, b1.spread, (0.85 + 0.30 * m) * on * k], ph_b2: [...b2.dir, b2.spread, (0.85 - 0.15 * m) * on * k],
-                ph_reach: [b1, b2].map(b => (b.near + (b.reach - b.near) * m) * this.k),
-                ph_mix: [front, (calm ? 0.8 + 0.2 * this._glow : join ? 0.8 + 0.2 * m : 0.5 + 0.5 * on) * k, f * on * k],
-            });
-            if (end && k === 0) {
-                this.still();
-                done?.();
-            }
-        };
-        // whatever happens, nobody is left in front of a dark screen
-        clock.connect('new-frame', () => {
-            this.live = true;
-            try {
-                frame();
-            } catch (e) {
-                logError(e, 'PharOS');
-                this.still();
-                done?.();
-            }
-        });
-        this._guard = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, join ? 45 : 14, () => {
-            this._guard = 0;
-            this.still();
-            done?.();
-            return GLib.SOURCE_REMOVE;
-        });
-        clock.start();
     }
 
-    // one frame by hand, so that its pictures and shaders are ready before anybody looks
-    rehearse(step) {
-        this._veiled = step === 1;
-        this._frame?.();
-        this._veiled = undefined;
+    // th: where the light is, 0 = left, PI = right. rest: how much of the lamp is left at the end.
+    _draw(th, rest) {
+        const opening = !!this._began, sin = Math.sin(th), a = Math.min(th, PI) * 1.1 - 0.16;
+        this._veil.enabled = opening;
+        if (opening)
+            this._veil.put(this._lamp, {ph_a: [a]});
+        const {dir, spread, reach} = project(th);
+        this._light.put(this._lamp, {
+            ph_a: [a], ph_k: [this._k], ph_gold: GOLD, ph_reach: [reach * this._k],
+            ph_beam: [...dir, spread, soft((sin + 0.35) / 0.35) * rest],
+            ph_mix: [opening && th < PI ? Math.min(1, th * 4) * Math.min(1, (PI - th) * 1.6) : 0, rest, Math.pow(Math.max(0, sin), 14)],
+        });
     }
 
-    destroy() {
-        this.actor.destroy();
+    // One frame of the opening by hand, so that its shaders are ready before anybody looks.
+    rehearse(paint) {
+        this._began = now();
+        this._draw(PI / 2, 1);
+        paint();
+        this._began = 0;
+        this._pause();
+    }
+
+    // What a program shows that has only just got the screen, in the dark half of a turn.
+    _pause() {
+        this._draw(1.5 * PI, 1);
     }
 }

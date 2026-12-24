@@ -534,3 +534,6 @@ msgstr[1] "Kopioi %d kohdetta"
 
 msgid "Software Update"
 msgstr "Ohjelmiston päivitys"
+
+msgid "Log In"
+msgstr "Kirjaudu sisään"

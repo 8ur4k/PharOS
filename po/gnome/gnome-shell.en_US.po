@@ -7,6 +7,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "%A %B %-d"
+msgstr "%A, %B %-d"
+
 #, c-format
 msgid "%s Pinned to Dash"
 msgstr "%s Added to Dock"

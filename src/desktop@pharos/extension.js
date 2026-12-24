@@ -251,6 +251,11 @@ export default class PharosDesktop extends Extension {
         St.Settings.get().notify('color-scheme');
     }
 
+    // whether nothing is left to be prepared (login@pharos opens the desktop then)
+    get complete() {
+        return this._launcher.complete;
+    }
+
     _addAppsKey(open) {
         const settings = new Gio.Settings({schema_id: 'org.gnome.shell.keybindings'});
         Main.wm.addKeybinding(APPS, settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT, Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW, open);

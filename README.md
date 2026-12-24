@@ -20,7 +20,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Glass** drawn by a shader: live blur, refraction at the rim and a soft shadow, in dark and light.
 - **Mac keys**: a small daemon makes <kbd>Cmd</kbd>, <kbd>Option</kbd> and <kbd>Control</kbd> act the way Mac hands expect.
 - **Software Update** in Settings > General: new versions of PharOS and of the system underneath, checked and installed together.
-- **Boot, login and lock screens** where the lighthouse beam opens the desktop.
+- **Boot, login and lock screens**: a still logo until everything is loaded, then the lighthouse, whose beam opens the finished desktop.
 - **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style, terminal palette and a small password app.
 
 <p align="center"><img src="docs/images/icons.png" alt="Twelve icons from the PharOS icon theme"></p>

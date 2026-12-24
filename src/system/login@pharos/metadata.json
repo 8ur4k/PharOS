@@ -1,7 +1,7 @@
 {
   "uuid": "login@pharos",
   "name": "PharOS",
-  "description": "PharOS login and lock screen: the lighthouse rises and its light opens the screen.",
+  "description": "PharOS login and lock screen: the lighthouse rises, and its light opens the desktop.",
   "shell-version": ["51"],
   "session-modes": ["user", "gdm", "unlock-dialog"],
   "url": ""

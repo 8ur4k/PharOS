@@ -535,3 +535,6 @@ msgstr[2] "Kopírovat %d položek"
 
 msgid "Software Update"
 msgstr "Aktualizace softwaru"
+
+msgid "Log In"
+msgstr "Přihlásit se"

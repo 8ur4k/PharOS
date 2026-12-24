@@ -534,3 +534,6 @@ msgstr[1] "Kopieer %d onderdelen"
 
 msgid "Software Update"
 msgstr "Software-update"
+
+msgid "Log In"
+msgstr "Log in"

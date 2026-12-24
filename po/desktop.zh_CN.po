@@ -533,3 +533,6 @@ msgstr[0] "拷贝%d个项目"
 
 msgid "Software Update"
 msgstr "软件更新"
+
+msgid "Log In"
+msgstr "登录"

@@ -7,6 +7,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "%A %B %-d"
+msgstr "%-d %B %A"
+
 #, c-format
 msgid "%s (console)"
 msgstr "%s (terminal)"

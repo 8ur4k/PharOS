@@ -534,3 +534,6 @@ msgstr[1] "Kopier %d objekter"
 
 msgid "Software Update"
 msgstr "Programvareoppdatering"
+
+msgid "Log In"
+msgstr "Logg inn"

@@ -1,4 +1,4 @@
-// Adds a single call to the shell's own startup file: the desktop goes behind the lighthouse before its first frame.
+// Adds a single call to the shell's own startup file: it is covered before its first frame (login@pharos/opening.js).
 // Writes nothing if the expected place is not found; the desktop then opens the stock way.
 const {Gio, GLib} = imports.gi;
 const [lib, out] = ARGV, name = '/org/gnome/shell/ui/layout.js';

@@ -534,3 +534,6 @@ msgstr "Dock’u gizlemeyi aç veya kapat"
 
 msgid "Software Update"
 msgstr "Yazılım Güncelleme"
+
+msgid "Log In"
+msgstr "Giriş Yap"

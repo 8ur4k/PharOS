@@ -534,3 +534,6 @@ msgstr[1] "Kopier %d emner"
 
 msgid "Software Update"
 msgstr "Softwareopdatering"
+
+msgid "Log In"
+msgstr "Log ind"

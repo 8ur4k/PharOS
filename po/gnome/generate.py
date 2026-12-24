@@ -33,6 +33,7 @@ COMMON = {
 }
 EXACT = {
     'gnome-shell': {
+        '%A %B %-d': '%-d %B %A',
         '%s Pinned to Dash': '%s Dock’a Eklendi', '%s Unpinned From Dash': '%s Dock’tan Çıkarıldı', 'Pin to Dash': 'Dock’ta Tut', 'Unpin': 'Dock’tan Çıkar',
         'Dash': 'Dock', 'Activation of network connection failed': 'Ağ bağlantısı kurulamadı', 'Execution of “%s” failed:': '“%s” çalıştırılamadı:',
         'Force Quit': 'Çıkmaya Zorla', 'Hotspot Login': 'Ağa Giriş', 'High Contrast': 'Yüksek Kontrast',
@@ -101,6 +102,7 @@ EXACT = {
 }
 ENGLISH = {
     'gnome-shell': {
+        '%A %B %-d': '%A, %B %-d',
         'Dark Style': 'Dark Mode', 'Suspend': 'Sleep', 'search-result\x04Suspend': 'Sleep', 'Power Off…': 'Shut Down…', 'Power Off Menu': 'Shut Down Menu',
         'button\x04Power Off': 'Shut Down', 'title\x04Power Off': 'Shut Down', 'search-result\x04Power Off': 'Shut Down', 'Pin to Dash': 'Keep in Dock', 'Unpin': 'Remove from Dock',
         '%s Pinned to Dash': '%s Added to Dock', '%s Unpinned From Dash': '%s Removed from Dock', 'Dash': 'Dock', 'Wi–Fi': 'Wi-Fi', 'Wired Connections': 'Ethernet',

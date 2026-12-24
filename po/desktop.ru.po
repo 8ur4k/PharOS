@@ -535,3 +535,6 @@ msgstr[2] "Скопировать %d объектов"
 
 msgid "Software Update"
 msgstr "Обновление ПО"
+
+msgid "Log In"
+msgstr "Войти"

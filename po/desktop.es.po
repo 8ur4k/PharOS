@@ -534,3 +534,6 @@ msgstr[1] "Copiar %d ítems"
 
 msgid "Software Update"
 msgstr "Actualización de software"
+
+msgid "Log In"
+msgstr "Iniciar sesión"

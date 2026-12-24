@@ -81,6 +81,8 @@ class PharosLauncherTile extends St.Button {
     }
 });
 
+let fresh = true;       // no launcher yet since the login
+
 export class Launcher {
     constructor(dock) {
         this.dock = dock;
@@ -154,7 +156,9 @@ export class Launcher {
         this._stale = true;
         this._all = [];
         this._often = [];
-        this._soon(8000);
+        // at login the desktop opens only when this is done too; after unlocking it can wait
+        this._soon(fresh ? 0 : 8000);
+        fresh = false;
     }
 
     // ---- contents
@@ -197,6 +201,10 @@ export class Launcher {
             return false;
         }
         return !!this._todo;
+    }
+
+    get complete() {
+        return !this._stale && !this._todo;
     }
 
     _soon(delay = 400) {

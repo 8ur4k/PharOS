@@ -533,3 +533,6 @@ msgstr[0] "拷貝%d個項目"
 
 msgid "Software Update"
 msgstr "軟體更新"
+
+msgid "Log In"
+msgstr "登入"

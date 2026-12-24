@@ -4,18 +4,7 @@
 set -u; export PATH=/usr/sbin:/usr/bin LC_ALL=C.UTF-8; umask 022
 base=/usr/share/pharos; ok=0
 
-# first backdrop of the login screen
-res=/usr/share/gnome-shell/gnome-shell-theme.gresource; theme=$base/theme
-if [ ! -e $theme/.stamp ] || [ $res -nt $theme/.stamp ] || [ $res -ot $theme/.stamp ]; then
-  new=$(mktemp -d $base/.theme.XXXXXX)
-  if HOME=/root GSETTINGS_BACKEND=memory gjs $base/backdrop.js $res "$new" >/dev/null; then
-    touch -r $res "$new/.stamp"; chmod 755 "$new"; chmod 644 "$new"/*; rm -rf $theme; mv "$new" $theme; echo "backdrop refreshed"
-  else
-    echo "WARNING: no login backdrop, the stock one stays"; rm -rf "$new" $theme; ok=1
-  fi
-fi
-
-# opening curtain of the desktop, made from the installed shell
+# opening curtain of the login screen and the desktop, made from the installed shell
 lib=$(ls /usr/lib64/gnome-shell/libshell-*.so /usr/lib/gnome-shell/libshell-*.so 2>/dev/null | head -1); curtain=$base/curtain
 if [ -n "$lib" ] && { [ ! -e $curtain/.stamp ] || [ "$lib" -nt $curtain/.stamp ] || [ "$lib" -ot $curtain/.stamp ]; }; then
   new=$(mktemp -d $base/.curtain.XXXXXX); rm -rf $curtain

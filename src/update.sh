@@ -115,15 +115,15 @@ gtk-update-icon-cache -q -f /usr/share/icons/hicolor
 # Parts that depend on the installed version are made by "refresh", now and at every boot
 # after an update. The ID in os-release stays: updates and apps go by it.
 mkdir -p $base/logo $data/applications; install -m644 "$sys"/logo/pharos-logo-text* $base/logo/
-install -m644 "$sys/boot/dark.png" "$sys/boot/backdrop.js" "$sys/boot/curtain.js" "$sys/boot/welcome.css" $base/
-for f in refresh prepare preload bridge plymouth; do install -m755 "$sys/boot/$f" $lib/$f; done
+install -m644 "$sys/boot/curtain.js" "$sys/boot/welcome.css" $base/
+for f in refresh prepare preload bridge; do install -m755 "$sys/boot/$f" $lib/$f; done
 mkdir -p $user/{org.gnome.Shell@{gdm,user},gnome-initial-setup}.service.d
 printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/initial-setup/gis-welcome-page.css=%s/welcome.css\n' $base > $user/gnome-initial-setup.service.d/90-pharos.conf
 # its session never ends by itself, and a restart soon afterwards would wait 45 seconds for it
 mkdir -p $user/gnome-session-manager@gnome-initial-setup.service.d
 printf '[Service]\nTimeoutStopSec=5\n' > $user/gnome-session-manager@gnome-initial-setup.service.d/90-pharos.conf
-printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/shell/theme=%s\nExecStartPre=-%s/prepare gdm\nEnvironmentFile=-%%t/pharos-curtain.env\n' $base/theme $lib > $user/org.gnome.Shell@gdm.service.d/90-pharos.conf
-printf '[Service]\nExecStartPre=-%s/account\nExecStartPre=-%s/prepare user\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib $lib > $user/org.gnome.Shell@user.service.d/90-pharos.conf
+printf '[Service]\nExecStartPre=-%s/prepare\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib > $user/org.gnome.Shell@gdm.service.d/90-pharos.conf
+printf '[Service]\nExecStartPre=-%s/account\nExecStartPre=-%s/prepare\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib $lib > $user/org.gnome.Shell@user.service.d/90-pharos.conf
 # under two names, so that one of them is read after the file of the distribution
 for n in 00-pharos zz-pharos; do install -Dm644 "$src/firefox/pharos.js" /usr/lib64/firefox/browser/defaults/preferences/$n.js; done
 rm $base/firefox/pharos.js
@@ -146,13 +146,11 @@ say "boot screen"
 if [ -e /usr/lib64/plymouth/script.so ]; then
   fresh "$sys/plymouth" $base/plymouth; install -m755 "$sys/boot/bootscreen" $lib/bootscreen
   $lib/bootscreen || echo "WARNING: boot screen not installed"
-  # the light turns until the desktop has the screen
-  mkdir -p $units/gdm.service.d
-  printf '[Service]\nEnvironment=PATH=%s:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin\n' $lib > $units/gdm.service.d/90-pharos.conf
 fi
 
 # what older versions left behind
-rm -rf /usr/local/share/pharos
+rm -rf /usr/local/share/pharos $base/theme $units/gdm.service.d/90-pharos.conf
+rm -f $base/{dark.png,backdrop.js} $lib/plymouth
 # last of all: a version that was only installed in part is offered again
 install -m644 "$src/version" $base/version; $lib/refresh
 if running; then

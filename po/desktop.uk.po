@@ -535,3 +535,6 @@ msgstr[2] "Скопіювати %d елементів"
 
 msgid "Software Update"
 msgstr "Оновлення ПЗ"
+
+msgid "Log In"
+msgstr "Увійти"

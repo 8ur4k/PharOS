@@ -535,3 +535,6 @@ msgstr[2] "Kopiuj %d rzeczy"
 
 msgid "Software Update"
 msgstr "Uaktualnienia"
+
+msgid "Log In"
+msgstr "Zaloguj się"
