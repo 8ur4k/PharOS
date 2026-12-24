@@ -119,6 +119,9 @@ install -m644 "$sys/boot/dark.png" "$sys/boot/backdrop.js" "$sys/boot/curtain.js
 for f in refresh prepare preload bridge plymouth; do install -m755 "$sys/boot/$f" $lib/$f; done
 mkdir -p $user/{org.gnome.Shell@{gdm,user},gnome-initial-setup}.service.d
 printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/initial-setup/gis-welcome-page.css=%s/welcome.css\n' $base > $user/gnome-initial-setup.service.d/90-pharos.conf
+# its session never ends by itself, and a restart soon afterwards would wait 45 seconds for it
+mkdir -p $user/gnome-session-manager@gnome-initial-setup.service.d
+printf '[Service]\nTimeoutStopSec=5\n' > $user/gnome-session-manager@gnome-initial-setup.service.d/90-pharos.conf
 printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/shell/theme=%s\nExecStartPre=-%s/prepare gdm\nEnvironmentFile=-%%t/pharos-curtain.env\n' $base/theme $lib > $user/org.gnome.Shell@gdm.service.d/90-pharos.conf
 printf '[Service]\nExecStartPre=-%s/account\nExecStartPre=-%s/prepare user\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib $lib > $user/org.gnome.Shell@user.service.d/90-pharos.conf
 # under two names, so that one of them is read after the file of the distribution
