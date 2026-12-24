@@ -31,7 +31,7 @@ done
 [ ${#gone[@]} = 0 ] || dnf remove -y "${gone[@]}" || echo "WARNING: could not be removed: ${gone[*]}"
 for folder in fedora-workstation gnome; do [ ! -d /usr/share/backgrounds/$folder ] || rmdir --ignore-fail-on-non-empty /usr/share/backgrounds/$folder; done
 # logos without the name of Fedora; the installation disc has them from the start
-! rpm -q --quiet fedora-logos || dnf swap -y fedora-logos generic-logos || echo "the logos of Fedora stay for now"
+for logos in logos logos-httpd; do ! rpm -q --quiet fedora-$logos || dnf swap -y fedora-$logos generic-$logos || echo "the $logos of Fedora stay for now"; done
 
 say "desktop"
 fresh "$src/desktop@pharos" $exts/desktop@pharos

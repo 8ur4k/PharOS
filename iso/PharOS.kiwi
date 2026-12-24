@@ -79,7 +79,7 @@
 		<package name="plymouth-plugin-script"/>
 		<!-- logos and pictures without the name of Fedora -->
 		<package name="generic-logos"/>
-		<ignore name="fedora-logos"/>
+		<ignore name="fedora-logos*"/>
 		<ignore name="f45-backgrounds*"/>
 		<ignore name="desktop-backgrounds-gnome"/>
 		<ignore name="fedora-workstation-backgrounds"/>

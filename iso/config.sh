@@ -1,6 +1,7 @@
 #!/bin/bash
 # Runs inside the new system while kiwi makes the installation disc.
 set -euxo pipefail
+[ -e /usr/share/locale/tr/LC_MESSAGES/glib20.mo ]        # else the packages came without their translations, see iso.yml
 setsebool -P selinuxuser_execmod 1
 echo uninitialized > /etc/machine-id; rm -f /var/lib/systemd/random-seed
 printf 'GRUB_DEFAULT=saved\nGRUB_DISABLE_SUBMENU=true\nGRUB_DISABLE_RECOVERY=true\n' >> /etc/default/grub
