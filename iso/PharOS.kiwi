@@ -102,7 +102,6 @@
 		<ignore name="mediawriter"/>
 		<ignore name="gnome-shell-extension-background-logo"/>
 		<!-- the disc has to stay below the 2 GB that GitHub allows for one file -->
-		<ignore name="git-core-doc"/>
 		<ignore name="java-25-openjdk-headless"/>
 		<ignore name="podman"/>
 		<ignore name="qemu-user-static"/>
