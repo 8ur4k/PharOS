@@ -19,7 +19,7 @@ sed -i "s/iconName: 'fedora-logo-icon'/iconName: 'pharos-logo'/" fedora-welcome
 sed -i -e 's/Fedora/PharOS/g' -e 's/^Icon=.*/Icon=pharos-logo/' org.fedoraproject.welcome-screen.desktop
 sed -i 's/^Icon=.*/Icon=pharos-logo/' /usr/share/applications/liveinst.desktop
 
-install -m644 /disc/installed.ks /usr/share/anaconda/post-scripts/90-pharos.ks
+cat /disc/installed.ks >> /usr/share/anaconda/interactive-defaults.ks
 rm -r /disc /pharos /var/log/pharos.log
 # the disc starts with an initial system of its own, and an installed computer gets a new one
 # (without the big graphics drivers, which follow from the disc a moment later)

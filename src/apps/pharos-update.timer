@@ -1,6 +1,8 @@
 [Unit]
 Description=Look for a new version of PharOS a while after login and once a day
 PartOf=graphical-session.target
+# not while PharOS is only tried out from its installation disc
+ConditionKernelCommandLine=!rd.live.image
 
 [Timer]
 OnActiveSec=3min

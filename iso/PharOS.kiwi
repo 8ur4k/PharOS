@@ -87,10 +87,12 @@
 		<ignore name="gnome-shell-extension-background-logo"/>
 		<!-- the disc has to stay below the 2 GB that GitHub allows for one file -->
 		<ignore name="java-*"/>
+		<ignore name="libreoffice*"/>
 		<ignore name="podman"/>
 		<ignore name="qemu-user-static"/>
 		<ignore name="skopeo"/>
 		<ignore name="toolbox"/>
+		<ignore name="unoconv"/>
 		<ignore name="python3-boto3"/>
 		<ignore name="gfs2-utils"/>
 		<ignore name="reiserfs-utils"/>
