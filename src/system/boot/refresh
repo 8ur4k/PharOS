@@ -17,7 +17,10 @@ fi
 
 # name: the version always comes from the vendor file
 new=$(mktemp /etc/.os-release.XXXXXX)
-sed -e 's/^NAME=.*/NAME="PharOS"/' -e 's/^PRETTY_NAME=.*/PRETTY_NAME="PharOS '"$(cat $base/version)"'"/' -e 's/^LOGO=.*/LOGO=pharos-logo/' -e 's/^DEFAULT_HOSTNAME=.*/DEFAULT_HOSTNAME="pharos"/' /usr/lib/os-release > "$new"
+version=$(cat $base/version); page=https://github.com/8ur4k/PharOS
+sed -E -e 's/^NAME=.*/NAME="PharOS"/' -e 's/^VERSION=.*/VERSION="'"$version"'"/' -e 's/^PRETTY_NAME=.*/PRETTY_NAME="PharOS '"$version"'"/' \
+  -e "s#^(HOME|DOCUMENTATION|SUPPORT)_URL=.*#\\1_URL=\"$page\"#" -e "s#^BUG_REPORT_URL=.*#BUG_REPORT_URL=\"$page/issues\"#" -e '/^(REDHAT_|VARIANT=|CPE_NAME=|ANSI_COLOR=)/d' \
+  -e 's/^LOGO=.*/LOGO=pharos-logo/' -e 's/^DEFAULT_HOSTNAME=.*/DEFAULT_HOSTNAME="pharos"/' /usr/lib/os-release > "$new"
 grep -q '^LOGO=' "$new" || echo 'LOGO=pharos-logo' >> "$new"
 if grep -q '^ID=' "$new" && grep -q '^VERSION_ID=' "$new" && ! cmp -s "$new" /etc/os-release; then
   chmod 644 "$new"; mv -f "$new" /etc/os-release; echo "name refreshed"
@@ -58,6 +61,10 @@ for f in /usr/lib64/firefox/browser/defaults/preferences/{00,zz}-pharos.js; do
   if systemd-detect-virt --quiet --vm; then grep -qxF "$line" $f || echo "$line" >> $f
   else grep -vxF "$line" $f > $f.new; cmp -s $f $f.new && rm $f.new || mv $f.new $f; fi
 done
+
+# "About Firefox" names the distribution
+f=/usr/lib64/firefox/distribution/distribution.ini
+! grep -qs ' for Fedora$' $f || sed -i 's/ for Fedora$//' $f
 
 # Settings > About reads the logo from a fixed file
 for f in $(grep -aoE '/usr/share/[A-Za-z0-9/_.-]*logo[A-Za-z0-9_.-]*\.(svg|png)' /usr/bin/gnome-control-center 2>/dev/null | sort -u); do

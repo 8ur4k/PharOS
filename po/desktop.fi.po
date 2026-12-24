@@ -389,9 +389,6 @@ msgstr "Näppäinoikotiet"
 msgid "PharOS Help"
 msgstr "PharOS-ohje"
 
-msgid "Search the Web for Help"
-msgstr "Etsi ohjeita verkosta"
-
 msgid "No New Notifications"
 msgstr "Ei uusia ilmoituksia"
 
@@ -537,3 +534,61 @@ msgstr "Ohjelmiston päivitys"
 
 msgid "Log In"
 msgstr "Kirjaudu sisään"
+
+msgid "Screen Sharing"
+msgstr "Näytönjako"
+
+msgid "Remote Login"
+msgstr "Etäkirjautuminen"
+
+msgid "Applications"
+msgstr "Ohjelmat"
+
+msgid "Movies"
+msgstr "Elokuvat"
+
+msgid "Music"
+msgstr "Musiikki"
+
+msgid "Photos"
+msgstr "Kuvat"
+
+msgid "System Data"
+msgstr "Järjestelmädata"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s / %2$s käytetty"
+
+msgid "Recommendations"
+msgstr "Suositukset"
+
+msgid "Empty Trash automatically"
+msgstr "Tyhjennä roskakori automaattisesti"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Säästä tilaa poistamalla automaattisesti kohteet, jotka ovat olleet roskakorissa yli 30 päivää."
+
+msgid "Storage"
+msgstr "Tallennustila"
+
+msgid "Language & Region"
+msgstr "Kieli ja alue"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth ei ole käytettävissä"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS ei löytänyt Bluetoothia tästä tietokoneesta."
+
+msgid "Wallpaper"
+msgstr "Taustakuva"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Lukittu näyttö"
+
+msgid "Light"
+msgstr "Vaalea"

@@ -2,6 +2,9 @@
 # chooses in Settings wins. Command with a letter, a digit or an arrow belongs to the apps,
 # unless the Mac uses it for the desktop.
 
+[org/gnome/settings-daemon/plugins/housekeeping]
+donation-reminder-enabled=false
+
 [org/gnome/desktop/wm/preferences]
 button-layout='close,minimize,maximize:'
 

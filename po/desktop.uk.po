@@ -389,9 +389,6 @@ msgstr "Клавіатурні скорочення"
 msgid "PharOS Help"
 msgstr "Довідка PharOS"
 
-msgid "Search the Web for Help"
-msgstr "Шукати допомогу в інтернеті"
-
 msgid "No New Notifications"
 msgstr "Немає нових сповіщень"
 
@@ -538,3 +535,61 @@ msgstr "Оновлення ПЗ"
 
 msgid "Log In"
 msgstr "Увійти"
+
+msgid "Screen Sharing"
+msgstr "Спільний екран"
+
+msgid "Remote Login"
+msgstr "Віддалений вхід"
+
+msgid "Applications"
+msgstr "Програми"
+
+msgid "Movies"
+msgstr "Фільми"
+
+msgid "Music"
+msgstr "Музика"
+
+msgid "Photos"
+msgstr "Фото"
+
+msgid "System Data"
+msgstr "Системні дані"
+
+msgid "%1$s of %2$s used"
+msgstr "Використано %1$s з %2$s"
+
+msgid "Recommendations"
+msgstr "Рекомендації"
+
+msgid "Empty Trash automatically"
+msgstr "Автоматично спорожняти Смітник"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Заощаджуйте місце, автоматично стираючи елементи, які перебувають у Смітнику понад 30 днів."
+
+msgid "Storage"
+msgstr "Сховище"
+
+msgid "Language & Region"
+msgstr "Мова і регіон"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth недоступний"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS не знайшла Bluetooth на цьому комп’ютері."
+
+msgid "Wallpaper"
+msgstr "Шпалери"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Замкнений екран"
+
+msgid "Light"
+msgstr "Світлий"

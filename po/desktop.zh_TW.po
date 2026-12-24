@@ -389,9 +389,6 @@ msgstr "鍵盤快速鍵"
 msgid "PharOS Help"
 msgstr "PharOS 輔助說明"
 
-msgid "Search the Web for Help"
-msgstr "在網路上搜尋輔助說明"
-
 msgid "No New Notifications"
 msgstr "沒有新通知"
 
@@ -536,3 +533,61 @@ msgstr "軟體更新"
 
 msgid "Log In"
 msgstr "登入"
+
+msgid "Screen Sharing"
+msgstr "螢幕共享"
+
+msgid "Remote Login"
+msgstr "遠端登入"
+
+msgid "Applications"
+msgstr "應用程式"
+
+msgid "Movies"
+msgstr "影片"
+
+msgid "Music"
+msgstr "音樂"
+
+msgid "Photos"
+msgstr "照片"
+
+msgid "System Data"
+msgstr "系統資料"
+
+msgid "%1$s of %2$s used"
+msgstr "已使用 %1$s（共 %2$s）"
+
+msgid "Recommendations"
+msgstr "建議"
+
+msgid "Empty Trash automatically"
+msgstr "自動清空垃圾桶"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "自動清除放在「垃圾桶」超過 30 天的項目來節省空間。"
+
+msgid "Storage"
+msgstr "儲存空間"
+
+msgid "Language & Region"
+msgstr "語言與地區"
+
+msgid "Bluetooth Not Available"
+msgstr "無法使用藍牙"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS 在這部電腦上找不到藍牙。"
+
+msgid "Wallpaper"
+msgstr "背景圖片"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "鎖定畫面"
+
+msgid "Light"
+msgstr "淺色"

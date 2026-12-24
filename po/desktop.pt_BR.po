@@ -389,9 +389,6 @@ msgstr "Atalhos de Teclado"
 msgid "PharOS Help"
 msgstr "Ajuda do PharOS"
 
-msgid "Search the Web for Help"
-msgstr "Buscar Ajuda na Web"
-
 msgid "No New Notifications"
 msgstr "Nenhuma Notificação Nova"
 
@@ -537,3 +534,61 @@ msgstr "Atualização de Software"
 
 msgid "Log In"
 msgstr "Iniciar Sessão"
+
+msgid "Screen Sharing"
+msgstr "Compartilhamento de Tela"
+
+msgid "Remote Login"
+msgstr "Sessão Remota"
+
+msgid "Applications"
+msgstr "Aplicativos"
+
+msgid "Movies"
+msgstr "Filmes"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Photos"
+msgstr "Fotos"
+
+msgid "System Data"
+msgstr "Dados do Sistema"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s de %2$s usados"
+
+msgid "Recommendations"
+msgstr "Recomendações"
+
+msgid "Empty Trash automatically"
+msgstr "Esvaziar o Lixo automaticamente"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Economize espaço apagando automaticamente os itens que estão no Lixo há mais de 30 dias."
+
+msgid "Storage"
+msgstr "Armazenamento"
+
+msgid "Language & Region"
+msgstr "Idioma e Região"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth Não Disponível"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "O PharOS não encontrou Bluetooth neste computador."
+
+msgid "Wallpaper"
+msgstr "Imagem de Fundo"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Tela Bloqueada"
+
+msgid "Light"
+msgstr "Claro"

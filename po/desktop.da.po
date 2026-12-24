@@ -389,9 +389,6 @@ msgstr "Tastaturgenveje"
 msgid "PharOS Help"
 msgstr "Hjælp til PharOS"
 
-msgid "Search the Web for Help"
-msgstr "Søg efter hjælp på nettet"
-
 msgid "No New Notifications"
 msgstr "Ingen nye notifikationer"
 
@@ -537,3 +534,61 @@ msgstr "Softwareopdatering"
 
 msgid "Log In"
 msgstr "Log ind"
+
+msgid "Screen Sharing"
+msgstr "Skærmdeling"
+
+msgid "Remote Login"
+msgstr "Ekstern login"
+
+msgid "Applications"
+msgstr "Programmer"
+
+msgid "Movies"
+msgstr "Film"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Photos"
+msgstr "Fotos"
+
+msgid "System Data"
+msgstr "Systemdata"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s af %2$s brugt"
+
+msgid "Recommendations"
+msgstr "Anbefalinger"
+
+msgid "Empty Trash automatically"
+msgstr "Tøm papirkurven automatisk"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Spar plads ved automatisk at slette emner, der har ligget i papirkurven i mere end 30 dage."
+
+msgid "Storage"
+msgstr "Lagringsplads"
+
+msgid "Language & Region"
+msgstr "Sprog og område"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth er ikke tilgængelig"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS fandt ikke Bluetooth på denne computer."
+
+msgid "Wallpaper"
+msgstr "Baggrund"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Låseskærm"
+
+msgid "Light"
+msgstr "Lys"

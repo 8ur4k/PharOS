@@ -389,9 +389,6 @@ msgstr "Raccourcis clavier"
 msgid "PharOS Help"
 msgstr "Aide PharOS"
 
-msgid "Search the Web for Help"
-msgstr "Chercher de l’aide sur le Web"
-
 msgid "No New Notifications"
 msgstr "Aucune nouvelle notification"
 
@@ -537,3 +534,61 @@ msgstr "Mise à jour de logiciels"
 
 msgid "Log In"
 msgstr "Ouvrir la session"
+
+msgid "Screen Sharing"
+msgstr "Partage d’écran"
+
+msgid "Remote Login"
+msgstr "Session à distance"
+
+msgid "Applications"
+msgstr "Applications"
+
+msgid "Movies"
+msgstr "Films"
+
+msgid "Music"
+msgstr "Musique"
+
+msgid "Photos"
+msgstr "Photos"
+
+msgid "System Data"
+msgstr "Données système"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s utilisés sur %2$s"
+
+msgid "Recommendations"
+msgstr "Recommandations"
+
+msgid "Empty Trash automatically"
+msgstr "Vider la corbeille automatiquement"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Économisez de l’espace en effaçant automatiquement les éléments qui se trouvent dans la corbeille depuis plus de 30 jours."
+
+msgid "Storage"
+msgstr "Stockage"
+
+msgid "Language & Region"
+msgstr "Langue et région"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth non disponible"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS n’a trouvé aucun module Bluetooth sur cet ordinateur."
+
+msgid "Wallpaper"
+msgstr "Fond d’écran"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Écran verrouillé"
+
+msgid "Light"
+msgstr "Clair"

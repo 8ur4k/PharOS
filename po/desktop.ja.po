@@ -389,9 +389,6 @@ msgstr "キーボードショートカット"
 msgid "PharOS Help"
 msgstr "PharOSヘルプ"
 
-msgid "Search the Web for Help"
-msgstr "Webでヘルプを検索"
-
 msgid "No New Notifications"
 msgstr "新しい通知はありません"
 
@@ -536,3 +533,61 @@ msgstr "ソフトウェアアップデート"
 
 msgid "Log In"
 msgstr "ログイン"
+
+msgid "Screen Sharing"
+msgstr "画面共有"
+
+msgid "Remote Login"
+msgstr "リモートログイン"
+
+msgid "Applications"
+msgstr "アプリケーション"
+
+msgid "Movies"
+msgstr "ムービー"
+
+msgid "Music"
+msgstr "ミュージック"
+
+msgid "Photos"
+msgstr "写真"
+
+msgid "System Data"
+msgstr "システムデータ"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s / %2$s使用済み"
+
+msgid "Recommendations"
+msgstr "おすすめ"
+
+msgid "Empty Trash automatically"
+msgstr "ゴミ箱を自動的に空にする"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "ゴミ箱に入れてから30日以上経過した項目を自動的に消去して、領域を節約します。"
+
+msgid "Storage"
+msgstr "ストレージ"
+
+msgid "Language & Region"
+msgstr "言語と地域"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetoothは利用できません"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "このコンピュータでBluetoothが見つかりませんでした。"
+
+msgid "Wallpaper"
+msgstr "壁紙"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "ロック画面"
+
+msgid "Light"
+msgstr "ライト"

@@ -389,9 +389,6 @@ msgstr "Billentyűparancsok"
 msgid "PharOS Help"
 msgstr "PharOS súgó"
 
-msgid "Search the Web for Help"
-msgstr "Segítség keresése a weben"
-
 msgid "No New Notifications"
 msgstr "Nincsenek új értesítések"
 
@@ -537,3 +534,61 @@ msgstr "Szoftverfrissítés"
 
 msgid "Log In"
 msgstr "Bejelentkezés"
+
+msgid "Screen Sharing"
+msgstr "Képernyőmegosztás"
+
+msgid "Remote Login"
+msgstr "Távoli bejelentkezés"
+
+msgid "Applications"
+msgstr "Alkalmazások"
+
+msgid "Movies"
+msgstr "Filmek"
+
+msgid "Music"
+msgstr "Zene"
+
+msgid "Photos"
+msgstr "Fotók"
+
+msgid "System Data"
+msgstr "Rendszeradatok"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s használatban, összesen %2$s"
+
+msgid "Recommendations"
+msgstr "Javaslatok"
+
+msgid "Empty Trash automatically"
+msgstr "Kuka automatikus ürítése"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Takarítson meg helyet a több mint 30 napja a Kukában lévő elemek automatikus törlésével."
+
+msgid "Storage"
+msgstr "Tárhely"
+
+msgid "Language & Region"
+msgstr "Nyelv és régió"
+
+msgid "Bluetooth Not Available"
+msgstr "A Bluetooth nem érhető el"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "A PharOS nem talált Bluetootht ezen a számítógépen."
+
+msgid "Wallpaper"
+msgstr "Háttérkép"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Zárolási képernyő"
+
+msgid "Light"
+msgstr "Világos"

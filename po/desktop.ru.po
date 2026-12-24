@@ -389,9 +389,6 @@ msgstr "Сочетания клавиш"
 msgid "PharOS Help"
 msgstr "Справка PharOS"
 
-msgid "Search the Web for Help"
-msgstr "Искать помощь в интернете"
-
 msgid "No New Notifications"
 msgstr "Нет новых уведомлений"
 
@@ -538,3 +535,61 @@ msgstr "Обновление ПО"
 
 msgid "Log In"
 msgstr "Войти"
+
+msgid "Screen Sharing"
+msgstr "Общий экран"
+
+msgid "Remote Login"
+msgstr "Удаленный вход"
+
+msgid "Applications"
+msgstr "Приложения"
+
+msgid "Movies"
+msgstr "Фильмы"
+
+msgid "Music"
+msgstr "Музыка"
+
+msgid "Photos"
+msgstr "Фото"
+
+msgid "System Data"
+msgstr "Системные данные"
+
+msgid "%1$s of %2$s used"
+msgstr "Использовано %1$s из %2$s"
+
+msgid "Recommendations"
+msgstr "Рекомендации"
+
+msgid "Empty Trash automatically"
+msgstr "Автоматически очищать Корзину"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Экономьте место, автоматически стирая объекты, которые находятся в Корзине более 30 дней."
+
+msgid "Storage"
+msgstr "Хранилище"
+
+msgid "Language & Region"
+msgstr "Язык и регион"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth недоступен"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS не удалось найти Bluetooth на этом компьютере."
+
+msgid "Wallpaper"
+msgstr "Обои"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Заблокированный экран"
+
+msgid "Light"
+msgstr "Светлое"

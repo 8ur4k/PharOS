@@ -389,9 +389,6 @@ msgstr "Klávesové zkratky"
 msgid "PharOS Help"
 msgstr "Nápověda PharOS"
 
-msgid "Search the Web for Help"
-msgstr "Hledat nápovědu na webu"
-
 msgid "No New Notifications"
 msgstr "Žádná nová oznámení"
 
@@ -538,3 +535,61 @@ msgstr "Aktualizace softwaru"
 
 msgid "Log In"
 msgstr "Přihlásit se"
+
+msgid "Screen Sharing"
+msgstr "Sdílení obrazovky"
+
+msgid "Remote Login"
+msgstr "Vzdálené přihlášení"
+
+msgid "Applications"
+msgstr "Aplikace"
+
+msgid "Movies"
+msgstr "Filmy"
+
+msgid "Music"
+msgstr "Hudba"
+
+msgid "Photos"
+msgstr "Fotky"
+
+msgid "System Data"
+msgstr "Systémová data"
+
+msgid "%1$s of %2$s used"
+msgstr "Využito %1$s z %2$s"
+
+msgid "Recommendations"
+msgstr "Doporučení"
+
+msgid "Empty Trash automatically"
+msgstr "Automaticky vysypávat koš"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Ušetřete místo automatickým mazáním položek, které jsou v koši déle než 30 dní."
+
+msgid "Storage"
+msgstr "Úložiště"
+
+msgid "Language & Region"
+msgstr "Jazyk a oblast"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth není k dispozici"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS v tomto počítači nenašel Bluetooth."
+
+msgid "Wallpaper"
+msgstr "Tapeta"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Zamčená obrazovka"
+
+msgid "Light"
+msgstr "Světlý"

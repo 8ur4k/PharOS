@@ -87,7 +87,13 @@
 		<ignore name="gnome-tour"/>
 		<ignore name="gnome-boxes"/>
 		<ignore name="mediawriter"/>
-		<ignore name="gnome-shell-extension-background-logo"/>
+		<ignore name="gnome-shell-extension-*"/>
+		<ignore name="gnome-classic-session"/>
+		<ignore name="gnome-browser-connector"/>
+		<ignore name="gnome-user-docs"/>
+		<ignore name="yelp"/>
+		<ignore name="fedora-bookmarks"/>
+		<ignore name="gnome-backgrounds"/>
 		<!-- the disc has to stay below the 2 GB that GitHub allows for one file -->
 		<ignore name="cpp"/>
 		<ignore name="ibus-typing-booster"/>

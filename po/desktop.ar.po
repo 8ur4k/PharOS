@@ -389,9 +389,6 @@ msgstr "اختصارات لوحة المفاتيح"
 msgid "PharOS Help"
 msgstr "مساعدة PharOS"
 
-msgid "Search the Web for Help"
-msgstr "البحث عن مساعدة على الويب"
-
 msgid "No New Notifications"
 msgstr "لا توجد إشعارات جديدة"
 
@@ -541,3 +538,61 @@ msgstr "تحديث البرامج"
 
 msgid "Log In"
 msgstr "تسجيل الدخول"
+
+msgid "Screen Sharing"
+msgstr "مشاركة الشاشة"
+
+msgid "Remote Login"
+msgstr "تسجيل الدخول عن بُعد"
+
+msgid "Applications"
+msgstr "التطبيقات"
+
+msgid "Movies"
+msgstr "الأفلام"
+
+msgid "Music"
+msgstr "الموسيقى"
+
+msgid "Photos"
+msgstr "الصور"
+
+msgid "System Data"
+msgstr "بيانات النظام"
+
+msgid "%1$s of %2$s used"
+msgstr "تم استخدام %1$s من %2$s"
+
+msgid "Recommendations"
+msgstr "توصيات"
+
+msgid "Empty Trash automatically"
+msgstr "إفراغ سلة المهملات تلقائيًا"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "وفّر مساحة بمسح العناصر التي مضى على وجودها في سلة المهملات أكثر من ٣٠ يومًا تلقائيًا."
+
+msgid "Storage"
+msgstr "التخزين"
+
+msgid "Language & Region"
+msgstr "اللغة والمنطقة"
+
+msgid "Bluetooth Not Available"
+msgstr "البلوتوث غير متوفر"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "لم يعثر PharOS على بلوتوث في هذا الكمبيوتر."
+
+msgid "Wallpaper"
+msgstr "خلفية الشاشة"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "شاشة القفل"
+
+msgid "Light"
+msgstr "فاتح"

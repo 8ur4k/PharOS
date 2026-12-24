@@ -389,9 +389,6 @@ msgstr "Συντομεύσεις πληκτρολογίου"
 msgid "PharOS Help"
 msgstr "Βοήθεια PharOS"
 
-msgid "Search the Web for Help"
-msgstr "Αναζήτηση βοήθειας στον Ιστό"
-
 msgid "No New Notifications"
 msgstr "Δεν υπάρχουν νέες γνωστοποιήσεις"
 
@@ -537,3 +534,61 @@ msgstr "Ενημέρωση λογισμικού"
 
 msgid "Log In"
 msgstr "Σύνδεση"
+
+msgid "Screen Sharing"
+msgstr "Κοινή χρήση οθόνης"
+
+msgid "Remote Login"
+msgstr "Απομακρυσμένη σύνδεση"
+
+msgid "Applications"
+msgstr "Εφαρμογές"
+
+msgid "Movies"
+msgstr "Ταινίες"
+
+msgid "Music"
+msgstr "Μουσική"
+
+msgid "Photos"
+msgstr "Φωτογραφίες"
+
+msgid "System Data"
+msgstr "Δεδομένα συστήματος"
+
+msgid "%1$s of %2$s used"
+msgstr "Χρησιμοποιούνται %1$s από %2$s"
+
+msgid "Recommendations"
+msgstr "Προτάσεις"
+
+msgid "Empty Trash automatically"
+msgstr "Αυτόματο άδειασμα κάδου"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Εξοικονομήστε χώρο διαγράφοντας αυτόματα στοιχεία που βρίσκονται στον κάδο για περισσότερες από 30 ημέρες."
+
+msgid "Storage"
+msgstr "Χώρος αποθήκευσης"
+
+msgid "Language & Region"
+msgstr "Γλώσσα και περιοχή"
+
+msgid "Bluetooth Not Available"
+msgstr "Το Bluetooth δεν είναι διαθέσιμο"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "Το PharOS δεν βρήκε Bluetooth σε αυτόν τον υπολογιστή."
+
+msgid "Wallpaper"
+msgstr "Ταπετσαρία"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Οθόνη κλειδώματος"
+
+msgid "Light"
+msgstr "Ανοιχτόχρωμη"

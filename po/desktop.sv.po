@@ -389,9 +389,6 @@ msgstr "Kortkommandon"
 msgid "PharOS Help"
 msgstr "PharOS Hjälp"
 
-msgid "Search the Web for Help"
-msgstr "Sök efter hjälp på webben"
-
 msgid "No New Notifications"
 msgstr "Inga nya notiser"
 
@@ -537,3 +534,61 @@ msgstr "Programuppdatering"
 
 msgid "Log In"
 msgstr "Logga in"
+
+msgid "Screen Sharing"
+msgstr "Skärmdelning"
+
+msgid "Remote Login"
+msgstr "Fjärrinloggning"
+
+msgid "Applications"
+msgstr "Program"
+
+msgid "Movies"
+msgstr "Filmer"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Photos"
+msgstr "Bilder"
+
+msgid "System Data"
+msgstr "Systemdata"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s av %2$s används"
+
+msgid "Recommendations"
+msgstr "Rekommendationer"
+
+msgid "Empty Trash automatically"
+msgstr "Töm papperskorgen automatiskt"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Spara utrymme genom att automatiskt radera objekt som har legat i papperskorgen i mer än 30 dagar."
+
+msgid "Storage"
+msgstr "Lagring"
+
+msgid "Language & Region"
+msgstr "Språk och region"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth är inte tillgängligt"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS hittade inget Bluetooth på den här datorn."
+
+msgid "Wallpaper"
+msgstr "Bakgrundsbild"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Låsskärm"
+
+msgid "Light"
+msgstr "Ljust"

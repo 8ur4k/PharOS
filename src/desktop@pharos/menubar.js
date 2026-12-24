@@ -392,16 +392,12 @@ export class MenuBar {
     }
 
     _help(menu) {
-        const app = this._windows.current(), help = this._own('app.help', 'win.help'), keys = this._own('win.show-help-overlay', 'app.shortcuts', 'win.shortcuts');
-        if (help)
-            menu.item(_('%s Help').format(app.get_name()), null, help);
+        const app = this._windows.current(), keys = this._own('win.show-help-overlay', 'app.shortcuts', 'win.shortcuts');
+        if (app)
+            menu.item(_('%s Help').format(app.get_name()), null, () => openUri(`https://www.google.com/search?q=${encodeURIComponent(`Linux ${app.get_name()}`)}`));
         if (keys)
             menu.item(_('Keyboard Shortcuts'), null, keys);
-        const manual = findApp('org.gnome.Yelp.desktop') ?? findApp('yelp.desktop');
-        if (manual)
-            menu.item(_('PharOS Help'), null, () => manual.activate());
-        if (menu.isEmpty())
-            menu.item(_('Search the Web for Help'), null, () => openUri(`https://www.google.com/search?q=${encodeURIComponent(`GNOME ${app?.get_name() ?? ''}`)}`));
+        menu.item(_('PharOS Help'), null, () => openUri('https://github.com/8ur4k/PharOS#readme'));
     }
 
     destroy() {

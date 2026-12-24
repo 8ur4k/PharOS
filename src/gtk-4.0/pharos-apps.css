@@ -18,6 +18,11 @@ image.pharos-pink { background-image: linear-gradient(to bottom, #ff6390, #ee2f6
 image.pharos-indigo { background-image: linear-gradient(to bottom, #8583f0, #5b57d6); }
 image.pharos-orange { background-image: linear-gradient(to bottom, #ffb04a, #f58a12); }
 
+/* Settings > General > Storage; the colours come from pharos-apps.c */
+.pharos-storage { padding: 14px; }
+#pharos-storage { min-height: 22px; border-radius: 6px; background-color: alpha(currentColor, 0.12); }
+.pharos-dot { min-width: 8px; min-height: 8px; border-radius: 4px; }
+
 /* Files: a quiet sidebar with small headings, the name of the folder in the bar */
 label.pharos-section { font-size: 0.82em; font-weight: 700; opacity: 0.55; padding: 12px 14px 4px; }
 .pharos-files placessidebar row image:first-child { color: var(--accent-color); }

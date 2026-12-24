@@ -23,6 +23,12 @@ if [ -e "$old/applied-settings" ]; then
   find "$old" -mindepth 1 -maxdepth 1 ! -name desktop.json -exec rm -rf {} +
 fi
 
+# a wallpaper that is no longer there gives way to ours
+for k in picture-uri picture-uri-dark; do
+  f=$(gsettings get org.gnome.desktop.background $k); f=${f#"'file://"}; f=${f%"'"}
+  case "$f" in /usr/share/backgrounds/*) [ -e "$f" ] || gsettings reset org.gnome.desktop.background $k ;; esac
+done
+
 # apps read their style from here only; a style of somebody's own stays
 [ -e "$conf/gtk-4.0/gtk.css" ] || { mkdir -p "$conf/gtk-4.0"; sed "s#@RUNTIME@#$XDG_RUNTIME_DIR#" $base/gtk-4.0/gtk.css > "$conf/gtk-4.0/gtk.css"; }
 [ -e "$conf/gtk-3.0/gtk.css" ] || link $base/gtk-3.0/gtk.css "$conf/gtk-3.0/gtk.css"

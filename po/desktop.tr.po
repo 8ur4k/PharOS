@@ -398,9 +398,6 @@ msgstr "Klavye Kısayolları"
 msgid "PharOS Help"
 msgstr "PharOS Yardımı"
 
-msgid "Search the Web for Help"
-msgstr "Web’de Yardım Ara"
-
 msgid "Position on screen"
 msgstr "Ekrandaki konum"
 
@@ -537,3 +534,61 @@ msgstr "Yazılım Güncelleme"
 
 msgid "Log In"
 msgstr "Giriş Yap"
+
+msgid "Screen Sharing"
+msgstr "Ekran Paylaşma"
+
+msgid "Remote Login"
+msgstr "Uzaktan Oturum Açma"
+
+msgid "Applications"
+msgstr "Uygulamalar"
+
+msgid "Movies"
+msgstr "Filmler"
+
+msgid "Music"
+msgstr "Müzik"
+
+msgid "Photos"
+msgstr "Fotoğraflar"
+
+msgid "System Data"
+msgstr "Sistem Verileri"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s / %2$s kullanılıyor"
+
+msgid "Recommendations"
+msgstr "Öneriler"
+
+msgid "Empty Trash automatically"
+msgstr "Çöp Sepeti’ni otomatik olarak boşalt"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "30 günden uzun süredir Çöp Sepeti’nde olan ögeleri otomatik olarak silerek yer kazanın."
+
+msgid "Storage"
+msgstr "Saklama Alanı"
+
+msgid "Language & Region"
+msgstr "Dil ve Bölge"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth Kullanılamıyor"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS bu bilgisayarda Bluetooth bulamadı."
+
+msgid "Wallpaper"
+msgstr "Duvar Kâğıdı"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Kilitli Ekran"
+
+msgid "Light"
+msgstr "Açık"

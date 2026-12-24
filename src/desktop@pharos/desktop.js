@@ -797,7 +797,7 @@ export class Desktop {
             }
             menu.addMenuItem(sort);
             rule();
-            menu.addAction(_('Change Wallpaper…'), () => run('gnome-control-center', 'background'));
+            menu.addAction(_('Change Wallpaper…'), () => run('gnome-control-center', 'background', 'wallpaper'));
             menu.addAction(_('Display Settings…'), () => run('gnome-control-center', 'display'));
         }
         menu.open();

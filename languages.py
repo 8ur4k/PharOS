@@ -15,8 +15,9 @@ import xml.etree.ElementTree as ET
 
 JS = re.compile(r"""\b_\(\s*'((?:[^'\\]|\\.)*)'""")
 PLURAL = re.compile(r"""ngettext\('((?:[^'\\]|\\.)*)'""")
-C = re.compile(r'''\b(?:T|rename_to)\("([^"]*)"''')
-NAMES = re.compile(r'''\{"[a-z-]+", "([^"]+)"\}''')
+C = re.compile(r'''\b(?:T|rename_to)\("([^"]*)"|\bRENAME\((?:[^()]|\([^()]*\))*, "([^"]*)"\)''')
+SETTINGS = re.compile(r'''\bP\("([^"]*)"''')
+NAMES = re.compile(r'''\{"[a-z-]+", "([^"#]+)"\}''')
 SH = re.compile(r"""\bt '([^']*)'""")
 
 
@@ -31,7 +32,7 @@ def texts():
         for m in JS.findall(read(f)) + PLURAL.findall(read(f)):
             desktop.setdefault(m.replace("\\'", "'"), f)
     f = 'src/system/apps/pharos-apps.c'
-    for m in C.findall(read(f)) + NAMES.findall(read(f)):
+    for m in [a or b for a, b in C.findall(read(f))] + NAMES.findall(read(f)) + ['Settings\4' + m for m in SETTINGS.findall(read(f))]:
         desktop.setdefault(m, f)
     for f in glob.glob('src/desktop@pharos/schemas/*.xml'):
         for k in ET.parse(f).getroot().iter('key'):
@@ -54,10 +55,12 @@ def texts():
 
 
 def entries(path):
-    """msgid -> msgstr of a simple .po file"""
-    found, now, part = {}, None, None
+    """msgid -> msgstr of a simple .po file; a msgctxt stands before the msgid, as gettext writes it"""
+    found, now, part, context = {}, None, None, ''
     for line in read(path).splitlines() + ['msgid ""']:
         m = re.match(r'(msgid|msgstr)?(?:\[0\])?\s*"(.*)"$', line)
+        if line.startswith('msgctxt "'):
+            context = line[9:-1] + '\4'
         if not m:
             part = None if line.startswith(('msgid_plural', 'msgstr[')) else part
             continue
@@ -66,7 +69,7 @@ def entries(path):
                 if now[0] in found:
                     sys.exit(f'{path}: twice: {now[0]}')
                 found[now[0]] = now[1]
-            now, part = ['', ''], 0
+            now, part, context = [context, ''], 0, ''
         elif m[1] == 'msgstr':
             part = 1
         if part is None:

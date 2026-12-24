@@ -389,9 +389,6 @@ msgstr "Toetscombinaties"
 msgid "PharOS Help"
 msgstr "PharOS Help"
 
-msgid "Search the Web for Help"
-msgstr "Zoek hulp op het web"
-
 msgid "No New Notifications"
 msgstr "Geen nieuwe meldingen"
 
@@ -537,3 +534,61 @@ msgstr "Software-update"
 
 msgid "Log In"
 msgstr "Log in"
+
+msgid "Screen Sharing"
+msgstr "Schermdeling"
+
+msgid "Remote Login"
+msgstr "Inloggen op afstand"
+
+msgid "Applications"
+msgstr "Programma’s"
+
+msgid "Movies"
+msgstr "Films"
+
+msgid "Music"
+msgstr "Muziek"
+
+msgid "Photos"
+msgstr "Foto’s"
+
+msgid "System Data"
+msgstr "Systeemgegevens"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s van %2$s gebruikt"
+
+msgid "Recommendations"
+msgstr "Aanbevelingen"
+
+msgid "Empty Trash automatically"
+msgstr "Leeg prullenmand automatisch"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Bespaar ruimte door onderdelen die langer dan 30 dagen in de prullenmand staan automatisch te wissen."
+
+msgid "Storage"
+msgstr "Opslag"
+
+msgid "Language & Region"
+msgstr "Taal en regio"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth niet beschikbaar"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS heeft geen Bluetooth gevonden op deze computer."
+
+msgid "Wallpaper"
+msgstr "Achtergrond"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Toegangsscherm"
+
+msgid "Light"
+msgstr "Licht"

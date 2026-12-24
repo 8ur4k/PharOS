@@ -389,9 +389,6 @@ msgstr "Tastaturkurzbefehle"
 msgid "PharOS Help"
 msgstr "PharOS-Hilfe"
 
-msgid "Search the Web for Help"
-msgstr "Im Web nach Hilfe suchen"
-
 msgid "No New Notifications"
 msgstr "Keine neuen Mitteilungen"
 
@@ -537,3 +534,61 @@ msgstr "Softwareupdate"
 
 msgid "Log In"
 msgstr "Anmelden"
+
+msgid "Screen Sharing"
+msgstr "Bildschirmfreigabe"
+
+msgid "Remote Login"
+msgstr "Entfernte Anmeldung"
+
+msgid "Applications"
+msgstr "Programme"
+
+msgid "Movies"
+msgstr "Filme"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Photos"
+msgstr "Fotos"
+
+msgid "System Data"
+msgstr "Systemdaten"
+
+msgid "%1$s of %2$s used"
+msgstr "%1$s von %2$s belegt"
+
+msgid "Recommendations"
+msgstr "Empfehlungen"
+
+msgid "Empty Trash automatically"
+msgstr "Papierkorb automatisch entleeren"
+
+msgid "Save space by automatically erasing items that have been in the Trash for more than 30 days."
+msgstr "Spare Speicherplatz, indem Objekte automatisch gelöscht werden, die länger als 30 Tage im Papierkorb liegen."
+
+msgid "Storage"
+msgstr "Speicher"
+
+msgid "Language & Region"
+msgstr "Sprache & Region"
+
+msgid "Bluetooth Not Available"
+msgstr "Bluetooth nicht verfügbar"
+
+msgid "PharOS found no Bluetooth on this computer."
+msgstr "PharOS hat auf diesem Computer kein Bluetooth gefunden."
+
+msgid "Wallpaper"
+msgstr "Hintergrundbild"
+
+msgid "Spotlight"
+msgstr "Spotlight"
+
+msgctxt "Settings"
+msgid "Lock Screen"
+msgstr "Sperrbildschirm"
+
+msgid "Light"
+msgstr "Hell"

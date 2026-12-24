@@ -19,12 +19,19 @@ unit() {      # name, folder: installs and enables a service
 mkdir -p $base $lib
 
 say "apps"
-# What a Mac does not have is taken off, together with what came only for its sake; never if something else needs it.
-for app in gnome-tour mediawriter gnome-boxes gnome-shell-extension-background-logo; do
+# What a Mac does not have, and what only speaks of GNOME or Fedora, is taken off together with what came for its
+# sake; never if something else needs it (what needs another one of the list stands before it).
+gone=()
+for app in gnome-tour mediawriter gnome-boxes gnome-user-docs yelp gnome-browser-connector fedora-bookmarks \
+    gnome-classic-session gnome-shell-extension-{background-logo,apps-menu,launch-new-instance,places-menu,window-list,common} \
+    fedora-workstation-backgrounds desktop-backgrounds-gnome f45-backgrounds-{gnome-time-of-day,gnome,base} gnome-backgrounds; do
   rpm -q --quiet $app || continue
-  if ! rpm -e --test $app; then echo "left alone, something needs it: $app"
-  else dnf remove -y $app || echo "WARNING: could not be removed: $app"; fi
+  if rpm -e --test "${gone[@]}" $app; then gone+=($app); else echo "left alone, something needs it: $app"; fi
 done
+[ ${#gone[@]} = 0 ] || dnf remove -y "${gone[@]}" || echo "WARNING: could not be removed: ${gone[*]}"
+for folder in fedora-workstation gnome; do [ ! -d /usr/share/backgrounds/$folder ] || rmdir --ignore-fail-on-non-empty /usr/share/backgrounds/$folder; done
+# logos without the name of Fedora; the installation disc has them from the start
+! rpm -q --quiet fedora-logos || dnf swap -y fedora-logos generic-logos || echo "the logos of Fedora stay for now"
 
 say "desktop"
 fresh "$src/desktop@pharos" $exts/desktop@pharos
@@ -149,6 +156,7 @@ if [ -e /usr/lib64/plymouth/script.so ]; then
 fi
 
 # what older versions left behind
+sed -i 's/^\(title PharOS .*\) 45 (Workstation Edition)$/\1/' /boot/loader/entries/*.conf 2>/dev/null
 rm -rf /usr/local/share/pharos $base/theme $units/gdm.service.d/90-pharos.conf
 rm -f $base/{dark.png,backdrop.js} $lib/plymouth
 # last of all: a version that was only installed in part is offered again
