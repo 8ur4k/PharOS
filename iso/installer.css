@@ -1,0 +1,20 @@
+/* The installer in the colours of PharOS */
+.anaconda {
+    --brand-default-light: #a85cf7;
+    --brand-default: #7c3aed;
+    --brand-default-dark: #2a1050;
+
+    .logo {
+        background-image: url("pharos.svg");
+    }
+}
+
+:not(.pf-v6-theme-dark) .anaconda {
+    --pf-t--global--color--brand--default: var(--brand-default);
+    --pf-t--global--color--brand--hover: var(--brand-default-dark);
+}
+
+.pf-v6-theme-dark .anaconda {
+    --pf-t--global--color--brand--default: var(--brand-default-light);
+    --pf-t--global--color--brand--hover: var(--brand-default);
+}

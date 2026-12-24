@@ -66,7 +66,7 @@ logo=''
 color-scheme='prefer-dark'
 accent-color='purple'
 K
-dconf update
+dconf update || echo "WARNING: the settings of PharOS are not in place"
 
 say "wording"
 # Better words for texts of GNOME itself. They lie in the folders of the country (tr_TR, en_US), which
