@@ -16,7 +16,7 @@
 
 .pf-v6-theme-dark .anaconda {
     --pf-t--global--color--brand--default: var(--brand-default-light);
-    --pf-t--global--color--brand--hover: var(--brand-default);
+    --pf-t--global--color--brand--hover: #c79bff; /* its text is dark */
 }
 
 /* asks for opinions about the installer of Fedora */

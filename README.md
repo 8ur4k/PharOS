@@ -55,6 +55,8 @@ This is a personal project at an early stage.
 3. Start the computer from the drive. On a Mac hold <kbd>Option</kbd> while it starts and choose **EFI Boot**; a Mac with a T2 chip first needs *No Security* and *Allow booting from external media* in [Startup Security Utility](https://support.apple.com/102522).
 4. Look around, then open **Install PharOS**.
 
+The disc has a browser and the everyday apps. An office suite would not fit; LibreOffice is one click away in **Software**.
+
 On a T2 Mac the Wi-Fi firmware belongs to Apple and is not on the disc. PharOS takes it from macOS when it starts from the USB drive, so do not erase macOS beforehand. If macOS is gone already, see the [t2linux guide](https://wiki.t2linux.org/guides/wifi-bluetooth/).
 
 ### Update
