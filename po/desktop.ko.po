@@ -533,6 +533,3 @@ msgstr[0] "%d개 항목 복사"
 
 msgid "Software Update"
 msgstr "소프트웨어 업데이트"
-
-msgid "Software Update is trying to install new software."
-msgstr "소프트웨어 업데이트에서 새로운 소프트웨어를 설치하려고 합니다."

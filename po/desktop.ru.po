@@ -535,6 +535,3 @@ msgstr[2] "Скопировать %d объектов"
 
 msgid "Software Update"
 msgstr "Обновление ПО"
-
-msgid "Software Update is trying to install new software."
-msgstr "Приложение «Обновление ПО» пытается установить новое программное обеспечение."

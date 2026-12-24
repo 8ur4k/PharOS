@@ -538,6 +538,3 @@ msgstr[5] "نسخ %d عنصر"
 
 msgid "Software Update"
 msgstr "تحديث البرامج"
-
-msgid "Software Update is trying to install new software."
-msgstr "يحاول «تحديث البرامج» تثبيت برامج جديدة."

@@ -34,6 +34,14 @@ for po in po/gnome/*.po; do
 done
 linguas=$(mktemp -d); for po in po/system.*.po; do l=${po#po/system.}; cp $po "$linguas/$l"; echo "${l%.po}"; done > "$linguas/LINGUAS"
 for a in po/*.desktop.in; do n=${a##*/}; msgfmt --desktop --template=$a -d "$linguas" -o src/apps/${n%.in}; done; rm -r "$linguas"
+# polkit takes translations from this file only
+python3 - po/org.pharos.update.policy.in > src/system/update/org.pharos.update.policy <<'P'
+import glob, re, sys
+text = open(sys.argv[1], encoding='utf-8').read()
+line = re.search(r'\n *<message>(.*)</message>', text)
+said = {po[10:-3]: re.search(f'msgid "{re.escape(line[1])}"\nmsgstr "(.*)"', open(po, encoding='utf-8').read())[1] for po in sorted(glob.glob('po/system.*.po'))}
+print(text.replace(line[0], line[0] + ''.join(line[0].replace('<message>', f'<message xml:lang="{l}">').replace(line[1], t) for l, t in said.items())), end='')
+P
 glib-compile-schemas --strict src/desktop@pharos/schemas
 mkdir -p src/system/settings; python3 shortcuts.py src/desktop@pharos/schemas/*.gschema.xml > src/system/settings/90-pharos.xml
 find src -name .DS_Store -delete; find src -name __pycache__ -prune -exec rm -r {} +

@@ -163,3 +163,6 @@ msgstr "frissítés;verziófrissítés;verzió;"
 
 msgid "Restart…"
 msgstr "Újraindítás…"
+
+msgid "Software Update is trying to install new software."
+msgstr "A Szoftverfrissítés új szoftvert próbál telepíteni."

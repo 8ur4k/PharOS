@@ -19,4 +19,7 @@ disc=$out/PharOS-$version-update.iso; bash build.sh "$disc"
 echo "$version $(sha256sum < "$disc" | cut -c1-64) $(wc -c < "$disc" | tr -d ' ')" > "$out/release"
 ssh-keygen -q -Y sign -f "$key" -n pharos-release "$out/release"
 ssh-keygen -Y verify -f $signers -I pharos -n pharos-release -s "$out/release.sig" < "$out/release"
-gh release create "v$version" --target main --title "PharOS $version" --notes "$notes" "$out"/*
+# PharOS 2.3 looks for the small disc under this name
+mkdir "$out/old"; cp "$disc" "$out/old/PharOS-$version.iso"
+gh release create "v$version" --target main --title "PharOS $version" --notes "$notes" "$out"/*.* "$out/release" "$out/SHA256SUMS" \
+  "$out/old/PharOS-$version.iso#Update for PharOS 2.3, not for installing"

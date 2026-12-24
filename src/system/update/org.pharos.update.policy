@@ -2,7 +2,30 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <action id="org.pharos.update">
-    <message gettext-domain="pharos-desktop">Software Update is trying to install new software.</message>
+    <message>Software Update is trying to install new software.</message>
+    <message xml:lang="ar">يحاول «تحديث البرامج» تثبيت برامج جديدة.</message>
+    <message xml:lang="cs">Aktualizace softwaru se pokouší nainstalovat nový software.</message>
+    <message xml:lang="da">Softwareopdatering forsøger at installere ny software.</message>
+    <message xml:lang="de">„Softwareupdate“ versucht, neue Software zu installieren.</message>
+    <message xml:lang="el">Η «Ενημέρωση λογισμικού» προσπαθεί να εγκαταστήσει νέο λογισμικό.</message>
+    <message xml:lang="es">Actualización de software está intentando instalar software nuevo.</message>
+    <message xml:lang="fi">Ohjelmiston päivitys yrittää asentaa uusia ohjelmistoja.</message>
+    <message xml:lang="fr">Mise à jour de logiciels tente d’installer de nouveaux logiciels.</message>
+    <message xml:lang="hu">A Szoftverfrissítés új szoftvert próbál telepíteni.</message>
+    <message xml:lang="it">Aggiornamento Software sta tentando di installare nuovo software.</message>
+    <message xml:lang="ja">“ソフトウェアアップデート”が新しいソフトウェアをインストールしようとしています。</message>
+    <message xml:lang="ko">소프트웨어 업데이트에서 새로운 소프트웨어를 설치하려고 합니다.</message>
+    <message xml:lang="nb">Programvareoppdatering prøver å installere ny programvare.</message>
+    <message xml:lang="nl">Software-update probeert nieuwe software te installeren.</message>
+    <message xml:lang="pl">Uaktualnienia próbują zainstalować nowe oprogramowanie.</message>
+    <message xml:lang="pt">A Atualização de software está a tentar instalar software novo.</message>
+    <message xml:lang="pt_BR">A Atualização de Software está tentando instalar novos softwares.</message>
+    <message xml:lang="ru">Приложение «Обновление ПО» пытается установить новое программное обеспечение.</message>
+    <message xml:lang="sv">Programuppdatering försöker installera ny programvara.</message>
+    <message xml:lang="tr">Yazılım Güncelleme, yeni yazılım yüklemeye çalışıyor.</message>
+    <message xml:lang="uk">Програма «Оновлення ПЗ» намагається інсталювати нове програмне забезпечення.</message>
+    <message xml:lang="zh_CN">“软件更新”正在尝试安装新软件。</message>
+    <message xml:lang="zh_TW">「軟體更新」正在嘗試安裝新軟體。</message>
     <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/pharos/update</annotate>
   </action>

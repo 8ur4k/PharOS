@@ -163,3 +163,6 @@ msgstr "güncelleme;yükseltme;sürüm;"
 
 msgid "Restart…"
 msgstr "Yeniden Başlat…"
+
+msgid "Software Update is trying to install new software."
+msgstr "Yazılım Güncelleme, yeni yazılım yüklemeye çalışıyor."

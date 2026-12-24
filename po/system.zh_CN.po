@@ -163,3 +163,6 @@ msgstr "更新;升级;版本;"
 
 msgid "Restart…"
 msgstr "重新启动…"
+
+msgid "Software Update is trying to install new software."
+msgstr "“软件更新”正在尝试安装新软件。"

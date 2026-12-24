@@ -534,6 +534,3 @@ msgstr[1] "Kopieer %d onderdelen"
 
 msgid "Software Update"
 msgstr "Software-update"
-
-msgid "Software Update is trying to install new software."
-msgstr "Software-update probeert nieuwe software te installeren."

@@ -534,6 +534,3 @@ msgstr[1] "Kopier %d objekter"
 
 msgid "Software Update"
 msgstr "Programvareoppdatering"
-
-msgid "Software Update is trying to install new software."
-msgstr "Programvareoppdatering prøver å installere ny programvare."

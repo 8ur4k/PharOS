@@ -163,3 +163,6 @@ msgstr "ενημέρωση;αναβάθμιση;έκδοση;"
 
 msgid "Restart…"
 msgstr "Επανεκκίνηση…"
+
+msgid "Software Update is trying to install new software."
+msgstr "Η «Ενημέρωση λογισμικού» προσπαθεί να εγκαταστήσει νέο λογισμικό."

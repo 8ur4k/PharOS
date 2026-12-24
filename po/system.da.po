@@ -163,3 +163,6 @@ msgstr "opdatering;opgradering;version;"
 
 msgid "Restart…"
 msgstr "Genstart…"
+
+msgid "Software Update is trying to install new software."
+msgstr "Softwareopdatering forsøger at installere ny software."

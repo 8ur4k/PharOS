@@ -163,3 +163,6 @@ msgstr "päivitys;päivittäminen;versio;"
 
 msgid "Restart…"
 msgstr "Käynnistä uudelleen…"
+
+msgid "Software Update is trying to install new software."
+msgstr "Ohjelmiston päivitys yrittää asentaa uusia ohjelmistoja."

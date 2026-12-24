@@ -163,3 +163,6 @@ msgstr "mise à jour;mise à niveau;version;"
 
 msgid "Restart…"
 msgstr "Redémarrer…"
+
+msgid "Software Update is trying to install new software."
+msgstr "Mise à jour de logiciels tente d’installer de nouveaux logiciels."

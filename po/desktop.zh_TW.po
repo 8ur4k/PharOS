@@ -533,6 +533,3 @@ msgstr[0] "拷貝%d個項目"
 
 msgid "Software Update"
 msgstr "軟體更新"
-
-msgid "Software Update is trying to install new software."
-msgstr "「軟體更新」正在嘗試安裝新軟體。"

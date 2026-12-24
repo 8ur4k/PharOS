@@ -163,3 +163,6 @@ msgstr "оновлення;апгрейд;версія;"
 
 msgid "Restart…"
 msgstr "Перезапустити…"
+
+msgid "Software Update is trying to install new software."
+msgstr "Програма «Оновлення ПЗ» намагається інсталювати нове програмне забезпечення."
