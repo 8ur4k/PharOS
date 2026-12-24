@@ -8,8 +8,8 @@ import {ScreenShield} from 'resource:///org/gnome/shell/ui/screenShield.js';
 import {UnlockDialog} from 'resource:///org/gnome/shell/ui/unlockDialog.js';
 
 import {Card, Clock, clockBox, places, sizeUp} from './front.js';
-import {Curtain, bridged, heard, newOrigin, quiet, say, state} from './opening.js';
-import {Shore} from './scene.js';
+import {Curtain, bridged, heard, quiet, say, state} from './opening.js';
+import {Shore, setOut} from './scene.js';
 
 // Same places as on the login screen; the hint and the password take turns.
 function arrange(dialog, m) {
@@ -155,6 +155,7 @@ export default class PharOS extends Extension {
         await this._people(dialog);
         // the picture of the boot screen goes once nothing is left to load
         await quiet(GLib.get_monotonic_time() / 1000 + 5000);
+        state.curtain?.rehearse();
         this._shores?.forEach(s => s.rise());
         state.curtain?.fade(state.logo, () => state.curtain.destroy());
     }
@@ -195,19 +196,23 @@ export default class PharOS extends Extension {
         await until(() => asked, 5);
     }
 
-    // The light comes up over the login screen and turns until the desktop takes over.
+    // The questions fade from the login screen, and its light turns until the desktop takes over.
     _farewell(Proto, dialog) {
-        let curtain = null, watch = 0;
+        let curtain = null, watch = 0, turning = false;
         const back = () => {
             curtain?.destroy();
             curtain = null;
+            turning = false;
         };
         this._inject.overrideMethod(Proto, '_startSession', () => function (service) {
-            const origin = Math.round(newOrigin());
             curtain = new Curtain();
-            curtain.beam(origin, () => {
+            curtain.beam(() => {
+                // The new session takes the screen for a moment, and the picture stops. The light
+                // rests until it is back.
                 if (bridged())
-                    say(`o${origin};`);
+                    say('s');
+                else
+                    curtain.turn(setOut());
                 this._greeter.call_start_session_when_ready(service, true, null).catch(e => {
                     logError(e);
                     back();
@@ -217,6 +222,12 @@ export default class PharOS extends Extension {
         this._inject.overrideMethod(Proto, '_loginScreenSessionActivated', original => function () {
             // the screen comes back here for a while, only to keep the light turning
             if (curtain && bridged() && heard()) {
+                if (!turning) {
+                    const origin = setOut();
+                    turning = true;
+                    say(`o${origin};`);
+                    curtain.turn(origin);
+                }
                 watch ||= GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
                     if (heard())
                         return GLib.SOURCE_CONTINUE;
@@ -279,7 +290,7 @@ export default class PharOS extends Extension {
             if (this._isLocked && !Main.sessionMode.isGreeter)
                 this._dialog?._pharos?.forEach(s => s.rise());
         });
-        // Unlocked: its light opens the desktop. The lock itself is gone at once, only its picture stays for the moment.
+        // Unlocked: its light opens the desktop. The lock itself goes as soon as its picture covers the screen.
         this._inject.overrideMethod(ScreenShield.prototype, '_continueDeactivate', original => function (animate) {
             const seen = !this._isGreeter && !!this._dialog?._pharos?.length && this.lockScreenShown &&
                 !this._longLightbox.visible && !this._shortLightbox.visible;
@@ -287,11 +298,7 @@ export default class PharOS extends Extension {
                 original.call(this, animate);
                 return;
             }
-            const curtain = new Curtain();
-            curtain.shore();
-            original.call(this, false);
-            // the desktop puts its parts together again; nothing moves until that is done
-            GLib.idle_add_once(GLib.PRIORITY_LOW, () => curtain.openOver());
+            new Curtain().openOver(() => this._dialog && original.call(this, false));
         });
     }
 }

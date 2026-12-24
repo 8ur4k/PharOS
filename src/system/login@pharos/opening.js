@@ -1,6 +1,6 @@
 // What covers the screen until everything under it is ready: first the still picture of the boot
 // screen, then the login screen or, where nobody is asked for a password, one that looks the same;
-// at last the light of the lighthouse, which turns until the desktop is complete and then opens it.
+// at last the same picture with its light turning, until the desktop is complete and the light opens it.
 import AccountsService from 'gi://AccountsService';
 import Clutter from 'gi://Clutter';
 import Gdm from 'gi://Gdm';
@@ -13,12 +13,12 @@ import St from 'gi://St';
 import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {Card, clockBox, places, sizeUp} from './front.js';
-import {Beam, DARK, PERIOD, Shore, logo} from './scene.js';
+import {Card, Front, places} from './front.js';
+import {Beam, Shore, logo, setOut, untilHidden} from './scene.js';
 
-// Between the login screen and the desktop (see boot/bridge): o<ms>; = the light has been turning
-// since then, u = the desktop shell is up, r = it is ready.
-const TALK = '/run/pharos/state', GLASS = 'desktop@pharos', ACTIVE = 1, FADE = 450;
+// Between the login screen and the desktop (see boot/bridge): s = a session starts, o<ms>; = the
+// light has been turning since then, u = the desktop shell is up, r = it is ready.
+const TALK = '/run/pharos/state', GLASS = 'desktop@pharos', ACTIVE = 1, FADE = 250;
 
 const wait = ms => new Promise(ok => GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, ms, ok));
 const read = path => new TextDecoder().decode(GLib.file_get_contents(path)[1]);
@@ -38,6 +38,7 @@ export class Curtain {
         this.actor = new Clutter.Actor({name: 'pharosOpening'});
         this._layers = [];
         this._beams = [];
+        this.origin = null;
         global.stage.add_child(this.actor);
         // the pictures are cut to the monitors, so another monitor needs others
         Main.layoutManager.connectObject('monitors-changed', () => {
@@ -115,10 +116,13 @@ export class Curtain {
         this._grab = Main.pushModal(this.actor, {actionMode: Shell.ActionMode.LOCK_SCREEN});
     }
 
-    // the light comes up over whatever there was; then() runs once nothing else can be seen
-    beam(origin, then = null) {
+    // The login screen without its questions, its light ready to turn. It comes up over whatever
+    // there was; then() runs once nothing else can be seen.
+    beam(then = null) {
         const layer = this.add(m => {
-            const beam = new Beam(m, origin);
+            const beam = new Beam(m, this.origin);
+            if (m.index === Main.layoutManager.primaryIndex)
+                beam.scene.add_child(Front(m));
             this._beams[m.index] = beam;
             beam.actor.connect('destroy', () => {
                 if (this._beams[m.index] === beam)
@@ -130,7 +134,8 @@ export class Curtain {
         });
         if (!then)
             return;
-        layer.box.opacity = 0;
+        // as one picture: where it is the same as what lies under it, nothing changes
+        layer.box.set({opacity: 0, offscreen_redirect: Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY});
         layer.box.ease({
             opacity: 255, duration: FADE, mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
             onComplete: () => {
@@ -140,24 +145,39 @@ export class Curtain {
         });
     }
 
+    turn(origin) {
+        this.origin = origin;
+        this._beams.forEach(b => b.turn(origin));
+    }
+
     // the next pass of the light opens the screen
     open() {
         this._opening = true;
         this._beams.forEach(b => b.open(() => this.destroy()));
     }
 
-    // straight on to the opening: the light comes up while it shines away, and passes next
-    openOver() {
-        this.beam(now() - 0.72 * PERIOD, () => this.open());
+    // Straight on to the opening, with the first pass of the light. under(): puts the desktop in its
+    // place; nothing moves until that is done.
+    openOver(under = null) {
+        this.beam(() => {
+            under?.();
+            GLib.idle_add_once(GLib.PRIORITY_LOW, () => {
+                this.turn(setOut());
+                this.open();
+            });
+        });
     }
 
-    rehearse(paint) {
+    // the shaders and pictures of the light are made ready before anybody looks
+    rehearse() {
+        const {width, height} = global.stage;
+        const paint = () => global.stage.paint_to_content(new Mtk.Rectangle({x: 0, y: 0, width, height}), 1, null, Clutter.PaintFlag.NO_CURSORS);
         if (this._beams.length) {
             this._beams.forEach(b => b.rehearse(paint));
             return;
         }
         for (const m of Main.layoutManager.monitors) {
-            const beam = new Beam(m, now());
+            const beam = new Beam(m, null);
             beam.actor.set_position(m.x, m.y);
             this.actor.insert_child_at_index(beam.actor, 0);
             beam.rehearse(paint);
@@ -170,9 +190,6 @@ export class Curtain {
             this.actor.destroy();
     }
 }
-
-// The moment from which the login screen hands over: its light comes up in the dark half of a turn.
-export const newOrigin = () => now() - (DARK - FADE / PERIOD + 0.02) * PERIOD;
 
 // Nothing waits for the processor or the disk any more: the kernel counts such waiting itself.
 export async function quiet(end) {
@@ -217,14 +234,12 @@ export async function open(layout) {
     }
     const me = await LoginManager.getLoginManager().getCurrentSessionProxy();
     const alone = me.get_cached_property('Service')?.unpack() === 'gdm-autologin';
-    let unseen = false, origin = now();
-    if (!me.Active && bridged()) {
-        origin = Number(/o(\d+);/.exec(heard())?.[1] ?? origin);
-        unseen = await settle(me);
-    }
+    const unseen = !me.Active && bridged() && await settle(me);
     const curtain = new Curtain(), picture = alone ? curtain.logo() : null;
-    if (!alone)
-        curtain.beam(origin);
+    if (!alone) {
+        curtain.turn(Number(/o(\d+);/.exec(bridged() ? heard() : '')?.[1] ?? setOut()));
+        curtain.beam();
+    }
 
     // straight to the desktop, already in place under the curtain
     const mode = Main.sessionMode, had = mode.hasOverview;
@@ -240,7 +255,7 @@ export async function open(layout) {
             ok();
         });
     });
-    prepare(up, curtain).catch(e => logError(e, 'PharOS')).finally(() => {
+    prepare(up, curtain, unseen).catch(e => logError(e, 'PharOS')).finally(() => {
         if (unseen)
             say('r');
         if (!alone)
@@ -254,7 +269,7 @@ export async function open(layout) {
 
 // Everything heavy happens here, where nobody can see it: the desktop with all its parts, the
 // layout, the pictures and the shaders of the first frames.
-async function prepare(up, curtain) {
+async function prepare(up, curtain, unseen) {
     await up;
     const end = now() + 12000;
     const wanted = global.settings.get_strv('enabled-extensions').includes(GLASS) && !global.settings.get_boolean('disable-user-extensions');
@@ -269,13 +284,15 @@ async function prepare(up, curtain) {
         console.warn('PharOS: the last rehearsal did not finish, skipping it');
         return;
     }
+    // it keeps the graphics busy for a moment, also those of the login screen that shows the light
+    if (unseen)
+        await wait(untilHidden(curtain.origin));
     GLib.file_set_contents(mark, '1');
     Main.layoutManager.uiGroup.get_allocation_box();
     // the glass takes its measures before each frame; without them there is nothing to draw
     if (wanted)
         desktop()?.stateObj?._tick();
-    const {width, height} = global.stage;
-    curtain.rehearse(() => global.stage.paint_to_content(new Mtk.Rectangle({x: 0, y: 0, width, height}), 1, null, Clutter.PaintFlag.NO_CURSORS));
+    curtain.rehearse();
     GLib.unlink(mark);
 }
 
@@ -298,9 +315,7 @@ function welcome(curtain, picture, me) {
         if (m.index !== Main.layoutManager.primaryIndex)
             return null;
         const {x, top} = places(m);
-        const front = new St.Widget({style_class: 'pharos', layout_manager: new Clutter.FixedLayout(), width: m.width, height: m.height});
-        sizeUp(front, m);
-        front.add_child(clockBox({x: 0, y: 0, width: m.width, height: m.height}));
+        const front = Front(m);
         card = Card(user, enter, people.has_multiple_users && people.can_switch() ? () => Gdm.goto_login_session_sync(null) : null);
         front.add_child(new St.Bin({y: top, width: x * 2, child: card}));
         return front;

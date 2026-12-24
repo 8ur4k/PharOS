@@ -4,15 +4,16 @@
 The desktop starts on a virtual terminal of its own, and GDM switches there at once, long before
 there is anything to see. The bridge goes back to the login screen, where the light turns, and
 hands over the screen when the desktop says that it is ready. A change of terminals can stop the
-picture for a moment, so each one happens while the light shines away and nothing moves.
+picture for a moment, so each one happens while the tower hides the light and nothing moves; at
+the first one, which GDM makes, the light has not set out yet.
 If anything goes wrong the desktop gets the screen without waiting.
 
-/run/pharos/state: o<ms>; = when the login screen began to turn its light, u = the shell of the
+/run/pharos/state: s = a session starts, o<ms>; = when the login screen began to turn its light, u = the shell of the
 desktop is up, r = the desktop is ready (login@pharos/opening.js).
 """
 import fcntl, glob, os, re, select, time
 
-RUN, PERIOD, DARK = '/run/pharos', 2.8, 0.56      # one turn of the light and its dark part: login@pharos/scene.js
+RUN, PERIOD, HIDDEN = '/run/pharos', 3.6, 0.671      # one turn of the light and where the tower hides it: login@pharos/scene.js
 VT_ACTIVATE = 0x5606
 now = time.monotonic
 
@@ -69,11 +70,11 @@ class Bridge:
             self.poll.poll(5)
         return False
 
-    def dark(self):
-        """Waits until the light turns away."""
+    def hidden(self):
+        """Waits until the light is behind the tower."""
         began = re.search(r'o(\d+);', read(RUN + '/state'))
         if began:
-            self.until(lambda: 0 <= (now() - int(began[1]) / 1000) / PERIOD % 1 - DARK < 0.08, PERIOD)
+            self.until(lambda: 0 <= (now() - int(began[1]) / 1000) / PERIOD % 1 - HIDDEN < 0.11, PERIOD)
 
     def carry(self, vt, back):
         """back keeps the screen while the session on vt gets ready."""
@@ -88,12 +89,12 @@ class Bridge:
 
         if hold(lambda: said('u'), 20):
             # let the shell have its session for a moment; it has not drawn anything yet
-            self.dark()
+            self.hidden()
             self.go(vt)
             self.until(lambda: owner(vt).get('ACTIVE') == '1', 1.5)
             self.go(back)
             if hold(lambda: said('r'), 20):
-                self.dark()
+                self.hidden()
         if owner(vt) and self.active() == back:
             self.go(vt)
         open(RUN + '/state', 'w').close()

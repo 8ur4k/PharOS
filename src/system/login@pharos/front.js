@@ -42,6 +42,14 @@ export function clockBox(m) {
     return bin;
 }
 
+// all of a monitor, with the clock in its place
+export function Front(m) {
+    const front = new St.Widget({style_class: 'pharos', layout_manager: new Clutter.FixedLayout(), width: m.width, height: m.height});
+    sizeUp(front, m);
+    front.add_child(clockBox({x: 0, y: 0, width: m.width, height: m.height}));
+    return front;
+}
+
 // low screens get smaller letters, so that everything stays above the clouds
 export function sizeUp(actor, m) {
     if (m.height / St.ThemeContext.get_for_stage(global.stage).scale_factor < 900)
