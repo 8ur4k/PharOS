@@ -1074,3 +1074,90 @@ msgstr "麥克風連線後會取代排在其下方的麥克風。"
 
 msgid "Fan Speed"
 msgstr "風扇速度"
+
+msgid "Edit Controls"
+msgstr "編輯控制項目"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "No Results"
+msgstr "沒有結果"
+
+msgid "All controls have been added"
+msgstr "已加入所有控制項目"
+
+msgid "Accessibility"
+msgstr "輔助使用"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "播放中"
+
+msgid "Temperatures"
+msgstr "溫度"
+
+msgid "Low Power Mode"
+msgstr "低耗電模式"
+
+msgid "Hide the Dock"
+msgstr "隱藏 Dock"
+
+msgid "Location Services"
+msgstr "定位服務"
+
+msgid "System Settings"
+msgstr "系統設定"
+
+msgid "Magnifier"
+msgstr "放大鏡"
+
+msgid "Screen Reader"
+msgstr "螢幕閱讀器"
+
+msgid "On-Screen Keyboard"
+msgstr "螢幕鍵盤"
+
+msgid "Increase Contrast"
+msgstr "增加對比"
+
+msgid "Reduce Motion"
+msgstr "減少動態效果"
+
+msgid "Processor"
+msgstr "處理器"
+
+msgid "Heat Sink"
+msgstr "散熱器"
+
+msgid "Case"
+msgstr "外殼"
+
+msgid "Case Above the Keyboard"
+msgstr "鍵盤上方外殼"
+
+msgid "Underside"
+msgstr "底部"
+
+msgid "Palm Rest"
+msgstr "手腕托"
+
+msgid "Memory"
+msgstr "記憶體"
+
+msgid "Logic Board"
+msgstr "邏輯板"
+
+msgid "Voltage Regulators"
+msgstr "穩壓器"
+
+msgid "Thunderbolt Ports"
+msgstr "Thunderbolt 埠"
+
+msgid "Speakers"
+msgstr "喇叭"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "零件溫度超過此處設定的溫度時，風扇會加快轉速。可以設得比平常低，但不能更高。"

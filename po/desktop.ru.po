@@ -1076,3 +1076,90 @@ msgstr "Подключённый микрофон заменяет те, что 
 
 msgid "Fan Speed"
 msgstr "Скорость вентилятора"
+
+msgid "Edit Controls"
+msgstr "Изменить элементы управления"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "No Results"
+msgstr "Нет результатов"
+
+msgid "All controls have been added"
+msgstr "Все элементы управления добавлены"
+
+msgid "Accessibility"
+msgstr "Универсальный доступ"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "Исполняется"
+
+msgid "Temperatures"
+msgstr "Температура"
+
+msgid "Low Power Mode"
+msgstr "Режим энергосбережения"
+
+msgid "Hide the Dock"
+msgstr "Скрывать Dock"
+
+msgid "Location Services"
+msgstr "Службы геолокации"
+
+msgid "System Settings"
+msgstr "Системные настройки"
+
+msgid "Magnifier"
+msgstr "Лупа"
+
+msgid "Screen Reader"
+msgstr "Чтение с экрана"
+
+msgid "On-Screen Keyboard"
+msgstr "Экранная клавиатура"
+
+msgid "Increase Contrast"
+msgstr "Увеличить контрастность"
+
+msgid "Reduce Motion"
+msgstr "Уменьшить движение"
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "Heat Sink"
+msgstr "Радиатор"
+
+msgid "Case"
+msgstr "Корпус"
+
+msgid "Case Above the Keyboard"
+msgstr "Корпус над клавиатурой"
+
+msgid "Underside"
+msgstr "Нижняя панель"
+
+msgid "Palm Rest"
+msgstr "Упор для рук"
+
+msgid "Memory"
+msgstr "Память"
+
+msgid "Logic Board"
+msgstr "Системная плата"
+
+msgid "Voltage Regulators"
+msgstr "Регуляторы напряжения"
+
+msgid "Thunderbolt Ports"
+msgstr "Порты Thunderbolt"
+
+msgid "Speakers"
+msgstr "Динамики"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "Вентиляторы вращаются быстрее, когда компонент нагревается выше заданной здесь температуры. Она может быть ниже обычной, но не выше."

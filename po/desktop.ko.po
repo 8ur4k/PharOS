@@ -1074,3 +1074,90 @@ msgstr "마이크를 연결하면 그 아래에 있는 마이크 대신 사용�
 
 msgid "Fan Speed"
 msgstr "팬 속도"
+
+msgid "Edit Controls"
+msgstr "제어 항목 편집"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "No Results"
+msgstr "결과 없음"
+
+msgid "All controls have been added"
+msgstr "모든 제어 항목이 추가됨"
+
+msgid "Accessibility"
+msgstr "손쉬운 사용"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "지금 재생 중"
+
+msgid "Temperatures"
+msgstr "온도"
+
+msgid "Low Power Mode"
+msgstr "저전력 모드"
+
+msgid "Hide the Dock"
+msgstr "Dock 가리기"
+
+msgid "Location Services"
+msgstr "위치 서비스"
+
+msgid "System Settings"
+msgstr "시스템 설정"
+
+msgid "Magnifier"
+msgstr "확대기"
+
+msgid "Screen Reader"
+msgstr "화면 읽기 도구"
+
+msgid "On-Screen Keyboard"
+msgstr "화면 키보드"
+
+msgid "Increase Contrast"
+msgstr "대비 증가"
+
+msgid "Reduce Motion"
+msgstr "동작 줄이기"
+
+msgid "Processor"
+msgstr "프로세서"
+
+msgid "Heat Sink"
+msgstr "방열판"
+
+msgid "Case"
+msgstr "케이스"
+
+msgid "Case Above the Keyboard"
+msgstr "키보드 위쪽 케이스"
+
+msgid "Underside"
+msgstr "밑면"
+
+msgid "Palm Rest"
+msgstr "팜레스트"
+
+msgid "Memory"
+msgstr "메모리"
+
+msgid "Logic Board"
+msgstr "로직 보드"
+
+msgid "Voltage Regulators"
+msgstr "전압 조정기"
+
+msgid "Thunderbolt Ports"
+msgstr "Thunderbolt 포트"
+
+msgid "Speakers"
+msgstr "스피커"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "부품이 여기에서 설정한 온도보다 뜨거워지면 팬이 더 빠르게 회전합니다. 평소보다 낮게 설정할 수 있지만 높게 설정할 수는 없습니다."

@@ -1075,3 +1075,90 @@ msgstr "Ένα μικρόφωνο που συνδέεται αντικαθιστ
 
 msgid "Fan Speed"
 msgstr "Ταχύτητα ανεμιστήρα"
+
+msgid "Edit Controls"
+msgstr "Επεξεργασία στοιχείων ελέγχου"
+
+msgid "Done"
+msgstr "Τέλος"
+
+msgid "No Results"
+msgstr "Κανένα αποτέλεσμα"
+
+msgid "All controls have been added"
+msgstr "Όλα τα στοιχεία ελέγχου έχουν προστεθεί"
+
+msgid "Accessibility"
+msgstr "Προσβασιμότητα"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "Παίζει τώρα"
+
+msgid "Temperatures"
+msgstr "Θερμοκρασίες"
+
+msgid "Low Power Mode"
+msgstr "Χαμηλή ισχύς"
+
+msgid "Hide the Dock"
+msgstr "Απόκρυψη του Dock"
+
+msgid "Location Services"
+msgstr "Υπηρεσίες τοποθεσίας"
+
+msgid "System Settings"
+msgstr "Ρυθμίσεις συστήματος"
+
+msgid "Magnifier"
+msgstr "Μεγεθυντικός φακός"
+
+msgid "Screen Reader"
+msgstr "Αναγνώστης οθόνης"
+
+msgid "On-Screen Keyboard"
+msgstr "Πληκτρολόγιο οθόνης"
+
+msgid "Increase Contrast"
+msgstr "Αύξηση αντίθεσης"
+
+msgid "Reduce Motion"
+msgstr "Μείωση κίνησης"
+
+msgid "Processor"
+msgstr "Επεξεργαστής"
+
+msgid "Heat Sink"
+msgstr "Ψύκτρα"
+
+msgid "Case"
+msgstr "Πλαίσιο"
+
+msgid "Case Above the Keyboard"
+msgstr "Πλαίσιο πάνω από το πληκτρολόγιο"
+
+msgid "Underside"
+msgstr "Κάτω πλευρά"
+
+msgid "Palm Rest"
+msgstr "Στήριγμα παλάμης"
+
+msgid "Memory"
+msgstr "Μνήμη"
+
+msgid "Logic Board"
+msgstr "Λογική πλακέτα"
+
+msgid "Voltage Regulators"
+msgstr "Ρυθμιστές τάσης"
+
+msgid "Thunderbolt Ports"
+msgstr "Θύρες Thunderbolt"
+
+msgid "Speakers"
+msgstr "Ηχεία"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "Οι ανεμιστήρες γυρίζουν πιο γρήγορα όταν ένα εξάρτημα ξεπερνά τη θερμοκρασία που ορίζεται εδώ. Μπορεί να είναι χαμηλότερη από τη συνηθισμένη, όχι υψηλότερη."

@@ -11,7 +11,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 
 - **Dock** with Files at the left end, autohide, optional magnification, bouncing icons, Downloads and Trash. It can sit at the bottom, left or right.
 - **Menu bar** with menus for the app in front, separate network, sound, battery and control center items, and notifications with a small calendar behind the clock.
-- **Control center** with round switches and cards: network, Bluetooth, what is playing, brightness, sound.
+- **Control center** with round switches and cards: network, Bluetooth, what is playing, brightness, sound. **Edit Controls** moves, resizes, removes and adds them, from DPI Bypass and the sound mixer to low power mode and accessibility.
 - **Sound mixer** in the menu bar: volume and microphone of every app from 0 to 300%, each with an output and input device of its own. Settings > Sound also has the order in which devices take over.
 - **Settings and Files** in the order and layout Mac users know. The apps are GNOME's own; a small library rearranges them when they start.
 - **Shortcuts** listed and changeable in Settings > Keyboard.
@@ -22,7 +22,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Glass** drawn by a shader: live blur, refraction at the rim and a soft shadow, in dark and light.
 - **Mac keys**: a small daemon makes <kbd>Cmd</kbd>, <kbd>Option</kbd> and <kbd>Control</kbd> act the way Mac hands expect.
 - **DPI Bypass** in Settings > Network, off until you turn it on: opens sites that a provider blocks by looking into connections, for the whole computer or single apps, with encrypted DNS.
-- **Quiet fans** on Macs with a T2 chip: they follow the heat of processor and graphics card in small steps. In the control center the speed can also be set by hand, with a red line that shows what the heat asks for.
+- **Quiet fans** on Macs with a T2 chip: they follow the heat of processor, graphics card, heat sink, case and every other part with a sensor, in small steps. The control center shows the temperatures; each part can be kept colder than usual, never warmer. The speed can also be set by hand, with a red line that shows what the heat asks for.
 - **Software Update** in Settings > General: new versions of PharOS and of the system underneath, checked and installed together.
 - **Boot, login and lock screens**: a still logo until everything is loaded, then the lighthouse, whose beam opens the finished desktop.
 - **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style, terminal palette and a small password app.

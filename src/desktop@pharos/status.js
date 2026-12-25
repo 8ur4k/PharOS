@@ -19,10 +19,11 @@ const MOST = 12;     // networks in the menu
 
 export class Status {
     // icon(name): a picture of ours; button(name, child, fill): makes a button of the menu bar
-    constructor(icon, button) {
+    constructor(icon, button, settings) {
         const quick = this._quick = Main.panel.statusArea.quickSettings;
         const glyph = this._glyph = icon('control-center'), mixer = new Mixer();
         this._icon = icon;
+        this._settings = settings;
         this._moved = [];            // signs taken out of the control centre's button
         this.buttons = {
             battery: button(_('Battery'), new St.Bin(), m => this._battery(m)),
@@ -87,9 +88,10 @@ export class Status {
             }
             see();
         }
-        this._control = new ControlCentre(quick, {
+        const mixer = new Mixer();
+        this._control = new ControlCentre(quick, this._settings, {
             network: m => this._network(m), bluetooth: m => this._bluetooth(m), sound: m => this._sound(m), volume: () => this._volume(),
-            fan: () => this._icon('fan'),
+            battery: m => this._battery(m), mixer: m => mixer.fill(m), icon: this._icon,
         });
     }
 

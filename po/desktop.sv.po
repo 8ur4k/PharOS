@@ -1075,3 +1075,90 @@ msgstr "En mikrofon som ansluts tar över från dem under den."
 
 msgid "Fan Speed"
 msgstr "Fläkthastighet"
+
+msgid "Edit Controls"
+msgstr "Redigera reglage"
+
+msgid "Done"
+msgstr "Klar"
+
+msgid "No Results"
+msgstr "Inga resultat"
+
+msgid "All controls have been added"
+msgstr "Alla reglage har lagts till"
+
+msgid "Accessibility"
+msgstr "Hjälpmedel"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "Nu spelas"
+
+msgid "Temperatures"
+msgstr "Temperaturer"
+
+msgid "Low Power Mode"
+msgstr "Strömsparläge"
+
+msgid "Hide the Dock"
+msgstr "Göm Dock"
+
+msgid "Location Services"
+msgstr "Platstjänster"
+
+msgid "System Settings"
+msgstr "Systeminställningar"
+
+msgid "Magnifier"
+msgstr "Förstoringsglas"
+
+msgid "Screen Reader"
+msgstr "Skärmläsare"
+
+msgid "On-Screen Keyboard"
+msgstr "Skärmtangentbord"
+
+msgid "Increase Contrast"
+msgstr "Öka kontrasten"
+
+msgid "Reduce Motion"
+msgstr "Minska rörelse"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "Heat Sink"
+msgstr "Kylfläns"
+
+msgid "Case"
+msgstr "Hölje"
+
+msgid "Case Above the Keyboard"
+msgstr "Höljet ovanför tangentbordet"
+
+msgid "Underside"
+msgstr "Undersida"
+
+msgid "Palm Rest"
+msgstr "Handlovsstöd"
+
+msgid "Memory"
+msgstr "Minne"
+
+msgid "Logic Board"
+msgstr "Moderkort"
+
+msgid "Voltage Regulators"
+msgstr "Spänningsregulatorer"
+
+msgid "Thunderbolt Ports"
+msgstr "Thunderbolt-portar"
+
+msgid "Speakers"
+msgstr "Högtalare"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "Fläktarna snurrar snabbare när en del blir varmare än temperaturen som ställs in här. Den kan vara lägre än vanligt, inte högre."

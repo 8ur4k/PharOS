@@ -143,7 +143,7 @@ export default class PharosDesktop extends Extension {
         this._spotlightGlass = new Glass({source: global.window_group, look: this._look('menu'), pad: 44});
         Main.layoutManager.uiGroup.insert_child_below(this._spotlightGlass, this._spotlight.actor);
         this._shortcuts = new Shortcuts(this._settings);
-        this._menuBar = new MenuBar(this.dir, this._windowRules, {spotlight: () => this._spotlight.toggle(), shortcuts: this._shortcuts});
+        this._menuBar = new MenuBar(this.dir, this._settings, this._windowRules, {spotlight: () => this._spotlight.toggle(), shortcuts: this._shortcuts});
         this._desktop = this._menuBar.desktop = new Desktop(this._settings, this._windowRules);
         Main.wm.addKeybinding('spotlight', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
             Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP, () => this._spotlight.toggle());

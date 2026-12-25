@@ -11,6 +11,8 @@
     <key name="icon-plates" type="b"><default>true</default></key>
     <key name="desktop-icons" type="b"><default>true</default></key>
     <key name="desktop-sort" type="s"><choices><choice value="name"/><choice value="kind"/><choice value="date"/><choice value="size"/></choices><default>'name'</default></key>
+    <!-- the control centre: what is in it, in this order; s, m, l, q: how many of its four columns it takes (control.js) -->
+    <key name="controls" type="s"><default>'wifi:m ethernet:m media:q bluetooth:m dnd:m dark:s night:s rotate:s screenshot:s recording:s airplane:m vpn:m brightness:l keys:l sound:l fans:l heat:l'</default></key>
     <!-- shortcuts: the summary is what Settings > Keyboard shows (shortcuts.py) -->
     <key name="spotlight" type="as"><default>['&lt;Super&gt;space']</default><summary>Show the search field</summary></key>
     <key name="hide-app" type="as"><default>['&lt;Super&gt;h']</default><summary>Hide the app in front</summary></key>

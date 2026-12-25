@@ -1075,3 +1075,90 @@ msgstr "Een microfoon die wordt verbonden, neemt het over van de microfoons eron
 
 msgid "Fan Speed"
 msgstr "Ventilatorsnelheid"
+
+msgid "Edit Controls"
+msgstr "Regelaars wijzigen"
+
+msgid "Done"
+msgstr "Gereed"
+
+msgid "No Results"
+msgstr "Geen resultaten"
+
+msgid "All controls have been added"
+msgstr "Alle regelaars zijn toegevoegd"
+
+msgid "Accessibility"
+msgstr "Toegankelijkheid"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "Huidige"
+
+msgid "Temperatures"
+msgstr "Temperaturen"
+
+msgid "Low Power Mode"
+msgstr "Energiebesparingsmodus"
+
+msgid "Hide the Dock"
+msgstr "Verberg het Dock"
+
+msgid "Location Services"
+msgstr "Locatievoorzieningen"
+
+msgid "System Settings"
+msgstr "Systeeminstellingen"
+
+msgid "Magnifier"
+msgstr "Vergrootglas"
+
+msgid "Screen Reader"
+msgstr "Schermlezer"
+
+msgid "On-Screen Keyboard"
+msgstr "Schermtoetsenbord"
+
+msgid "Increase Contrast"
+msgstr "Verhoog contrast"
+
+msgid "Reduce Motion"
+msgstr "Verminder beweging"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "Heat Sink"
+msgstr "Koelblok"
+
+msgid "Case"
+msgstr "Behuizing"
+
+msgid "Case Above the Keyboard"
+msgstr "Behuizing boven het toetsenbord"
+
+msgid "Underside"
+msgstr "Onderkant"
+
+msgid "Palm Rest"
+msgstr "Polssteun"
+
+msgid "Memory"
+msgstr "Geheugen"
+
+msgid "Logic Board"
+msgstr "Moederbord"
+
+msgid "Voltage Regulators"
+msgstr "Spanningsregelaars"
+
+msgid "Thunderbolt Ports"
+msgstr "Thunderbolt-poorten"
+
+msgid "Speakers"
+msgstr "Luidsprekers"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "De ventilatoren draaien sneller als een onderdeel warmer wordt dan hier is ingesteld. De temperatuur kan lager zijn dan normaal, niet hoger."

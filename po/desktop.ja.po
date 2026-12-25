@@ -1074,3 +1074,90 @@ msgstr "マイクを接続すると、下にあるマイクから切り替わり
 
 msgid "Fan Speed"
 msgstr "ファンの速度"
+
+msgid "Edit Controls"
+msgstr "コントロールを編集"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "No Results"
+msgstr "結果なし"
+
+msgid "All controls have been added"
+msgstr "すべてのコントロールが追加されています"
+
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "再生中"
+
+msgid "Temperatures"
+msgstr "温度"
+
+msgid "Low Power Mode"
+msgstr "低電力モード"
+
+msgid "Hide the Dock"
+msgstr "Dockを非表示"
+
+msgid "Location Services"
+msgstr "位置情報サービス"
+
+msgid "System Settings"
+msgstr "システム設定"
+
+msgid "Magnifier"
+msgstr "拡大鏡"
+
+msgid "Screen Reader"
+msgstr "スクリーンリーダー"
+
+msgid "On-Screen Keyboard"
+msgstr "スクリーンキーボード"
+
+msgid "Increase Contrast"
+msgstr "コントラストを上げる"
+
+msgid "Reduce Motion"
+msgstr "視差効果を減らす"
+
+msgid "Processor"
+msgstr "プロセッサ"
+
+msgid "Heat Sink"
+msgstr "ヒートシンク"
+
+msgid "Case"
+msgstr "ケース"
+
+msgid "Case Above the Keyboard"
+msgstr "キーボード上部のケース"
+
+msgid "Underside"
+msgstr "底面"
+
+msgid "Palm Rest"
+msgstr "パームレスト"
+
+msgid "Memory"
+msgstr "メモリ"
+
+msgid "Logic Board"
+msgstr "ロジックボード"
+
+msgid "Voltage Regulators"
+msgstr "電圧レギュレータ"
+
+msgid "Thunderbolt Ports"
+msgstr "Thunderboltポート"
+
+msgid "Speakers"
+msgstr "スピーカー"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "部品がここで設定した温度より熱くなると、ファンの回転が速くなります。通常より低くできますが、高くはできません。"

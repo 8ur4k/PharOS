@@ -1075,3 +1075,90 @@ msgstr "A csatlakoztatott mikrofon átveszi az alatta lévők szerepét."
 
 msgid "Fan Speed"
 msgstr "Ventilátorsebesség"
+
+msgid "Edit Controls"
+msgstr "Vezérlők szerkesztése"
+
+msgid "Done"
+msgstr "Kész"
+
+msgid "No Results"
+msgstr "Nincs találat"
+
+msgid "All controls have been added"
+msgstr "Az összes vezérlő hozzá van adva"
+
+msgid "Accessibility"
+msgstr "Kisegítő lehetőségek"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "Most játszott"
+
+msgid "Temperatures"
+msgstr "Hőmérsékletek"
+
+msgid "Low Power Mode"
+msgstr "Alacsony töltöttségi mód"
+
+msgid "Hide the Dock"
+msgstr "A Dock elrejtése"
+
+msgid "Location Services"
+msgstr "Helymeghatározás"
+
+msgid "System Settings"
+msgstr "Rendszerbeállítások"
+
+msgid "Magnifier"
+msgstr "Nagyító"
+
+msgid "Screen Reader"
+msgstr "Képernyőolvasó"
+
+msgid "On-Screen Keyboard"
+msgstr "Képernyő-billentyűzet"
+
+msgid "Increase Contrast"
+msgstr "Kontraszt növelése"
+
+msgid "Reduce Motion"
+msgstr "Mozgás csökkentése"
+
+msgid "Processor"
+msgstr "Processzor"
+
+msgid "Heat Sink"
+msgstr "Hűtőborda"
+
+msgid "Case"
+msgstr "Ház"
+
+msgid "Case Above the Keyboard"
+msgstr "A ház a billentyűzet felett"
+
+msgid "Underside"
+msgstr "Alsó rész"
+
+msgid "Palm Rest"
+msgstr "Csuklótámasz"
+
+msgid "Memory"
+msgstr "Memória"
+
+msgid "Logic Board"
+msgstr "Alaplap"
+
+msgid "Voltage Regulators"
+msgstr "Feszültségszabályozók"
+
+msgid "Thunderbolt Ports"
+msgstr "Thunderbolt-portok"
+
+msgid "Speakers"
+msgstr "Hangszórók"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "A ventilátorok gyorsabban forognak, ha egy alkatrész melegebb az itt beállított hőmérsékletnél. Ez a szokásosnál alacsonyabb lehet, magasabb nem."

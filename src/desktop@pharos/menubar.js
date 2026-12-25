@@ -34,7 +34,7 @@ const BarButton = GObject.registerClass({GTypeName: 'PharosBarButton'}, class ex
 const words = (text, style = '') => new St.Label({text, y_align: Clutter.ActorAlign.CENTER, style_class: `pharos-bar-label ${style}`});
 
 export class MenuBar {
-    constructor(dir, windows, {spotlight, shortcuts}) {
+    constructor(dir, settings, windows, {spotlight, shortcuts}) {
         this._keys = shortcuts;
         this._windows = windows;
         this._signals = new Signals();
@@ -87,7 +87,7 @@ export class MenuBar {
         panel.addToStatusArea('pharosSearch', find, this._before('quickSettings'), 'right');
         this._buttons = [...left.map(l => l[1]), find];
 
-        this._status = new Status(icon, (name, child, fill) => new BarButton(name, child, fill));
+        this._status = new Status(icon, (name, child, fill) => new BarButton(name, child, fill), settings);
         for (const [name, button] of Object.entries(this._status.buttons))
             panel.addToStatusArea(`pharos-${name}`, button, this._before('pharosSearch'), 'right');
         this._buttons.push(...Object.values(this._status.buttons));

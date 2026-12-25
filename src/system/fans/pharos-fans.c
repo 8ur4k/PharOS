@@ -1,11 +1,14 @@
-// Fans of Macs with a T2 chip. The further the hotter of processor and graphics card is above QUIET, the faster they
-// turn. Its heat is followed slowly: a processor jumps to 100 degrees and back within seconds, and nobody should hear
-// that. The speed itself moves in small steps only, never at once.
+// Fans of Macs with a T2 chip. Every part that gets hot has a temperature it may have; the further the warmest of them
+// is above its own, the faster the fans turn. Heat is followed slowly: a processor jumps to 100 degrees and back within
+// seconds, and nobody should hear that. The speed itself moves in small steps only, never at once.
 //   pharos-fans        steers the fans until it is stopped
 //   pharos-fans auto   gives them back to the Mac
-// The control centre speaks to it through /run/pharos-fans/socket while it is open. It is told "1 30 30" (automatic,
-// percent now, percent the heat asks for) at each change, and says "speed 50" or "auto". A speed chosen by hand holds
-// until the next start; the Mac protects itself by slowing down when it gets too hot.
+// The control centre speaks to it through /run/pharos-fans/socket while it is open. It is told, at each change,
+//   fan 1 30 30             automatic, percent now, percent the heat asks for
+//   part memory 47 55 55    degrees now, degrees to keep, the most that may be chosen
+//   targets 1               every part keeps to the most that may be chosen
+// and says "speed 50", "speed auto", "target memory 45", "targets auto" or "targets own". A speed chosen by hand holds
+// until the next start, chosen temperatures for good. The Mac protects itself by slowing down when it gets too hot.
 #define _GNU_SOURCE
 #include <glob.h>
 #include <math.h>
@@ -18,8 +21,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define QUIET 60.0   // up to here the slowest speed
-#define FULL 95.0    // from here on the fastest
+#define COLDEST 20
 #define WARMING 15   // seconds in which the fans follow most of a change
 #define COOLING 30
 // how much of the whole way the speed may move in a second
@@ -28,7 +30,36 @@
 #define BY_HAND 0.25
 #define STEP 0.1     // seconds between two steps
 #define DOOR "/run/pharos-fans/socket"
-#define GUESTS 4
+#define KEPT "/var/lib/pharos-fans/targets"
+#define GUESTS 8
+
+// "most": up to here the slowest speed, "way" degrees further the fastest. The sensors are named as Apple names them; a
+// part is as warm as the warmest of its own, and a Mac without any of them does not have the part.
+static struct Part {
+  const char *id;
+  int most, way;
+  const char *sensors;
+  char paths[6][256];
+  int count, target, now;
+  double heat;
+} parts[] = {
+  {"processor", 60, 35, ""},                       // coretemp, on every Mac
+  {"graphics", 60, 35, "TGDD TGDF TG0D TG1D"},     // and amdgpu
+  {"heatsink", 45, 30, "Th1H Th2H"},
+  {"power", 60, 35, "TGVP TCVP"},
+  {"memory", 55, 30, "TM0P TM1P"},
+  {"board", 58, 32, "Tm0P TPCD"},
+  {"thunderbolt", 58, 27, "TTLD TTRD"},
+  {"storage", 50, 25, "TH0X TH1X"},
+  {"wireless", 58, 27, "TW0P"},
+  {"speakers", 55, 25, "TaLC TaRC"},
+  {"top", 37, 10, "Ts1S"},                         // the case above and below the keyboard
+  {"bottom", 38, 10, "Ts0S"},
+  {"palm", 35, 10, "Ts0P Ts1P Ts2S"},
+  {"battery", 37, 10, "TB0T TB1T TB2T"},
+};
+#define PARTS (int)(sizeof parts / sizeof *parts)
+enum { PROCESSOR, GRAPHICS };
 
 static int read_number(const char *path, long *value) {
   FILE *f = fopen(path, "re");
@@ -63,6 +94,56 @@ static int find_chip(const char *wanted, char *folder, size_t size) {
   return found;
 }
 
+static void add_sensor(struct Part *part, const char *folder, const char *file) {
+  if (part->count < 6) snprintf(part->paths[part->count++], sizeof *part->paths, "%s/%s", folder, file);
+}
+// labels end with the name Apple gives the sensor: "Memory Proximity Temperature (TM0P)"
+static void find_sensors(const char *mac) {
+  for (int n = 1;; n++) {
+    char path[256], label[128] = "", input[32], *name;
+    snprintf(path, sizeof path, "%s/temp%d_label", mac, n);
+    FILE *f = fopen(path, "re");
+    if (!f) return;
+    if (fgets(label, sizeof label, f) && (name = strrchr(label, '(')) && strlen(name) >= 6) {
+      name[5] = 0;
+      snprintf(input, sizeof input, "temp%d_input", n);
+      for (int i = 0; i < PARTS; i++) if (strstr(parts[i].sensors, name + 1)) add_sensor(&parts[i], mac, input);
+    }
+    fclose(f);
+  }
+}
+// a sensor that is not there or asleep says nothing, zero or nonsense
+static int warmest(const struct Part *part) {
+  long most = 0, value;
+  for (int i = 0; i < part->count; i++) if (read_number(part->paths[i], &value) && value > most && value < 130000) most = value;
+  return (int)lround(most / 1000.0);
+}
+
+// 1: temperatures chosen by hand count; they stay remembered while they do not
+static int own;
+static void keep(void) {
+  FILE *f = fopen(KEPT ".new", "we");
+  if (!f) { perror(KEPT); return; }
+  fprintf(f, "own %d\n", own);
+  for (int i = 0; i < PARTS; i++) fprintf(f, "%s %d\n", parts[i].id, parts[i].target);
+  if (fclose(f) || rename(KEPT ".new", KEPT)) perror(KEPT);
+}
+// colder than usual as much as one likes, never warmer
+static void aim(const char *id, int degrees) {
+  for (int i = 0; i < PARTS; i++)
+    if (!strcmp(parts[i].id, id)) parts[i].target = degrees < COLDEST ? COLDEST : degrees > parts[i].most ? parts[i].most : degrees;
+}
+static void remember(void) {
+  char id[16];
+  int value;
+  for (int i = 0; i < PARTS; i++) parts[i].target = parts[i].most;
+  FILE *f = fopen(KEPT, "re");
+  if (!f) return;
+  while (fscanf(f, "%15s %d", id, &value) == 2) if (!strcmp(id, "own")) own = value; else aim(id, value);
+  fclose(f);
+}
+static int target(const struct Part *part) { return own ? part->target : part->most; }
+
 static double clock_now(void) {
   struct timespec t;
   clock_gettime(CLOCK_MONOTONIC, &t);
@@ -82,7 +163,7 @@ static int open_door(void) {
 }
 
 int main(int argc, char **argv) {
-  char mac[200], chip[200], processor[256], graphics[256] = "", path[256];
+  char mac[200], chip[200], path[256];
   struct { char target[256]; long min, max, now; } fans[8];
   int count = 0;
 
@@ -102,7 +183,9 @@ int main(int argc, char **argv) {
   }
 
   if (!count || !find_chip("coretemp", chip, sizeof chip)) { fprintf(stderr, "no fan or no processor sensor found\n"); return 1; }
-  snprintf(processor, sizeof processor, "%s/temp1_input", chip);
+  add_sensor(&parts[PROCESSOR], chip, "temp1_input");
+  find_sensors(mac);
+  remember();
   if (!write_number("/sys/module/macsmc_hwmon/parameters/fan_control", 1)) return 1;
 
   // every level is a part of the way from the slowest speed to the fastest; it starts where the fans are
@@ -110,11 +193,13 @@ int main(int argc, char **argv) {
   snprintf(path, sizeof path, "%s/fan1_input", mac);
   read_number(path, &turning);
   double level = fmin(1, fmax(0, (double)(turning - fans[0].min) / (fans[0].max - fans[0].min)));
-  double automatic = level, wanted = level, chosen = -1, heat = 0;
+  double automatic = level, wanted = level, chosen = -1;
   double start = clock_now(), last = start, look = start;
+  double stale = 0;   // when the chosen temperatures have to be written down
+  int card = 0;
 
   struct pollfd ears[1 + GUESTS];
-  struct { char said[64]; size_t length; char told[32]; } guests[GUESTS];
+  struct { char said[64]; size_t length; char told[PARTS + 2][40]; } guests[GUESTS];
   for (int i = 0; i <= GUESTS; i++) ears[i] = (struct pollfd){.fd = -1, .events = POLLIN};
   ears[0].fd = open_door();   // without it the fans still follow the heat
 
@@ -122,14 +207,17 @@ int main(int argc, char **argv) {
     double now = clock_now();
     if (now >= look) {
       look = now + 1;
-      long hottest, card;
-      if (!read_number(processor, &hottest)) { fprintf(stderr, "the processor sensor does not answer\n"); return 1; }
-      // while the computer starts, the driver of the card can come later than this program; a card asleep does not answer
-      if (now - start < 60 && !*graphics && find_chip("amdgpu", chip, sizeof chip)) snprintf(graphics, sizeof graphics, "%s/temp1_input", chip);
-      if (*graphics && read_number(graphics, &card) && card > hottest) hottest = card;
-      double t = hottest / 1000.0;
-      heat = heat ? heat + (t - heat) / (t > heat ? WARMING : COOLING) : t;
-      double part = fmin(1, fmax(0, (heat - QUIET) / (FULL - QUIET)));
+      if (stale && now >= stale) { stale = 0; keep(); }
+      // while the computer starts, the driver of the card can come later than this program
+      if (!card && now - start < 60 && find_chip("amdgpu", chip, sizeof chip)) { card = 1; add_sensor(&parts[GRAPHICS], chip, "temp1_input"); }
+      double part = 0;
+      for (int i = 0; i < PARTS; i++) {
+        struct Part *p = &parts[i];
+        p->now = warmest(p);
+        if (i == PROCESSOR && !p->now) { fprintf(stderr, "the processor sensor does not answer\n"); return 1; }
+        p->heat = p->heat && p->now ? p->heat + (p->now - p->heat) / (p->now > p->heat ? WARMING : COOLING) : p->now;
+        part = fmax(part, fmin(1, (p->heat - target(p)) / p->way));
+      }
       part *= part;
       // differences below one percent cannot be heard
       if (fabs(part - wanted) >= 0.01 || part == 0 || part == 1) wanted = part;
@@ -146,11 +234,17 @@ int main(int argc, char **argv) {
       fans[i].now = speed;
     }
 
-    for (int i = 0; i < GUESTS; i++) {
-      char line[32];
-      int size = snprintf(line, sizeof line, "%d %ld %ld\n", chosen < 0, lround((chosen < 0 ? level : chosen) * 100), lround(wanted * 100));
-      if (ears[1 + i].fd < 0 || !strcmp(line, guests[i].told)) continue;
-      if (send(ears[1 + i].fd, line, size, MSG_NOSIGNAL | MSG_DONTWAIT) == size) strcpy(guests[i].told, line);
+    for (int n = 0; n < PARTS + 2; n++) {
+      char line[40];
+      int size;
+      if (!n) size = snprintf(line, sizeof line, "fan %d %ld %ld\n", chosen < 0, lround((chosen < 0 ? level : chosen) * 100), lround(wanted * 100));
+      else if (n == 1) size = snprintf(line, sizeof line, "targets %d\n", !own);
+      else if (parts[n - 2].now) size = snprintf(line, sizeof line, "part %s %d %d %d\n", parts[n - 2].id, parts[n - 2].now, parts[n - 2].target, parts[n - 2].most);
+      else continue;
+      for (int i = 0; i < GUESTS; i++) {
+        if (ears[1 + i].fd < 0 || !strcmp(line, guests[i].told[n])) continue;
+        if (send(ears[1 + i].fd, line, size, MSG_NOSIGNAL | MSG_DONTWAIT) == size) strcpy(guests[i].told[n], line);
+      }
     }
 
     int moving = automatic != wanted || level != (chosen < 0 ? automatic : chosen);
@@ -164,9 +258,16 @@ int main(int argc, char **argv) {
       said[guests[i].length += got] = 0;
       while ((end = strchr(said, '\n'))) {
         *end = 0;
-        long percent;
-        if (!strcmp(said, "auto")) chosen = -1;
-        else if (sscanf(said, "speed %ld", &percent) == 1) chosen = fmin(100, fmax(0, percent)) / 100;
+        char id[16];
+        int number;
+        if (!strcmp(said, "speed auto")) chosen = -1;
+        else if (sscanf(said, "speed %d", &number) == 1) chosen = fmin(100, fmax(0, number)) / 100;
+        else {
+          if (!strcmp(said, "targets auto")) own = 0;
+          else if (!strcmp(said, "targets own")) own = 1;
+          else if (sscanf(said, "target %15s %d", id, &number) == 2) aim(id, number);
+          stale = now + 1;    // a handle that is being moved is written down once
+        }
         memmove(said, end + 1, strlen(end + 1) + 1);
       }
       guests[i].length = strlen(said);
@@ -175,7 +276,7 @@ int main(int argc, char **argv) {
       int guest = accept4(ears[0].fd, NULL, NULL, SOCK_CLOEXEC | SOCK_NONBLOCK), i = 0;
       while (i < GUESTS && ears[1 + i].fd >= 0) i++;
       if (i == GUESTS) close(guest);
-      else if (guest >= 0) { ears[1 + i].fd = guest; guests[i].length = 0; *guests[i].told = 0; }
+      else if (guest >= 0) { ears[1 + i].fd = guest; guests[i].length = 0; memset(guests[i].told, 0, sizeof guests[i].told); }
     }
   }
 }

@@ -1079,3 +1079,90 @@ msgstr "يتولى الميكروفون عند توصيله العمل من ال
 
 msgid "Fan Speed"
 msgstr "سرعة المروحة"
+
+msgid "Edit Controls"
+msgstr "تعديل عناصر التحكم"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "No Results"
+msgstr "لا توجد نتائج"
+
+msgid "All controls have been added"
+msgstr "تمت إضافة كل عناصر التحكم"
+
+msgid "Accessibility"
+msgstr "تسهيلات الاستخدام"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "قيد التشغيل الآن"
+
+msgid "Temperatures"
+msgstr "درجات الحرارة"
+
+msgid "Low Power Mode"
+msgstr "نمط الطاقة المنخفضة"
+
+msgid "Hide the Dock"
+msgstr "إخفاء الـ Dock"
+
+msgid "Location Services"
+msgstr "خدمات الموقع"
+
+msgid "System Settings"
+msgstr "إعدادات النظام"
+
+msgid "Magnifier"
+msgstr "المكبّر"
+
+msgid "Screen Reader"
+msgstr "قارئ الشاشة"
+
+msgid "On-Screen Keyboard"
+msgstr "لوحة مفاتيح على الشاشة"
+
+msgid "Increase Contrast"
+msgstr "زيادة التباين"
+
+msgid "Reduce Motion"
+msgstr "تقليل الحركة"
+
+msgid "Processor"
+msgstr "المعالج"
+
+msgid "Heat Sink"
+msgstr "المشتت الحراري"
+
+msgid "Case"
+msgstr "الهيكل"
+
+msgid "Case Above the Keyboard"
+msgstr "الهيكل أعلى لوحة المفاتيح"
+
+msgid "Underside"
+msgstr "الجانب السفلي"
+
+msgid "Palm Rest"
+msgstr "مسند راحة اليد"
+
+msgid "Memory"
+msgstr "الذاكرة"
+
+msgid "Logic Board"
+msgstr "لوحة المنطق"
+
+msgid "Voltage Regulators"
+msgstr "منظمات الجهد"
+
+msgid "Thunderbolt Ports"
+msgstr "منافذ Thunderbolt"
+
+msgid "Speakers"
+msgstr "مكبرات الصوت"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "تدور المراوح أسرع عندما ترتفع حرارة أحد الأجزاء عن الدرجة المحددة هنا. يمكن أن تكون أقل من المعتاد، لا أعلى."

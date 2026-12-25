@@ -1075,3 +1075,90 @@ msgstr "Ein Mikrofon, das verbunden wird, löst die darunter ab."
 
 msgid "Fan Speed"
 msgstr "Lüftergeschwindigkeit"
+
+msgid "Edit Controls"
+msgstr "Steuerelemente bearbeiten"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "No Results"
+msgstr "Keine Ergebnisse"
+
+msgid "All controls have been added"
+msgstr "Alle Steuerelemente wurden hinzugefügt"
+
+msgid "Accessibility"
+msgstr "Bedienungshilfen"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "Jetzt läuft"
+
+msgid "Temperatures"
+msgstr "Temperaturen"
+
+msgid "Low Power Mode"
+msgstr "Stromsparmodus"
+
+msgid "Hide the Dock"
+msgstr "Dock ausblenden"
+
+msgid "Location Services"
+msgstr "Ortungsdienste"
+
+msgid "System Settings"
+msgstr "Systemeinstellungen"
+
+msgid "Magnifier"
+msgstr "Lupe"
+
+msgid "Screen Reader"
+msgstr "Bildschirmleser"
+
+msgid "On-Screen Keyboard"
+msgstr "Bildschirmtastatur"
+
+msgid "Increase Contrast"
+msgstr "Kontrast erhöhen"
+
+msgid "Reduce Motion"
+msgstr "Bewegung reduzieren"
+
+msgid "Processor"
+msgstr "Prozessor"
+
+msgid "Heat Sink"
+msgstr "Kühlkörper"
+
+msgid "Case"
+msgstr "Gehäuse"
+
+msgid "Case Above the Keyboard"
+msgstr "Gehäuse über der Tastatur"
+
+msgid "Underside"
+msgstr "Unterseite"
+
+msgid "Palm Rest"
+msgstr "Handballenauflage"
+
+msgid "Memory"
+msgstr "Arbeitsspeicher"
+
+msgid "Logic Board"
+msgstr "Hauptplatine"
+
+msgid "Voltage Regulators"
+msgstr "Spannungsregler"
+
+msgid "Thunderbolt Ports"
+msgstr "Thunderbolt-Anschlüsse"
+
+msgid "Speakers"
+msgstr "Lautsprecher"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "Die Lüfter drehen schneller, wenn ein Teil wärmer wird als hier eingestellt. Die Temperatur kann niedriger sein als üblich, nicht höher."

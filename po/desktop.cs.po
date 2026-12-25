@@ -1076,3 +1076,90 @@ msgstr "Připojený mikrofon převezme funkci od těch pod ním."
 
 msgid "Fan Speed"
 msgstr "Rychlost ventilátoru"
+
+msgid "Edit Controls"
+msgstr "Upravit ovládací prvky"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "No Results"
+msgstr "Žádné výsledky"
+
+msgid "All controls have been added"
+msgstr "Všechny ovládací prvky jsou přidané"
+
+msgid "Accessibility"
+msgstr "Zpřístupnění"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "Právě hraje"
+
+msgid "Temperatures"
+msgstr "Teploty"
+
+msgid "Low Power Mode"
+msgstr "Režim nízké spotřeby"
+
+msgid "Hide the Dock"
+msgstr "Skrýt Dock"
+
+msgid "Location Services"
+msgstr "Polohové služby"
+
+msgid "System Settings"
+msgstr "Nastavení systému"
+
+msgid "Magnifier"
+msgstr "Lupa"
+
+msgid "Screen Reader"
+msgstr "Čtečka obrazovky"
+
+msgid "On-Screen Keyboard"
+msgstr "Klávesnice na obrazovce"
+
+msgid "Increase Contrast"
+msgstr "Zvýšit kontrast"
+
+msgid "Reduce Motion"
+msgstr "Omezit pohyb"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Heat Sink"
+msgstr "Chladič"
+
+msgid "Case"
+msgstr "Skříň"
+
+msgid "Case Above the Keyboard"
+msgstr "Skříň nad klávesnicí"
+
+msgid "Underside"
+msgstr "Spodní strana"
+
+msgid "Palm Rest"
+msgstr "Opěrka zápěstí"
+
+msgid "Memory"
+msgstr "Paměť"
+
+msgid "Logic Board"
+msgstr "Základní deska"
+
+msgid "Voltage Regulators"
+msgstr "Regulátory napětí"
+
+msgid "Thunderbolt Ports"
+msgstr "Porty Thunderbolt"
+
+msgid "Speakers"
+msgstr "Reproduktory"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "Ventilátory se točí rychleji, když je některá součást teplejší než zde nastavená teplota. Ta může být nižší než obvykle, ne vyšší."

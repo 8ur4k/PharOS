@@ -1074,3 +1074,90 @@ msgstr "麦克风连接后会取代排在其下方的麦克风。"
 
 msgid "Fan Speed"
 msgstr "风扇速度"
+
+msgid "Edit Controls"
+msgstr "编辑控制"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "No Results"
+msgstr "无结果"
+
+msgid "All controls have been added"
+msgstr "所有控制均已添加"
+
+msgid "Accessibility"
+msgstr "辅助功能"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "播放中"
+
+msgid "Temperatures"
+msgstr "温度"
+
+msgid "Low Power Mode"
+msgstr "低电量模式"
+
+msgid "Hide the Dock"
+msgstr "隐藏程序坞"
+
+msgid "Location Services"
+msgstr "定位服务"
+
+msgid "System Settings"
+msgstr "系统设置"
+
+msgid "Magnifier"
+msgstr "放大器"
+
+msgid "Screen Reader"
+msgstr "屏幕阅读器"
+
+msgid "On-Screen Keyboard"
+msgstr "屏幕键盘"
+
+msgid "Increase Contrast"
+msgstr "增强对比度"
+
+msgid "Reduce Motion"
+msgstr "减弱动态效果"
+
+msgid "Processor"
+msgstr "处理器"
+
+msgid "Heat Sink"
+msgstr "散热器"
+
+msgid "Case"
+msgstr "外壳"
+
+msgid "Case Above the Keyboard"
+msgstr "键盘上方外壳"
+
+msgid "Underside"
+msgstr "底部"
+
+msgid "Palm Rest"
+msgstr "掌托"
+
+msgid "Memory"
+msgstr "内存"
+
+msgid "Logic Board"
+msgstr "逻辑板"
+
+msgid "Voltage Regulators"
+msgstr "稳压器"
+
+msgid "Thunderbolt Ports"
+msgstr "雷雳端口"
+
+msgid "Speakers"
+msgstr "扬声器"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "部件温度超过此处设定的温度时，风扇会加快转速。可以设得比平时低，但不能更高。"

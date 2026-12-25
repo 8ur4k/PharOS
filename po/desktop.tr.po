@@ -1075,3 +1075,90 @@ msgstr "Bağlanan bir mikrofon, altındakilerin yerini alır."
 
 msgid "Fan Speed"
 msgstr "Fan Hızı"
+
+msgid "Edit Controls"
+msgstr "Denetimleri Düzenle"
+
+msgid "Done"
+msgstr "Bitti"
+
+msgid "No Results"
+msgstr "Sonuç Yok"
+
+msgid "All controls have been added"
+msgstr "Tüm denetimler eklendi"
+
+msgid "Accessibility"
+msgstr "Erişilebilirlik"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "Şu An Çalınan"
+
+msgid "Temperatures"
+msgstr "Sıcaklıklar"
+
+msgid "Low Power Mode"
+msgstr "Düşük Güç Modu"
+
+msgid "Hide the Dock"
+msgstr "Dock’u Gizle"
+
+msgid "Location Services"
+msgstr "Konum Servisleri"
+
+msgid "System Settings"
+msgstr "Sistem Ayarları"
+
+msgid "Magnifier"
+msgstr "Büyüteç"
+
+msgid "Screen Reader"
+msgstr "Ekran Okuyucu"
+
+msgid "On-Screen Keyboard"
+msgstr "Ekran Klavyesi"
+
+msgid "Increase Contrast"
+msgstr "Kontrastı Artır"
+
+msgid "Reduce Motion"
+msgstr "Hareketi Azalt"
+
+msgid "Processor"
+msgstr "İşlemci"
+
+msgid "Heat Sink"
+msgstr "Soğutucu"
+
+msgid "Case"
+msgstr "Kasa"
+
+msgid "Case Above the Keyboard"
+msgstr "Klavyenin Üstündeki Kasa"
+
+msgid "Underside"
+msgstr "Alt Yüzey"
+
+msgid "Palm Rest"
+msgstr "Avuç İçi Bölümü"
+
+msgid "Memory"
+msgstr "Bellek"
+
+msgid "Logic Board"
+msgstr "Ana Kart"
+
+msgid "Voltage Regulators"
+msgstr "Voltaj Düzenleyiciler"
+
+msgid "Thunderbolt Ports"
+msgstr "Thunderbolt Kapıları"
+
+msgid "Speakers"
+msgstr "Hoparlörler"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "Bir parça burada ayarlanan sıcaklığı geçtikçe fanlar hızlanır. Sıcaklık her zamankinden düşük olabilir, yüksek olamaz."

@@ -1075,3 +1075,90 @@ msgstr "Yhdistettävä mikrofoni korvaa alempana olevat."
 
 msgid "Fan Speed"
 msgstr "Tuulettimen nopeus"
+
+msgid "Edit Controls"
+msgstr "Muokkaa säätimiä"
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "No Results"
+msgstr "Ei tuloksia"
+
+msgid "All controls have been added"
+msgstr "Kaikki säätimet on lisätty"
+
+msgid "Accessibility"
+msgstr "Käyttöapu"
+
+msgid "DPI Bypass"
+msgstr "DPI Bypass"
+
+msgid "Now Playing"
+msgstr "Nyt toistetaan"
+
+msgid "Temperatures"
+msgstr "Lämpötilat"
+
+msgid "Low Power Mode"
+msgstr "Virransäästötila"
+
+msgid "Hide the Dock"
+msgstr "Kätke Dock"
+
+msgid "Location Services"
+msgstr "Sijaintipalvelut"
+
+msgid "System Settings"
+msgstr "Järjestelmäasetukset"
+
+msgid "Magnifier"
+msgstr "Suurennuslasi"
+
+msgid "Screen Reader"
+msgstr "Näytönlukija"
+
+msgid "On-Screen Keyboard"
+msgstr "Näyttönäppäimistö"
+
+msgid "Increase Contrast"
+msgstr "Lisää kontrastia"
+
+msgid "Reduce Motion"
+msgstr "Vähennä liikettä"
+
+msgid "Processor"
+msgstr "Prosessori"
+
+msgid "Heat Sink"
+msgstr "Jäähdytin"
+
+msgid "Case"
+msgstr "Kotelo"
+
+msgid "Case Above the Keyboard"
+msgstr "Kotelo näppäimistön yläpuolella"
+
+msgid "Underside"
+msgstr "Pohja"
+
+msgid "Palm Rest"
+msgstr "Rannetuki"
+
+msgid "Memory"
+msgstr "Muisti"
+
+msgid "Logic Board"
+msgstr "Emolevy"
+
+msgid "Voltage Regulators"
+msgstr "Jännitteensäätimet"
+
+msgid "Thunderbolt Ports"
+msgstr "Thunderbolt-portit"
+
+msgid "Speakers"
+msgstr "Kaiuttimet"
+
+msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
+msgstr "Tuulettimet pyörivät nopeammin, kun osa lämpenee yli tässä asetetun lämpötilan. Se voi olla tavallista matalampi, ei korkeampi."

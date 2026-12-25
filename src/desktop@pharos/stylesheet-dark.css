@@ -5137,9 +5137,116 @@ stage {
   font-feature-settings: "tnum";
 }
 
+.pharos-heat-now {
+  font-size: 19px;
+  font-weight: 700;
+  color: #f7f0ff;
+  font-feature-settings: "tnum";
+}
+
+.pharos-heat {
+  spacing: 6px;
+}
+
+.pharos-heat-value {
+  font-weight: 600;
+  color: #f7f0ff;
+  font-feature-settings: "tnum";
+}
+
 .pharos-fan-low {
   color: #ff5a52;
   font-weight: 700;
+}
+
+.pharos-control-page {
+  width: 312px;
+  padding: 0 7px;
+}
+
+.pharos-status-long StLabel {
+  width: 284px;
+}
+
+.pharos-control-body {
+  spacing: 18px;
+}
+
+.pharos-control-foot {
+  spacing: 8px;
+  padding-top: 12px;
+}
+
+.pharos-control-key {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f7f0ff;
+  background-color: rgba(214, 178, 255, 0.085);
+}
+.pharos-control-key:hover, .pharos-control-key:focus {
+  background-color: rgba(214, 178, 255, 0.15);
+}
+
+.pharos-control-corner {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 999px;
+}
+.pharos-control-corner StIcon {
+  icon-size: 11px;
+}
+.pharos-control-corner {
+  background-color: #1c0d2f;
+  color: #f7f0ff;
+  border: 1px solid rgba(232, 208, 255, 0.3);
+}
+.pharos-control-corner:hover, .pharos-control-corner:focus {
+  background-color: #a62bf0;
+  color: #fff;
+}
+
+.pharos-gallery {
+  width: 316px;
+  spacing: 10px;
+}
+
+.pharos-gallery-list {
+  spacing: 6px;
+  padding: 0 11px;
+}
+
+.pharos-gallery-line {
+  spacing: 6px;
+}
+
+.pharos-gallery-group {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(236, 220, 255, 0.66);
+  padding: 6px 4px 0;
+}
+
+.pharos-offer {
+  width: 86px;
+  padding: 8px 4px;
+  border-radius: 16px;
+}
+.pharos-offer:hover, .pharos-offer:focus {
+  background-color: rgba(214, 178, 255, 0.15);
+}
+
+.pharos-offer-box {
+  spacing: 6px;
+}
+
+.pharos-offer-name {
+  font-size: 12px;
+  color: #f7f0ff;
+  text-align: center;
 }
 
 .pharos-back {
