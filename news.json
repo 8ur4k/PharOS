@@ -1,4 +1,126 @@
 {
+ "0.1.1": {
+  "en": [
+   "No password question right after login any more when the app store renews its lists.",
+   "After installing PharOS, the first setup also asks for your keyboard and suggests the one for your language.",
+   "The installation disc starts right away, without checking itself first."
+  ],
+  "ar": [
+   "لم تعد تظهر مطالبة بكلمة السر بعد تسجيل الدخول مباشرة عندما يحدّث متجر التطبيقات قوائمه.",
+   "بعد تثبيت PharOS، يسألك الإعداد الأول أيضًا عن لوحة المفاتيح ويقترح لوحة لغتك.",
+   "يبدأ قرص التثبيت مباشرة دون أن يفحص نفسه أولًا."
+  ],
+  "cs": [
+   "Hned po přihlášení se už neobjevuje dotaz na heslo, když obchod s aplikacemi obnovuje své seznamy.",
+   "Po instalaci PharOS se první nastavení zeptá i na klávesnici a navrhne tu pro váš jazyk.",
+   "Instalační disk se spustí rovnou, aniž by se nejdřív kontroloval."
+  ],
+  "da": [
+   "Der bliver ikke længere spurgt om adgangskoden lige efter login, når app-butikken fornyer sine lister.",
+   "Når PharOS er installeret, spørger den første indstilling også om dit tastatur og foreslår det, der passer til dit sprog.",
+   "Installationsdisken starter med det samme uden først at kontrollere sig selv."
+  ],
+  "de": [
+   "Direkt nach der Anmeldung wird nicht mehr nach dem Passwort gefragt, wenn der App Store seine Listen erneuert.",
+   "Nach der Installation von PharOS fragt die erste Einrichtung auch nach der Tastatur und schlägt die Ihrer Sprache vor.",
+   "Das Installationsmedium startet sofort, ohne sich vorher selbst zu überprüfen."
+  ],
+  "el": [
+   "Δεν ζητείται πλέον συνθηματικό αμέσως μετά τη σύνδεση, όταν το κατάστημα εφαρμογών ανανεώνει τις λίστες του.",
+   "Μετά την εγκατάσταση του PharOS, η αρχική διαμόρφωση ρωτά και για το πληκτρολόγιο και προτείνει αυτό της γλώσσας σας.",
+   "Ο δίσκος εγκατάστασης ξεκινά αμέσως, χωρίς να ελέγχει πρώτα τον εαυτό του."
+  ],
+  "es": [
+   "Ya no se pide la contraseña justo después de iniciar sesión cuando la tienda de apps renueva sus listas.",
+   "Tras instalar PharOS, la configuración inicial también pregunta por el teclado y propone el de su idioma.",
+   "El disco de instalación arranca directamente, sin comprobarse antes."
+  ],
+  "fi": [
+   "Salasanaa ei enää kysytä heti kirjautumisen jälkeen, kun appikauppa päivittää luettelonsa.",
+   "PharOSin asennuksen jälkeen käyttöönotto kysyy myös näppäimistön ja ehdottaa kielesi mukaista.",
+   "Asennuslevy käynnistyy heti tarkistamatta ensin itseään."
+  ],
+  "fr": [
+   "Le mot de passe n’est plus demandé juste après l’ouverture de session lorsque la boutique d’apps actualise ses listes.",
+   "Après l’installation de PharOS, la configuration initiale demande aussi le clavier et propose celui de votre langue.",
+   "Le disque d’installation démarre directement, sans se vérifier d’abord."
+  ],
+  "hu": [
+   "Bejelentkezés után többé nem jelenik meg jelszókérés, amikor az alkalmazásbolt frissíti a listáit.",
+   "A PharOS telepítése után az első beállítás a billentyűzetre is rákérdez, és a nyelvének megfelelőt ajánlja fel.",
+   "A telepítőlemez azonnal elindul, előzetes önellenőrzés nélkül."
+  ],
+  "it": [
+   "La password non viene più richiesta subito dopo il login quando lo store delle app aggiorna i suoi elenchi.",
+   "Dopo l’installazione di PharOS, la configurazione iniziale chiede anche la tastiera e propone quella della tua lingua.",
+   "Il disco di installazione si avvia subito, senza prima verificarsi."
+  ],
+  "ja": [
+   "アプリストアがリストを更新するときに、ログイン直後にパスワードを求められることがなくなりました。",
+   "PharOSのインストール後、最初の設定でキーボードも選べるようになり、お使いの言語のキーボードが候補として選ばれます。",
+   "インストールディスクは、最初に自己チェックを行わず、すぐに起動します。"
+  ],
+  "ko": [
+   "앱 스토어가 목록을 새로 고칠 때 로그인 직후 암호를 묻지 않습니다.",
+   "PharOS를 설치한 후 초기 설정에서 키보드도 물어보고 사용 언어에 맞는 키보드를 제안합니다.",
+   "설치 디스크가 자체 검사를 먼저 하지 않고 바로 시작됩니다."
+  ],
+  "nb": [
+   "Du blir ikke lenger spurt om passordet rett etter innlogging når app-butikken fornyer listene sine.",
+   "Når PharOS er installert, spør førstegangsoppsettet også om tastaturet og foreslår det som passer til språket ditt.",
+   "Installeringsdisken starter med en gang, uten å kontrollere seg selv først."
+  ],
+  "nl": [
+   "Er wordt niet meer meteen na het inloggen om het wachtwoord gevraagd wanneer de appwinkel zijn lijsten vernieuwt.",
+   "Na de installatie van PharOS vraagt de eerste configuratie ook naar je toetsenbord en stelt dat van je taal voor.",
+   "De installatieschijf start meteen, zonder zichzelf eerst te controleren."
+  ],
+  "pl": [
+   "Zaraz po zalogowaniu nie pojawia się już pytanie o hasło, gdy sklep z aplikacjami odświeża swoje listy.",
+   "Po instalacji PharOS pierwsza konfiguracja pyta także o klawiaturę i proponuje tę dla Twojego języka.",
+   "Dysk instalacyjny uruchamia się od razu, bez wcześniejszego sprawdzania samego siebie."
+  ],
+  "pt": [
+   "A palavra‑passe já não é pedida logo após o início de sessão quando a loja de apps renova as suas listas.",
+   "Depois de instalar o PharOS, a configuração inicial também pergunta pelo teclado e sugere o do seu idioma.",
+   "O disco de instalação arranca de imediato, sem se verificar primeiro."
+  ],
+  "pt_BR": [
+   "A senha não é mais solicitada logo após o início de sessão quando a loja de apps renova suas listas.",
+   "Depois de instalar o PharOS, a configuração inicial também pergunta pelo teclado e sugere o do seu idioma.",
+   "O disco de instalação inicia imediatamente, sem se verificar antes."
+  ],
+  "ru": [
+   "Сразу после входа больше не запрашивается пароль, когда магазин приложений обновляет свои списки.",
+   "После установки PharOS первоначальная настройка спрашивает и о клавиатуре и предлагает раскладку для Вашего языка.",
+   "Установочный диск запускается сразу, без предварительной проверки самого себя."
+  ],
+  "sv": [
+   "Lösenordet efterfrågas inte längre direkt efter inloggningen när appbutiken förnyar sina listor.",
+   "När PharOS har installerats frågar den första inställningen även efter tangentbordet och föreslår det för ditt språk.",
+   "Installationsskivan startar direkt, utan att först kontrollera sig själv."
+  ],
+  "tr": [
+   "Uygulama mağazası listelerini yenilerken oturum açtıktan hemen sonra artık parola sorulmaz.",
+   "PharOS yüklendikten sonra ilk ayarlama klavyenizi de sorar ve dilinize uygun olanı önerir.",
+   "Yükleme diski önce kendini denetlemeden hemen başlar."
+  ],
+  "uk": [
+   "Одразу після входу більше не запитується пароль, коли крамниця програм оновлює свої списки.",
+   "Після встановлення PharOS початкове налаштування запитує і про клавіатуру та пропонує відповідну до вашої мови.",
+   "Інсталяційний диск запускається одразу, не перевіряючи спершу сам себе."
+  ],
+  "zh_CN": [
+   "应用商店更新列表时，登录后不再立即要求输入密码。",
+   "安装 PharOS 后，初次设置还会询问键盘，并建议与您的语言相符的键盘。",
+   "安装盘会直接启动，不再先检查自身。"
+  ],
+  "zh_TW": [
+   "App 商店更新列表時，登入後不再立即要求輸入密碼。",
+   "安裝 PharOS 後，初次設定也會詢問鍵盤，並建議符合您語言的鍵盤。",
+   "安裝光碟會直接啟動，不再先檢查自身。"
+  ]
+ },
  "0.1.0": {
   "en": [
    "Your account is at the top of Settings, with your picture, name and password in one place.",
