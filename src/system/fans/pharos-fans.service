@@ -1,0 +1,22 @@
+[Unit]
+Description=PharOS fans: quiet on Macs with a T2 chip, faster only when heat lasts
+Conflicts=t2fanrd.service
+
+[Service]
+Type=exec
+ExecStart=/usr/local/libexec/pharos/pharos-fans
+# whatever happens to it, the Mac takes over its fans again
+ExecStopPost=/usr/local/libexec/pharos/pharos-fans auto
+Restart=on-failure
+RestartSec=5
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictAddressFamilies=none
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target

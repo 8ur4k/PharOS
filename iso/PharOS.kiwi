@@ -66,6 +66,8 @@
 	</packages>
 	<packages type="image" patternType="plusRecommended" profiles="Mac">
 		<package name="t2linux-release"/>
+		<!-- PharOS steers the fans itself, see src/system/fans -->
+		<ignore name="t2fanrd"/>
 	</packages>
 	<packages type="image" patternType="plusRecommended">
 		<namedCollection name="standard"/>

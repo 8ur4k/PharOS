@@ -152,6 +152,16 @@ if [ -e "$sys/dpi/pharos-dpi.$(uname -m)" ]; then
   systemctl enable -q pharos-dpi.socket || echo "WARNING: DPI Bypass could not be enabled"
 else echo "WARNING: no DPI Bypass for $(uname -m)"; fi
 
+if rpm -q --quiet t2linux-release; then
+  say "fans"
+  install -m755 "$sys/fans/pharos-fans" $lib/pharos-fans.new; mv -f $lib/pharos-fans.new $lib/pharos-fans
+  unit fans fans
+  # the program of t2linux goes to full speed for every short piece of work
+  ! rpm -q --quiet t2fanrd || dnf remove -y t2fanrd || echo "WARNING: t2fanrd could not be removed"
+  rm -f /etc/t2fand.conf
+  ! running || systemctl restart pharos-fans.service || echo "WARNING: the fans stay with the Mac"
+fi
+
 say "sound"
 install -Dm644 "$sys/sound/90-pharos.conf" /usr/share/wireplumber/wireplumber.conf.d/90-pharos.conf
 install -Dm644 "$sys/sound/sound.lua" /usr/share/wireplumber/scripts/pharos/sound.lua
