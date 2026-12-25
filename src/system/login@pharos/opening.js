@@ -1,5 +1,5 @@
-// What covers the screen until everything under it is ready: first the still picture of the boot
-// screen, then the login screen or, where nobody is asked for a password, one that looks the same;
+// What covers the screen until everything under it is ready: first black, which follows
+// the name on the boot screen, then the login screen or, where nobody is asked for a password, one that looks the same;
 // at last the same picture with its light turning, until the desktop is complete and the light opens it.
 import AccountsService from 'gi://AccountsService';
 import Clutter from 'gi://Clutter';
@@ -14,7 +14,7 @@ import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js'
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {Card, Front, places} from './front.js';
-import {Beam, Shore, logo, setOut, untilHidden} from './scene.js';
+import {Beam, Shore, setOut, untilHidden} from './scene.js';
 
 // Between the login screen and the desktop (see boot/bridge): s = a session starts, o<ms>; = the
 // light has been turning since then, u = the desktop shell is up, r = it is ready.
@@ -84,11 +84,12 @@ export class Curtain {
         this._layers = [layer];
     }
 
-    logo() {
-        return this.add(logo);
+    // The name on the boot screen is not shown a second time: the screen goes dark for a moment when it changes hands.
+    dark() {
+        return this.add(m => new St.Widget({style: 'background-color: #000;', reactive: true, width: m.width, height: m.height}));
     }
 
-    // the still picture goes, from above whatever has come since
+    // the dark goes, from above whatever has come since
     fade(layer, then) {
         this.actor.set_child_above_sibling(layer.box, null);
         layer.box.ease({
@@ -222,20 +223,20 @@ async function settle(me) {
 }
 
 // the curtain of the login screen, for extension.js to open
-export const state = {curtain: null, logo: null};
+export const state = {curtain: null, dark: null};
 
 // Called by the shell right before its first frame (boot/curtain.js).
 export async function open(layout) {
     GLib.unsetenv('G_RESOURCE_OVERLAYS');       // meant for the shell alone, not for the apps it starts
     if (Main.sessionMode.isGreeter) {
         state.curtain = new Curtain();
-        state.logo = state.curtain.logo();
+        state.dark = state.curtain.dark();
         return;
     }
     const me = await LoginManager.getLoginManager().getCurrentSessionProxy();
     const alone = me.get_cached_property('Service')?.unpack() === 'gdm-autologin';
     const unseen = !me.Active && bridged() && await settle(me);
-    const curtain = new Curtain(), picture = alone ? curtain.logo() : null;
+    const curtain = new Curtain(), dark = alone ? curtain.dark() : null;
     if (!alone) {
         curtain.turn(Number(/o(\d+);/.exec(bridged() ? heard() : '')?.[1] ?? setOut()));
         curtain.beam();
@@ -263,7 +264,7 @@ export async function open(layout) {
         else if (GLib.get_user_name() === 'liveuser')       // the installation disc: there is nobody to greet
             curtain.openOver();
         else
-            welcome(curtain, picture, me);
+            welcome(curtain, dark, me);
     });
 }
 
@@ -298,7 +299,7 @@ async function prepare(up, curtain, unseen) {
 
 // Nobody is asked for a password on this computer. It is greeted all the same, with the desktop
 // ready behind the picture.
-function welcome(curtain, picture, me) {
+function welcome(curtain, dark, me) {
     const people = AccountsService.UserManager.get_default(), user = people.get_user(GLib.get_user_name());
     const shores = curtain.shore();
     let left = false;
@@ -325,6 +326,6 @@ function welcome(curtain, picture, me) {
     Main.screenShield.connectObject('active-changed', () => Main.screenShield.active && curtain.destroy(), curtain.actor);
     shores.forEach(s => s.rise());
     const focus = () => card.button.grab_key_focus();
-    curtain.fade(picture, focus);
+    curtain.fade(dark, focus);
     Main.layoutManager.connectObject('monitors-changed', focus, curtain.actor);
 }

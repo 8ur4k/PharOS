@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reads the files of the desktop into memory while the logo is on the screen, so that it need not wait for the disk. Read only.
+# Reads the files of the desktop into memory while the name is on the screen, so that it need not wait for the disk. Read only.
 export PATH=/usr/sbin:/usr/bin LC_ALL=C; shopt -s nullglob
 sh=/usr/bin/gnome-shell; [ -x $sh ] || exit 0
 {

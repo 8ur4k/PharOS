@@ -153,11 +153,11 @@ export default class PharOS extends Extension {
         this._farewell(Proto, dialog);
 
         await this._people(dialog);
-        // the picture of the boot screen goes once nothing is left to load
+        // the dark goes once nothing is left to load
         await quiet(GLib.get_monotonic_time() / 1000 + 5000);
         state.curtain?.rehearse();
         this._shores?.forEach(s => s.rise());
-        state.curtain?.fade(state.logo, () => state.curtain.destroy());
+        state.curtain?.fade(state.dark, () => state.curtain.destroy());
     }
 
     // One person on this computer: go straight to their password, or to a button if they have none.

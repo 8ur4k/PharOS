@@ -14,6 +14,7 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as SystemActions from 'resource:///org/gnome/shell/misc/systemActions.js';
 
+import {Flyout} from './flyout.js';
 import {Signals, findApp, kindOf, openUri, run, typeKeys, visibleWindows} from './util.js';
 import {LiveMenu} from './livemenu.js';
 import {NotificationCentre} from './notifications.js';
@@ -188,7 +189,7 @@ export class MenuBar {
     }
 
     _recent(menu) {
-        const sub = new PopupMenu.PopupSubMenuMenuItem(_('Recent Items'));
+        const sub = new Flyout(_('Recent Items'));
         menu.addMenuItem(sub);
         const marks = new GLib.BookmarkFile();
         let uris = [];
@@ -331,7 +332,7 @@ export class MenuBar {
         menu.item(_('Zoom'), null, () => W.zoom(win), !!win?.can_maximize());
         menu.item(_('Center'), null, () => W.center(win), !!win && !win.is_maximized());
         menu.rule();
-        const sub = new PopupMenu.PopupSubMenuMenuItem(_('Move & Resize'));
+        const sub = new Flyout(_('Move & Resize'));
         for (const [text, area] of [
             [_('Left'), [0, 0, 0.5, 1]], [_('Right'), [0.5, 0, 0.5, 1]], [_('Top'), [0, 0, 1, 0.5]], [_('Bottom'), [0, 0.5, 1, 0.5]],
             [_('Top Left'), [0, 0, 0.5, 0.5]], [_('Top Right'), [0.5, 0, 0.5, 0.5]], [_('Bottom Left'), [0, 0.5, 0.5, 0.5]], [_('Bottom Right'), [0.5, 0.5, 0.5, 0.5]],

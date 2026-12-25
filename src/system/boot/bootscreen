@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes the logo the boot screen, with its texts in the language of the computer. Runs with
+# Makes the name the boot screen, with its texts in the language of the computer. Runs with
 # every version of PharOS, and from "refresh" when the language has changed since.
 set -u; umask 022; export PATH=/usr/sbin:/usr/bin
 base=/usr/share/pharos; theme=/usr/share/plymouth/themes/pharos
@@ -7,8 +7,25 @@ lang=$(sed -nE 's/^LANG="?([A-Za-z0-9_.@-]+)"?$/\1/p' /etc/locale.conf | tail -1
 # the font of the boot screen knows Latin, Greek and Cyrillic letters only
 case "$say" in ar*|ja*|ko*|zh*) say=C.UTF-8 ;; esac
 t() { LC_ALL= LANGUAGE= LANG="$say" HOME=/root GSETTINGS_BACKEND=memory gjs -c 'const G = imports.gettext; G.setlocale(G.LocaleCategory.ALL, ""); G.bindtextdomain("pharos", ARGV[0]); print(G.dgettext("pharos", ARGV[1]))' $base/locale "$1" 2>/dev/null || printf %s "$1"; }
-rm -rf $theme; cp -r $base/plymouth $theme; cp /usr/share/gnome-shell/extensions/login@pharos/img/logo.png $theme/
+rm -rf $theme; cp -r $base/plymouth $theme
 sed -i -e "s|@UPDATING@|$(t 'Installing updates. Don’t turn off your computer.')|" -e "s|@UPDATING_PERCENT@|$(t 'Installing updates  %')|" -e "s|@KEEP_ON@|$(t '   Don’t turn off your computer.')|" $theme/pharos.script
 # while the installation disc is made, its own initial system is made later
-plymouth-set-default-theme pharos && { [ ! -d /run/systemd/system ] || dracut -f; } || { plymouth-set-default-theme bgrt; dracut -f; exit 1; }
+running() { [ -d /run/systemd/system ]; }
+quiet_start() {
+  # The name is shown once, by the driver that keeps the screen, and in the pixels of the screen. Shown by the one of
+  # the firmware before it, it would go and come back. Until then the screen is black, without the logo of the firmware.
+  printf '[Daemon]\nTheme=pharos\nUseSimpledrm=0\nDeviceTimeout=15\nDeviceScale=1\n' > /etc/plymouth/plymouthd.conf
+  grubby --update-kernel=ALL --args="fbcon=nodefer vt.global_cursor_default=0"
+  # The graphics card of a Mac waits for this part. It has to come along, or the driver starts seconds later.
+  ! rpm -q --quiet t2linux-release || echo 'add_drivers+=" apple-gmux "' > /etc/dracut.conf.d/90-pharos.conf
+  # a Mac makes no sound at power-on; the variables of its firmware are locked against accidents
+  grep -qs '^Apple' /sys/class/dmi/id/sys_vendor || return 0
+  for v in /sys/firmware/efi/efivars/{,System}StartupMute-7c436110-ab2a-4bbb-a880-fe41995c9f82; do
+    [ "$(od -An -tx1 "$v" 2>/dev/null)" != " 07 00 00 00 01" ] || continue
+    [ ! -e "$v" ] || chattr -i "$v"
+    printf '\x07\x00\x00\x00\x01' > "$v" || echo "the Mac keeps its sound at power-on"
+  done
+  return 0
+}
+plymouth-set-default-theme pharos && { ! running || { quiet_start; dracut -f; }; } || { plymouth-set-default-theme bgrt; dracut -f; exit 1; }
 echo "$lang" > $base/bootscreen-language

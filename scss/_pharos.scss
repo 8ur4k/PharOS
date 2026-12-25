@@ -54,13 +54,13 @@ stage { color: $ink; }
   -arrow-rise: 3px; min-width: 190px; font-size: 13.5px;
   .popup-menu-content { border-radius: 13px; padding: 5px; }
   .popup-menu-item { padding: 4px 10px; border-radius: 8px; spacing: 6px; min-height: 0; transition-duration: 0ms;
-    &:hover, &:focus, &:selected { background-color: $ph_accent; color: #fff; .pharos-shortcut { color: rgba(255,255,255,.85); } }
-    &:insensitive { color: w(.38); }
-    &:checked { border-radius: 8px !important; background-color: transparent; color: $ink; &:hover, &:focus { background-color: $ph_accent; color: #fff; } } }
-  .popup-sub-menu { background-color: transparent; .popup-menu-item { padding-left: 24px; } }
+    &:hover, &:focus, &:selected, &.pharos-flyout-open { background-color: $ph_accent; color: #fff; .pharos-shortcut { color: rgba(255,255,255,.85); } }
+    &:insensitive { color: w(.38); } }
   .popup-separator-menu-item { padding: 4px 10px; &:hover, &:focus { background-color: transparent; } }
   .popup-menu-ornament { width: 14px; icon-size: 14px; }
 }
+// the menu beside a line of another one, without a beak
+.popup-menu-boxpointer.pharos-flyout { -arrow-rise: 0px; -arrow-base: 0px; -arrow-border-radius: 0px; -arrow-border-width: 0px; -boxpointer-gap: 0px; min-width: 0; max-width: 340px; }
 .pharos-shortcut { color: w(.55); font-size: 13px; padding-left: 34px; }
 
 // --- search

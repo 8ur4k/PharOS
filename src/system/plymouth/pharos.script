@@ -1,23 +1,43 @@
-# PharOS: the logo, and nothing that moves. The login screen begins with the same picture
-# at the same place (login@pharos/scene.js), so nobody sees one become the other.
+# PharOS: the name, and nothing that moves. It is shown once and never comes back: the login screen
+# begins with black (login@pharos/opening.js).
 Window.SetBackgroundTopColor(0, 0, 0);
 Window.SetBackgroundBottomColor(0, 0, 0);
-W = Window.GetWidth(); H = Window.GetHeight(); X = Window.GetX(); Y = Window.GetY();
-side = H; if (W * 0.625 < side) side = W * 0.625;
-side = Math.Int(side * 0.42);
-# halved step by step, otherwise a small one gets ragged edges
-picture = Image("logo.png");
-while (picture.GetWidth() >= side * 2) picture = picture.Scale(Math.Int(picture.GetWidth() / 2), Math.Int(picture.GetHeight() / 2));
-logo = Sprite(picture.Scale(side, side));
-logo.SetX(X + Math.Int((W - side) / 2)); logo.SetY(Y + Math.Int((H - side) / 2));
+picture = Image("name.png");
+name = Sprite();
+note = Sprite(); note.SetZ(10);      # words, only when the computer has something to say
 
-# words, only when the computer has something to say
-note = Sprite(); note.SetZ(10);
+# All screens share one middle, which moves when one of them comes or goes. The Touch Bar of a Mac is a
+# screen too, 60 wide and 2170 high: it is put aside and stays black.
+fun aside() {
+  for (i = 0; w = Window.GetWidth(i); i++) if (w * 8 < Window.GetHeight(i)) Window.SetX(i, 0 - 9999);
+}
+fun arrange() {
+  W = 0;
+  for (i = 0; w = Window.GetWidth(i); i++) {
+    if (w * 8 < Window.GetHeight(i)) Plymouth.SetRefreshFunction(aside);
+    else if (!W || w < W) { W = w; global.low = Window.GetHeight(i) * 0.36; global.font = "Sans " + Math.Int(W / 110); }
+  }
+  if (!W) return;
+  global.X = Window.GetWidth() / 2; global.Y = Window.GetHeight() / 2;
+  # halved step by step, otherwise a small one gets ragged edges
+  wide = Math.Int(W * 0.22); p = global.picture;
+  while (p.GetWidth() >= wide * 2) p = p.Scale(Math.Int(p.GetWidth() / 2), Math.Int(p.GetHeight() / 2));
+  high = Math.Int(wide * p.GetHeight() / p.GetWidth());
+  name.SetImage(p.Scale(wide, high));
+  name.SetX(Math.Int(X - wide / 2)); name.SetY(Math.Int(Y - high / 2));
+  place();
+}
+fun place() {
+  if (i = note.GetImage()) { note.SetX(X - i.GetWidth() / 2); note.SetY(Y + low); }
+}
+arrange();
+Plymouth.SetDisplayHotplugFunction(arrange);
+
 fun say(text) {
   if (text == "") { note.SetOpacity(0); return; }
-  i = Image.Text(text, 0.92, 0.88, 1, 1, "Sans 13");
+  i = Image.Text(text, 0.92, 0.88, 1, 1, font);
   note.SetImage(i); note.SetOpacity(1);
-  note.SetX(X + W / 2 - i.GetWidth() / 2); note.SetY(Y + H * 0.86);
+  place();
 }
 # while updating, package names in English are noise: only the share that is done
 updating = 0;

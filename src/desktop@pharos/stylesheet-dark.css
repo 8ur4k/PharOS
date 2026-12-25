@@ -4666,30 +4666,15 @@ stage {
   min-height: 0;
   transition-duration: 0ms;
 }
-.pharos-bar-menu .popup-menu-item:hover, .pharos-bar-menu .popup-menu-item:focus, .pharos-bar-menu .popup-menu-item:selected, .pharos-dock-menu .popup-menu-item:hover, .pharos-dock-menu .popup-menu-item:focus, .pharos-dock-menu .popup-menu-item:selected, .background-menu .popup-menu-item:hover, .background-menu .popup-menu-item:focus, .background-menu .popup-menu-item:selected, .window-menu .popup-menu-item:hover, .window-menu .popup-menu-item:focus, .window-menu .popup-menu-item:selected, .pharos-control-page .popup-menu-item:hover, .pharos-control-page .popup-menu-item:focus, .pharos-control-page .popup-menu-item:selected {
+.pharos-bar-menu .popup-menu-item:hover, .pharos-bar-menu .popup-menu-item:focus, .pharos-bar-menu .popup-menu-item:selected, .pharos-bar-menu .popup-menu-item.pharos-flyout-open, .pharos-dock-menu .popup-menu-item:hover, .pharos-dock-menu .popup-menu-item:focus, .pharos-dock-menu .popup-menu-item:selected, .pharos-dock-menu .popup-menu-item.pharos-flyout-open, .background-menu .popup-menu-item:hover, .background-menu .popup-menu-item:focus, .background-menu .popup-menu-item:selected, .background-menu .popup-menu-item.pharos-flyout-open, .window-menu .popup-menu-item:hover, .window-menu .popup-menu-item:focus, .window-menu .popup-menu-item:selected, .window-menu .popup-menu-item.pharos-flyout-open, .pharos-control-page .popup-menu-item:hover, .pharos-control-page .popup-menu-item:focus, .pharos-control-page .popup-menu-item:selected, .pharos-control-page .popup-menu-item.pharos-flyout-open {
   background-color: #a62bf0;
   color: #fff;
 }
-.pharos-bar-menu .popup-menu-item:hover .pharos-shortcut, .pharos-bar-menu .popup-menu-item:focus .pharos-shortcut, .pharos-bar-menu .popup-menu-item:selected .pharos-shortcut, .pharos-dock-menu .popup-menu-item:hover .pharos-shortcut, .pharos-dock-menu .popup-menu-item:focus .pharos-shortcut, .pharos-dock-menu .popup-menu-item:selected .pharos-shortcut, .background-menu .popup-menu-item:hover .pharos-shortcut, .background-menu .popup-menu-item:focus .pharos-shortcut, .background-menu .popup-menu-item:selected .pharos-shortcut, .window-menu .popup-menu-item:hover .pharos-shortcut, .window-menu .popup-menu-item:focus .pharos-shortcut, .window-menu .popup-menu-item:selected .pharos-shortcut, .pharos-control-page .popup-menu-item:hover .pharos-shortcut, .pharos-control-page .popup-menu-item:focus .pharos-shortcut, .pharos-control-page .popup-menu-item:selected .pharos-shortcut {
+.pharos-bar-menu .popup-menu-item:hover .pharos-shortcut, .pharos-bar-menu .popup-menu-item:focus .pharos-shortcut, .pharos-bar-menu .popup-menu-item:selected .pharos-shortcut, .pharos-bar-menu .popup-menu-item.pharos-flyout-open .pharos-shortcut, .pharos-dock-menu .popup-menu-item:hover .pharos-shortcut, .pharos-dock-menu .popup-menu-item:focus .pharos-shortcut, .pharos-dock-menu .popup-menu-item:selected .pharos-shortcut, .pharos-dock-menu .popup-menu-item.pharos-flyout-open .pharos-shortcut, .background-menu .popup-menu-item:hover .pharos-shortcut, .background-menu .popup-menu-item:focus .pharos-shortcut, .background-menu .popup-menu-item:selected .pharos-shortcut, .background-menu .popup-menu-item.pharos-flyout-open .pharos-shortcut, .window-menu .popup-menu-item:hover .pharos-shortcut, .window-menu .popup-menu-item:focus .pharos-shortcut, .window-menu .popup-menu-item:selected .pharos-shortcut, .window-menu .popup-menu-item.pharos-flyout-open .pharos-shortcut, .pharos-control-page .popup-menu-item:hover .pharos-shortcut, .pharos-control-page .popup-menu-item:focus .pharos-shortcut, .pharos-control-page .popup-menu-item:selected .pharos-shortcut, .pharos-control-page .popup-menu-item.pharos-flyout-open .pharos-shortcut {
   color: rgba(255, 255, 255, 0.85);
 }
 .pharos-bar-menu .popup-menu-item:insensitive, .pharos-dock-menu .popup-menu-item:insensitive, .background-menu .popup-menu-item:insensitive, .window-menu .popup-menu-item:insensitive, .pharos-control-page .popup-menu-item:insensitive {
   color: rgba(232, 208, 255, 0.38);
-}
-.pharos-bar-menu .popup-menu-item:checked, .pharos-dock-menu .popup-menu-item:checked, .background-menu .popup-menu-item:checked, .window-menu .popup-menu-item:checked, .pharos-control-page .popup-menu-item:checked {
-  border-radius: 8px !important;
-  background-color: transparent;
-  color: #f7f0ff;
-}
-.pharos-bar-menu .popup-menu-item:checked:hover, .pharos-bar-menu .popup-menu-item:checked:focus, .pharos-dock-menu .popup-menu-item:checked:hover, .pharos-dock-menu .popup-menu-item:checked:focus, .background-menu .popup-menu-item:checked:hover, .background-menu .popup-menu-item:checked:focus, .window-menu .popup-menu-item:checked:hover, .window-menu .popup-menu-item:checked:focus, .pharos-control-page .popup-menu-item:checked:hover, .pharos-control-page .popup-menu-item:checked:focus {
-  background-color: #a62bf0;
-  color: #fff;
-}
-.pharos-bar-menu .popup-sub-menu, .pharos-dock-menu .popup-sub-menu, .background-menu .popup-sub-menu, .window-menu .popup-sub-menu, .pharos-control-page .popup-sub-menu {
-  background-color: transparent;
-}
-.pharos-bar-menu .popup-sub-menu .popup-menu-item, .pharos-dock-menu .popup-sub-menu .popup-menu-item, .background-menu .popup-sub-menu .popup-menu-item, .window-menu .popup-sub-menu .popup-menu-item, .pharos-control-page .popup-sub-menu .popup-menu-item {
-  padding-left: 24px;
 }
 .pharos-bar-menu .popup-separator-menu-item, .pharos-dock-menu .popup-separator-menu-item, .background-menu .popup-separator-menu-item, .window-menu .popup-separator-menu-item, .pharos-control-page .popup-separator-menu-item {
   padding: 4px 10px;
@@ -4700,6 +4685,16 @@ stage {
 .pharos-bar-menu .popup-menu-ornament, .pharos-dock-menu .popup-menu-ornament, .background-menu .popup-menu-ornament, .window-menu .popup-menu-ornament, .pharos-control-page .popup-menu-ornament {
   width: 14px;
   icon-size: 14px;
+}
+
+.popup-menu-boxpointer.pharos-flyout, .pharos-flyout.candidate-popup-boxpointer {
+  -arrow-rise: 0px;
+  -arrow-base: 0px;
+  -arrow-border-radius: 0px;
+  -arrow-border-width: 0px;
+  -boxpointer-gap: 0px;
+  min-width: 0;
+  max-width: 340px;
 }
 
 .pharos-shortcut {

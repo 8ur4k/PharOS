@@ -16,6 +16,7 @@ import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
+import {Flyout} from './flyout.js';
 import {emptyTrash} from './menubar.js';
 import {EASE, Signals, findApp, openUri, openWith, rtl, visibleWindows} from './util.js';
 import {FILES} from './windows.js';
@@ -289,7 +290,7 @@ class PharosDockAppItem extends Item {
     }
 
     _options(menu, id, info) {
-        const options = new PopupMenu.PopupSubMenuMenuItem(_('Options'));
+        const options = new Flyout(_('Options'));
         menu.addMenuItem(options);
         const favs = AppFavorites.getAppFavorites();
         if (info) {
@@ -510,7 +511,7 @@ class PharosDockDivider extends Item {
         const s = this.dock.settings, flip = k => s.set_boolean(k, !s.get_boolean(k));
         menu.addAction(s.get_boolean('dock-autohide') ? _('Turn Hiding Off') : _('Turn Hiding On'), () => flip('dock-autohide'));
         menu.addAction(s.get_boolean('dock-magnify') ? _('Turn Magnification Off') : _('Turn Magnification On'), () => flip('dock-magnify'));
-        const where = new PopupMenu.PopupSubMenuMenuItem(_('Position on Screen'));
+        const where = new Flyout(_('Position on Screen'));
         for (const [k, t] of [['left', _('Left')], ['bottom', _('Bottom')], ['right', _('Right')]]) {
             where.menu.addAction(t, () => s.set_string('dock-position', k))
                 .setOrnament(this.dock.position === k ? PopupMenu.Ornament.DOT : PopupMenu.Ornament.NO_DOT);

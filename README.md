@@ -25,7 +25,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Quiet fans** on Macs with a T2 chip: they follow the heat of processor, graphics card, heat sink, case and every other part with a sensor, in small steps. Each part can be kept colder than usual, never warmer. The speed can also be set by hand, with a red line that shows what the heat asks for.
 - **Heat map** of the inside of the computer, every part in its place from green to red, on models whose inside is known; elsewhere the temperatures as a list.
 - **Software Update** in Settings > General: new versions of PharOS and of the system underneath, checked and installed together.
-- **Boot, login and lock screens**: a still logo until everything is loaded, then the lighthouse, whose beam opens the finished desktop.
+- **Boot, login and lock screens**: the name, standing still, until everything is loaded, then the lighthouse, whose beam opens the finished desktop.
 - **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style, terminal palette and a small password app.
 
 <p align="center"><img src="docs/images/icons.png" alt="Twelve icons from the PharOS icon theme"></p>

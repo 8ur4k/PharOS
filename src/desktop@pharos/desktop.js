@@ -16,6 +16,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {WindowDrop} from './drop.js';
+import {Flyout} from './flyout.js';
 import {EASE, Signals, openUri, run} from './util.js';
 
 const CELL_W = 118, CELL_H = 114, ICON = 60, EDGE = 14;
@@ -786,7 +787,7 @@ export class Desktop {
             menu.addAction(_('Paste'), () => this.paste());
             rule();
             menu.addAction(_('Show Desktop Folder'), () => openUri(this.dir.get_uri()));
-            const sort = new PopupMenu.PopupSubMenuMenuItem(_('Sort By')), now = this._settings.get_string('desktop-sort');
+            const sort = new Flyout(_('Sort By')), now = this._settings.get_string('desktop-sort');
             for (const [k, t] of [['name', _('Name')], ['kind', _('Kind')], ['date', _('Date Modified')], ['size', _('Size')]]) {
                 sort.menu.addAction(t, () => {
                     this._settings.set_string('desktop-sort', k);

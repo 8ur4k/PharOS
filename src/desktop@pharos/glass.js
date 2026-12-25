@@ -92,6 +92,10 @@ class PharOSSurface extends St.Widget {
         this.setLook(look);
     }
 
+    // It is never what lies under the pointer: around a menu its shadow reaches over the bar and would hide the titles.
+    vfunc_pick() {
+    }
+
     setLook(look) {
         this._look = look;
         this._blur.radius = look.blur;

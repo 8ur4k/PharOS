@@ -2,7 +2,6 @@
 // Drawn on a 1440x900 plan, scaled to cover the monitor.
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
-import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
@@ -109,24 +108,6 @@ function plan({width: W, height: H}) {
         return a;
     };
     return {k, lamp: [left + LX * k, LY * k], piece, box};
-}
-
-// What the boot screen shows (plymouth/pharos.script), at the same place and in the same size.
-export function logo(monitor) {
-    const {width: W, height: H} = monitor, side = Math.floor(Math.min(H, W * 0.625) * 0.42);
-    const actor = new St.Widget({style: 'background-color: #000;', reactive: true, layout_manager: new Clutter.FixedLayout()});
-    actor.set_size(W, H);
-    // read at once: the very first frame has to show it
-    const fine = Math.ceil(global.display.get_monitor_scale(monitor.index));
-    const pic = GdkPixbuf.Pixbuf.new_from_file_at_size(IMG.get_child('logo.png').get_path(), side * fine, side * fine);
-    const content = St.ImageContent.new_with_preferred_size(side, side);
-    content.set_bytes(global.stage.context.get_backend().get_cogl_context(),
-        pic.read_pixel_bytes(), Cogl.PixelFormat.RGBA_8888, pic.width, pic.height, pic.rowstride);
-    const image = new Clutter.Actor({content});
-    image.set_size(side, side);
-    image.set_position(Math.floor((W - side) / 2), Math.floor((H - side) / 2));
-    actor.add_child(image);
-    return actor;
 }
 
 // The picture of the login and lock screens.
