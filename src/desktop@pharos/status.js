@@ -22,6 +22,7 @@ export class Status {
     constructor(icon, button) {
         const quick = this._quick = Main.panel.statusArea.quickSettings;
         const glyph = this._glyph = icon('control-center'), mixer = new Mixer();
+        this._icon = icon;
         this._moved = [];            // signs taken out of the control centre's button
         this.buttons = {
             battery: button(_('Battery'), new St.Bin(), m => this._battery(m)),
@@ -88,6 +89,7 @@ export class Status {
         }
         this._control = new ControlCentre(quick, {
             network: m => this._network(m), bluetooth: m => this._bluetooth(m), sound: m => this._sound(m), volume: () => this._volume(),
+            fan: () => this._icon('fan'),
         });
     }
 

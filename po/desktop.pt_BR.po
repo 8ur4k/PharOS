@@ -1072,3 +1072,6 @@ msgstr "Um dispositivo conectado assume o som dos que estão abaixo dele. Fones 
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Um microfone conectado substitui os que estão abaixo dele."
+
+msgid "Fan Speed"
+msgstr "Velocidade da ventoinha"

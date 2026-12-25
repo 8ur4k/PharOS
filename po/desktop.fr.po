@@ -1072,3 +1072,6 @@ msgstr "Un appareil qui se connecte prend le relais de ceux situés en dessous. 
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Un micro qui se connecte prend le relais de ceux situés en dessous."
+
+msgid "Fan Speed"
+msgstr "Vitesse du ventilateur"

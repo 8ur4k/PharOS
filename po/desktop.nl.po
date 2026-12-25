@@ -1072,3 +1072,6 @@ msgstr "Een apparaat dat wordt verbonden, neemt het over van de apparaten eronde
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Een microfoon die wordt verbonden, neemt het over van de microfoons eronder."
+
+msgid "Fan Speed"
+msgstr "Ventilatorsnelheid"

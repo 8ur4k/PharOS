@@ -1072,3 +1072,6 @@ msgstr "En enhed, der forbindes, overtager lyden fra dem under den. Nye hovedtel
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "En mikrofon, der forbindes, overtager fra dem under den."
+
+msgid "Fan Speed"
+msgstr "Blæserhastighed"

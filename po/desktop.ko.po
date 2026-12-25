@@ -1071,3 +1071,6 @@ msgstr "기기를 연결하면 그 아래에 있는 기기 대신 사용됩니�
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "마이크를 연결하면 그 아래에 있는 마이크 대신 사용됩니다."
+
+msgid "Fan Speed"
+msgstr "팬 속도"

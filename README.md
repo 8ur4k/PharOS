@@ -22,7 +22,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Glass** drawn by a shader: live blur, refraction at the rim and a soft shadow, in dark and light.
 - **Mac keys**: a small daemon makes <kbd>Cmd</kbd>, <kbd>Option</kbd> and <kbd>Control</kbd> act the way Mac hands expect.
 - **DPI Bypass** in Settings > Network, off until you turn it on: opens sites that a provider blocks by looking into connections, for the whole computer or single apps, with encrypted DNS.
-- **Quiet fans** on Macs with a T2 chip: they follow lasting heat of processor and graphics card, not every short peak.
+- **Quiet fans** on Macs with a T2 chip: they follow the heat of processor and graphics card in small steps. In the control center the speed can also be set by hand, with a red line that shows what the heat asks for.
 - **Software Update** in Settings > General: new versions of PharOS and of the system underneath, checked and installed together.
 - **Boot, login and lock screens**: a still logo until everything is loaded, then the lighthouse, whose beam opens the finished desktop.
 - **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style, terminal palette and a small password app.

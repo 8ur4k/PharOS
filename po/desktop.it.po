@@ -1072,3 +1072,6 @@ msgstr "Un dispositivo che si connette subentra a quelli sotto di esso. Le nuove
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Un microfono che si connette subentra a quelli sotto di esso."
+
+msgid "Fan Speed"
+msgstr "Velocità ventola"

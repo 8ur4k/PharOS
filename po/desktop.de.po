@@ -1072,3 +1072,6 @@ msgstr "Ein Gerät, das verbunden wird, übernimmt den Ton von denen darunter. N
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Ein Mikrofon, das verbunden wird, löst die darunter ab."
+
+msgid "Fan Speed"
+msgstr "Lüftergeschwindigkeit"

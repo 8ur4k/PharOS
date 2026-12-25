@@ -1072,3 +1072,6 @@ msgstr "Yhdistettävä laite ottaa äänen alempana olevilta. Uudet kuulokkeet a
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Yhdistettävä mikrofoni korvaa alempana olevat."
+
+msgid "Fan Speed"
+msgstr "Tuulettimen nopeus"

@@ -1073,3 +1073,6 @@ msgstr "Podłączone urządzenie przejmuje dźwięk od tych poniżej. Nowe słuc
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Podłączony mikrofon przejmuje rolę tych poniżej."
+
+msgid "Fan Speed"
+msgstr "Prędkość wentylatora"

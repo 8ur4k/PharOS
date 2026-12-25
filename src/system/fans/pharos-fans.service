@@ -7,6 +7,7 @@ Type=exec
 ExecStart=/usr/local/libexec/pharos/pharos-fans
 # whatever happens to it, the Mac takes over its fans again
 ExecStopPost=/usr/local/libexec/pharos/pharos-fans auto
+RuntimeDirectory=pharos-fans
 Restart=on-failure
 RestartSec=5
 CapabilityBoundingSet=
@@ -15,7 +16,7 @@ PrivateNetwork=yes
 PrivateDevices=yes
 ProtectHome=yes
 ProtectSystem=strict
-RestrictAddressFamilies=none
+RestrictAddressFamilies=AF_UNIX
 MemoryDenyWriteExecute=yes
 
 [Install]

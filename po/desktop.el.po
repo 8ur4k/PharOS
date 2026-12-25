@@ -1072,3 +1072,6 @@ msgstr "Μια συσκευή που συνδέεται παίρνει τον ή
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Ένα μικρόφωνο που συνδέεται αντικαθιστά όσα βρίσκονται κάτω του."
+
+msgid "Fan Speed"
+msgstr "Ταχύτητα ανεμιστήρα"

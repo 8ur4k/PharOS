@@ -1073,3 +1073,6 @@ msgstr "Připojené zařízení převezme zvuk od těch pod ním. Nová sluchát
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Připojený mikrofon převezme funkci od těch pod ním."
+
+msgid "Fan Speed"
+msgstr "Rychlost ventilátoru"

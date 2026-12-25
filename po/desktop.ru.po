@@ -1073,3 +1073,6 @@ msgstr "Подключённое устройство перехватывает
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Подключённый микрофон заменяет те, что ниже."
+
+msgid "Fan Speed"
+msgstr "Скорость вентилятора"

@@ -1072,3 +1072,6 @@ msgstr "A csatlakoztatott eszköz átveszi a hangot az alatta lévőktől. Az ú
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "A csatlakoztatott mikrofon átveszi az alatta lévők szerepét."
+
+msgid "Fan Speed"
+msgstr "Ventilátorsebesség"

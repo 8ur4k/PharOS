@@ -1076,3 +1076,6 @@ msgstr "يتولى الجهاز عند توصيله الصوت من الأجهز
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "يتولى الميكروفون عند توصيله العمل من الميكروفونات التي تحته."
+
+msgid "Fan Speed"
+msgstr "سرعة المروحة"

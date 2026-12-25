@@ -1071,3 +1071,6 @@ msgstr "裝置連線後會取代排在其下方的裝置。新耳機會從最上
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "麥克風連線後會取代排在其下方的麥克風。"
+
+msgid "Fan Speed"
+msgstr "風扇速度"

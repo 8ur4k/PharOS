@@ -1072,3 +1072,6 @@ msgstr "En enhet som kobles til, overtar lyden fra dem under den. Nye hodetelefo
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "En mikrofon som kobles til, overtar for dem under den."
+
+msgid "Fan Speed"
+msgstr "Viftehastighet"

@@ -1072,3 +1072,6 @@ msgstr "Um dispositivo que se liga assume o som dos que estão abaixo. Os auscul
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Um microfone que se liga substitui os que estão abaixo."
+
+msgid "Fan Speed"
+msgstr "Velocidade da ventoinha"

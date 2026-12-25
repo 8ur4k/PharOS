@@ -1071,3 +1071,6 @@ msgstr "デバイスを接続すると、下にあるデバイスから切り替
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "マイクを接続すると、下にあるマイクから切り替わります。"
+
+msgid "Fan Speed"
+msgstr "ファンの速度"

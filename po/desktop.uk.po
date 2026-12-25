@@ -1073,3 +1073,6 @@ msgstr "Під’єднаний пристрій перебирає звук у 
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Під’єднаний мікрофон замінює ті, що нижче."
+
+msgid "Fan Speed"
+msgstr "Швидкість вентилятора"

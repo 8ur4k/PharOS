@@ -1072,3 +1072,6 @@ msgstr "Un dispositivo que se conecta toma el sonido de los que están debajo. L
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Un micrófono que se conecta sustituye a los que están debajo."
+
+msgid "Fan Speed"
+msgstr "Velocidad del ventilador"

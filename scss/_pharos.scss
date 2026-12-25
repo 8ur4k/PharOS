@@ -8,6 +8,7 @@ $card: if($dark, rgba(214,178,255,.085), rgba(246,232,255,.72));
 $card_h: if($dark, rgba(214,178,255,.15), rgba(236,214,254,.85));
 $card_a: if($dark, rgba(214,178,255,.21), rgba(224,194,252,.95));
 $solid: if($dark, #1c0d2f, #faf4ff);
+$needed: if($dark, #ff5a52, #d70015);
 
 @mixin glow {
   background-color: #d9219f;
@@ -129,6 +130,9 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
 .pharos-playing-key { @include sign(32px, 16px); color: $ink; &:hover, &:focus { background-color: w(.14); } &:insensitive { color: w(.38); } }
 .pharos-level { spacing: 12px; .pharos-round { @include sign(38px, 17px); background-color: w(.16); border: none; } }
 .pharos-level-line { spacing: 8px; padding-top: 5px; .popup-menu-icon { icon-size: 14px; color: $dim; } }
+.pharos-fan-top { spacing: 8px; }
+.pharos-fan-percent { min-width: 38px; text-align: right; font-size: 12px; color: $dim; font-feature-settings: "tnum"; }
+.pharos-fan-low { color: $needed; font-weight: 700; }
 .pharos-back { @include sign(24px, 14px); color: $ink; &:hover, &:focus { background-color: w(.14); } }
 
 // --- sound mixer
@@ -144,7 +148,7 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
 .pharos-mixer-loud { color: if($dark, #ff8ad8, #b3128a); font-weight: 700; }
 .pharos-mixer-side { padding-left: 44px !important; font-size: 12px; }
 .pharos-mixer-device { padding-left: 38px !important; }
-.slider { -slider-height: 6px; -slider-handle-radius: 9px; -slider-handle-border-width: 0;
+.slider { -pharos-needed-color: $needed; -slider-height: 6px; -slider-handle-radius: 9px; -slider-handle-border-width: 0;
   -barlevel-height: 6px; -barlevel-overdrive-color: if($dark, #ff5fc4, #d9219f); -barlevel-background-color: w(.20); -barlevel-active-background-color: if($dark, #cf5cf5, #a32be0); color: if($dark, #fff, #8a35f5); }
 .toggle-switch { background-color: w(.24); border-radius: 999px; &:checked { background-color: $ph_accent; } }
 

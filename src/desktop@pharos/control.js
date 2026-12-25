@@ -12,6 +12,7 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {showScreenRecordingUI, showScreenshotUI} from 'resource:///org/gnome/shell/ui/screenshot.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
+import {fanCard, hasFans} from './fans.js';
 import {LivePage} from './livemenu.js';
 
 const COLUMNS = 4;
@@ -29,7 +30,7 @@ function round(icon_name, name, action) {
 }
 
 export class ControlCentre {
-    // pages: what opens behind a name, as functions that fill a menu
+    // pages: what opens behind a name, as functions that fill a menu; "volume" and "fan" make a slider and a picture
     constructor(quick, pages) {
         this._quick = quick;
         this._pages = pages;
@@ -97,7 +98,9 @@ export class ControlCentre {
             layout.attach(this._card(_('Keyboard Brightness'), this._keyboard(keys), 'keyboard-brightness-symbolic', 'keyboard-brightness-symbolic'), 0, row++, COLUMNS, 1);
         const sound = this._card(_('Sound'), this._pages.volume(), 'audio-volume-low-symbolic', 'audio-volume-high-symbolic');
         sound.add_child(round('audio-speakers-symbolic', _('Output'), () => this._show(this._pages.sound)));
-        layout.attach(sound, 0, row, COLUMNS, 1);
+        layout.attach(sound, 0, row++, COLUMNS, 1);
+        if (hasFans())
+            layout.attach(fanCard(this._pages.fan()), 0, row, COLUMNS, 1);
     }
 
     // below the first two rows: a wide one beside two round ones, sides changing; if that does not come out even,

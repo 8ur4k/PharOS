@@ -1072,3 +1072,6 @@ msgstr "Bağlanan bir aygıt, sesi altındakilerden devralır. Yeni kulaklıklar
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "Bağlanan bir mikrofon, altındakilerin yerini alır."
+
+msgid "Fan Speed"
+msgstr "Fan Hızı"

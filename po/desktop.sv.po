@@ -1072,3 +1072,6 @@ msgstr "En enhet som ansluts tar över ljudet från dem under den. Nya hörlurar
 
 msgid "A microphone that is connected takes over from those below it."
 msgstr "En mikrofon som ansluts tar över från dem under den."
+
+msgid "Fan Speed"
+msgstr "Fläkthastighet"
