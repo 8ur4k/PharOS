@@ -1132,9 +1132,6 @@ msgstr "プロセッサ"
 msgid "Heat Sink"
 msgstr "ヒートシンク"
 
-msgid "Case"
-msgstr "ケース"
-
 msgid "Case Above the Keyboard"
 msgstr "キーボード上部のケース"
 
@@ -1161,3 +1158,21 @@ msgstr "スピーカー"
 
 msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
 msgstr "部品がここで設定した温度より熱くなると、ファンの回転が速くなります。通常より低くできますが、高くはできません。"
+
+msgid "Upper Side"
+msgstr "上面"
+
+msgid "Front"
+msgstr "前面"
+
+msgid "Trackpad"
+msgstr "トラックパッド"
+
+msgid "Expected: up to %s"
+msgstr "目安: %sまで"
+
+msgid "Point at a part to see what it is and how warm it is."
+msgstr "部品にポインタを合わせると、名前と温度が表示されます。"
+
+msgid "The model of this computer is not known, so there is no heat map."
+msgstr "このコンピュータのモデルが不明なため、ヒートマップはありません。"

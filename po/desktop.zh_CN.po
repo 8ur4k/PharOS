@@ -1132,9 +1132,6 @@ msgstr "处理器"
 msgid "Heat Sink"
 msgstr "散热器"
 
-msgid "Case"
-msgstr "外壳"
-
 msgid "Case Above the Keyboard"
 msgstr "键盘上方外壳"
 
@@ -1161,3 +1158,21 @@ msgstr "扬声器"
 
 msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
 msgstr "部件温度超过此处设定的温度时，风扇会加快转速。可以设得比平时低，但不能更高。"
+
+msgid "Upper Side"
+msgstr "顶面"
+
+msgid "Front"
+msgstr "正面"
+
+msgid "Trackpad"
+msgstr "触控板"
+
+msgid "Expected: up to %s"
+msgstr "预期：最高 %s"
+
+msgid "Point at a part to see what it is and how warm it is."
+msgstr "将指针移到部件上，可查看其名称和温度。"
+
+msgid "The model of this computer is not known, so there is no heat map."
+msgstr "无法识别此电脑的型号，因此没有热力图。"

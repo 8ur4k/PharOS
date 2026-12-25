@@ -1,5 +1,5 @@
-// The right end of the menu bar: network, sound, the mixer, battery and the language of the keyboard each have
-// their own sign and their own small menu; the control centre (control.js) has the rest.
+// The right end of the menu bar: the controls that stand there each have their own sign and their own small menu, or are
+// switched by a press. The setting "bar" tells which, by the names of controls.js, and "Edit Controls" (control.js) moves them.
 import GObject from 'gi://GObject';
 import Meta from 'gi://Meta';
 import Pango from 'gi://Pango';
@@ -11,28 +11,25 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
 import {ControlCentre} from './control.js';
+import {controls, picture} from './controls.js';
 import {Mixer} from './mixer.js';
 
 // signs that only tell what an app is doing right now stay beside the control centre
 const STAY = ['_remoteAccess', '_camera', '_volumeInput', '_location', '_doNotDisturb'];
+// those the shell draws a sign of its own for, which also tells how strong, loud or full
+const DRAWN = {battery: '_system', network: '_network', sound: '_volumeOutput'};
 const MOST = 12;     // networks in the menu
 
 export class Status {
-    // icon(name): a picture of ours; button(name, child, fill): makes a button of the menu bar
+    // icon(name): a picture of ours; button(name, child, fill, press): makes a button of the menu bar
     constructor(icon, button, settings) {
         const quick = this._quick = Main.panel.statusArea.quickSettings;
-        const glyph = this._glyph = icon('control-center'), mixer = new Mixer();
+        const glyph = this._glyph = icon('control-center');
         this._icon = icon;
+        this._button = button;
         this._settings = settings;
         this._moved = [];            // signs taken out of the control centre's button
-        this.buttons = {
-            battery: button(_('Battery'), new St.Bin(), m => this._battery(m)),
-            network: button(_('Network'), new St.Bin(), m => this._network(m)),
-            sound: button(_('Sound'), new St.Bin(), m => this._sound(m)),
-        };
-        for (const b of Object.values(this.buttons))
-            b.container.visible = false;
-        this.buttons.mixer = button(_('Sound Mixer'), icon('mixer'), m => mixer.fill(m));
+        this._bar = new Map();       // the buttons that stand in the bar, by the names of their controls
         // the language of the keyboard in capitals and a frame, as on a Mac
         this._keys = Main.panel.statusArea.keyboard;
         this._keys._container.add_style_class_name('pharos-keys');
@@ -67,34 +64,84 @@ export class Status {
         this._shelf = new St.Widget({visible: false});
         box.add_child(this._shelf);
         stay.add(this._shelf);
-        const home = new Map([[quick._system, 'battery'], [quick._network, 'network'], [quick._volumeOutput, 'sound']]);
         for (const part of box.get_children()) {
             if (stay.has(part) || !Object.keys(quick).some(k => quick[k] === part))
                 continue;
             this._moved.push(part);
             box.remove_child(part);
-            const button = this.buttons[home.get(part)];
-            if (!button) {
-                this._shelf.add_child(part);
-                continue;
-            }
-            button.get_first_child().set_child(part);
-            const see = () => (button.container.visible = part !== quick._system ? part.visible : this._toggle.visible);
-            if (part === quick._system) {
-                this._toggle = part._systemItem.powerToggle;
-                this._toggle.connectObject('notify::visible', see, this);
-            } else {
-                part.connectObject('notify::visible', see, this);
-            }
-            see();
+            this._shelf.add_child(part);
         }
-        const mixer = new Mixer();
-        this._control = new ControlCentre(quick, this._settings, {
+        this._toggle = quick._system._systemItem.powerToggle;
+        const pages = {
             network: m => this._network(m), bluetooth: m => this._bluetooth(m), sound: m => this._sound(m), volume: () => this._volume(),
-            battery: m => this._battery(m), mixer: m => mixer.fill(m), icon: this._icon,
+            battery: m => this._battery(m), mixer: m => new Mixer().fill(m), icon: this._icon,
+        };
+        this._all = controls(quick, pages, action => {
+            Main.panel.menuManager.activeMenu?.close();
+            action();
+        });
+        Object.assign(this._all, {network: {name: _('Network'), page: pages.network}, sound: {name: _('Sound'), page: pages.sound}});
+        this.lay(this._settings.get_string('bar').split(' '));
+        this._control = new ControlCentre(quick, this._settings, pages, this);
+    }
+
+    // ---- what stands in the bar
+    // ids: from where reading starts
+    lay(ids) {
+        for (const id of [...this._bar.keys()].filter(old => !ids.includes(old)))
+            this._remove(id);
+        const {statusArea, _rightBox: box} = Main.panel;
+        for (const id of ids.filter(name => this._all[name])) {
+            if (!this._bar.has(id))
+                this._add(id);
+            box.set_child_below_sibling(this._bar.get(id).container, statusArea.pharosSearch.container);
+        }
+    }
+
+    // the buttons that can be seen: [name, button]
+    get seen() {
+        return Main.panel._rightBox.get_children().flatMap(container => [...this._bar].filter(([, button]) => button.container === container && container.visible));
+    }
+
+    _add(id) {
+        const {name, icon, page, press, follow, part, build, here} = this._all[id], drawn = this._quick[DRAWN[id]];
+        const sign = drawn ? new St.Bin() : picture(icon);
+        const button = this._button(name, sign, page ?? (build && (menu => card(menu, build))), press);
+        this._bar.set(id, button);
+        Main.panel.addToStatusArea(`pharos-${id}`, button, 0, 'right');
+        const seen = visible => (button.container.visible = visible);
+        if (drawn) {
+            this._shelf.remove_child(drawn);
+            sign.set_child(drawn);
+        } else {
+            sign.style_class = 'system-status-icon';
+        }
+        if (drawn || build) {
+            // the battery's sign is there without one, its tile is not
+            const teller = id === 'battery' ? this._toggle : drawn ?? part;
+            teller?.connectObject('notify::visible', () => seen(teller.visible), button);
+            seen(teller?.visible ?? here);
+            return;
+        }
+        follow(button, ({icon: now, on = false, state, able = true}) => {
+            if (now)
+                sign.icon_name = now;
+            sign.opacity = on || state === null ? 255 : 130;
+            seen(able);
         });
     }
 
+    _remove(id) {
+        const button = this._bar.get(id), drawn = this._quick[DRAWN[id]];
+        if (drawn) {
+            button.get_first_child().set_child(null);
+            this._shelf.add_child(drawn);
+        }
+        this._bar.delete(id);
+        button.destroy();
+    }
+
+    // ---- the menus
     _battery(menu) {
         menu.heading(_('Battery'), new St.Label({text: this._toggle.title ?? '', style_class: 'pharos-status-value'}));
         menu.settings(_('Battery Settings…'), 'power');
@@ -210,17 +257,23 @@ export class Status {
         box.disconnectObject(this);
         if (this._later)
             this._laters.remove(this._later);
-        this._toggle?.disconnectObject(this);
         this._control?.destroy();
+        [...this._bar.keys()].forEach(id => this._remove(id));
         this._keys._container.disconnectObject(this);
         this._keys._container.remove_style_class_name('pharos-keys');
         this._keys._keymapChanged();
         for (const part of this._moved) {
-            part.disconnectObject(this);
-            part.get_parent()?.remove_child(part);
+            part.get_parent().remove_child(part);
             box.add_child(part);
         }
         this._shelf?.destroy();
         this._glyph.destroy();
     }
+}
+
+// a control that is more than a switch, in a menu of its own
+function card(menu, build) {
+    const item = new PopupMenu.PopupBaseMenuItem({activate: false, hover: false, can_focus: false, style_class: 'pharos-bar-card'});
+    item.add_child(build('l'));
+    menu.addMenuItem(item);
 }

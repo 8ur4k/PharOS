@@ -5,7 +5,8 @@
 //   pharos-fans auto   gives them back to the Mac
 // The control centre speaks to it through /run/pharos-fans/socket while it is open. It is told, at each change,
 //   fan 1 30 30             automatic, percent now, percent the heat asks for
-//   part memory 47 55 55    degrees now, degrees to keep, the most that may be chosen
+//   part memory 47 55 55 30 TM0P=47   degrees now, degrees to keep, the most that may be chosen, how many further are
+//                           too hot, and each of its sensors with a name
 //   targets 1               every part keeps to the most that may be chosen
 // and says "speed 50", "speed auto", "target memory 45", "targets auto" or "targets own". A speed chosen by hand holds
 // until the next start, chosen temperatures for good. The Mac protects itself by slowing down when it gets too hot.
@@ -39,7 +40,7 @@ static struct Part {
   const char *id;
   int most, way;
   const char *sensors;
-  char paths[6][256];
+  struct { char path[256], name[5]; int now; } found[6];
   int count, target, now;
   double heat;
 } parts[] = {
@@ -94,8 +95,10 @@ static int find_chip(const char *wanted, char *folder, size_t size) {
   return found;
 }
 
-static void add_sensor(struct Part *part, const char *folder, const char *file) {
-  if (part->count < 6) snprintf(part->paths[part->count++], sizeof *part->paths, "%s/%s", folder, file);
+static void add_sensor(struct Part *part, const char *folder, const char *file, const char *name) {
+  if (part->count == 6) return;
+  snprintf(part->found[part->count].name, sizeof part->found->name, "%s", name);
+  snprintf(part->found[part->count++].path, sizeof part->found->path, "%s/%s", folder, file);
 }
 // labels end with the name Apple gives the sensor: "Memory Proximity Temperature (TM0P)"
 static void find_sensors(const char *mac) {
@@ -107,16 +110,20 @@ static void find_sensors(const char *mac) {
     if (fgets(label, sizeof label, f) && (name = strrchr(label, '(')) && strlen(name) >= 6) {
       name[5] = 0;
       snprintf(input, sizeof input, "temp%d_input", n);
-      for (int i = 0; i < PARTS; i++) if (strstr(parts[i].sensors, name + 1)) add_sensor(&parts[i], mac, input);
+      for (int i = 0; i < PARTS; i++) if (strstr(parts[i].sensors, name + 1)) add_sensor(&parts[i], mac, input, name + 1);
     }
     fclose(f);
   }
 }
 // a sensor that is not there or asleep says nothing, zero or nonsense
-static int warmest(const struct Part *part) {
-  long most = 0, value;
-  for (int i = 0; i < part->count; i++) if (read_number(part->paths[i], &value) && value > most && value < 130000) most = value;
-  return (int)lround(most / 1000.0);
+static int warmest(struct Part *part) {
+  int most = 0;
+  for (int i = 0; i < part->count; i++) {
+    long value;
+    int now = part->found[i].now = read_number(part->found[i].path, &value) && value > 0 && value < 130000 ? (int)lround(value / 1000.0) : 0;
+    if (now > most) most = now;
+  }
+  return most;
 }
 
 // 1: temperatures chosen by hand count; they stay remembered while they do not
@@ -183,7 +190,7 @@ int main(int argc, char **argv) {
   }
 
   if (!count || !find_chip("coretemp", chip, sizeof chip)) { fprintf(stderr, "no fan or no processor sensor found\n"); return 1; }
-  add_sensor(&parts[PROCESSOR], chip, "temp1_input");
+  add_sensor(&parts[PROCESSOR], chip, "temp1_input", "");
   find_sensors(mac);
   remember();
   if (!write_number("/sys/module/macsmc_hwmon/parameters/fan_control", 1)) return 1;
@@ -199,7 +206,7 @@ int main(int argc, char **argv) {
   int card = 0;
 
   struct pollfd ears[1 + GUESTS];
-  struct { char said[64]; size_t length; char told[PARTS + 2][40]; } guests[GUESTS];
+  struct { char said[64]; size_t length; char told[PARTS + 2][96]; } guests[GUESTS];
   for (int i = 0; i <= GUESTS; i++) ears[i] = (struct pollfd){.fd = -1, .events = POLLIN};
   ears[0].fd = open_door();   // without it the fans still follow the heat
 
@@ -209,7 +216,7 @@ int main(int argc, char **argv) {
       look = now + 1;
       if (stale && now >= stale) { stale = 0; keep(); }
       // while the computer starts, the driver of the card can come later than this program
-      if (!card && now - start < 60 && find_chip("amdgpu", chip, sizeof chip)) { card = 1; add_sensor(&parts[GRAPHICS], chip, "temp1_input"); }
+      if (!card && now - start < 60 && find_chip("amdgpu", chip, sizeof chip)) { card = 1; add_sensor(&parts[GRAPHICS], chip, "temp1_input", ""); }
       double part = 0;
       for (int i = 0; i < PARTS; i++) {
         struct Part *p = &parts[i];
@@ -235,12 +242,18 @@ int main(int argc, char **argv) {
     }
 
     for (int n = 0; n < PARTS + 2; n++) {
-      char line[40];
+      char line[96];
       int size;
       if (!n) size = snprintf(line, sizeof line, "fan %d %ld %ld\n", chosen < 0, lround((chosen < 0 ? level : chosen) * 100), lround(wanted * 100));
       else if (n == 1) size = snprintf(line, sizeof line, "targets %d\n", !own);
-      else if (parts[n - 2].now) size = snprintf(line, sizeof line, "part %s %d %d %d\n", parts[n - 2].id, parts[n - 2].now, parts[n - 2].target, parts[n - 2].most);
-      else continue;
+      else {
+        const struct Part *p = &parts[n - 2];
+        if (!p->now) continue;
+        size = snprintf(line, sizeof line, "part %s %d %d %d %d", p->id, p->now, p->target, p->most, p->way);
+        for (int i = 0; i < p->count; i++)
+          if (*p->found[i].name && p->found[i].now) size += snprintf(line + size, sizeof line - size, " %s=%d", p->found[i].name, p->found[i].now);
+        size += snprintf(line + size, sizeof line - size, "\n");
+      }
       for (int i = 0; i < GUESTS; i++) {
         if (ears[1 + i].fd < 0 || !strcmp(line, guests[i].told[n])) continue;
         if (send(ears[1 + i].fd, line, size, MSG_NOSIGNAL | MSG_DONTWAIT) == size) strcpy(guests[i].told[n], line);

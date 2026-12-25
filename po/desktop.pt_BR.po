@@ -1133,9 +1133,6 @@ msgstr "Processador"
 msgid "Heat Sink"
 msgstr "Dissipador"
 
-msgid "Case"
-msgstr "Gabinete"
-
 msgid "Case Above the Keyboard"
 msgstr "Gabinete Acima do Teclado"
 
@@ -1162,3 +1159,21 @@ msgstr "Alto-falantes"
 
 msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
 msgstr "As ventoinhas giram mais rápido quando um componente passa da temperatura definida aqui. Ela pode ser mais baixa que o normal, não mais alta."
+
+msgid "Upper Side"
+msgstr "Parte Superior"
+
+msgid "Front"
+msgstr "Parte Frontal"
+
+msgid "Trackpad"
+msgstr "Trackpad"
+
+msgid "Expected: up to %s"
+msgstr "Esperada: até %s"
+
+msgid "Point at a part to see what it is and how warm it is."
+msgstr "Coloque o cursor sobre um componente para ver o que é e a temperatura dele."
+
+msgid "The model of this computer is not known, so there is no heat map."
+msgstr "O modelo deste computador não é conhecido, por isso não há mapa de calor."

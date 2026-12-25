@@ -12,7 +12,8 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {showScreenRecordingUI, showScreenshotUI} from 'resource:///org/gnome/shell/ui/screenshot.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
-import {fanCard, hasFans, heatCard, heatPage} from './fans.js';
+import {fanCard, hasFans} from './fans.js';
+import {hasHeat, heatPage} from './heat.js';
 import {listen, reachable} from './link.js';
 import {wrap} from './livemenu.js';
 import {findApp} from './util.js';
@@ -37,9 +38,11 @@ export const picture = icon => new St.Icon(typeof icon === 'string' ? {icon_name
 const first = part => part?.quickSettingsItems[0];
 
 // Each has: group, name, icon (for the round sign), here: whether this computer has it, sizes: the first is the usual one.
+// part: the item of the shell that shows and hides it, if there is one.
 // Then either build(size), or what a switch needs:
-//   press(), page (what opens behind the name), follow(actor, tell): calls tell({icon, on, state, able}) now and at each change
-// leave(action): closes the control centre before the action; show(page): opens a page in it
+//   press(), page (what opens behind the name), follow(actor, tell): calls tell({icon, on, state, able}) now and at each change;
+//   state null: there is nothing to be on or off
+// leave(action): closes the menu before the action; show(page): opens a page in the control centre
 export function controls(quick, pages, leave, show) {
     const {_wirelessToggle: wifi, _wiredToggle: wired, _vpnToggle: vpn} = quick._network, blue = first(quick._bluetooth), power = first(quick._powerProfiles);
     const light = first(quick._brightness), keys = first(quick._backlight), battery = quick._system._systemItem.powerToggle, input = quick._volumeInput._input;
@@ -47,7 +50,7 @@ export function controls(quick, pages, leave, show) {
 
     // a tile of the shell, which stays hidden and does the work
     const tile = (group, part, name, icon, sizes, {here = part?.visible, state, page, on = () => part.checked, press, sign = () => part.icon_name || icon} = {}) => ({
-        group, name, icon, sizes, here, page,
+        group, name, icon, sizes, here, page, part,
         press: press ?? (() => part.toggle_mode ? (part.checked = !part.checked) : part.emit('clicked', 0)),
         follow(actor, tell) {
             const look = () => tell({icon: sign(), on: on(), state: state?.(), able: part.visible});
@@ -68,11 +71,21 @@ export function controls(quick, pages, leave, show) {
             },
         };
     };
-    const action = (group, name, icon, press, here = true) => ({
-        group, name, icon, sizes: 'sm', here, press: () => leave(press), follow: (_actor, tell) => tell({state: null}),
+    // can: whether it is possible, where the shell learns that only later or it changes, and who tells
+    const action = (group, name, icon, press, can = () => true, teller = null) => ({
+        group, name, icon, sizes: 'sm', here: can(), press: () => leave(press),
+        follow(actor, tell) {
+            const look = () => tell({state: null, able: can()});
+            teller?.connectObject('notify', look, actor);
+            look();
+        },
     });
-    const level = (group, name, icon, [less, more], slider, here, end) => ({
-        group, name, icon, sizes: 'lm', here,
+    // nothing to switch, only a page
+    const opens = (group, name, icon, sizes, page, here = true) => ({
+        group, name, icon, sizes, here, page, press: () => show(page), follow: (_actor, tell) => tell({state: null, able: here}),
+    });
+    const level = (group, name, icon, [less, more], slider, part, end) => ({
+        group, name, icon, sizes: 'lm', part, here: part.visible,
         build(size) {
             const card = levelCard(name, slider(), less, more);
             if (end && size === 'l')
@@ -94,37 +107,43 @@ export function controls(quick, pages, leave, show) {
         dpi: {group: network, name: _('DPI Bypass'), icon: 'security-high-symbolic', sizes: 'ms', here: reachable(DPI), page: dpiPage, ...dpiSwitch()},
 
         brightness: level(display, _('Display'), 'display-brightness-symbolic', ['display-brightness-symbolic', 'display-brightness-symbolic'],
-            () => linked(light.slider, _('Display')), light.visible),
+            () => linked(light.slider, _('Display')), light),
         keys: level(display, _('Keyboard Brightness'), 'keyboard-brightness-symbolic', ['keyboard-brightness-symbolic', 'keyboard-brightness-symbolic'],
-            () => keyboard(keys), keys.visible),
+            () => keyboard(keys), keys),
         dark: tile(display, first(quick._darkMode), first(quick._darkMode).title, 'dark-mode-symbolic', 'sm'),
         night: tile(display, first(quick._nightLight), first(quick._nightLight).title, 'night-light-symbolic', 'sm'),
         rotate: tile(display, first(quick._autoRotate), first(quick._autoRotate).title, 'object-rotate-right-symbolic', 'sm'),
         screenshot: action(display, _('Screenshot'), 'camera-photo-symbolic', showScreenshotUI),
-        recording: action(display, _('Screen Recording'), 'camera-video-symbolic', showScreenRecordingUI, Main.screenshotUI._screencastSupported),
+        recording: action(display, _('Screen Recording'), 'camera-video-symbolic', showScreenRecordingUI,
+            () => Main.screenshotUI._screencastSupported, Main.screenshotUI._castButton),
 
-        sound: level(sound, _('Sound'), 'audio-volume-high-symbolic', ['audio-volume-low-symbolic', 'audio-volume-high-symbolic'], pages.volume, true,
+        sound: level(sound, _('Sound'), 'audio-volume-high-symbolic', ['audio-volume-low-symbolic', 'audio-volume-high-symbolic'], pages.volume, quick._volumeOutput,
             () => round('audio-speakers-symbolic', _('Output'), () => show(pages.sound))),
         media: {group: sound, name: _('Now Playing'), icon: 'media-playback-start-symbolic', sizes: 'q', here: true, build: () => playing(leave)},
         microphone: {
             group: sound, name: _('Microphone'), icon: 'audio-input-microphone-symbolic', sizes: 'sm', here: !!input.stream,
             press: () => input.stream.change_is_muted(!input.stream.is_muted),
             follow(actor, tell) {
-                const {stream} = input, look = () => tell({
-                    icon: `microphone-sensitivity-${stream.is_muted ? 'muted' : 'high'}-symbolic`, on: !stream.is_muted, state: stream.is_muted ? _('Muted') : _('On'),
-                });
-                stream.connectObject('notify::is-muted', look, actor);
-                look();
+                let followed;
+                const look = () => {
+                    const {stream} = input, muted = !stream || stream.is_muted;
+                    tell({icon: `microphone-sensitivity-${muted ? 'muted' : 'high'}-symbolic`, on: !muted, state: muted ? _('Muted') : _('On'), able: !!stream});
+                };
+                const change = () => {
+                    followed?.disconnectObject(actor);
+                    followed = input.stream;
+                    followed?.connectObject('notify::is-muted', look, actor);
+                    look();
+                };
+                input.connectObject('stream-updated', change, actor);
+                change();
             },
         },
-        mixer: {
-            group: sound, name: _('Sound Mixer'), icon: ours('mixer').gicon, sizes: 'sm', here: true,
-            page: pages.mixer, press: () => show(pages.mixer), follow: (_actor, tell) => tell({state: null}),
-        },
+        mixer: opens(sound, _('Sound Mixer'), ours('mixer').gicon, 'sm', pages.mixer),
 
         dnd: tile(system, first(quick._doNotDisturb), _('Do Not Disturb'), 'weather-clear-night-symbolic', 'ms'),
         fans: {group: system, name: _('Fan Speed'), icon: ours('fan').gicon, sizes: 'l', here: hasFans(), build: () => fanCard(ours('fan'))},
-        heat: {group: system, name: _('Temperatures'), icon: 'temperature-symbolic', sizes: 'l', here: hasFans(), build: () => heatCard(() => show(heatPage))},
+        heat: opens(system, _('Temperatures'), 'temperature-symbolic', 'lms', heatPage, hasHeat()),
         battery: tile(system, battery, _('Battery'), 'battery-level-80-symbolic', 'ms', {
             state: () => battery.title, page: pages.battery, on: () => false, press: () => show(pages.battery),
         }),
@@ -132,8 +151,8 @@ export function controls(quick, pages, leave, show) {
             sign: () => 'power-profile-power-saver-symbolic', on: () => power._proxy.ActiveProfile === 'power-saver',
             press: () => (power._proxy.ActiveProfile = power._proxy.ActiveProfile === 'power-saver' ? 'balanced' : 'power-saver'),
         }),
-        lock: action(system, _('Lock Screen'), 'system-lock-screen-symbolic', () => actions.activateLockScreen(), actions.canLockScreen),
-        sleep: action(system, _('Sleep'), 'weather-clear-night-symbolic', () => actions.activateSuspend(), actions.canSuspend),
+        lock: action(system, _('Lock Screen'), 'system-lock-screen-symbolic', () => actions.activateLockScreen(), () => actions.canLockScreen, actions),
+        sleep: action(system, _('Sleep'), 'weather-clear-night-symbolic', () => actions.activateSuspend(), () => actions.canSuspend, actions),
         dock: key(system, 'org.gnome.shell.extensions.pharos', 'dock-autohide', _('Hide the Dock'), 'user-desktop-symbolic'),
         location: key(system, 'org.gnome.system.location', 'enabled', _('Location Services'), 'find-location-symbolic'),
         settings: action(system, _('System Settings'), 'org.gnome.Settings-symbolic', () => findApp('org.gnome.Settings.desktop').activate()),
@@ -147,7 +166,7 @@ export function controls(quick, pages, leave, show) {
     };
 }
 
-// the control for one entry above
+// the control for one entry above, as it looks in the control centre
 export function build(control, size, show) {
     if (control.build)
         return control.build(size);

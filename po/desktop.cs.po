@@ -1134,9 +1134,6 @@ msgstr "Procesor"
 msgid "Heat Sink"
 msgstr "Chladič"
 
-msgid "Case"
-msgstr "Skříň"
-
 msgid "Case Above the Keyboard"
 msgstr "Skříň nad klávesnicí"
 
@@ -1163,3 +1160,21 @@ msgstr "Reproduktory"
 
 msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
 msgstr "Ventilátory se točí rychleji, když je některá součást teplejší než zde nastavená teplota. Ta může být nižší než obvykle, ne vyšší."
+
+msgid "Upper Side"
+msgstr "Horní strana"
+
+msgid "Front"
+msgstr "Přední strana"
+
+msgid "Trackpad"
+msgstr "Trackpad"
+
+msgid "Expected: up to %s"
+msgstr "Očekáváno: až %s"
+
+msgid "Point at a part to see what it is and how warm it is."
+msgstr "Ukažte na součást a zjistíte, co to je a jak je teplá."
+
+msgid "The model of this computer is not known, so there is no heat map."
+msgstr "Model tohoto počítače není znám, proto není k dispozici tepelná mapa."

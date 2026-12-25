@@ -1132,9 +1132,6 @@ msgstr "處理器"
 msgid "Heat Sink"
 msgstr "散熱器"
 
-msgid "Case"
-msgstr "外殼"
-
 msgid "Case Above the Keyboard"
 msgstr "鍵盤上方外殼"
 
@@ -1161,3 +1158,21 @@ msgstr "喇叭"
 
 msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
 msgstr "零件溫度超過此處設定的溫度時，風扇會加快轉速。可以設得比平常低，但不能更高。"
+
+msgid "Upper Side"
+msgstr "頂面"
+
+msgid "Front"
+msgstr "正面"
+
+msgid "Trackpad"
+msgstr "觸控式軌跡板"
+
+msgid "Expected: up to %s"
+msgstr "預期：最高 %s"
+
+msgid "Point at a part to see what it is and how warm it is."
+msgstr "將指標移到零件上，即可查看名稱和溫度。"
+
+msgid "The model of this computer is not known, so there is no heat map."
+msgstr "無法識別這部電腦的型號，因此沒有熱度圖。"

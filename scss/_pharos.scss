@@ -132,12 +132,21 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
 .pharos-level-line { spacing: 8px; padding-top: 5px; .popup-menu-icon { icon-size: 14px; color: $dim; } }
 .pharos-fan-top { spacing: 8px; }
 .pharos-fan-percent { min-width: 38px; text-align: right; font-size: 12px; color: $dim; font-feature-settings: "tnum"; }
-.pharos-heat-now { font-size: 19px; font-weight: 700; color: $ink; font-feature-settings: "tnum"; }
-.pharos-heat { spacing: 6px; }
+.pharos-heat { spacing: 10px; }
+.pharos-heat-faces { spacing: 16px; }
+.pharos-heat-words { font-size: 12.5px; font-weight: 600; color: $ink; text-align: center; }
+.pharos-heat-face { margin-bottom: 5px; border-radius: 10px; background-color: w(.07); }
+.pharos-heat-whole { border: 1px solid w(.22); }
+.pharos-heat-plain { background-color: rgba(20,10,32,.42); }
+.pharos-heat-spot { border: 1px solid rgba(20,10,32,.35); &:hover { border: 2px solid #fff; } }
+.pharos-heat-list { spacing: 8px; }
+.pharos-heat-row { spacing: 26px; }
 .pharos-heat-value { font-weight: 600; color: $ink; font-feature-settings: "tnum"; }
 .pharos-fan-low { color: $needed; font-weight: 700; }
 .pharos-control-page { width: 312px; padding: 0 7px; }
 .pharos-status-long StLabel { width: 284px; }
+.pharos-heat-page { width: 540px; .pharos-status-long StLabel { width: 500px; } }
+.pharos-bar-card { min-width: 280px; padding: 4px !important; &:hover, &:focus { background-color: transparent !important; } .pharos-card { background-color: transparent; border: none; box-shadow: none; } }
 .pharos-control-body { spacing: 18px; }
 .pharos-control-foot { spacing: 8px; padding-top: 12px; }
 .pharos-control-key { padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: $ink; background-color: $tile; &:hover, &:focus { background-color: $tile_h; } }
@@ -149,6 +158,10 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
 .pharos-offer { width: 86px; padding: 8px 4px; border-radius: 16px; &:hover, &:focus { background-color: $tile_h; } }
 .pharos-offer-box { spacing: 6px; }
 .pharos-offer-name { font-size: 12px; color: $ink; text-align: center; }
+// what is held while the controls are edited, and the bar as a place for it
+.pharos-held { background-color: $solid; border-radius: 29px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.pharos-held-bar { padding: 6px 10px; border-radius: 999px; color: $ink; StIcon { icon-size: 15px; } }
+.pharos-bar-pane { background-color: w(.10); }
 .pharos-back { @include sign(24px, 14px); color: $ink; &:hover, &:focus { background-color: w(.14); } }
 
 // --- sound mixer

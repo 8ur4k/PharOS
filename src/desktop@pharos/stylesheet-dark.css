@@ -5137,15 +5137,48 @@ stage {
   font-feature-settings: "tnum";
 }
 
-.pharos-heat-now {
-  font-size: 19px;
-  font-weight: 700;
-  color: #f7f0ff;
-  font-feature-settings: "tnum";
+.pharos-heat {
+  spacing: 10px;
 }
 
-.pharos-heat {
-  spacing: 6px;
+.pharos-heat-faces {
+  spacing: 16px;
+}
+
+.pharos-heat-words {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f7f0ff;
+  text-align: center;
+}
+
+.pharos-heat-face {
+  margin-bottom: 5px;
+  border-radius: 10px;
+  background-color: rgba(232, 208, 255, 0.07);
+}
+
+.pharos-heat-whole {
+  border: 1px solid rgba(232, 208, 255, 0.22);
+}
+
+.pharos-heat-plain {
+  background-color: rgba(20, 10, 32, 0.42);
+}
+
+.pharos-heat-spot {
+  border: 1px solid rgba(20, 10, 32, 0.35);
+}
+.pharos-heat-spot:hover {
+  border: 2px solid #fff;
+}
+
+.pharos-heat-list {
+  spacing: 8px;
+}
+
+.pharos-heat-row {
+  spacing: 26px;
 }
 
 .pharos-heat-value {
@@ -5166,6 +5199,26 @@ stage {
 
 .pharos-status-long StLabel {
   width: 284px;
+}
+
+.pharos-heat-page {
+  width: 540px;
+}
+.pharos-heat-page .pharos-status-long StLabel {
+  width: 500px;
+}
+
+.pharos-bar-card {
+  min-width: 280px;
+  padding: 4px !important;
+}
+.pharos-bar-card:hover, .pharos-bar-card:focus {
+  background-color: transparent !important;
+}
+.pharos-bar-card .pharos-card {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .pharos-control-body {
@@ -5247,6 +5300,25 @@ stage {
   font-size: 12px;
   color: #f7f0ff;
   text-align: center;
+}
+
+.pharos-held {
+  background-color: #1c0d2f;
+  border-radius: 29px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.pharos-held-bar {
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #f7f0ff;
+}
+.pharos-held-bar StIcon {
+  icon-size: 15px;
+}
+
+.pharos-bar-pane {
+  background-color: rgba(232, 208, 255, 0.1);
 }
 
 .pharos-back {

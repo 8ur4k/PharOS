@@ -1133,9 +1133,6 @@ msgstr "Prosessori"
 msgid "Heat Sink"
 msgstr "Jäähdytin"
 
-msgid "Case"
-msgstr "Kotelo"
-
 msgid "Case Above the Keyboard"
 msgstr "Kotelo näppäimistön yläpuolella"
 
@@ -1162,3 +1159,21 @@ msgstr "Kaiuttimet"
 
 msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
 msgstr "Tuulettimet pyörivät nopeammin, kun osa lämpenee yli tässä asetetun lämpötilan. Se voi olla tavallista matalampi, ei korkeampi."
+
+msgid "Upper Side"
+msgstr "Yläpuoli"
+
+msgid "Front"
+msgstr "Etupuoli"
+
+msgid "Trackpad"
+msgstr "Ohjauslevy"
+
+msgid "Expected: up to %s"
+msgstr "Odotettu: enintään %s"
+
+msgid "Point at a part to see what it is and how warm it is."
+msgstr "Osoita osaa, niin näet, mikä se on ja kuinka lämmin se on."
+
+msgid "The model of this computer is not known, so there is no heat map."
+msgstr "Tämän tietokoneen mallia ei tunneta, joten lämpökarttaa ei ole."

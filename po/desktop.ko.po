@@ -1132,9 +1132,6 @@ msgstr "프로세서"
 msgid "Heat Sink"
 msgstr "방열판"
 
-msgid "Case"
-msgstr "케이스"
-
 msgid "Case Above the Keyboard"
 msgstr "키보드 위쪽 케이스"
 
@@ -1161,3 +1158,21 @@ msgstr "스피커"
 
 msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
 msgstr "부품이 여기에서 설정한 온도보다 뜨거워지면 팬이 더 빠르게 회전합니다. 평소보다 낮게 설정할 수 있지만 높게 설정할 수는 없습니다."
+
+msgid "Upper Side"
+msgstr "윗면"
+
+msgid "Front"
+msgstr "앞면"
+
+msgid "Trackpad"
+msgstr "트랙패드"
+
+msgid "Expected: up to %s"
+msgstr "예상: 최대 %s"
+
+msgid "Point at a part to see what it is and how warm it is."
+msgstr "부품 위에 포인터를 올리면 이름과 온도가 표시됩니다."
+
+msgid "The model of this computer is not known, so there is no heat map."
+msgstr "이 컴퓨터의 모델을 알 수 없어 히트맵이 없습니다."

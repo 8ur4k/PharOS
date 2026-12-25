@@ -1,5 +1,5 @@
 // The menu bar: the PharOS menu, the name of the app in front and its menus on the left;
-// battery, network, sound, mixer, search, control centre and the clock on the right (status.js, notifications.js).
+// what "Edit Controls" put there, search, control centre and the clock on the right (status.js, notifications.js).
 import Clutter from 'gi://Clutter';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
@@ -23,11 +23,29 @@ import {FILES} from './windows.js';
 const RECENT = GLib.build_filenamev([GLib.get_user_data_dir(), 'recently-used.xbel']);
 
 const BarButton = GObject.registerClass({GTypeName: 'PharosBarButton'}, class extends PanelMenu.Button {
-    _init(name, child, fill) {
+    // fill(menu): writes its menu; or press(): what it does without one
+    _init(name, child, fill, press) {
         super._init(0, name, true);
         this.add_child(child);
-        if (fill)
+        if (fill) {
             this.setMenu(new LiveMenu(this, fill));
+            return;
+        }
+        const act = () => {
+            // the bar still thinks of its last menu as open when the focus came over from there
+            this.menu.close();
+            press();
+        };
+        const click = new Clutter.ClickGesture({recognize_on_press: true}), keys = new Clutter.KeyController();
+        click.connect('recognize', act);
+        keys.connect('key-press', () => {
+            if (![Clutter.KEY_Return, Clutter.KEY_KP_Enter, Clutter.KEY_space].includes(keys.get_key()[1]))
+                return Clutter.EVENT_PROPAGATE;
+            act();
+            return Clutter.EVENT_STOP;
+        });
+        this.add_action(keys);
+        this.add_action(click);
     }
 });
 
@@ -67,30 +85,11 @@ export class MenuBar {
         this._signals.on(Main.sessionMode, 'updated', () => this._arrange());
         left.forEach(([role, button], n) => panel.addToStatusArea(role, button, n, 'left'));
         this._go_ = left[5][1];
-        const find = new BarButton(_('Search'), new St.Icon({icon_name: 'edit-find-symbolic', style_class: 'system-status-icon'}));
-        const press = new Clutter.ClickGesture({recognize_on_press: true});
-        // the bar still thinks of its last menu as open when the focus came over from there
-        const search = () => {
-            find.menu.close();
-            spotlight();
-        };
-        press.connect('recognize', search);
-        const keys = new Clutter.KeyController();
-        keys.connect('key-press', () => {
-            if (![Clutter.KEY_Return, Clutter.KEY_KP_Enter, Clutter.KEY_space].includes(keys.get_key()[1]))
-                return Clutter.EVENT_PROPAGATE;
-            search();
-            return Clutter.EVENT_STOP;
-        });
-        find.add_action(keys);
-        find.add_action(press);
-        panel.addToStatusArea('pharosSearch', find, this._before('quickSettings'), 'right');
+        const find = new BarButton(_('Search'), new St.Icon({icon_name: 'edit-find-symbolic', style_class: 'system-status-icon'}), null, spotlight);
+        panel.addToStatusArea('pharosSearch', find, panel._rightBox.get_children().indexOf(panel.statusArea.quickSettings.container), 'right');
         this._buttons = [...left.map(l => l[1]), find];
 
-        this._status = new Status(icon, (name, child, fill) => new BarButton(name, child, fill), settings);
-        for (const [name, button] of Object.entries(this._status.buttons))
-            panel.addToStatusArea(`pharos-${name}`, button, this._before('pharosSearch'), 'right');
-        this._buttons.push(...Object.values(this._status.buttons));
+        this._status = new Status(icon, (...what) => new BarButton(...what), settings);
         this._notes = new NotificationCentre();
 
         const sync = () => this.sync();
@@ -102,11 +101,6 @@ export class MenuBar {
         this._signals.on(St.Settings.get(), 'notify::color-scheme', () => this.ink());
         this.ink();
         this.sync();
-    }
-
-    _before(role) {
-        const box = Main.panel._rightBox;
-        return Math.max(0, box.get_children().indexOf(Main.panel.statusArea[role].container));
     }
 
     // white or dark letters, whichever the wallpaper under the bar calls for

@@ -1133,9 +1133,6 @@ msgstr "Prosessor"
 msgid "Heat Sink"
 msgstr "Kjøleribbe"
 
-msgid "Case"
-msgstr "Kabinett"
-
 msgid "Case Above the Keyboard"
 msgstr "Kabinettet over tastaturet"
 
@@ -1162,3 +1159,21 @@ msgstr "Høyttalere"
 
 msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
 msgstr "Viftene går raskere når en del blir varmere enn temperaturen som er stilt inn her. Den kan være lavere enn vanlig, ikke høyere."
+
+msgid "Upper Side"
+msgstr "Overside"
+
+msgid "Front"
+msgstr "Forside"
+
+msgid "Trackpad"
+msgstr "Styreflate"
+
+msgid "Expected: up to %s"
+msgstr "Forventet: opptil %s"
+
+msgid "Point at a part to see what it is and how warm it is."
+msgstr "Pek på en del for å se hva den er og hvor varm den er."
+
+msgid "The model of this computer is not known, so there is no heat map."
+msgstr "Modellen til denne datamaskinen er ikke kjent, så det finnes ikke noe varmekart."

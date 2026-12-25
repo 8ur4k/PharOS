@@ -1137,9 +1137,6 @@ msgstr "المعالج"
 msgid "Heat Sink"
 msgstr "المشتت الحراري"
 
-msgid "Case"
-msgstr "الهيكل"
-
 msgid "Case Above the Keyboard"
 msgstr "الهيكل أعلى لوحة المفاتيح"
 
@@ -1166,3 +1163,21 @@ msgstr "مكبرات الصوت"
 
 msgid "The fans turn faster when a part gets warmer than the temperature set here. It can be colder than usual, not warmer."
 msgstr "تدور المراوح أسرع عندما ترتفع حرارة أحد الأجزاء عن الدرجة المحددة هنا. يمكن أن تكون أقل من المعتاد، لا أعلى."
+
+msgid "Upper Side"
+msgstr "الجانب العلوي"
+
+msgid "Front"
+msgstr "الجانب الأمامي"
+
+msgid "Trackpad"
+msgstr "لوحة التعقب"
+
+msgid "Expected: up to %s"
+msgstr "المتوقع: حتى %s"
+
+msgid "Point at a part to see what it is and how warm it is."
+msgstr "أشِر إلى أحد الأجزاء لمعرفة ما هو ودرجة حرارته."
+
+msgid "The model of this computer is not known, so there is no heat map."
+msgstr "طراز هذا الكمبيوتر غير معروف، لذلك لا توجد خريطة حرارية."
