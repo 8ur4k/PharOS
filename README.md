@@ -44,7 +44,7 @@ This is a personal project at an early stage.
 
 ## Install
 
-1. Download the disc for your computer from the [latest release](https://github.com/8ur4k/PharOS/releases/latest):
+1. Download the disc for your computer from the [latest release](https://github.com/8ur4k/PharOS/releases/latest) (they appear there about half an hour after the release itself):
 
    | Computer | File |
    | --- | --- |
@@ -74,7 +74,7 @@ bash build.sh
 
 This checks the translations and generates the stylesheets, key daemon and app library inside `src/`. Do not edit those generated files by hand. With a file name it also writes the small disc that updates an installed PharOS.
 
-The installation discs are made by GitHub after every push that changes them ([`iso.yml`](.github/workflows/iso.yml)), or on Fedora with `kiwi-cli`, `kiwi-systemdeps` and `distribution-gpg-keys`:
+The installation discs are made by GitHub for every release and added to it ([`iso.yml`](.github/workflows/iso.yml)), or on Fedora with `kiwi-cli`, `kiwi-systemdeps` and `distribution-gpg-keys`:
 
 ```bash
 sudo bash iso/build.sh PC out
