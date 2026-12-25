@@ -497,9 +497,6 @@ msgstr "Képernyőidő"
 msgid "Internet Accounts"
 msgstr "Internetes fiókok"
 
-msgid "Users & Groups"
-msgstr "Felhasználók és csoportok"
-
 msgid "Printers & Scanners"
 msgstr "Nyomtatók és szkennerek"
 
@@ -1177,3 +1174,25 @@ msgstr "Mutasson egy alkatrészre, hogy lássa, mi az és milyen meleg."
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "A számítógép modellje nem ismert, ezért nincs hőtérkép."
+
+msgid "Account"
+msgstr "Fiók"
+
+msgid "Administrator"
+msgstr "Rendszergazda"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Normál"
+
+msgid "Software Update Available"
+msgstr "Szoftverfrissítés érhető el"
+
+msgid "Remove the password?"
+msgstr "Eltávolítja a jelszót?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Jelszó nélkül bárki használhatja ezt a számítógépet, és az appok kérdés nélkül rendszergazdai hozzáférést kaphatnak."
+
+msgid "Remove Password…"
+msgstr "Jelszó eltávolítása…"

@@ -48,7 +48,7 @@ extern const char *gtk_image_get_icon_name(W); extern W gtk_image_new_from_icon_
 extern int gtk_widget_get_visible(W), gtk_widget_get_direction(W), gtk_widget_activate_action(W, const char *, const char *, ...);
 extern void gtk_widget_set_name(W, const char *);
 extern W gtk_css_provider_new(void); extern void gtk_css_provider_load_from_string(W, const char *), gtk_style_context_add_provider_for_display(W, W, unsigned);
-extern W gtk_separator_new(int); extern W gtk_scale_new_with_range(int, double, double, double); extern W gtk_range_get_adjustment(W);
+extern W gtk_separator_new(int); extern W gtk_scale_new_with_range(int, double, double, double); extern W gtk_range_get_adjustment(W), gtk_scrolled_window_get_vadjustment(W);
 extern W gtk_string_list_new(const char *const *);
 extern W gtk_box_new(int, int); extern void gtk_box_append(W, W), gtk_box_remove(W, W);
 extern W gtk_list_box_row_new(void); extern void gtk_list_box_row_set_child(W, W), gtk_list_box_row_set_header(W, W), gtk_list_box_select_row(W, W);
@@ -72,6 +72,17 @@ extern W adw_preferences_group_new(void), adw_preferences_page_new(void);
 extern void adw_preferences_page_add(W, W), adw_preferences_page_insert(W, W, int), adw_preferences_page_remove(W, W);
 extern GType adw_action_row_get_type(void), adw_switch_row_get_type(void), adw_combo_row_get_type(void);
 extern void adw_action_row_add_suffix(W, W), adw_action_row_add_prefix(W, W);
+
+/* the account */
+extern W act_user_manager_get_default(void), act_user_manager_get_user(W, const char *); extern const char *g_get_user_name(void), *g_get_user_cache_dir(void);
+extern const char *act_user_get_real_name(W), *act_user_get_icon_file(W), *act_user_get_object_path(W);
+extern int act_user_get_account_type(W), act_user_get_password_mode(W);
+extern unsigned long g_signal_connect_object(W, const char *, void (*)(void), W, int);
+extern W adw_avatar_new(int, const char *, int), gdk_texture_new_from_filename(const char *, void **), gtk_list_box_row_get_child(W);
+extern void adw_avatar_set_text(W, const char *), adw_avatar_set_custom_image(W, W);
+extern W gtk_button_new(void); extern void gtk_button_set_child(W, W); extern GType adw_button_row_get_type(void);
+extern W g_bus_get_sync(int, W, void **); extern void *g_variant_new(const char *, ...);
+extern void g_dbus_connection_call(W, const char *, const char *, const char *, const char *, void *, void *, int, int, W, void *, void *);
 
 /* DPI Bypass */
 extern GType adw_entry_row_get_type(void); extern void adw_entry_row_add_suffix(W, W); extern W adw_spin_row_new_with_range(double, double, double);

@@ -497,9 +497,6 @@ msgstr "螢幕使用時間"
 msgid "Internet Accounts"
 msgstr "網際網路帳號"
 
-msgid "Users & Groups"
-msgstr "使用者與群組"
-
 msgid "Printers & Scanners"
 msgstr "印表機與掃描器"
 
@@ -1176,3 +1173,25 @@ msgstr "將指標移到零件上，即可查看名稱和溫度。"
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "無法識別這部電腦的型號，因此沒有熱度圖。"
+
+msgid "Account"
+msgstr "帳號"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "標準"
+
+msgid "Software Update Available"
+msgstr "有可用的軟體更新項目"
+
+msgid "Remove the password?"
+msgstr "要移除密碼嗎？"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "沒有密碼時，任何人都可以使用這台電腦，App 也可以不經詢問取得管理者權限。"
+
+msgid "Remove Password…"
+msgstr "移除密碼…"

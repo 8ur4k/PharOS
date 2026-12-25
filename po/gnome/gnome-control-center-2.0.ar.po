@@ -317,9 +317,6 @@ msgstr "مفتاح مشترك مسبقًا بترميز base64 يولّده 'wg 
 msgid "A base64 public key calculated by 'wg pubkey' from a private key."
 msgstr "مفتاح عام بترميز base64 يحسبه 'wg pubkey' من مفتاح خاص."
 
-msgid "A network connection is needed to add enterprise login accounts."
-msgstr "يلزم اتصال بالشبكة لإضافة حسابات المؤسسات."
-
 msgid "A port to listen on. If set to 'automatic', the port will be chosen randomly when the interface comes up."
 msgstr "المنفذ الذي يُستمع عليه. إذا ضُبط على 'automatic' فسيُختار عشوائيًا عند تشغيل الواجهة."
 
@@ -422,9 +419,6 @@ msgstr "مسؤول"
 msgid "Add Custom Shortcuts"
 msgstr "إضافة اختصارات مخصصة"
 
-msgid "Add Enterprise Login"
-msgstr "إضافة حساب مؤسسة"
-
 msgid "Add Ethernet Connection"
 msgstr "إضافة اتصال إيثرنت"
 
@@ -439,9 +433,6 @@ msgstr "إضافة اختصارات لوحة المفاتيح"
 
 msgid "Add WireGuard peer"
 msgstr "إضافة نظير WireGuard"
-
-msgid "Add _Enterprise Login"
-msgstr "إضافة حساب مؤسسة"
 
 msgid "Add and remove accounts, change password"
 msgstr "إضافة الحسابات وإزالتها وتغيير كلمة السر"
@@ -460,9 +451,6 @@ msgstr "ضبط للتلفاز"
 
 msgid "Adjust screen brightness to the surrounding light"
 msgstr "ضبط سطوع الشاشة وفق الإضاءة المحيطة"
-
-msgid "Administrator _Password"
-msgstr "كلمة سر المسؤول"
 
 msgid "Administrators have extra abilities, including adding and removing users, changing login settings, and removing software. Parental controls cannot be applied to administrators."
 msgstr "يملك المسؤولون صلاحيات إضافية، منها إضافة المستخدمين وإزالتهم وتغيير إعدادات تسجيل الدخول وإزالة البرامج. لا يمكن تطبيق أدوات الرقابة الأبوية على المسؤولين."
@@ -627,9 +615,6 @@ msgstr "مهلة قفل الشاشة تلقائيًا"
 
 msgid "Automatic configuration"
 msgstr "إعداد تلقائي"
-
-msgid "Automatic login opens the user account when the device starts, without requiring authentication. Authentication is still required at other times, such as when unlocking the screen."
-msgstr "يفتح تسجيل الدخول التلقائي حساب المستخدم عند بدء تشغيل الجهاز دون مصادقة. تظل المصادقة مطلوبة في أوقات أخرى، مثل فتح قفل الشاشة."
 
 msgid "Automatic problem reporting"
 msgstr "الإبلاغ عن المشاكل تلقائيًا"
@@ -834,9 +819,6 @@ msgstr "تغيير إعدادات خادم الوقت"
 
 msgid "Change your background image or the UI colors"
 msgstr "تغيير صورة الخلفية أو ألوان الواجهة"
-
-msgid "Checking domain…"
-msgstr "يجري فحص النطاق…"
 
 msgid "Checks Unavailable"
 msgstr "الفحوص غير متاحة"
@@ -1149,9 +1131,6 @@ msgstr "معتدل"
 msgid "Display the accessibility menu in the top bar"
 msgstr "عرض قائمة تسهيلات الاستخدام في الشريط العلوي"
 
-msgid "Domain not found"
-msgstr "لم يُعثر على النطاق"
-
 msgid "Double Click"
 msgstr "نقر مزدوج"
 
@@ -1210,9 +1189,6 @@ msgstr "مشفّر"
 msgid "Encryption Fingerprint"
 msgstr "بصمة التشفير"
 
-msgid "Enroll Device"
-msgstr "تسجيل الجهاز"
-
 msgid "Enrolled at"
 msgstr "وقت التسجيل"
 
@@ -1247,9 +1223,6 @@ msgstr "مصادقة المؤسسة"
 
 msgid "Enterprise authentication"
 msgstr "مصادقة المؤسسة"
-
-msgid "Enterprise login allows an existing centrally managed account to be used on this device."
-msgstr "يسمح حساب المؤسسة باستخدام حساب مُدار مركزيًا على هذا الجهاز."
 
 msgid "Entire Screen"
 msgstr "الشاشة كاملة"
@@ -1303,9 +1276,6 @@ msgstr "فشل التواصل مع خدمة بصمة الإصبع"
 
 msgid "Failed to communicate with the fingerprint reader"
 msgstr "فشل التواصل مع قارئ بصمة الإصبع"
-
-msgid "Failed to contact realmd service"
-msgstr "فشل الاتصال بخدمة realmd"
 
 #, c-format
 msgid "Failed to delete fingerprint: %s"
@@ -2923,9 +2893,6 @@ msgstr "الاختصار معطل"
 msgid "Shortcut;Workspace;Window;Resize;Zoom;Contrast;Input;Source;Lock;Volume;Hotkey;Compose;Character;"
 msgstr "اختصار;مساحة العمل;نافذة;حجم;تكبير;تباين;إدخال;مصدر;قفل;صوت;تركيب;Shortcut;Keyboard;"
 
-msgid "Should match the web domain of the account provider"
-msgstr "يجب أن يطابق نطاق الويب لمزود الحساب"
-
 msgid "Show exact charge level in the top bar"
 msgstr "إظهار مستوى الشحن الدقيق في الشريط العلوي"
 
@@ -3239,10 +3206,6 @@ msgstr "وقت التسجيل"
 msgid "Tip _Pressure Feel"
 msgstr "الإحساس بضغط الرأس"
 
-#, c-format
-msgid "To add an enterprise login account, this device needs to be enrolled with <b>%s</b>. To enroll, have your domain administrator enter their name and password."
-msgstr "لإضافة حساب مؤسسة، يجب تسجيل هذا الجهاز لدى <b>%s</b>. للتسجيل، اطلب من مسؤول النطاق إدخال اسمه وكلمة سره."
-
 msgid "To edit a shortcut, choose the “Send Keystroke” action, press the keyboard shortcut button and hold down the new keys or press Backspace to clear"
 msgstr "لتعديل اختصار، اختر الإجراء ”إرسال ضغطة مفتاح“، ثم اضغط زر اختصار لوحة المفاتيح مع إبقاء المفاتيح الجديدة مضغوطة، أو اضغط Backspace للمسح"
 
@@ -3438,9 +3401,6 @@ msgstr "خيارات VPN"
 
 msgid "Valid"
 msgstr "صالح"
-
-msgid "Valid domain"
-msgstr "نطاق صالح"
 
 #
 msgid "Variable (%d–%.2lf Hz)"

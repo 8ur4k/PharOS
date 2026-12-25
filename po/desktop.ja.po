@@ -497,9 +497,6 @@ msgstr "スクリーンタイム"
 msgid "Internet Accounts"
 msgstr "インターネットアカウント"
 
-msgid "Users & Groups"
-msgstr "ユーザとグループ"
-
 msgid "Printers & Scanners"
 msgstr "プリンタとスキャナ"
 
@@ -1176,3 +1173,25 @@ msgstr "部品にポインタを合わせると、名前と温度が表示され
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "このコンピュータのモデルが不明なため、ヒートマップはありません。"
+
+msgid "Account"
+msgstr "アカウント"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "通常"
+
+msgid "Software Update Available"
+msgstr "ソフトウェアアップデートがあります"
+
+msgid "Remove the password?"
+msgstr "パスワードを削除しますか？"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "パスワードがないと、誰でもこのコンピュータを使うことができ、アプリは確認なしで管理者権限を取得できます。"
+
+msgid "Remove Password…"
+msgstr "パスワードを削除…"

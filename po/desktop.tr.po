@@ -520,9 +520,6 @@ msgstr "Ekran Süresi"
 msgid "Internet Accounts"
 msgstr "İnternet Hesapları"
 
-msgid "Users & Groups"
-msgstr "Kullanıcılar ve Gruplar"
-
 msgid "Printers & Scanners"
 msgstr "Yazıcılar ve Tarayıcılar"
 
@@ -1177,3 +1174,25 @@ msgstr "Ne olduğunu ve sıcaklığını görmek için bir parçanın üzerine g
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Bu bilgisayarın modeli bilinmediği için ısı haritası oluşturulamadı."
+
+msgid "Account"
+msgstr "Hesap"
+
+msgid "Administrator"
+msgstr "Yönetici"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Standart"
+
+msgid "Software Update Available"
+msgstr "Yazılım Güncellemesi Var"
+
+msgid "Remove the password?"
+msgstr "Parola kaldırılsın mı?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Parola olmadan bu bilgisayarı herkes kullanabilir ve uygulamalar sormadan yönetici yetkisi alabilir."
+
+msgid "Remove Password…"
+msgstr "Parolayı Kaldır…"

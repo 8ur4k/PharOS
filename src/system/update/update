@@ -1,21 +1,62 @@
 #!/bin/bash
-# Installs what the Software Update app offers. First the packages of the system: they are loaded
-# now and installed at the next start. Then, if $1 is given, a release of PharOS: a folder with
-# "release" (version, checksum, size), its signature and the disc. Only a disc that was signed with
-# the key of PharOS and is newer than this system gets through; all further steps come from it.
+# Does the work of the Software Update app, as root:
+#   update check             tells what is new: "release VERSION BYTES", "packages NUMBER BYTES"
+#   update check download    also loads it, so that installing is quick later; nobody is asked for a password
+#   update install           loads what is missing and installs it
+# While it loads it says "at BYTES", then "install". The packages of the system are installed
+# at the next start. A release consists of "release" (version, checksum and size of the disc, checksum of the
+# news), its signature, the disc and the news. Only what was signed with the key of PharOS and is newer than this
+# system gets through; all steps of the installation come from the new disc.
 set -euo pipefail; cd /
-export PATH=/usr/sbin:/usr/bin LC_ALL=C.UTF-8; base=/usr/share/pharos; next=/usr/lib/sysimage/libdnf5/offline/offline-transaction-state.toml
-dnf5 -y upgrade --offline --refresh
-if grep -qs 'download-complete' $next; then DNF_SYSTEM_UPGRADE_NO_REBOOT=1 dnf5 -y offline reboot; fi
-[ $# = 1 ] || exit 0
-work=$(mktemp -d /run/pharos-update.XXXXXX)
-trap 'mountpoint -q "$work/disc" && umount "$work/disc"; rm -rf "$work"' EXIT
-# checked is the copy, which nobody else can change any more
-for f in release release.sig disc.iso; do cat -- "$1/$f" > "$work/$f"; done
-ssh-keygen -Y verify -f $base/signers -I pharos -n pharos-release -s "$work/release.sig" < "$work/release"
-read -r version sum _ < "$work/release"; now=$(cat $base/version)
-[ "$version" != "$now" ] && [ "$(printf '%s\n' "$now" "$version" | sort -V | tail -1)" = "$version" ] || { echo "$version is not newer than $now"; exit 1; }
-echo "$sum  $work/disc.iso" | sha256sum --quiet -c
-umask 022; mkdir "$work/disc"; chmod 755 "$work"
-mount -o ro,nosuid,nodev "$work/disc.iso" "$work/disc"
-bash "$work/disc/update.sh"
+export PATH=/usr/sbin:/usr/bin LC_ALL=C.UTF-8
+site=https://github.com/8ur4k/PharOS/releases; base=/usr/share/pharos; store=/var/cache/pharos-update; packages=/var/lib/dnf/offline/packages
+next=/usr/lib/sysimage/libdnf5/offline/offline-transaction-state.toml; now=$(cat $base/version)
+umask 022; mkdir -p $store
+get() { curl -fsSL --retry 2 --connect-timeout 20 --speed-limit 1 --speed-time 60 -o "$2" "$site/$1"; }
+is() { echo "$1  $2" | sha256sum --quiet -c >/dev/null 2>&1; }
+loaded() { echo "at $({ stat -c %s $store/*.iso $packages/*.rpm 2>/dev/null || true; } | awk '{n += $1} END {printf "%d", n}')"; }
+# version, sum, size and news of the newest release; version is empty if this system has it already
+release() {
+  version=; [ -e $store/release ] || return 0
+  ssh-keygen -Y verify -f $base/signers -I pharos -n pharos-release -s $store/release.sig < $store/release >/dev/null
+  read -r version sum size news < $store/release
+  [ "$version" != "$now" ] && [ "$(printf '%s\n' "$now" "$version" | sort -V | tail -1)" = "$version" ] || version=
+}
+
+if [ "${1-}" = check ]; then
+  for f in release release.sig; do get latest/download/$f $store/$f.new; done
+  for f in release release.sig; do mv $store/$f.new $store/$f; done
+  release
+  if [ -n "$version" ]; then
+    is "$news" $store/news.json || { get "download/v$version/news.json" $store/news.json; is "$news" $store/news.json; }
+    echo "release $version $size"
+  fi
+  plan=$(dnf5 --refresh upgrade --assumeno 2>&1) || grep -q 'Need to download' <<< "$plan"
+  if need=$(grep -oP 'Need to download \K[0-9.]+ +([KMG]i)?(?=B)' <<< "$plan"); then
+    echo "packages $(grep -oP '^ (Upgrading|Installing): +\K[0-9]+' <<< "$plan" | awk '{n += $1} END {print n}') $(numfmt --from=auto "${need// /}")"
+  fi
+  [ "${2-}" = download ] || exit 0
+fi
+
+# somebody presses "Update Now" while it is being loaded in the background
+exec 9> $store/lock
+until flock -w 0.3 9; do loaded; done
+release
+disc=$store/PharOS-$version-update.iso; work=
+trap '[ -z "$(jobs -p)" ] || kill $(jobs -p) 2>/dev/null || true; [ -z "$work" ] || { ! mountpoint -q "$work" || umount "$work"; rmdir "$work"; }' EXIT
+for old in $store/*.iso; do [ "$old" = "$disc" ] || rm -f "$old"; done
+dnf5 -y upgrade --offline >/dev/null 9>&- & jobs=($!)
+if [ -n "$version" ] && ! is "$sum" "$disc"; then get "download/v$version/${disc##*/}" "$disc" 9>&- & jobs+=($!); fi
+for job in "${jobs[@]}"; do
+  while kill -0 "$job" 2>/dev/null; do loaded; sleep 0.25; done
+  wait "$job"
+done
+[ -z "$version" ] || is "$sum" "$disc"
+[ "${1-}" != check ] || exit 0
+
+echo install
+if grep -qs 'download-complete' $next; then DNF_SYSTEM_UPGRADE_NO_REBOOT=1 dnf5 -y offline reboot >/dev/null; fi
+[ -n "$version" ] || exit 0
+work=$(mktemp -d /run/pharos-update.XXXXXX); mount -o ro,nosuid,nodev "$disc" "$work"
+bash "$work/update.sh" >/dev/null
+umount "$work"; rm -rf $store/*

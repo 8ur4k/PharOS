@@ -497,9 +497,6 @@ msgstr "Tempo di utilizzo"
 msgid "Internet Accounts"
 msgstr "Account internet"
 
-msgid "Users & Groups"
-msgstr "Utenti e gruppi"
-
 msgid "Printers & Scanners"
 msgstr "Stampanti e scanner"
 
@@ -1177,3 +1174,25 @@ msgstr "Posiziona il puntatore su un componente per vedere cos’è e la sua tem
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Il modello di questo computer non è noto, quindi non è disponibile una mappa termica."
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Administrator"
+msgstr "Amministratore"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Software Update Available"
+msgstr "Aggiornamento software disponibile"
+
+msgid "Remove the password?"
+msgstr "Rimuovere la password?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Senza una password, chiunque può usare questo computer e le app possono ottenere l’accesso da amministratore senza chiedere."
+
+msgid "Remove Password…"
+msgstr "Rimuovi password…"

@@ -94,7 +94,6 @@ EXACT = {
         'Season Number': 'Sezon Numarası', 'Grid View': 'Izgara Görünümü', 'Link': 'Bağlantı', 'P_roperties': '_Bilgi Ver', 'Properties': 'Bilgi',
         'Illustration': 'Çizim', 'Program': 'Program', 'Container': 'Kapsayıcı', 'Search': 'Ara',
     },
-    'gnome-initial-setup': {'Go online to set up Enterprise Login.': 'Kurumsal Giriş için internete bağlanın.'},
     'gnome-font-viewer': {'Named Styles': 'Adlandırılmış Stiller', 'Style': 'Stil'},
     'xdg-user-dirs-gtk': {
         'Update standard folders to current language?': 'Standart klasör adları yeni dile çevrilsin mi?', 'Current folder name': 'Şimdiki klasör adı',
@@ -121,6 +120,8 @@ ENGLISH = {
     'ptyxis': {'Dark Style': 'Dark Mode', 'Dark style': 'Dark mode', 'Light Style': 'Light Mode', 'Light style': 'Light mode', 'Follow System Style': 'Follow System', 'Follow system style': 'Follow system'},
 }
 
+# of the login of enterprises and without a question, which PharOS does not have
+GONE = re.compile('.*Enterprise Login|Automatic login opens|Automatic Login$|Cannot automatically join')
 L = 'a-zçğıöşüâîû'
 KIP = {'': 'mod', 'i': 'modu', 'ini': 'modunu', 'inde': 'modunda', 'inden': 'modundan', 'ine': 'moduna', 'inin': 'modunun', 'in': 'modun', 'e': 'moda', 'te': 'modda',
        'ten': 'moddan', 'ler': 'modlar', 'leri': 'modları', 'lerini': 'modlarını', 'lerinde': 'modlarında', 'idir': 'modudur', 'li': 'modlu'}
@@ -257,6 +258,8 @@ def main(folder):
             if not k or k.endswith('translator-credits'):
                 continue
             plain = k.rpartition('\x04')[2].replace('_', '')
+            if GONE.match(plain):
+                continue
             new = EXACT.get(d, {}).get(k)
             if new is None and plain in COMMON:
                 key = k.rpartition('\x04')[2]

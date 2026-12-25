@@ -1,4 +1,4 @@
-/* Settings and Files, arranged by system/apps/pharos-apps.c. The classes exist nowhere else. */
+/* Settings and Files, arranged by system/apps/pharos-apps.c, and Software Update (apps/update.js). The classes exist nowhere else. */
 
 /* Settings: the list, with a coloured tile for each entry */
 .pharos-settings .navigation-sidebar { padding: 2px 8px 10px; }
@@ -17,6 +17,15 @@ image.pharos-red { background-image: linear-gradient(to bottom, #ff6a61, #ec3a33
 image.pharos-pink { background-image: linear-gradient(to bottom, #ff6390, #ee2f62); }
 image.pharos-indigo { background-image: linear-gradient(to bottom, #8583f0, #5b57d6); }
 image.pharos-orange { background-image: linear-gradient(to bottom, #ffb04a, #f58a12); }
+
+/* the account at the top, and the line of an update that waits */
+.pharos-account { padding: 6px 4px; }
+.pharos-settings .navigation-sidebar > row.pharos-update { padding: 0; background: none; }
+.pharos-update > button { padding: 7px 8px; border-radius: 9px; font-weight: normal; }
+label.pharos-badge { min-width: 18px; min-height: 18px; border-radius: 9px; color: #ffffff; background: #ff453a; font-size: 0.8em; font-weight: 700; }
+
+/* Software Update: what is new */
+.pharos-news { padding: 14px; }
 
 /* Settings > General > Storage; the colours come from pharos-apps.c */
 .pharos-storage { padding: 14px; }

@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Use at least %d characters"
-msgstr "Bruk minst %d tegn"
-
-msgid "Don’t use your user name in the password"
-msgstr "Ikke bruk brukernavnet ditt i passordet"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "Dette passordet er lett å gjette. Bruk flere forskjellige tegn"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "Legg til bokstaver. Et passord med bare tall er lett å gjette"
-
-msgid "This password is very common. Choose another one"
-msgstr "Dette passordet er svært vanlig. Velg et annet"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "Denne kontoen har ikke noe passord. Alle som slår på denne datamaskinen, kan bruke den."
-
-msgid "Password"
-msgstr "Passord"
-
-msgid "Set a new password"
-msgstr "Angi et nytt passord"
-
-msgid "New password"
-msgstr "Nytt passord"
-
-msgid "Verify new password"
-msgstr "Bekreft nytt passord"
-
-msgid "Set Password"
-msgstr "Angi passord"
-
-msgid "Your account is protected with a password"
-msgstr "Kontoen din er beskyttet med et passord"
-
-msgid "Change password"
-msgstr "Endre passord"
-
-msgid "Opens the Users page in Settings"
-msgstr "Åpner siden Brukere i Innstillinger"
-
-msgid "For development"
-msgstr "For utvikling"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "Uten passord kan hvem som helst bruke denne datamaskinen, og apper kan få administratortilgang uten å spørre. Angi et passord igjen når du er ferdig."
-
-msgid "Remove password…"
-msgstr "Fjern passord…"
-
-msgid "Your account information couldn’t be loaded"
-msgstr "Kontoinformasjonen din kunne ikke lastes inn"
-
-msgid "The passwords don’t match"
-msgstr "Passordene er ikke like"
-
-msgid "The passwords match"
-msgstr "Passordene er like"
-
-msgid "Enter the password again to verify it"
-msgstr "Skriv inn passordet på nytt for å bekrefte det"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "Passordet er angitt. Du trenger det neste gang du logger inn."
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "Passordet kunne ikke angis. Kontoen din har fortsatt ikke noe passord."
-
-msgid "Remove the password?"
-msgstr "Fjerne passordet?"
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "Kontoen din får ikke noe passord. Skriv inn det nåværende passordet for å bekrefte."
-
-msgid "Cancel"
-msgstr "Avbryt"
-
-msgid "Remove"
-msgstr "Fjern"
-
-msgid "Password removed"
-msgstr "Passordet er fjernet"
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "Passordet kunne ikke fjernes. Det nåværende passordet virker fortsatt."
-
-msgid "Set, change or remove the password of your account"
-msgstr "Angi, endre eller fjern passordet for kontoen din"
-
-msgid "password;login;"
-msgstr "passord;innlogging;"
-
 msgid "Restart your computer to finish."
 msgstr "Start datamaskinen på nytt for å fullføre."
 
@@ -143,17 +50,8 @@ msgstr "Oppdateringer er tilgjengelige"
 msgid "Update Now"
 msgstr "Oppdater nå"
 
-msgid "Downloading PharOS %s…"
-msgstr "Laster ned PharOS %s…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "Oppdateringen kunne ikke lastes ned"
-
 msgid "The update couldn’t be installed"
 msgstr "Oppdateringen kunne ikke installeres"
-
-msgid "You can keep using your computer and try again later."
-msgstr "Du kan fortsette å bruke datamaskinen og prøve igjen senere."
 
 msgid "Keep PharOS up to date"
 msgstr "Hold PharOS oppdatert"
@@ -166,3 +64,36 @@ msgstr "Start på nytt…"
 
 msgid "Software Update is trying to install new software."
 msgstr "Programvareoppdatering prøver å installere ny programvare."
+
+msgid "What’s New in PharOS %s"
+msgstr "Nytt i PharOS %s"
+
+msgid "Show on GitHub"
+msgstr "Vis på GitHub"
+
+msgid "System components"
+msgstr "Systemkomponenter"
+
+msgid "Updating to PharOS %s"
+msgstr "Oppdaterer til PharOS %s"
+
+msgid "Updating your computer"
+msgstr "Oppdaterer datamaskinen"
+
+msgid "Preparing…"
+msgstr "Forbereder…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s av %2$s, %3$s/s"
+
+msgid "Your computer will restart to finish the update."
+msgstr "Datamaskinen starter på nytt for å fullføre oppdateringen."
+
+msgid "Not Now"
+msgstr "Ikke nå"
+
+msgid "PharOS %s is ready to install"
+msgstr "PharOS %s er klar til å installeres"
+
+msgid "Updates are ready to install"
+msgstr "Oppdateringer er klare til å installeres"

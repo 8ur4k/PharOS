@@ -101,7 +101,10 @@ static void rename_title(W w, const char *said) { g_object_set(w, "title", said,
 #define DISK "drive-harddisk-symbolic"
 #define LOCK "system-lock-screen-symbolic"
 #define SHIELD "security-high-symbolic"
+#define UPDATE "system-update-symbolic"
 static const struct { const char *icon, *tile; int group; const char *under; } PANELS[] = {
+    {USERS, "blue", 7, NULL},
+    {UPDATE, "grey", 7, NULL},
     {"network-wireless-symbolic", "blue", 0, NULL},
     {"org.gnome.Settings-bluetooth-symbolic", "blue", 0, NULL},
     {NETWORK, "blue", 0, NULL},
@@ -129,7 +132,6 @@ static const struct { const char *icon, *tile; int group; const char *under; } P
     {"org.gnome.Settings-wellbeing-symbolic", "indigo", 2, NULL},
     {LOCK, "black", 3, NULL},
     {PRIVACY, "blue", 3, NULL},
-    {USERS, "blue", 3, NULL},
     {"org.gnome.Settings-online-accounts-symbolic", "blue", 4, NULL},
     {"org.gnome.Settings-keyboard-symbolic", "grey", 5, NULL},
     {"org.gnome.Settings-mouse-symbolic", "grey", 5, NULL},
@@ -139,8 +141,9 @@ static const struct { const char *icon, *tile; int group; const char *under; } P
 enum { PANELS_N = sizeof PANELS / sizeof *PANELS };
 
 static int panel_of(W row) {
-    W image = find(row, "GtkImage", NULL);
-    const char *icon = image ? gtk_image_get_icon_name(image) : NULL;
+    const char *icon = g_object_get_data(row, "pharos-line");
+    W image = icon ? NULL : find(row, "GtkImage", NULL);
+    if (image) icon = gtk_image_get_icon_name(image);
     for (int i = 0; icon && i < PANELS_N; i++) if (!strcmp(PANELS[i].icon, icon)) return i;
     return PANELS_N;
 }
@@ -289,6 +292,12 @@ static void open_under(const char *icon, int slide) {
 }
 static void go_to(W row, void *icon) { (void)row; open_under(icon, 1); }
 
+static W waiting;       /* the line of an update, see below */
+static int to_top(void *info) {
+    (void)info;
+    gtk_adjustment_set_value(gtk_scrolled_window_get_vadjustment(above(panels, "GtkScrolledWindow")), 0);
+    return 0;
+}
 /* After a line was activated: the right page of the panel, its name, and the right line marked. */
 static int settle(void *data) {
     W row = chosen, window = above(panels, "CcWindow"), nav = find(window, "AdwNavigationView", "navigation");
@@ -324,12 +333,15 @@ static int settle(void *data) {
         }
         if (page && page != first) adw_navigation_view_replace(nav, &page, 1);
         else if (page && asked) adw_navigation_view_pop_to_page(nav, page);
-        if (page) g_object_set(page, "title", gtk_label_get_text(find(row, "GtkLabel", NULL)), NULL);
+        const char *name = shows(row, USERS) ? T("Account") : gtk_label_get_text(find(row, "GtkLabel", NULL));
+        if (page) g_object_set(page, "title", name, NULL);
         /* the page of the account itself lies inside this one and has a name of its own */
-        if (shows(row, USERS) && (page = find(page, "CcUserPage", NULL))) g_object_set(page, "title", gtk_label_get_text(find(row, "GtkLabel", NULL)), NULL);
+        if (shows(row, USERS) && (page = find(page, "CcUserPage", NULL))) g_object_set(page, "title", name, NULL);
         part(panel, "background_chooser", shows(row, WALLPAPER));
         part(panel, "box_vpn", shows(row, VPN));
         gtk_list_box_select_row(panels, row);
+        /* at the start GNOME still scrolls to the line it opened itself; after that, the top must be seen if it matters */
+        if (shows(row, USERS) || (!asked && waiting && gtk_widget_get_visible(waiting))) g_idle_add_full(300, to_top, NULL, NULL);
         if (page_inside) page_inside(panel);
     }
     g_object_unref(first); g_object_unref(stack); g_object_unref(panel);
@@ -345,6 +357,95 @@ W adw_navigation_view_find_page(W nav, const char *tag) {
     if (!real) real = (W (*)(W, const char *))dlsym(RTLD_NEXT, "adw_navigation_view_find_page");
     if (app == SETTINGS && tag && !strcmp(tag, "wallpaper")) { wallpaper = 1; settle_soon(panel_row(APPEARANCE)); }
     return real(nav, tag);
+}
+
+/* ---- Settings: whoever sits at the computer stands above the list, and under them a line while an update waits */
+static W me(void) { return act_user_manager_get_user(act_user_manager_get_default(), g_get_user_name()); }
+/* tells "f" about the account now and whenever it changes, as long as "w" is there */
+static void follow_me(W w, void (*f)(W)) {
+    g_signal_connect_object(me(), "notify::is-loaded", (void (*)(void))f, w, 2);
+    g_signal_connect_object(me(), "changed", (void (*)(void))f, w, 2);
+    f(w);
+}
+static void account_shown(W row) {
+    W avatar = find(row, "AdwAvatar", NULL), picture = NULL;
+    const char *name = act_user_get_real_name(me()), *file = act_user_get_icon_file(me());
+    if (!name || !*name) name = g_get_user_name();
+    if (file) picture = gdk_texture_new_from_filename(file, NULL);
+    adw_avatar_set_text(avatar, name); adw_avatar_set_custom_image(avatar, picture);
+    if (picture) g_object_unref(picture);
+    gtk_label_set_text(g_object_get_data(row, "pharos-name"), name);
+    gtk_label_set_text(g_object_get_data(row, "pharos-kind"), act_user_get_account_type(me()) ? T("Administrator") : P("Standard"));
+}
+static void account_line(W row) {
+    W line = gtk_box_new(0, 10), words = gtk_box_new(1, 0), name = gtk_label_new(""), kind = gtk_label_new("");
+    gtk_label_set_xalign(name, 0); gtk_label_set_xalign(kind, 0);
+    gtk_label_set_ellipsize(name, 3); gtk_label_set_ellipsize(kind, 3);
+    gtk_widget_add_css_class(name, "heading"); gtk_widget_add_css_class(kind, "caption"); gtk_widget_add_css_class(kind, "dim-label");
+    gtk_box_append(words, name); gtk_box_append(words, kind); gtk_widget_set_valign(words, 3);
+    gtk_box_append(line, adw_avatar_new(40, "", 1)); gtk_box_append(line, words);
+    gtk_widget_add_css_class(line, "pharos-account");
+    g_object_set_data(row, "pharos-line", USERS);
+    g_object_set_data(row, "pharos-name", name); g_object_set_data(row, "pharos-kind", kind);
+    /* the program still knows the parts it made for this line */
+    g_object_set_data_full(row, "pharos-old", g_object_ref(gtk_list_box_row_get_child(row)), g_object_unref);
+    gtk_list_box_row_set_child(row, line);
+    follow_me(row, account_shown);
+}
+static void look_for_update(void) {
+    char told[4096];
+    snprintf(told, sizeof told, "%s/pharos/update", g_get_user_cache_dir());       /* written by apps/update.js */
+    if (waiting) gtk_widget_set_visible(waiting, !access(told, F_OK));
+}
+static void open_update(W row, void *info) {
+    W context = gdk_display_get_app_launch_context(gtk_widget_get_display(row));
+    g_app_info_launch(info, NULL, context, NULL);
+    g_object_unref(context);
+}
+static void update_line(W box) {
+    W info = g_desktop_app_info_new("org.pharos.Update.desktop"), button = gtk_button_new(), line = gtk_box_new(0, 8);
+    W label = gtk_label_new(T("Software Update Available")), badge = gtk_label_new("1");
+    if (!info) return;
+    gtk_label_set_xalign(label, 0); g_object_set(label, "wrap", 1, "hexpand", 1, NULL);
+    gtk_widget_add_css_class(badge, "pharos-badge"); gtk_widget_set_valign(badge, 3);
+    gtk_box_append(line, label); gtk_box_append(line, badge);
+    gtk_button_set_child(button, line); gtk_widget_add_css_class(button, "flat");
+    ON(button, "clicked", open_update, info);
+    waiting = gtk_list_box_row_new();
+    g_object_set(waiting, "activatable", 0, "selectable", 0, "focusable", 0, "child", button, NULL);
+    gtk_widget_add_css_class(waiting, "pharos-update");
+    g_object_set_data(waiting, "pharos-line", UPDATE);
+    look_for_update();
+    gtk_list_box_append(box, waiting);
+}
+
+/* the page of an account; nobody gets in here without being asked */
+static void take_out(W row) { if (row) adw_preferences_group_remove(above(row, "AdwPreferencesGroup"), row); }
+static void removal_answered(W dialog, const char *answer) {
+    (void)dialog;
+    if (strcmp(answer, "yes")) return;
+    /* 2: without a password; the system asks for the present one first */
+    g_dbus_connection_call(g_bus_get_sync(1, NULL, NULL), "org.freedesktop.Accounts", act_user_get_object_path(me()), "org.freedesktop.Accounts.User",
+        "SetPasswordMode", g_variant_new("(i)", 2), NULL, 2, 180000, NULL, NULL, NULL);
+}
+static void remove_password(W row) {
+    W dialog = adw_alert_dialog_new(T("Remove the password?"),
+        T("Without a password, anyone can use this computer, and apps can get administrator access without asking."));
+    adw_alert_dialog_add_response(dialog, "no", T("Cancel")); adw_alert_dialog_add_response(dialog, "yes", T("Remove"));
+    adw_alert_dialog_set_response_appearance(dialog, "yes", 2);
+    ON(dialog, "response", removal_answered, NULL);
+    adw_dialog_present(dialog, row);
+}
+static void password_shown(W row) { gtk_widget_set_visible(row, act_user_get_password_mode(me()) != 2); }
+static void users_page(W page) {
+    W password = find(page, NULL, "password_row"), row;
+    take_out(find(page, NULL, "add_enterprise_user_button_row"));
+    if (!password) return;
+    row = g_object_new(adw_button_row_get_type(), "title", T("Remove Password…"), NULL);
+    gtk_widget_add_css_class(row, "destructive-action");
+    ON(row, "activated", remove_password, NULL);
+    adw_preferences_group_add(above(password, "AdwPreferencesGroup"), row);
+    follow_me(row, password_shown);
 }
 
 /* ---- Settings: the window */
@@ -367,12 +468,7 @@ static void settings_window(W window) {
     if ((field = find(bar, NULL, "search_entry"))) g_object_set(field, "placeholder-text", T("Search"), NULL);
     gtk_search_bar_set_search_mode(bar, 1);
     ON(bar, "notify::search-mode-enabled", closed, NULL);
-}
-
-static void open_update(W row, void *info) {
-    W context = gdk_display_get_app_launch_context(gtk_widget_get_display(row));
-    g_app_info_launch(info, NULL, context, NULL);
-    g_object_unref(context);
+    ON(window, "notify::is-active", look_for_update, NULL);
 }
 
 /* General > Storage. Sizes are counted when the page is opened; what no folder explains is System Data. */
@@ -510,7 +606,7 @@ static void general_panel(W panel) {
     /* our updates; the way to those of the system leads through the same window */
     W update = g_desktop_app_info_new("org.pharos.Update.desktop");
     if (update) {
-        row = row_like(T("Software Update"), "system-update-symbolic");
+        row = row_like(T("Software Update"), UPDATE);
         ON(row, "activated", open_update, update);
         adw_preferences_group_add(first, row);
         hide(updates);
@@ -748,6 +844,8 @@ void gtk_widget_init_template(W widget) {
             g_object_set(widget, "content-width", 460, NULL);
         }
         else if (is(widget, "CcSystemPanel")) general_panel(widget);
+        else if (is(widget, "CcUserPage")) take_out(find(widget, NULL, "auto_login_row"));
+        else if (is(widget, "CcUsersPage")) users_page(widget);
         else if (is(widget, "CcAboutPage")) about_page(widget);
         else if (is(widget, "CcRegionPage")) RENAME(widget, "Language & Region");
         else if (is(widget, "CcRemoteDesktopPage")) RENAME(widget, "Screen Sharing");
@@ -810,10 +908,11 @@ void gtk_list_box_append(W box, W row) {
         tile(row);
         if (grid) { gtk_widget_set_margin_top(grid, 5); gtk_widget_set_margin_bottom(grid, 5); }
         /* the people of this computer have a line of their own */
-        if (box == panels && shows(row, USERS)) gtk_widget_set_visible(row, 1);
+        if (box == panels && shows(row, USERS)) { gtk_widget_set_visible(row, 1); account_line(row); }
     }
     real(box, row);
     if (app != SETTINGS || (box != panels && !named(box, "search_listbox"))) return;
+    if (box == panels && shows(row, USERS)) update_line(box);
     if (shows(row, APPEARANCE)) own_line(box, row, WALLPAPER, T("Wallpaper"));
     if (shows(row, NETWORK)) own_line(box, row, VPN, T("VPN"));
     if (shows(row, PRIVACY)) own_line(box, row, LOCK, P("Lock Screen"));
@@ -821,18 +920,19 @@ void gtk_list_box_append(W box, W row) {
     if (shows(row, NETWORK) && box != panels) own_line(box, row, SHIELD, "DPI Bypass");
 }
 
-/* Internet Accounts offers an account at Fedora; without its kind in the list there is no line for it. */
+/* Internet Accounts offers an account at Fedora and one of an enterprise; without its kind in the list there is no line for it. */
 int goa_provider_get_all_finish(struct list **all, W result, void **error) {
     static int (*real)(struct list **, W, void **);
     int fine;
     if (!real) real = (int (*)(struct list **, W, void **))dlsym(RTLD_NEXT, "goa_provider_get_all_finish");
     fine = real(all, result, error);
     if (app != SETTINGS || !fine || !all) return fine;
-    for (struct list *l = *all; l; l = l->next) {
-        if (strcmp(goa_provider_get_provider_type(l->data), "fedora")) continue;
+    for (struct list *l = *all, *next; l; l = next) {
+        const char *kind = goa_provider_get_provider_type(l->data);
+        next = l->next;
+        if (strcmp(kind, "fedora") && strcmp(kind, "kerberos")) continue;
         g_object_unref(l->data);
         *all = g_list_delete_link(*all, l);
-        break;
     }
     return fine;
 }
@@ -850,7 +950,7 @@ void gtk_list_box_set_filter_func(W box, Filter filter, void *data, Destroy gone
 const char *g_app_info_get_name(W info) {
     static const struct { const char *panel, *name; } NAMES[] = {
         {"system", "General"}, {"multitasking", "Desktop & Dock"}, {"power", "Energy"}, {"wellbeing", "Screen Time"},
-        {"online-accounts", "Internet Accounts"}, {"users", "Users & Groups"}, {"printers", "Printers & Scanners"},
+        {"online-accounts", "Internet Accounts"}, {"users", "Account"}, {"printers", "Printers & Scanners"},
         {"search", "Spotlight"},
     };
     static const char *(*real)(W);

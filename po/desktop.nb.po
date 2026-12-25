@@ -497,9 +497,6 @@ msgstr "Skjermtid"
 msgid "Internet Accounts"
 msgstr "Internettkontoer"
 
-msgid "Users & Groups"
-msgstr "Brukere og grupper"
-
 msgid "Printers & Scanners"
 msgstr "Skrivere og skannere"
 
@@ -1177,3 +1174,25 @@ msgstr "Pek på en del for å se hva den er og hvor varm den er."
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Modellen til denne datamaskinen er ikke kjent, så det finnes ikke noe varmekart."
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Software Update Available"
+msgstr "Programvareoppdatering tilgjengelig"
+
+msgid "Remove the password?"
+msgstr "Fjerne passordet?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Uten passord kan hvem som helst bruke denne datamaskinen, og apper kan få administratortilgang uten å spørre."
+
+msgid "Remove Password…"
+msgstr "Fjern passord…"

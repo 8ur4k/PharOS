@@ -1,20 +1,16 @@
 // What covers the screen until everything under it is ready: first black, which follows
-// the name on the boot screen, then the login screen or, where nobody is asked for a password, one that looks the same;
-// at last the same picture with its light turning, until the desktop is complete and the light opens it.
-import AccountsService from 'gi://AccountsService';
+// the name on the boot screen, then the login screen, at last the same picture with its light turning, until the desktop is complete and the light opens it.
 import Clutter from 'gi://Clutter';
-import Gdm from 'gi://Gdm';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Mtk from 'gi://Mtk';
-import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {Card, Front, places} from './front.js';
-import {Beam, Shore, setOut, untilHidden} from './scene.js';
+import {Front} from './front.js';
+import {Beam, setOut, untilHidden} from './scene.js';
 
 // Between the login screen and the desktop (see boot/bridge): s = a session starts, o<ms>; = the
 // light has been turning since then, u = the desktop shell is up, r = it is ready.
@@ -48,9 +44,6 @@ export class Curtain {
                 this._layers.forEach(l => this._fill(l));
         }, this.actor);
         this.actor.connect('destroy', () => {
-            if (this._grab)
-                Main.popModal(this._grab);
-            this._grab = null;
             this.gone = true;
         });
     }
@@ -100,21 +93,6 @@ export class Curtain {
                 then();
             },
         });
-    }
-
-    shore() {
-        const shores = new Map();
-        this.add(m => {
-            const s = new Shore(m);
-            shores.set(m.index, s);
-            return s.actor;
-        });
-        return shores;
-    }
-
-    // Keys and clicks belong to the curtain as long as it is there.
-    hold() {
-        this._grab = Main.pushModal(this.actor, {actionMode: Shell.ActionMode.LOCK_SCREEN});
     }
 
     // The login screen without its questions, its light ready to turn. It comes up over whatever
@@ -234,10 +212,13 @@ export async function open(layout) {
         return;
     }
     const me = await LoginManager.getLoginManager().getCurrentSessionProxy();
+    // the installation disc: there is nobody to greet
     const alone = me.get_cached_property('Service')?.unpack() === 'gdm-autologin';
     const unseen = !me.Active && bridged() && await settle(me);
-    const curtain = new Curtain(), dark = alone ? curtain.dark() : null;
-    if (!alone) {
+    const curtain = new Curtain();
+    if (alone) {
+        curtain.dark();
+    } else {
         curtain.turn(Number(/o(\d+);/.exec(bridged() ? heard() : '')?.[1] ?? setOut()));
         curtain.beam();
     }
@@ -259,12 +240,10 @@ export async function open(layout) {
     prepare(up, curtain, unseen).catch(e => logError(e, 'PharOS')).finally(() => {
         if (unseen)
             say('r');
-        if (!alone)
-            curtain.open();
-        else if (GLib.get_user_name() === 'liveuser')       // the installation disc: there is nobody to greet
+        if (alone)
             curtain.openOver();
         else
-            welcome(curtain, dark, me);
+            curtain.open();
     });
 }
 
@@ -295,37 +274,4 @@ async function prepare(up, curtain, unseen) {
         desktop()?.stateObj?._tick();
     curtain.rehearse();
     GLib.unlink(mark);
-}
-
-// Nobody is asked for a password on this computer. It is greeted all the same, with the desktop
-// ready behind the picture.
-function welcome(curtain, dark, me) {
-    const people = AccountsService.UserManager.get_default(), user = people.get_user(GLib.get_user_name());
-    const shores = curtain.shore();
-    let left = false;
-    const enter = () => {
-        if (left)
-            return;
-        left = true;
-        me.disconnectSignal(unlock);
-        curtain.openOver();
-    };
-    const unlock = me.connectSignal('Unlock', enter);       // from the login screen, after "Switch User…"
-    let card = null;
-    curtain.add(m => {
-        if (m.index !== Main.layoutManager.primaryIndex)
-            return null;
-        const {x, top} = places(m);
-        const front = Front(m);
-        card = Card(user, enter, people.has_multiple_users && people.can_switch() ? () => Gdm.goto_login_session_sync(null) : null);
-        front.add_child(new St.Bin({y: top, width: x * 2, child: card}));
-        return front;
-    });
-    curtain.hold();
-    // the screen was left alone for so long that it locks: from now on that is the lock screen's affair
-    Main.screenShield.connectObject('active-changed', () => Main.screenShield.active && curtain.destroy(), curtain.actor);
-    shores.forEach(s => s.rise());
-    const focus = () => card.button.grab_key_focus();
-    curtain.fade(dark, focus);
-    Main.layoutManager.connectObject('monitors-changed', focus, curtain.actor);
 }

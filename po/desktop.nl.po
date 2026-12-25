@@ -497,9 +497,6 @@ msgstr "Schermtijd"
 msgid "Internet Accounts"
 msgstr "Internetaccounts"
 
-msgid "Users & Groups"
-msgstr "Gebruikers en groepen"
-
 msgid "Printers & Scanners"
 msgstr "Printers en scanners"
 
@@ -1177,3 +1174,25 @@ msgstr "Wijs een onderdeel aan om te zien wat het is en hoe warm het is."
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Het model van deze computer is niet bekend, dus er is geen warmtekaart."
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Administrator"
+msgstr "Beheerder"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Standaard"
+
+msgid "Software Update Available"
+msgstr "Software-update beschikbaar"
+
+msgid "Remove the password?"
+msgstr "Wachtwoord verwijderen?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Zonder wachtwoord kan iedereen deze computer gebruiken en kunnen apps zonder te vragen beheerderstoegang krijgen."
+
+msgid "Remove Password…"
+msgstr "Verwijder wachtwoord…"

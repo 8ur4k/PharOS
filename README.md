@@ -26,7 +26,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Heat map** of the inside of the computer, every part in its place from green to red, on models whose inside is known; elsewhere the temperatures as a list.
 - **Software Update** in Settings > General: new versions of PharOS and of the system underneath, checked and installed together.
 - **Boot, login and lock screens**: the name, standing still, until everything is loaded, then the lighthouse, whose beam opens the finished desktop.
-- **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style, terminal palette and a small password app.
+- **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style and terminal palette.
 
 <p align="center"><img src="docs/images/icons.png" alt="Twelve icons from the PharOS icon theme"></p>
 

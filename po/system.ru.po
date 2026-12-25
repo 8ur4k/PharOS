@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "Use at least %d characters"
-msgstr "Введите не менее %d символов"
-
-msgid "Don’t use your user name in the password"
-msgstr "Не используйте в пароле имя пользователя"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "Этот пароль легко угадать. Используйте более разнообразные символы"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "Добавьте буквы. Пароль только из цифр легко угадать"
-
-msgid "This password is very common. Choose another one"
-msgstr "Этот пароль очень распространен. Выберите другой"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "У этой учетной записи нет пароля. Ее может использовать любой, кто включит этот компьютер."
-
-msgid "Password"
-msgstr "Пароль"
-
-msgid "Set a new password"
-msgstr "Задать новый пароль"
-
-msgid "New password"
-msgstr "Новый пароль"
-
-msgid "Verify new password"
-msgstr "Подтвердите новый пароль"
-
-msgid "Set Password"
-msgstr "Задать пароль"
-
-msgid "Your account is protected with a password"
-msgstr "Ваша учетная запись защищена паролем"
-
-msgid "Change password"
-msgstr "Изменить пароль"
-
-msgid "Opens the Users page in Settings"
-msgstr "Открывает страницу «Пользователи» в Настройках"
-
-msgid "For development"
-msgstr "Для разработки"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "Без пароля этим компьютером может пользоваться любой, а приложения могут без запроса получить права администратора. Когда закончите, снова задайте пароль."
-
-msgid "Remove password…"
-msgstr "Удалить пароль…"
-
-msgid "Your account information couldn’t be loaded"
-msgstr "Не удалось загрузить данные учетной записи"
-
-msgid "The passwords don’t match"
-msgstr "Пароли не совпадают"
-
-msgid "The passwords match"
-msgstr "Пароли совпадают"
-
-msgid "Enter the password again to verify it"
-msgstr "Введите пароль еще раз для подтверждения"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "Пароль задан. Он понадобится при следующем входе."
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "Не удалось задать пароль. У Вашей учетной записи по-прежнему нет пароля."
-
-msgid "Remove the password?"
-msgstr "Удалить пароль?"
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "У Вашей учетной записи не будет пароля. Введите текущий пароль для подтверждения."
-
-msgid "Cancel"
-msgstr "Отменить"
-
-msgid "Remove"
-msgstr "Удалить"
-
-msgid "Password removed"
-msgstr "Пароль удален"
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "Не удалось удалить пароль. Текущий пароль по-прежнему действует."
-
-msgid "Set, change or remove the password of your account"
-msgstr "Задать, изменить или удалить пароль Вашей учетной записи"
-
-msgid "password;login;"
-msgstr "пароль;вход;"
-
 msgid "Restart your computer to finish."
 msgstr "Перезагрузите компьютер, чтобы завершить."
 
@@ -143,17 +50,8 @@ msgstr "Доступны обновления"
 msgid "Update Now"
 msgstr "Обновить сейчас"
 
-msgid "Downloading PharOS %s…"
-msgstr "Загрузка PharOS %s…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "Не удалось загрузить обновление"
-
 msgid "The update couldn’t be installed"
 msgstr "Не удалось установить обновление"
-
-msgid "You can keep using your computer and try again later."
-msgstr "Вы можете продолжать пользоваться компьютером и повторить попытку позже."
 
 msgid "Keep PharOS up to date"
 msgstr "Поддерживайте PharOS в актуальном состоянии"
@@ -166,3 +64,36 @@ msgstr "Перезагрузить…"
 
 msgid "Software Update is trying to install new software."
 msgstr "Приложение «Обновление ПО» пытается установить новое программное обеспечение."
+
+msgid "What’s New in PharOS %s"
+msgstr "Что нового в PharOS %s"
+
+msgid "Show on GitHub"
+msgstr "Показать на GitHub"
+
+msgid "System components"
+msgstr "Компоненты системы"
+
+msgid "Updating to PharOS %s"
+msgstr "Обновление до PharOS %s"
+
+msgid "Updating your computer"
+msgstr "Обновление компьютера"
+
+msgid "Preparing…"
+msgstr "Подготовка…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s из %2$s, %3$s/с"
+
+msgid "Your computer will restart to finish the update."
+msgstr "Компьютер перезагрузится, чтобы завершить обновление."
+
+msgid "Not Now"
+msgstr "Не сейчас"
+
+msgid "PharOS %s is ready to install"
+msgstr "PharOS %s готова к установке"
+
+msgid "Updates are ready to install"
+msgstr "Обновления готовы к установке"

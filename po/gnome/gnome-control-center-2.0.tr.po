@@ -94,9 +94,6 @@ msgstr "4G, 5G (Tercih Edilen)"
 msgid "A port to listen on. If set to 'automatic', the port will be chosen randomly when the interface comes up."
 msgstr "Dinlenecek bağlantı noktası. Eğer 'automatic' (otomatik) belirlenirse, arayüz açıldığında bağlantı noktası rastgele seçilecek."
 
-msgid "A_utomatic Login"
-msgstr "_Otomatik Giriş"
-
 msgid "A_utomatic Screen Brightness"
 msgstr "_Otomatik Ekran Parlaklığı"
 
@@ -184,9 +181,6 @@ msgstr "Otomatik _Ekran Kilidi Gecikmesi"
 msgid "Automatic configuration"
 msgstr "Otomatik yapılandır"
 
-msgid "Automatic login opens the user account when the device starts, without requiring authentication. Authentication is still required at other times, such as when unlocking the screen."
-msgstr "Otomatik giriş, aygıt başladığında kimlik doğrulamaksızın kullanıcı hesabını açar. Yine de kimlik doğrulama ekran kilidini kaldırma gibi diğer zamanlarda gerekir."
-
 msgid "Automatic problem reporting"
 msgstr "Otomatik sorun bildirimi"
 
@@ -223,9 +217,6 @@ msgstr "Kalibrasyon, ekran renk ayarlarınızı yönetebileceğiniz profil üret
 
 msgid "Cancel"
 msgstr "Vazgeç"
-
-msgid "Cannot automatically join this type of domain"
-msgstr "Bu türde etki alanına otomatik olarak girilemiyor"
 
 msgid "Change _Wallpaper"
 msgstr "_Duvar Kâğıdını Değiştir"

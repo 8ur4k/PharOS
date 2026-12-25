@@ -497,9 +497,6 @@ msgstr "Bildschirmzeit"
 msgid "Internet Accounts"
 msgstr "Internetaccounts"
 
-msgid "Users & Groups"
-msgstr "Benutzer & Gruppen"
-
 msgid "Printers & Scanners"
 msgstr "Drucker & Scanner"
 
@@ -1177,3 +1174,25 @@ msgstr "Zeige auf ein Teil, um zu sehen, was es ist und wie warm es ist."
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Das Modell dieses Computers ist nicht bekannt, daher gibt es keine Wärmekarte."
+
+msgid "Account"
+msgstr "Account"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Software Update Available"
+msgstr "Softwareupdate verfügbar"
+
+msgid "Remove the password?"
+msgstr "Passwort entfernen?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Ohne Passwort kann jeder diesen Computer verwenden, und Apps erhalten ohne Nachfrage Administratorrechte."
+
+msgid "Remove Password…"
+msgstr "Passwort entfernen …"

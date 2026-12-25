@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "Use at least %d characters"
-msgstr "Utilisez au moins %d caractères"
-
-msgid "Don’t use your user name in the password"
-msgstr "N’utilisez pas votre nom d’utilisateur dans le mot de passe"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "Ce mot de passe est facile à deviner. Variez davantage les caractères"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "Ajoutez des lettres. Un mot de passe composé uniquement de chiffres est facile à deviner"
-
-msgid "This password is very common. Choose another one"
-msgstr "Ce mot de passe est très courant. Choisissez-en un autre"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "Ce compte n’a pas de mot de passe. Toute personne qui allume cet ordinateur peut l’utiliser."
-
-msgid "Password"
-msgstr "Mot de passe"
-
-msgid "Set a new password"
-msgstr "Définir un nouveau mot de passe"
-
-msgid "New password"
-msgstr "Nouveau mot de passe"
-
-msgid "Verify new password"
-msgstr "Confirmer le nouveau mot de passe"
-
-msgid "Set Password"
-msgstr "Définir le mot de passe"
-
-msgid "Your account is protected with a password"
-msgstr "Votre compte est protégé par un mot de passe"
-
-msgid "Change password"
-msgstr "Modifier le mot de passe"
-
-msgid "Opens the Users page in Settings"
-msgstr "Ouvre la page Utilisateurs dans Réglages"
-
-msgid "For development"
-msgstr "Pour le développement"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "Sans mot de passe, tout le monde peut utiliser cet ordinateur et les apps peuvent obtenir un accès administrateur sans demander. Définissez à nouveau un mot de passe quand vous avez terminé."
-
-msgid "Remove password…"
-msgstr "Supprimer le mot de passe…"
-
-msgid "Your account information couldn’t be loaded"
-msgstr "Impossible de charger les informations de votre compte"
-
-msgid "The passwords don’t match"
-msgstr "Les mots de passe ne correspondent pas"
-
-msgid "The passwords match"
-msgstr "Les mots de passe correspondent"
-
-msgid "Enter the password again to verify it"
-msgstr "Saisissez à nouveau le mot de passe pour le confirmer"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "Votre mot de passe est défini. Il vous sera demandé à la prochaine ouverture de session."
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "Impossible de définir le mot de passe. Votre compte n’a toujours pas de mot de passe."
-
-msgid "Remove the password?"
-msgstr "Supprimer le mot de passe ?"
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "Votre compte n’aura plus de mot de passe. Saisissez votre mot de passe actuel pour confirmer."
-
-msgid "Cancel"
-msgstr "Annuler"
-
-msgid "Remove"
-msgstr "Supprimer"
-
-msgid "Password removed"
-msgstr "Mot de passe supprimé"
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "Impossible de supprimer le mot de passe. Votre mot de passe actuel fonctionne toujours."
-
-msgid "Set, change or remove the password of your account"
-msgstr "Définir, modifier ou supprimer le mot de passe de votre compte"
-
-msgid "password;login;"
-msgstr "mot de passe;connexion;session;"
-
 msgid "Restart your computer to finish."
 msgstr "Redémarrez votre ordinateur pour terminer."
 
@@ -143,17 +50,8 @@ msgstr "Des mises à jour sont disponibles"
 msgid "Update Now"
 msgstr "Mettre à jour maintenant"
 
-msgid "Downloading PharOS %s…"
-msgstr "Téléchargement de PharOS %s…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "Impossible de télécharger la mise à jour"
-
 msgid "The update couldn’t be installed"
 msgstr "Impossible d’installer la mise à jour"
-
-msgid "You can keep using your computer and try again later."
-msgstr "Vous pouvez continuer à utiliser votre ordinateur et réessayer plus tard."
 
 msgid "Keep PharOS up to date"
 msgstr "Garder PharOS à jour"
@@ -166,3 +64,36 @@ msgstr "Redémarrer…"
 
 msgid "Software Update is trying to install new software."
 msgstr "Mise à jour de logiciels tente d’installer de nouveaux logiciels."
+
+msgid "What’s New in PharOS %s"
+msgstr "Nouveautés de PharOS %s"
+
+msgid "Show on GitHub"
+msgstr "Afficher sur GitHub"
+
+msgid "System components"
+msgstr "Composants du système"
+
+msgid "Updating to PharOS %s"
+msgstr "Mise à jour vers PharOS %s"
+
+msgid "Updating your computer"
+msgstr "Mise à jour de votre ordinateur"
+
+msgid "Preparing…"
+msgstr "Préparation…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s sur %2$s, %3$s/s"
+
+msgid "Your computer will restart to finish the update."
+msgstr "Votre ordinateur va redémarrer pour terminer la mise à jour."
+
+msgid "Not Now"
+msgstr "Pas maintenant"
+
+msgid "PharOS %s is ready to install"
+msgstr "PharOS %s est prêt à être installé"
+
+msgid "Updates are ready to install"
+msgstr "Les mises à jour sont prêtes à être installées"

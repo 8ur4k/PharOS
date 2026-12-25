@@ -1,8 +1,8 @@
 # Runs in the new system at the end of its installation.
 %post
 grubby --update-kernel=ALL --args="rhgb quiet plymouth.ignore-serial-consoles"
-# the installer has done its work
-dnf remove -y 'anaconda*' livesys-scripts dracut-live
+# the installer has done its work, and realmd is there for it alone
+dnf remove -y 'anaconda*' realmd livesys-scripts dracut-live
 rm -f /etc/dracut.conf.d/90-disc.conf
 # the language is known now
 /usr/local/libexec/pharos/bootscreen

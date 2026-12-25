@@ -497,9 +497,6 @@ msgstr "屏幕使用时间"
 msgid "Internet Accounts"
 msgstr "互联网账户"
 
-msgid "Users & Groups"
-msgstr "用户与群组"
-
 msgid "Printers & Scanners"
 msgstr "打印机与扫描仪"
 
@@ -1176,3 +1173,25 @@ msgstr "将指针移到部件上，可查看其名称和温度。"
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "无法识别此电脑的型号，因此没有热力图。"
+
+msgid "Account"
+msgstr "账户"
+
+msgid "Administrator"
+msgstr "管理员"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "普通"
+
+msgid "Software Update Available"
+msgstr "有可用的软件更新"
+
+msgid "Remove the password?"
+msgstr "要移除密码吗？"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "没有密码时，任何人都可以使用这台电脑，App 也可以不经询问获得管理员权限。"
+
+msgid "Remove Password…"
+msgstr "移除密码…"

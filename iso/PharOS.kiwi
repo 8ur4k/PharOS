@@ -98,6 +98,7 @@
 		<ignore name="yelp"/>
 		<ignore name="fedora-bookmarks"/>
 		<ignore name="gnome-backgrounds"/>
+		<ignore name="sssd*"/>
 		<!-- the disc has to stay below the 2 GB that GitHub allows for one file -->
 		<ignore name="cpp"/>
 		<ignore name="ibus-typing-booster"/>

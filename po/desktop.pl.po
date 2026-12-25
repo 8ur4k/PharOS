@@ -497,9 +497,6 @@ msgstr "Czas przed ekranem"
 msgid "Internet Accounts"
 msgstr "Konta internetowe"
 
-msgid "Users & Groups"
-msgstr "Użytkownicy i grupy"
-
 msgid "Printers & Scanners"
 msgstr "Drukarki i skanery"
 
@@ -1178,3 +1175,25 @@ msgstr "Wskaż część, aby zobaczyć, co to jest i jaką ma temperaturę."
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Model tego komputera nie jest znany, więc mapa ciepła jest niedostępna."
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Standardowe"
+
+msgid "Software Update Available"
+msgstr "Dostępne uaktualnienie oprogramowania"
+
+msgid "Remove the password?"
+msgstr "Usunąć hasło?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Bez hasła każdy może korzystać z tego komputera, a aplikacje mogą bez pytania uzyskać uprawnienia administratora."
+
+msgid "Remove Password…"
+msgstr "Usuń hasło…"

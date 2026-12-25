@@ -497,9 +497,6 @@ msgstr "스크린 타임"
 msgid "Internet Accounts"
 msgstr "인터넷 계정"
 
-msgid "Users & Groups"
-msgstr "사용자 및 그룹"
-
 msgid "Printers & Scanners"
 msgstr "프린터 및 스캐너"
 
@@ -1176,3 +1173,25 @@ msgstr "부품 위에 포인터를 올리면 이름과 온도가 표시됩니다
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "이 컴퓨터의 모델을 알 수 없어 히트맵이 없습니다."
+
+msgid "Account"
+msgstr "계정"
+
+msgid "Administrator"
+msgstr "관리자"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "일반"
+
+msgid "Software Update Available"
+msgstr "소프트웨어 업데이트 사용 가능"
+
+msgid "Remove the password?"
+msgstr "암호를 제거하겠습니까?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "암호가 없으면 누구나 이 컴퓨터를 사용할 수 있고 앱이 묻지 않고 관리자 권한을 얻을 수 있습니다."
+
+msgid "Remove Password…"
+msgstr "암호 제거…"

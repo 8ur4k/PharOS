@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "Use at least %d characters"
-msgstr "Використайте щонайменше %d символів"
-
-msgid "Don’t use your user name in the password"
-msgstr "Не використовуйте в паролі своє ім’я користувача"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "Цей пароль легко вгадати. Використайте різноманітніші символи"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "Додайте літери. Пароль лише з цифр легко вгадати"
-
-msgid "This password is very common. Choose another one"
-msgstr "Цей пароль дуже поширений. Виберіть інший"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "Цей обліковий запис не має пароля. Ним може користуватися кожен, хто ввімкне цей комп’ютер."
-
-msgid "Password"
-msgstr "Пароль"
-
-msgid "Set a new password"
-msgstr "Задати новий пароль"
-
-msgid "New password"
-msgstr "Новий пароль"
-
-msgid "Verify new password"
-msgstr "Підтвердьте новий пароль"
-
-msgid "Set Password"
-msgstr "Задати пароль"
-
-msgid "Your account is protected with a password"
-msgstr "Ваш обліковий запис захищено паролем"
-
-msgid "Change password"
-msgstr "Змінити пароль"
-
-msgid "Opens the Users page in Settings"
-msgstr "Відкриває сторінку «Користувачі» в Параметрах"
-
-msgid "For development"
-msgstr "Для розробки"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "Без пароля цим комп’ютером може користуватися будь-хто, а програми можуть без запиту отримати права адміністратора. Коли завершите, задайте пароль знову."
-
-msgid "Remove password…"
-msgstr "Вилучити пароль…"
-
-msgid "Your account information couldn’t be loaded"
-msgstr "Не вдалося завантажити дані облікового запису"
-
-msgid "The passwords don’t match"
-msgstr "Паролі не збігаються"
-
-msgid "The passwords match"
-msgstr "Паролі збігаються"
-
-msgid "Enter the password again to verify it"
-msgstr "Введіть пароль ще раз, щоб підтвердити його"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "Пароль задано. Він знадобиться під час наступного входу."
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "Не вдалося задати пароль. Ваш обліковий запис досі не має пароля."
-
-msgid "Remove the password?"
-msgstr "Вилучити пароль?"
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "Ваш обліковий запис не матиме пароля. Введіть поточний пароль, щоб підтвердити."
-
-msgid "Cancel"
-msgstr "Скасувати"
-
-msgid "Remove"
-msgstr "Вилучити"
-
-msgid "Password removed"
-msgstr "Пароль вилучено"
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "Не вдалося вилучити пароль. Поточний пароль досі діє."
-
-msgid "Set, change or remove the password of your account"
-msgstr "Задати, змінити або вилучити пароль облікового запису"
-
-msgid "password;login;"
-msgstr "пароль;вхід;"
-
 msgid "Restart your computer to finish."
 msgstr "Перезапустіть комп’ютер, щоб завершити."
 
@@ -143,17 +50,8 @@ msgstr "Доступні оновлення"
 msgid "Update Now"
 msgstr "Оновити зараз"
 
-msgid "Downloading PharOS %s…"
-msgstr "Викачування PharOS %s…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "Не вдалося викачати оновлення"
-
 msgid "The update couldn’t be installed"
 msgstr "Не вдалося інсталювати оновлення"
-
-msgid "You can keep using your computer and try again later."
-msgstr "Ви можете й далі користуватися комп’ютером і повторити спробу пізніше."
 
 msgid "Keep PharOS up to date"
 msgstr "Підтримуйте PharOS в актуальному стані"
@@ -166,3 +64,36 @@ msgstr "Перезапустити…"
 
 msgid "Software Update is trying to install new software."
 msgstr "Програма «Оновлення ПЗ» намагається інсталювати нове програмне забезпечення."
+
+msgid "What’s New in PharOS %s"
+msgstr "Що нового в PharOS %s"
+
+msgid "Show on GitHub"
+msgstr "Показати на GitHub"
+
+msgid "System components"
+msgstr "Компоненти системи"
+
+msgid "Updating to PharOS %s"
+msgstr "Оновлення до PharOS %s"
+
+msgid "Updating your computer"
+msgstr "Оновлення комп’ютера"
+
+msgid "Preparing…"
+msgstr "Підготовка…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s з %2$s, %3$s/с"
+
+msgid "Your computer will restart to finish the update."
+msgstr "Комп’ютер перезапуститься, щоб завершити оновлення."
+
+msgid "Not Now"
+msgstr "Не зараз"
+
+msgid "PharOS %s is ready to install"
+msgstr "PharOS %s готова до інсталяції"
+
+msgid "Updates are ready to install"
+msgstr "Оновлення готові до інсталяції"

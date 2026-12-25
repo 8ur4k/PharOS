@@ -1,0 +1,172 @@
+{
+ "0.1.0": {
+  "en": [
+   "Your account is at the top of Settings, with your picture, name and password in one place.",
+   "When an update is waiting, Settings shows it below your account, and the notification stays until you answer it.",
+   "If you choose Not Now, the update downloads by itself the next time you start your computer.",
+   "Software Update shows what is new, and a single bar with size, speed and percentage until the restart.",
+   "Enterprise login and automatic login are gone."
+  ],
+  "ar": [
+   "حسابك في أعلى الإعدادات، مع صورتك واسمك وكلمة السر في مكان واحد.",
+   "عند توفر تحديث، تعرضه الإعدادات أسفل حسابك، ويبقى الإشعار إلى أن ترد عليه.",
+   "إذا اخترت «ليس الآن»، فسيُنزَّل التحديث تلقائيًا في المرة التالية التي تشغّل فيها الكمبيوتر.",
+   "يعرض تحديث البرامج الجديد في كل إصدار، مع شريط واحد للحجم والسرعة والنسبة المئوية حتى إعادة التشغيل.",
+   "أُزيل حساب المؤسسة وتسجيل الدخول التلقائي."
+  ],
+  "cs": [
+   "Váš účet je v Nastavení úplně nahoře, s obrázkem, jménem a heslem na jednom místě.",
+   "Když čeká aktualizace, Nastavení ji ukáže pod vaším účtem a oznámení zůstane, dokud na něj neodpovíte.",
+   "Když zvolíte Teď ne, aktualizace se sama stáhne při příštím zapnutí počítače.",
+   "Aktualizace softwaru ukazuje, co je nového, a jediný pruh s velikostí, rychlostí a procenty až do restartu.",
+   "Podnikové a automatické přihlášení bylo odstraněno."
+  ],
+  "da": [
+   "Din konto er øverst i Indstillinger med billede, navn og adgangskode samlet ét sted.",
+   "Når en opdatering venter, vises den under din konto i Indstillinger, og meddelelsen bliver, indtil du svarer.",
+   "Hvis du vælger Ikke nu, hentes opdateringen af sig selv, næste gang du starter computeren.",
+   "Softwareopdatering viser, hvad der er nyt, og en enkelt bjælke med størrelse, hastighed og procent indtil genstarten.",
+   "Virksomhedslogin og automatisk login er fjernet."
+  ],
+  "de": [
+   "Dein Account steht in den Einstellungen ganz oben, mit Bild, Name und Passwort an einem Ort.",
+   "Wartet ein Update, zeigen es die Einstellungen unter deinem Account, und die Mitteilung bleibt, bis du antwortest.",
+   "Wählst du „Jetzt nicht“, wird das Update beim nächsten Start des Computers von selbst geladen.",
+   "Die Softwareupdate-App zeigt, was neu ist, und einen einzigen Balken mit Größe, Tempo und Prozent bis zum Neustart.",
+   "Unternehmensanmeldung und automatische Anmeldung wurden entfernt."
+  ],
+  "el": [
+   "Ο λογαριασμός σας βρίσκεται στην κορυφή των Ρυθμίσεων, με εικόνα, όνομα και συνθηματικό σε ένα μέρος.",
+   "Όταν περιμένει μια ενημέρωση, οι Ρυθμίσεις τη δείχνουν κάτω από τον λογαριασμό σας και η γνωστοποίηση μένει μέχρι να απαντήσετε.",
+   "Αν επιλέξετε «Όχι τώρα», η ενημέρωση λαμβάνεται μόνη της την επόμενη φορά που θα ανοίξετε τον υπολογιστή.",
+   "Η Ενημέρωση λογισμικού δείχνει τι νέο υπάρχει και μία μόνο γραμμή με μέγεθος, ταχύτητα και ποσοστό μέχρι την επανεκκίνηση.",
+   "Η εταιρική και η αυτόματη σύνδεση αφαιρέθηκαν."
+  ],
+  "es": [
+   "Tu cuenta está en la parte superior de Ajustes, con tu imagen, nombre y contraseña en un solo lugar.",
+   "Cuando hay una actualización pendiente, Ajustes la muestra debajo de tu cuenta y la notificación permanece hasta que respondas.",
+   "Si eliges Ahora no, la actualización se descarga sola la próxima vez que enciendas el ordenador.",
+   "Actualización de software muestra las novedades y una única barra con tamaño, velocidad y porcentaje hasta el reinicio.",
+   "Se han eliminado el inicio de sesión de empresa y el automático."
+  ],
+  "fi": [
+   "Tilisi on Asetusten yläreunassa: kuva, nimi ja salasana yhdessä paikassa.",
+   "Kun päivitys odottaa, Asetukset näyttää sen tilisi alla, ja ilmoitus pysyy, kunnes vastaat siihen.",
+   "Jos valitset Ei nyt, päivitys latautuu itsestään, kun seuraavan kerran käynnistät tietokoneen.",
+   "Ohjelmiston päivitys näyttää uudet ominaisuudet ja yhden palkin, jossa on koko, nopeus ja prosentit uudelleenkäynnistykseen asti.",
+   "Yrityskirjautuminen ja automaattinen kirjautuminen on poistettu."
+  ],
+  "fr": [
+   "Votre compte se trouve en haut des Réglages, avec votre photo, votre nom et votre mot de passe au même endroit.",
+   "Lorsqu’une mise à jour attend, les Réglages l’affichent sous votre compte et la notification reste jusqu’à votre réponse.",
+   "Si vous choisissez Pas maintenant, la mise à jour se télécharge d’elle-même au prochain démarrage de l’ordinateur.",
+   "Mise à jour de logiciels affiche les nouveautés et une seule barre avec la taille, la vitesse et le pourcentage jusqu’au redémarrage.",
+   "La connexion d’entreprise et la connexion automatique ont été supprimées."
+  ],
+  "hu": [
+   "A fiókja a Beállítások tetején van, a képpel, a névvel és a jelszóval egy helyen.",
+   "Ha frissítés vár, a Beállítások a fiókja alatt mutatja, és az értesítés addig marad, amíg nem válaszol rá.",
+   "Ha a Most nem lehetőséget választja, a frissítés magától letöltődik a számítógép következő indításakor.",
+   "A Szoftverfrissítés megmutatja az újdonságokat, és egyetlen sávot mérettel, sebességgel és százalékkal az újraindításig.",
+   "A vállalati és az automatikus bejelentkezés megszűnt."
+  ],
+  "it": [
+   "Il tuo account è in cima a Impostazioni, con immagine, nome e password in un unico posto.",
+   "Quando c’è un aggiornamento in attesa, Impostazioni lo mostra sotto il tuo account e la notifica resta finché non rispondi.",
+   "Se scegli Non ora, l’aggiornamento si scarica da solo la prossima volta che accendi il computer.",
+   "Aggiornamento Software mostra le novità e un’unica barra con dimensione, velocità e percentuale fino al riavvio.",
+   "L’accesso aziendale e l’accesso automatico sono stati rimossi."
+  ],
+  "ja": [
+   "アカウントが設定の一番上に表示され、写真、名前、パスワードを1か所で管理できます。",
+   "アップデートがあると設定のアカウントの下に表示され、通知は応答するまで残ります。",
+   "「今はしない」を選ぶと、次にコンピュータを起動したときにアップデートが自動的にダウンロードされます。",
+   "ソフトウェアアップデートに新機能が表示され、サイズ、速度、割合が再起動まで1本のバーに表示されます。",
+   "エンタープライズログインと自動ログインを取り除きました。"
+  ],
+  "ko": [
+   "계정이 설정 맨 위에 있으며, 사진, 이름, 암호를 한곳에서 관리할 수 있습니다.",
+   "업데이트가 있으면 설정의 계정 아래에 표시되고, 알림은 응답할 때까지 남아 있습니다.",
+   "나중에를 선택하면 다음에 컴퓨터를 켤 때 업데이트가 자동으로 다운로드됩니다.",
+   "소프트웨어 업데이트가 새로운 기능을 보여 주고, 재시동할 때까지 크기, 속도, 퍼센트를 하나의 막대로 표시합니다.",
+   "기업 로그인과 자동 로그인이 제거되었습니다."
+  ],
+  "nb": [
+   "Kontoen din er øverst i Innstillinger, med bilde, navn og passord på ett sted.",
+   "Når en oppdatering venter, viser Innstillinger den under kontoen din, og varselet blir stående til du svarer.",
+   "Hvis du velger Ikke nå, lastes oppdateringen ned av seg selv neste gang du starter datamaskinen.",
+   "Programvareoppdatering viser hva som er nytt, og én enkelt linje med størrelse, hastighet og prosent frem til omstarten.",
+   "Bedriftspålogging og automatisk pålogging er fjernet."
+  ],
+  "nl": [
+   "Je account staat bovenaan in Instellingen, met je foto, naam en wachtwoord op één plek.",
+   "Als er een update klaarstaat, toont Instellingen die onder je account en blijft de melding staan tot je reageert.",
+   "Als je Niet nu kiest, wordt de update vanzelf gedownload als je de computer de volgende keer opstart.",
+   "Software-update laat zien wat er nieuw is en één balk met grootte, snelheid en percentage tot de herstart.",
+   "Zakelijk inloggen en automatisch inloggen zijn verwijderd."
+  ],
+  "pl": [
+   "Twoje konto jest na samej górze Ustawień, ze zdjęciem, nazwą i hasłem w jednym miejscu.",
+   "Gdy czeka uaktualnienie, Ustawienia pokazują je pod Twoim kontem, a powiadomienie zostaje, dopóki na nie nie odpowiesz.",
+   "Jeśli wybierzesz Nie teraz, uaktualnienie pobierze się samo przy następnym włączeniu komputera.",
+   "Uaktualnienia pokazują, co nowego, oraz jeden pasek z rozmiarem, szybkością i procentami aż do ponownego uruchomienia.",
+   "Logowanie firmowe i logowanie automatyczne zostały usunięte."
+  ],
+  "pt": [
+   "A sua conta está no topo das Definições, com a imagem, o nome e a palavra-passe num só lugar.",
+   "Quando há uma atualização à espera, as Definições mostram-na por baixo da sua conta e a notificação fica até responder.",
+   "Se escolher Agora não, a atualização é descarregada sozinha da próxima vez que ligar o computador.",
+   "A Atualização de software mostra as novidades e uma única barra com tamanho, velocidade e percentagem até ao reinício.",
+   "O início de sessão empresarial e o automático foram removidos."
+  ],
+  "pt_BR": [
+   "Sua conta fica no topo dos Ajustes, com imagem, nome e senha em um só lugar.",
+   "Quando há uma atualização esperando, os Ajustes a mostram abaixo da sua conta e a notificação fica até você responder.",
+   "Se você escolher Agora Não, a atualização será baixada sozinha na próxima vez que você ligar o computador.",
+   "A Atualização de Software mostra as novidades e uma única barra com tamanho, velocidade e porcentagem até o reinício.",
+   "O início de sessão corporativo e o automático foram removidos."
+  ],
+  "ru": [
+   "Ваша учетная запись находится вверху Настроек: фото, имя и пароль в одном месте.",
+   "Когда есть обновление, Настройки показывают его под вашей учетной записью, а уведомление остается, пока вы не ответите.",
+   "Если выбрать «Не сейчас», обновление само загрузится при следующем включении компьютера.",
+   "Обновление ПО показывает, что нового, и одну полосу с размером, скоростью и процентами до самой перезагрузки.",
+   "Корпоративный и автоматический вход удалены."
+  ],
+  "sv": [
+   "Ditt konto finns överst i Inställningar, med bild, namn och lösenord på ett ställe.",
+   "När en uppdatering väntar visar Inställningar den under ditt konto, och notisen ligger kvar tills du svarar.",
+   "Om du väljer Inte nu hämtas uppdateringen av sig själv nästa gång du startar datorn.",
+   "Programuppdatering visar vad som är nytt och en enda stapel med storlek, hastighet och procent fram till omstarten.",
+   "Företagsinloggning och automatisk inloggning är borttagna."
+  ],
+  "tr": [
+   "Hesabınız Ayarlar’ın en üstünde: resminiz, adınız ve parolanız tek bir yerde.",
+   "Bekleyen bir güncelleme olduğunda Ayarlar bunu hesabınızın altında gösterir, bildirim de siz yanıtlayana kadar kalır.",
+   "Şimdi Değil’i seçerseniz güncelleme, bilgisayarınızı bir sonraki açışınızda kendiliğinden indirilir.",
+   "Yazılım Güncelleme yenilikleri ve yeniden başlatmaya kadar boyut, hız ve yüzdeyi tek bir çubukta gösterir.",
+   "Kurumsal giriş ve otomatik giriş kaldırıldı."
+  ],
+  "uk": [
+   "Ваш обліковий запис розташовано вгорі Параметрів: фото, ім’я та пароль в одному місці.",
+   "Коли є оновлення, Параметри показують його під вашим обліковим записом, а сповіщення залишається, доки ви не відповісте.",
+   "Якщо вибрати «Не зараз», оновлення саме завантажиться під час наступного ввімкнення комп’ютера.",
+   "Оновлення ПЗ показує, що нового, і одну смугу з розміром, швидкістю та відсотками аж до перезапуску.",
+   "Корпоративний і автоматичний вхід вилучено."
+  ],
+  "zh_CN": [
+   "你的账户位于“设置”顶部，图片、姓名和密码集中在一处。",
+   "有更新时，“设置”会在你的账户下方显示，通知也会一直保留到你作出回应。",
+   "如果选择“以后”，更新会在你下次启动电脑时自动下载。",
+   "“软件更新”会显示新功能，并用一个进度条显示大小、速度和百分比，直到重新启动。",
+   "企业登录和自动登录已移除。"
+  ],
+  "zh_TW": [
+   "你的帳號位於「設定」最上方，圖片、姓名和密碼集中在一處。",
+   "有更新項目時，「設定」會在你的帳號下方顯示，通知也會保留到你回應為止。",
+   "如果選擇「現在不要」，更新項目會在你下次啟動電腦時自動下載。",
+   "「軟體更新」會顯示新功能，並用單一進度列顯示大小、速度和百分比，直到重新開機。",
+   "企業登入和自動登入已移除。"
+  ]
+ }
+}

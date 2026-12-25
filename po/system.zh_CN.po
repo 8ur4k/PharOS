@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "Use at least %d characters"
-msgstr "请使用至少 %d 个字符"
-
-msgid "Don’t use your user name in the password"
-msgstr "请勿在密码中使用用户名"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "此密码很容易被猜到。请混合使用更多种字符"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "请加入字母。纯数字密码很容易被猜到"
-
-msgid "This password is very common. Choose another one"
-msgstr "此密码非常常见。请另选一个"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "此账户没有密码。任何打开这台电脑的人都可以使用。"
-
-msgid "Password"
-msgstr "密码"
-
-msgid "Set a new password"
-msgstr "设定新密码"
-
-msgid "New password"
-msgstr "新密码"
-
-msgid "Verify new password"
-msgstr "验证新密码"
-
-msgid "Set Password"
-msgstr "设定密码"
-
-msgid "Your account is protected with a password"
-msgstr "您的账户受密码保护"
-
-msgid "Change password"
-msgstr "更改密码"
-
-msgid "Opens the Users page in Settings"
-msgstr "打开“设置”中的“用户”页面"
-
-msgid "For development"
-msgstr "用于开发"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "没有密码时，任何人都可以使用这台电脑，App 也可以不经询问获得管理员权限。完成后请重新设定密码。"
-
-msgid "Remove password…"
-msgstr "移除密码…"
-
-msgid "Your account information couldn’t be loaded"
-msgstr "无法载入您的账户信息"
-
-msgid "The passwords don’t match"
-msgstr "密码不匹配"
-
-msgid "The passwords match"
-msgstr "密码匹配"
-
-msgid "Enter the password again to verify it"
-msgstr "请再次输入密码以验证"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "密码已设定。下次登录时需要使用。"
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "无法设定密码。您的账户仍然没有密码。"
-
-msgid "Remove the password?"
-msgstr "要移除密码吗？"
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "您的账户将没有密码。请输入当前密码以确认。"
-
-msgid "Cancel"
-msgstr "取消"
-
-msgid "Remove"
-msgstr "移除"
-
-msgid "Password removed"
-msgstr "密码已移除"
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "无法移除密码。当前密码仍然有效。"
-
-msgid "Set, change or remove the password of your account"
-msgstr "设定、更改或移除您账户的密码"
-
-msgid "password;login;"
-msgstr "密码;登录;"
-
 msgid "Restart your computer to finish."
 msgstr "请重新启动电脑以完成安装。"
 
@@ -143,17 +50,8 @@ msgstr "有可用的更新"
 msgid "Update Now"
 msgstr "现在更新"
 
-msgid "Downloading PharOS %s…"
-msgstr "正在下载 PharOS %s…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "无法下载更新"
-
 msgid "The update couldn’t be installed"
 msgstr "无法安装更新"
-
-msgid "You can keep using your computer and try again later."
-msgstr "你可以继续使用电脑，稍后再试。"
 
 msgid "Keep PharOS up to date"
 msgstr "让 PharOS 保持最新"
@@ -166,3 +64,36 @@ msgstr "重新启动…"
 
 msgid "Software Update is trying to install new software."
 msgstr "“软件更新”正在尝试安装新软件。"
+
+msgid "What’s New in PharOS %s"
+msgstr "PharOS %s 的新功能"
+
+msgid "Show on GitHub"
+msgstr "在 GitHub 上显示"
+
+msgid "System components"
+msgstr "系统组件"
+
+msgid "Updating to PharOS %s"
+msgstr "正在更新到 PharOS %s"
+
+msgid "Updating your computer"
+msgstr "正在更新电脑"
+
+msgid "Preparing…"
+msgstr "正在准备…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s（共 %2$s），%3$s/秒"
+
+msgid "Your computer will restart to finish the update."
+msgstr "电脑将重新启动以完成更新。"
+
+msgid "Not Now"
+msgstr "以后"
+
+msgid "PharOS %s is ready to install"
+msgstr "PharOS %s 已可安装"
+
+msgid "Updates are ready to install"
+msgstr "更新已可安装"

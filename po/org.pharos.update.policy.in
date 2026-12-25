@@ -5,5 +5,12 @@
     <message>Software Update is trying to install new software.</message>
     <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/pharos/update</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">install</annotate>
+  </action>
+  <!-- looking and loading ahead of time, never installing -->
+  <action id="org.pharos.update.check">
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/pharos/update</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">check</annotate>
   </action>
 </policyconfig>

@@ -3,12 +3,14 @@
 
 Collects each text of PharOS from the source and compares it with po/desktop.*.po and
 po/system.*.po: nothing may be missing, left over, empty, or lose a placeholder. A language is
-either complete or not there at all; then PharOS speaks English, never a mixture.
+either complete or not there at all; then PharOS speaks English, never a mixture. The same goes for news.json, what
+Software Update tells about each version.
 
   python3 languages.py          check
   python3 languages.py list     print the texts
 """
 import glob
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -101,6 +103,10 @@ def main():
                     wrong.append(f'{path}: a list ends with a semicolon: {text}')
                 if '�' in said:
                     wrong.append(f'{path}: broken letter: {said}')
+    for version, said in json.loads(read('news.json')).items():
+        wrong += [f'news.json: {version}: {lang}: missing or not as many lines as in English' for lang in langs['system']
+                  if len([line for line in said.get(lang, []) if line]) != len(said['en'])]
+        wrong += [f'news.json: {version}: {lang}: no such language' for lang in said.keys() - langs['system'] - {'en'}]
     if wrong:
         sys.exit('\n'.join(wrong))
     print(f'{len(langs["desktop"])} languages, {sum(map(len, all_.values()))} texts each: whole')

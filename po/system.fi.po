@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Use at least %d characters"
-msgstr "Käytä vähintään %d merkkiä"
-
-msgid "Don’t use your user name in the password"
-msgstr "Älä käytä salasanassa käyttäjätunnustasi"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "Tämä salasana on helppo arvata. Käytä monipuolisemmin eri merkkejä"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "Lisää kirjaimia. Pelkistä numeroista koostuva salasana on helppo arvata"
-
-msgid "This password is very common. Choose another one"
-msgstr "Tämä salasana on hyvin yleinen. Valitse toinen"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "Tällä tilillä ei ole salasanaa. Kuka tahansa tietokoneen käynnistävä voi käyttää sitä."
-
-msgid "Password"
-msgstr "Salasana"
-
-msgid "Set a new password"
-msgstr "Aseta uusi salasana"
-
-msgid "New password"
-msgstr "Uusi salasana"
-
-msgid "Verify new password"
-msgstr "Vahvista uusi salasana"
-
-msgid "Set Password"
-msgstr "Aseta salasana"
-
-msgid "Your account is protected with a password"
-msgstr "Tilisi on suojattu salasanalla"
-
-msgid "Change password"
-msgstr "Vaihda salasana"
-
-msgid "Opens the Users page in Settings"
-msgstr "Avaa Käyttäjät-sivun Asetuksissa"
-
-msgid "For development"
-msgstr "Kehittämistä varten"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "Ilman salasanaa kuka tahansa voi käyttää tätä tietokonetta, ja apit voivat saada ylläpito-oikeudet kysymättä. Aseta salasana uudelleen, kun olet valmis."
-
-msgid "Remove password…"
-msgstr "Poista salasana…"
-
-msgid "Your account information couldn’t be loaded"
-msgstr "Tilisi tietoja ei voitu ladata"
-
-msgid "The passwords don’t match"
-msgstr "Salasanat eivät täsmää"
-
-msgid "The passwords match"
-msgstr "Salasanat täsmäävät"
-
-msgid "Enter the password again to verify it"
-msgstr "Vahvista salasana kirjoittamalla se uudelleen"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "Salasana on asetettu. Tarvitset sitä, kun kirjaudut seuraavan kerran."
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "Salasanaa ei voitu asettaa. Tililläsi ei edelleenkään ole salasanaa."
-
-msgid "Remove the password?"
-msgstr "Poistetaanko salasana?"
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "Tilillesi ei jää salasanaa. Vahvista kirjoittamalla nykyinen salasanasi."
-
-msgid "Cancel"
-msgstr "Kumoa"
-
-msgid "Remove"
-msgstr "Poista"
-
-msgid "Password removed"
-msgstr "Salasana poistettu"
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "Salasanaa ei voitu poistaa. Nykyinen salasanasi toimii edelleen."
-
-msgid "Set, change or remove the password of your account"
-msgstr "Aseta, vaihda tai poista tilisi salasana"
-
-msgid "password;login;"
-msgstr "salasana;kirjautuminen;"
-
 msgid "Restart your computer to finish."
 msgstr "Viimeistele käynnistämällä tietokone uudelleen."
 
@@ -143,17 +50,8 @@ msgstr "Päivityksiä on saatavilla"
 msgid "Update Now"
 msgstr "Päivitä nyt"
 
-msgid "Downloading PharOS %s…"
-msgstr "Ladataan PharOS %s…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "Päivitystä ei voitu ladata"
-
 msgid "The update couldn’t be installed"
 msgstr "Päivitystä ei voitu asentaa"
-
-msgid "You can keep using your computer and try again later."
-msgstr "Voit jatkaa tietokoneen käyttöä ja yrittää myöhemmin uudelleen."
 
 msgid "Keep PharOS up to date"
 msgstr "Pidä PharOS ajan tasalla"
@@ -166,3 +64,36 @@ msgstr "Käynnistä uudelleen…"
 
 msgid "Software Update is trying to install new software."
 msgstr "Ohjelmiston päivitys yrittää asentaa uusia ohjelmistoja."
+
+msgid "What’s New in PharOS %s"
+msgstr "Uutta PharOS %s:ssa"
+
+msgid "Show on GitHub"
+msgstr "Näytä GitHubissa"
+
+msgid "System components"
+msgstr "Järjestelmän osat"
+
+msgid "Updating to PharOS %s"
+msgstr "Päivitetään versioon PharOS %s"
+
+msgid "Updating your computer"
+msgstr "Päivitetään tietokonetta"
+
+msgid "Preparing…"
+msgstr "Valmistellaan…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s / %2$s, %3$s/s"
+
+msgid "Your computer will restart to finish the update."
+msgstr "Tietokone käynnistyy uudelleen päivityksen viimeistelemiseksi."
+
+msgid "Not Now"
+msgstr "Ei nyt"
+
+msgid "PharOS %s is ready to install"
+msgstr "PharOS %s on valmis asennettavaksi"
+
+msgid "Updates are ready to install"
+msgstr "Päivitykset ovat valmiita asennettaviksi"

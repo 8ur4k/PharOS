@@ -497,9 +497,6 @@ msgstr "Экранное время"
 msgid "Internet Accounts"
 msgstr "Учетные записи интернета"
 
-msgid "Users & Groups"
-msgstr "Пользователи и группы"
-
 msgid "Printers & Scanners"
 msgstr "Принтеры и сканеры"
 
@@ -1178,3 +1175,25 @@ msgstr "Наведите указатель на компонент, чтобы 
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Модель этого компьютера неизвестна, поэтому тепловой карты нет."
+
+msgid "Account"
+msgstr "Учетная запись"
+
+msgid "Administrator"
+msgstr "Администратор"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Стандартная"
+
+msgid "Software Update Available"
+msgstr "Доступно обновление ПО"
+
+msgid "Remove the password?"
+msgstr "Удалить пароль?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Без пароля этим компьютером может пользоваться любой, а приложения могут без запроса получить права администратора."
+
+msgid "Remove Password…"
+msgstr "Удалить пароль…"

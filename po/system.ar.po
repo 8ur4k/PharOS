@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
-msgid "Use at least %d characters"
-msgstr "استخدم %d من الأحرف على الأقل"
-
-msgid "Don’t use your user name in the password"
-msgstr "لا تستخدم اسم المستخدم في كلمة السر"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "يسهل تخمين كلمة السر هذه. استخدم مزيجًا أكثر تنوعًا من الأحرف"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "أضف حروفًا. يسهل تخمين كلمة السر المكونة من أرقام فقط"
-
-msgid "This password is very common. Choose another one"
-msgstr "كلمة السر هذه شائعة جدًا. اختر كلمة أخرى"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "ليس لهذا الحساب كلمة سر. يمكن لأي شخص يشغّل هذا الكمبيوتر استخدامه."
-
-msgid "Password"
-msgstr "كلمة السر"
-
-msgid "Set a new password"
-msgstr "تعيين كلمة سر جديدة"
-
-msgid "New password"
-msgstr "كلمة السر الجديدة"
-
-msgid "Verify new password"
-msgstr "تأكيد كلمة السر الجديدة"
-
-msgid "Set Password"
-msgstr "تعيين كلمة السر"
-
-msgid "Your account is protected with a password"
-msgstr "حسابك محمي بكلمة سر"
-
-msgid "Change password"
-msgstr "تغيير كلمة السر"
-
-msgid "Opens the Users page in Settings"
-msgstr "يفتح صفحة المستخدمين في الإعدادات"
-
-msgid "For development"
-msgstr "للتطوير"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "بدون كلمة سر، يمكن لأي شخص استخدام هذا الكمبيوتر، ويمكن للتطبيقات الحصول على صلاحيات المسؤول دون سؤال. عيّن كلمة سر مجددًا عند الانتهاء."
-
-msgid "Remove password…"
-msgstr "إزالة كلمة السر…"
-
-msgid "Your account information couldn’t be loaded"
-msgstr "تعذر تحميل معلومات حسابك"
-
-msgid "The passwords don’t match"
-msgstr "كلمتا السر غير متطابقتين"
-
-msgid "The passwords match"
-msgstr "كلمتا السر متطابقتان"
-
-msgid "Enter the password again to verify it"
-msgstr "أدخل كلمة السر مرة أخرى لتأكيدها"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "تم تعيين كلمة السر. ستحتاج إليها عند تسجيل الدخول في المرة القادمة."
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "تعذر تعيين كلمة السر. لا يزال حسابك بدون كلمة سر."
-
-msgid "Remove the password?"
-msgstr "هل تريد إزالة كلمة السر؟"
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "لن تكون لحسابك كلمة سر. أدخل كلمة السر الحالية للتأكيد."
-
-msgid "Cancel"
-msgstr "إلغاء"
-
-msgid "Remove"
-msgstr "إزالة"
-
-msgid "Password removed"
-msgstr "تمت إزالة كلمة السر"
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "تعذرت إزالة كلمة السر. لا تزال كلمة السر الحالية تعمل."
-
-msgid "Set, change or remove the password of your account"
-msgstr "تعيين كلمة سر حسابك أو تغييرها أو إزالتها"
-
-msgid "password;login;"
-msgstr "كلمة السر;كلمة المرور;تسجيل الدخول;"
-
 msgid "Restart your computer to finish."
 msgstr "أعد تشغيل الكمبيوتر للإنهاء."
 
@@ -143,17 +50,8 @@ msgstr "تتوفر تحديثات"
 msgid "Update Now"
 msgstr "التحديث الآن"
 
-msgid "Downloading PharOS %s…"
-msgstr "جارٍ تنزيل PharOS %s…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "تعذر تنزيل التحديث"
-
 msgid "The update couldn’t be installed"
 msgstr "تعذر تثبيت التحديث"
-
-msgid "You can keep using your computer and try again later."
-msgstr "يمكنك متابعة استخدام الكمبيوتر والمحاولة مرة أخرى لاحقًا."
 
 msgid "Keep PharOS up to date"
 msgstr "حافظ على تحديث PharOS"
@@ -166,3 +64,36 @@ msgstr "إعادة التشغيل…"
 
 msgid "Software Update is trying to install new software."
 msgstr "يحاول «تحديث البرامج» تثبيت برامج جديدة."
+
+msgid "What’s New in PharOS %s"
+msgstr "الجديد في PharOS %s"
+
+msgid "Show on GitHub"
+msgstr "عرض على GitHub"
+
+msgid "System components"
+msgstr "مكونات النظام"
+
+msgid "Updating to PharOS %s"
+msgstr "جارٍ التحديث إلى PharOS %s"
+
+msgid "Updating your computer"
+msgstr "جارٍ تحديث الكمبيوتر"
+
+msgid "Preparing…"
+msgstr "جارٍ التحضير…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s من %2$s، %3$s/ث"
+
+msgid "Your computer will restart to finish the update."
+msgstr "سيُعاد تشغيل الكمبيوتر لإنهاء التحديث."
+
+msgid "Not Now"
+msgstr "ليس الآن"
+
+msgid "PharOS %s is ready to install"
+msgstr "PharOS %s جاهز للتثبيت"
+
+msgid "Updates are ready to install"
+msgstr "التحديثات جاهزة للتثبيت"

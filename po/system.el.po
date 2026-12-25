@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Use at least %d characters"
-msgstr "Χρησιμοποιήστε τουλάχιστον %d χαρακτήρες"
-
-msgid "Don’t use your user name in the password"
-msgstr "Μη χρησιμοποιείτε το όνομα χρήστη σας στο συνθηματικό"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "Αυτό το συνθηματικό μαντεύεται εύκολα. Χρησιμοποιήστε μεγαλύτερη ποικιλία χαρακτήρων"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "Προσθέστε γράμματα. Ένα συνθηματικό μόνο με ψηφία μαντεύεται εύκολα"
-
-msgid "This password is very common. Choose another one"
-msgstr "Αυτό το συνθηματικό είναι πολύ κοινό. Επιλέξτε άλλο"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "Αυτός ο λογαριασμός δεν έχει συνθηματικό. Όποιος ανάψει αυτόν τον υπολογιστή μπορεί να τον χρησιμοποιήσει."
-
-msgid "Password"
-msgstr "Συνθηματικό"
-
-msgid "Set a new password"
-msgstr "Ορισμός νέου συνθηματικού"
-
-msgid "New password"
-msgstr "Νέο συνθηματικό"
-
-msgid "Verify new password"
-msgstr "Επαλήθευση νέου συνθηματικού"
-
-msgid "Set Password"
-msgstr "Ορισμός συνθηματικού"
-
-msgid "Your account is protected with a password"
-msgstr "Ο λογαριασμός σας προστατεύεται με συνθηματικό"
-
-msgid "Change password"
-msgstr "Αλλαγή συνθηματικού"
-
-msgid "Opens the Users page in Settings"
-msgstr "Ανοίγει τη σελίδα «Χρήστες» στις Ρυθμίσεις"
-
-msgid "For development"
-msgstr "Για ανάπτυξη"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "Χωρίς συνθηματικό, οποιοσδήποτε μπορεί να χρησιμοποιήσει αυτόν τον υπολογιστή και οι εφαρμογές μπορούν να αποκτήσουν πρόσβαση διαχειριστή χωρίς να ρωτήσουν. Ορίστε ξανά συνθηματικό όταν τελειώσετε."
-
-msgid "Remove password…"
-msgstr "Αφαίρεση συνθηματικού…"
-
-msgid "Your account information couldn’t be loaded"
-msgstr "Δεν ήταν δυνατή η φόρτωση των στοιχείων του λογαριασμού σας"
-
-msgid "The passwords don’t match"
-msgstr "Τα συνθηματικά δεν ταιριάζουν"
-
-msgid "The passwords match"
-msgstr "Τα συνθηματικά ταιριάζουν"
-
-msgid "Enter the password again to verify it"
-msgstr "Εισαγάγετε ξανά το συνθηματικό για επαλήθευση"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "Το συνθηματικό ορίστηκε. Θα το χρειαστείτε στην επόμενη σύνδεσή σας."
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "Δεν ήταν δυνατός ο ορισμός του συνθηματικού. Ο λογαριασμός σας εξακολουθεί να μην έχει συνθηματικό."
-
-msgid "Remove the password?"
-msgstr "Αφαίρεση του συνθηματικού;"
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "Ο λογαριασμός σας δεν θα έχει συνθηματικό. Εισαγάγετε το τρέχον συνθηματικό για επιβεβαίωση."
-
-msgid "Cancel"
-msgstr "Ακύρωση"
-
-msgid "Remove"
-msgstr "Αφαίρεση"
-
-msgid "Password removed"
-msgstr "Το συνθηματικό αφαιρέθηκε"
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "Δεν ήταν δυνατή η αφαίρεση του συνθηματικού. Το τρέχον συνθηματικό εξακολουθεί να λειτουργεί."
-
-msgid "Set, change or remove the password of your account"
-msgstr "Ορισμός, αλλαγή ή αφαίρεση του συνθηματικού του λογαριασμού σας"
-
-msgid "password;login;"
-msgstr "συνθηματικό;κωδικός;σύνδεση;"
-
 msgid "Restart your computer to finish."
 msgstr "Επανεκκινήστε τον υπολογιστή σας για ολοκλήρωση."
 
@@ -143,17 +50,8 @@ msgstr "Υπάρχουν διαθέσιμες ενημερώσεις"
 msgid "Update Now"
 msgstr "Ενημέρωση τώρα"
 
-msgid "Downloading PharOS %s…"
-msgstr "Λήψη του PharOS %s…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "Δεν ήταν δυνατή η λήψη της ενημέρωσης"
-
 msgid "The update couldn’t be installed"
 msgstr "Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης"
-
-msgid "You can keep using your computer and try again later."
-msgstr "Μπορείτε να συνεχίσετε να χρησιμοποιείτε τον υπολογιστή σας και να δοκιμάσετε ξανά αργότερα."
 
 msgid "Keep PharOS up to date"
 msgstr "Διατηρήστε το PharOS ενημερωμένο"
@@ -166,3 +64,36 @@ msgstr "Επανεκκίνηση…"
 
 msgid "Software Update is trying to install new software."
 msgstr "Η «Ενημέρωση λογισμικού» προσπαθεί να εγκαταστήσει νέο λογισμικό."
+
+msgid "What’s New in PharOS %s"
+msgstr "Τι νέο υπάρχει στο PharOS %s"
+
+msgid "Show on GitHub"
+msgstr "Εμφάνιση στο GitHub"
+
+msgid "System components"
+msgstr "Στοιχεία συστήματος"
+
+msgid "Updating to PharOS %s"
+msgstr "Ενημέρωση σε PharOS %s"
+
+msgid "Updating your computer"
+msgstr "Ο υπολογιστής ενημερώνεται"
+
+msgid "Preparing…"
+msgstr "Προετοιμασία…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s από %2$s, %3$s/δ"
+
+msgid "Your computer will restart to finish the update."
+msgstr "Ο υπολογιστής σας θα επανεκκινήσει για να ολοκληρωθεί η ενημέρωση."
+
+msgid "Not Now"
+msgstr "Όχι τώρα"
+
+msgid "PharOS %s is ready to install"
+msgstr "Το PharOS %s είναι έτοιμο για εγκατάσταση"
+
+msgid "Updates are ready to install"
+msgstr "Οι ενημερώσεις είναι έτοιμες για εγκατάσταση"

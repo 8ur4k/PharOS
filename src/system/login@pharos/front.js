@@ -58,19 +58,13 @@ export function sizeUp(actor, m) {
         actor.remove_style_class_name('pharos-low');
 }
 
-// Somebody who needs no password: the picture, the name and a button. others: leads to the other people.
-export function Card(user, enter, others = null) {
+// Somebody who needs no password: the picture, the name and a button.
+export function Card(user, enter) {
     const box = new St.BoxLayout({style_class: 'pharos-card', orientation: Clutter.Orientation.VERTICAL, reactive: true});
     global.focus_manager.add_group(box);        // Tab and the arrows walk through the buttons
-    const button = (style_class, label, act) => {
-        const b = new St.Button({style_class, label, can_focus: true, x_align: Clutter.ActorAlign.CENTER});
-        b.connect('clicked', act);
-        box.add_child(b);
-        return b;
-    };
     box.add_child(new UserWidget(user, Clutter.Orientation.VERTICAL));
-    box.button = button('pharos-enter', _('Log In'), enter);
-    if (others)
-        button('pharos-others', Gettext.dgettext('gnome-shell', 'Switch User…'), others);
+    box.button = new St.Button({style_class: 'pharos-enter', label: _('Log In'), can_focus: true, x_align: Clutter.ActorAlign.CENTER});
+    box.button.connect('clicked', enter);
+    box.add_child(box.button);
     return box;
 }

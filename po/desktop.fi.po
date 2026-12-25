@@ -497,9 +497,6 @@ msgstr "Ruutuaika"
 msgid "Internet Accounts"
 msgstr "Internet-tilit"
 
-msgid "Users & Groups"
-msgstr "Käyttäjät ja ryhmät"
-
 msgid "Printers & Scanners"
 msgstr "Tulostimet ja skannerit"
 
@@ -1177,3 +1174,25 @@ msgstr "Osoita osaa, niin näet, mikä se on ja kuinka lämmin se on."
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Tämän tietokoneen mallia ei tunneta, joten lämpökarttaa ei ole."
+
+msgid "Account"
+msgstr "Tili"
+
+msgid "Administrator"
+msgstr "Ylläpitäjä"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Tavallinen"
+
+msgid "Software Update Available"
+msgstr "Ohjelmistopäivitys saatavilla"
+
+msgid "Remove the password?"
+msgstr "Poistetaanko salasana?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Ilman salasanaa kuka tahansa voi käyttää tätä tietokonetta, ja apit voivat saada ylläpito-oikeudet kysymättä."
+
+msgid "Remove Password…"
+msgstr "Poista salasana…"

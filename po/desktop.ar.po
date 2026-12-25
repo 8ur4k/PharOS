@@ -497,9 +497,6 @@ msgstr "مدة استخدام الجهاز"
 msgid "Internet Accounts"
 msgstr "حسابات الإنترنت"
 
-msgid "Users & Groups"
-msgstr "المستخدمون والمجموعات"
-
 msgid "Printers & Scanners"
 msgstr "الطابعات والماسحات الضوئية"
 
@@ -1181,3 +1178,25 @@ msgstr "أشِر إلى أحد الأجزاء لمعرفة ما هو ودرجة 
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "طراز هذا الكمبيوتر غير معروف، لذلك لا توجد خريطة حرارية."
+
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Administrator"
+msgstr "مسؤول"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "قياسي"
+
+msgid "Software Update Available"
+msgstr "يتوفر تحديث للبرامج"
+
+msgid "Remove the password?"
+msgstr "هل تريد إزالة كلمة السر؟"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "بدون كلمة سر، يمكن لأي شخص استخدام هذا الكمبيوتر، ويمكن للتطبيقات الحصول على صلاحيات المسؤول دون سؤال."
+
+msgid "Remove Password…"
+msgstr "إزالة كلمة السر…"

@@ -24,7 +24,8 @@ say "apps"
 gone=()
 for app in gnome-tour mediawriter gnome-boxes gnome-user-docs yelp gnome-browser-connector fedora-bookmarks \
     gnome-classic-session gnome-shell-extension-{background-logo,apps-menu,launch-new-instance,places-menu,window-list,common} \
-    fedora-workstation-backgrounds desktop-backgrounds-gnome f45-backgrounds-{gnome-time-of-day,gnome,base} gnome-backgrounds; do
+    fedora-workstation-backgrounds desktop-backgrounds-gnome f45-backgrounds-{gnome-time-of-day,gnome,base} gnome-backgrounds \
+    realmd sssd-{proxy,kcm,krb5-common,common,nfs-idmap,client}; do
   rpm -q --quiet $app || continue
   if rpm -e --test "${gone[@]}" $app; then gone+=($app); else echo "left alone, something needs it: $app"; fi
 done
@@ -47,7 +48,7 @@ mkdir -p /usr/share/gnome-background-properties; mv /usr/share/backgrounds/pharo
 for d in gtk-3.0 gtk-4.0 firefox terminal apps locale; do fresh "$src/$d" $base/$d; done
 install -m755 "$src/account" $lib/account
 install -m755 "$src/apps/after-crash" $lib/after-crash; rm $base/apps/after-crash
-for a in Password Update; do mv $base/apps/org.pharos.$a.desktop /usr/share/applications/; done
+mv $base/apps/org.pharos.Update.desktop /usr/share/applications/
 mv $base/apps/org.pharos.Update.service /usr/share/dbus-1/services/
 mv $base/apps/pharos-update.{service,timer} $user/; systemctl --global enable -q pharos-update.timer
 # one crash does not take PharOS away for good
@@ -186,6 +187,11 @@ fi
 sed -i 's/^\(title PharOS .*\) 45 (Workstation Edition)$/\1/' /boot/loader/entries/*.conf 2>/dev/null
 rm -rf /usr/local/share/pharos $base/theme $units/gdm.service.d/90-pharos.conf
 rm -f $base/{dark.png,backdrop.js} $lib/plymouth
+rm -f /usr/share/applications/org.pharos.Password.desktop   # 0.0.1; it is in Settings now
+# the login of enterprises leaves an account and folders behind
+if ! rpm -q --quiet sssd-common; then ! id sssd >/dev/null 2>&1 || userdel sssd; rm -rf /etc/sssd /var/{lib/sss,log/sssd}; fi
+# nobody is logged in unasked; only the installation disc does that, and sets it up when it starts
+sed -i '/^[[:space:]]*\(Automatic\|Timed\)Login/d' /etc/gdm/custom.conf
 # last of all: a version that was only installed in part is offered again
 install -m644 "$src/version" $base/version; $lib/refresh
 if running; then

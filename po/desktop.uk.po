@@ -497,9 +497,6 @@ msgstr "Екранний час"
 msgid "Internet Accounts"
 msgstr "Інтернет-облікові записи"
 
-msgid "Users & Groups"
-msgstr "Користувачі та групи"
-
 msgid "Printers & Scanners"
 msgstr "Принтери та сканери"
 
@@ -1178,3 +1175,25 @@ msgstr "Наведіть вказівник на компонент, щоб по
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Модель цього комп’ютера невідома, тому теплової карти немає."
+
+msgid "Account"
+msgstr "Обліковий запис"
+
+msgid "Administrator"
+msgstr "Адміністратор"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Стандартний"
+
+msgid "Software Update Available"
+msgstr "Доступне оновлення ПЗ"
+
+msgid "Remove the password?"
+msgstr "Вилучити пароль?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Без пароля цим комп’ютером може користуватися будь-хто, а програми можуть без запиту отримати права адміністратора."
+
+msgid "Remove Password…"
+msgstr "Вилучити пароль…"

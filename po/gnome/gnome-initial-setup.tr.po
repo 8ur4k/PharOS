@@ -13,9 +13,6 @@ msgstr "Otomatik Sorun Bildirimi"
 msgid "Be careful not to lose your password."
 msgstr "Parolanızı kaybetmemeye çalışın."
 
-msgid "Cannot automatically join this type of domain"
-msgstr "Bu etki alanı türüne otomatik olarak katılınamaz"
-
 msgid "Connecting to the internet helps you get new apps, information, and other upgrades. It also helps set the time and your location automatically."
 msgstr "İnternete bağlanarak yeni uygulamalar, bilgi ve diğer yükseltmeleri edinebilirsiniz. Saati ve konumu otomatik olarak belirlemenize de yarar."
 
@@ -27,9 +24,6 @@ msgstr "Var olan kullanıcı moduna zorla"
 
 msgid "Force live user mode"
 msgstr "Canlı kullanıcı moduna zorla"
-
-msgid "Go online to set up Enterprise Login."
-msgstr "Kurumsal Giriş için internete bağlanın."
 
 msgid "More…"
 msgstr "Daha Fazla…"

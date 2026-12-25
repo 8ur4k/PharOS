@@ -53,6 +53,4 @@
 .pharos-card { spacing: 18px; }
 .pharos-enter { background-color: rgba(40, 12, 84, .55); color: #fff; border: 1px solid rgba(255, 255, 255, .42); border-radius: 999px; padding: 11px 34px; font-size: 15px; font-weight: 600; }
 .pharos-enter:hover, .pharos-enter:focus { background-color: rgba(40, 12, 84, .8); border-color: #ffce7a; }
-.pharos-others { background-color: rgba(40, 12, 84, .5); color: #fff; border-radius: 99px; padding: 6px 16px; font-size: 13px; }
-.pharos-others:hover, .pharos-others:focus { background-color: rgba(40, 12, 84, .75); }
 .pharos-low .pharos-card { spacing: 10px; }

@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Use at least %d characters"
-msgstr "Használjon legalább %d karaktert"
-
-msgid "Don’t use your user name in the password"
-msgstr "Ne használja a felhasználónevét a jelszóban"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "Ez a jelszó könnyen kitalálható. Használjon változatosabb karaktereket"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "Adjon hozzá betűket. A csak számokból álló jelszó könnyen kitalálható"
-
-msgid "This password is very common. Choose another one"
-msgstr "Ez a jelszó nagyon gyakori. Válasszon másikat"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "Ennek a fióknak nincs jelszava. Bárki használhatja, aki bekapcsolja ezt a számítógépet."
-
-msgid "Password"
-msgstr "Jelszó"
-
-msgid "Set a new password"
-msgstr "Új jelszó beállítása"
-
-msgid "New password"
-msgstr "Új jelszó"
-
-msgid "Verify new password"
-msgstr "Új jelszó megerősítése"
-
-msgid "Set Password"
-msgstr "Jelszó beállítása"
-
-msgid "Your account is protected with a password"
-msgstr "Fiókját jelszó védi"
-
-msgid "Change password"
-msgstr "Jelszó módosítása"
-
-msgid "Opens the Users page in Settings"
-msgstr "Megnyitja a Felhasználók oldalt a Beállításokban"
-
-msgid "For development"
-msgstr "Fejlesztéshez"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "Jelszó nélkül bárki használhatja ezt a számítógépet, és az appok kérdés nélkül rendszergazdai hozzáférést kaphatnak. Ha végzett, állítson be újra jelszót."
-
-msgid "Remove password…"
-msgstr "Jelszó eltávolítása…"
-
-msgid "Your account information couldn’t be loaded"
-msgstr "Fiókja adatait nem sikerült betölteni"
-
-msgid "The passwords don’t match"
-msgstr "A jelszavak nem egyeznek"
-
-msgid "The passwords match"
-msgstr "A jelszavak egyeznek"
-
-msgid "Enter the password again to verify it"
-msgstr "Az ellenőrzéshez írja be újra a jelszót"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "A jelszó beállítva. A következő bejelentkezéskor szüksége lesz rá."
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "A jelszót nem sikerült beállítani. Fiókjának továbbra sincs jelszava."
-
-msgid "Remove the password?"
-msgstr "Eltávolítja a jelszót?"
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "Fiókjának nem lesz jelszava. A megerősítéshez írja be jelenlegi jelszavát."
-
-msgid "Cancel"
-msgstr "Mégsem"
-
-msgid "Remove"
-msgstr "Eltávolítás"
-
-msgid "Password removed"
-msgstr "Jelszó eltávolítva"
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "A jelszót nem sikerült eltávolítani. Jelenlegi jelszava továbbra is működik."
-
-msgid "Set, change or remove the password of your account"
-msgstr "Fiókja jelszavának beállítása, módosítása vagy eltávolítása"
-
-msgid "password;login;"
-msgstr "jelszó;bejelentkezés;"
-
 msgid "Restart your computer to finish."
 msgstr "A befejezéshez indítsa újra a számítógépet."
 
@@ -143,17 +50,8 @@ msgstr "Frissítések érhetők el"
 msgid "Update Now"
 msgstr "Frissítés most"
 
-msgid "Downloading PharOS %s…"
-msgstr "A PharOS %s letöltése…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "A frissítést nem sikerült letölteni"
-
 msgid "The update couldn’t be installed"
 msgstr "A frissítést nem sikerült telepíteni"
-
-msgid "You can keep using your computer and try again later."
-msgstr "Tovább használhatja a számítógépet, és később újra megpróbálhatja."
 
 msgid "Keep PharOS up to date"
 msgstr "A PharOS naprakészen tartása"
@@ -166,3 +64,36 @@ msgstr "Újraindítás…"
 
 msgid "Software Update is trying to install new software."
 msgstr "A Szoftverfrissítés új szoftvert próbál telepíteni."
+
+msgid "What’s New in PharOS %s"
+msgstr "A PharOS %s újdonságai"
+
+msgid "Show on GitHub"
+msgstr "Megjelenítés a GitHubon"
+
+msgid "System components"
+msgstr "Rendszerösszetevők"
+
+msgid "Updating to PharOS %s"
+msgstr "Frissítés erre: PharOS %s"
+
+msgid "Updating your computer"
+msgstr "A számítógép frissítése"
+
+msgid "Preparing…"
+msgstr "Előkészítés…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s / %2$s, %3$s/s"
+
+msgid "Your computer will restart to finish the update."
+msgstr "A számítógép újraindul a frissítés befejezéséhez."
+
+msgid "Not Now"
+msgstr "Most nem"
+
+msgid "PharOS %s is ready to install"
+msgstr "A PharOS %s telepítésre kész"
+
+msgid "Updates are ready to install"
+msgstr "A frissítések telepítésre készek"

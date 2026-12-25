@@ -5,99 +5,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Use at least %d characters"
-msgstr "En az %d karakter kullanın"
-
-msgid "Password"
-msgstr "Parola"
-
-msgid "Set a new password"
-msgstr "Yeni Parola Ayarla"
-
-msgid "New password"
-msgstr "Yeni parola"
-
-msgid "Set Password"
-msgstr "Parolayı Ayarla"
-
-msgid "Change password"
-msgstr "Parolayı değiştir"
-
-msgid "Opens the Users page in Settings"
-msgstr "Ayarlar’daki Kullanıcılar sayfasını açar"
-
-msgid "For development"
-msgstr "Geliştirme için"
-
-msgid "Remove password…"
-msgstr "Parolayı kaldır…"
-
-msgid "Remove the password?"
-msgstr "Parola kaldırılsın mı?"
-
-msgid "Cancel"
-msgstr "Vazgeç"
-
-msgid "Remove"
-msgstr "Kaldır"
-
-msgid "Password removed"
-msgstr "Parola kaldırıldı"
-
-msgid "Set, change or remove the password of your account"
-msgstr "Hesabınızın parolasını ayarlayın, değiştirin veya kaldırın"
-
-msgid "password;login;"
-msgstr "parola;şifre;giriş;"
-
-msgid "Don’t use your user name in the password"
-msgstr "Parolada kullanıcı adınızı kullanmayın"
-
-msgid "This password is easy to guess. Use a wider mix of characters"
-msgstr "Bu parolayı tahmin etmek kolay. Daha çeşitli karakterler kullanın"
-
-msgid "Add letters. A password of digits alone is easy to guess"
-msgstr "Harf de ekleyin. Yalnızca rakamlardan oluşan parolayı tahmin etmek kolaydır"
-
-msgid "This password is very common. Choose another one"
-msgstr "Bu parola çok yaygın. Başka bir parola seçin"
-
-msgid "This account has no password. Anyone who turns on this computer can use it."
-msgstr "Bu hesabın parolası yok. Bilgisayarı açan herkes kullanabilir."
-
-msgid "Verify new password"
-msgstr "Yeni parolayı doğrula"
-
-msgid "Your account is protected with a password"
-msgstr "Hesabınız parolayla korunuyor"
-
-msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking. Set a password again when you’re done."
-msgstr "Parola olmadan bu bilgisayarı herkes kullanabilir ve uygulamalar sormadan yönetici yetkisi alabilir. İşiniz bitince yeniden parola ayarlayın."
-
-msgid "Your account information couldn’t be loaded"
-msgstr "Hesap bilgileriniz yüklenemedi"
-
-msgid "The passwords don’t match"
-msgstr "Parolalar eşleşmiyor"
-
-msgid "The passwords match"
-msgstr "Parolalar eşleşiyor"
-
-msgid "Enter the password again to verify it"
-msgstr "Doğrulamak için parolayı yeniden girin"
-
-msgid "Your password was set. You’ll need it the next time you log in."
-msgstr "Parolanız ayarlandı. Bir sonraki girişinizde sorulacak."
-
-msgid "The password couldn’t be set. Your account still has no password."
-msgstr "Parola ayarlanamadı. Hesabınızın hâlâ parolası yok."
-
-msgid "Your account will have no password. Enter your current password to confirm."
-msgstr "Hesabınızın parolası olmayacak. Onaylamak için geçerli parolanızı girin."
-
-msgid "The password couldn’t be removed. Your current password still works."
-msgstr "Parola kaldırılamadı. Geçerli parolanızı kullanmaya devam edebilirsiniz."
-
 msgid "Restart your computer to finish."
 msgstr "Tamamlamak için bilgisayarınızı yeniden başlatın."
 
@@ -143,17 +50,8 @@ msgstr "Güncellemeler var"
 msgid "Update Now"
 msgstr "Şimdi Güncelle"
 
-msgid "Downloading PharOS %s…"
-msgstr "PharOS %s indiriliyor…"
-
-msgid "The update couldn’t be downloaded"
-msgstr "Güncelleme indirilemedi"
-
 msgid "The update couldn’t be installed"
 msgstr "Güncelleme yüklenemedi"
-
-msgid "You can keep using your computer and try again later."
-msgstr "Bilgisayarınızı kullanmaya devam edebilir ve daha sonra yeniden deneyebilirsiniz."
 
 msgid "Keep PharOS up to date"
 msgstr "PharOS’u güncel tutun"
@@ -166,3 +64,36 @@ msgstr "Yeniden Başlat…"
 
 msgid "Software Update is trying to install new software."
 msgstr "Yazılım Güncelleme, yeni yazılım yüklemeye çalışıyor."
+
+msgid "What’s New in PharOS %s"
+msgstr "PharOS %s Yenilikleri"
+
+msgid "Show on GitHub"
+msgstr "GitHub’da Göster"
+
+msgid "System components"
+msgstr "Sistem bileşenleri"
+
+msgid "Updating to PharOS %s"
+msgstr "PharOS %s sürümüne güncelleniyor"
+
+msgid "Updating your computer"
+msgstr "Bilgisayarınız güncelleniyor"
+
+msgid "Preparing…"
+msgstr "Hazırlanıyor…"
+
+msgid "%1$s of %2$s, %3$s per second"
+msgstr "%1$s / %2$s, %3$s/sn"
+
+msgid "Your computer will restart to finish the update."
+msgstr "Güncellemeyi tamamlamak için bilgisayarınız yeniden başlatılacak."
+
+msgid "Not Now"
+msgstr "Şimdi Değil"
+
+msgid "PharOS %s is ready to install"
+msgstr "PharOS %s yüklenmeye hazır"
+
+msgid "Updates are ready to install"
+msgstr "Güncellemeler yüklenmeye hazır"

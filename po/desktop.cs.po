@@ -497,9 +497,6 @@ msgstr "Čas u obrazovky"
 msgid "Internet Accounts"
 msgstr "Internetové účty"
 
-msgid "Users & Groups"
-msgstr "Uživatelé a skupiny"
-
 msgid "Printers & Scanners"
 msgstr "Tiskárny a skenery"
 
@@ -1178,3 +1175,25 @@ msgstr "Ukažte na součást a zjistíte, co to je a jak je teplá."
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Model tohoto počítače není znám, proto není k dispozici tepelná mapa."
+
+msgid "Account"
+msgstr "Účet"
+
+msgid "Administrator"
+msgstr "Správce"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Standardní"
+
+msgid "Software Update Available"
+msgstr "K dispozici je aktualizace softwaru"
+
+msgid "Remove the password?"
+msgstr "Odstranit heslo?"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Bez hesla může tento počítač používat kdokoli a aplikace mohou bez dotazu získat oprávnění správce."
+
+msgid "Remove Password…"
+msgstr "Odstranit heslo…"

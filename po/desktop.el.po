@@ -497,9 +497,6 @@ msgstr "Χρόνος επί οθόνης"
 msgid "Internet Accounts"
 msgstr "Λογαριασμοί διαδικτύου"
 
-msgid "Users & Groups"
-msgstr "Χρήστες και ομάδες"
-
 msgid "Printers & Scanners"
 msgstr "Εκτυπωτές και σαρωτές"
 
@@ -1177,3 +1174,25 @@ msgstr "Τοποθετήστε τον δείκτη σε ένα εξάρτημα 
 
 msgid "The model of this computer is not known, so there is no heat map."
 msgstr "Το μοντέλο αυτού του υπολογιστή δεν είναι γνωστό, οπότε δεν υπάρχει θερμικός χάρτης."
+
+msgid "Account"
+msgstr "Λογαριασμός"
+
+msgid "Administrator"
+msgstr "Διαχειριστής"
+
+msgctxt "Settings"
+msgid "Standard"
+msgstr "Τυπικός"
+
+msgid "Software Update Available"
+msgstr "Διαθέσιμη ενημέρωση λογισμικού"
+
+msgid "Remove the password?"
+msgstr "Αφαίρεση του συνθηματικού;"
+
+msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
+msgstr "Χωρίς συνθηματικό, οποιοσδήποτε μπορεί να χρησιμοποιήσει αυτόν τον υπολογιστή και οι εφαρμογές μπορούν να αποκτήσουν πρόσβαση διαχειριστή χωρίς να ρωτήσουν."
+
+msgid "Remove Password…"
+msgstr "Αφαίρεση συνθηματικού…"
