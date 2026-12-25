@@ -23,6 +23,9 @@ if [ -e "$old/applied-settings" ]; then
   find "$old" -mindepth 1 -maxdepth 1 ! -name desktop.json -exec rm -rf {} +
 fi
 
+# up to 3.6 every update left another picture of each app icon here
+rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/pharos/icons"
+
 # a wallpaper that is no longer there gives way to ours
 for k in picture-uri picture-uri-dark; do
   f=$(gsettings get org.gnome.desktop.background $k); f=${f#"'file://"}; f=${f%"'"}
