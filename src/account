@@ -29,6 +29,18 @@ for k in picture-uri picture-uri-dark; do
   case "$f" in /usr/share/backgrounds/*) [ -e "$f" ] || gsettings reset org.gnome.desktop.background $k ;; esac
 done
 
+# Terminal opened before PharOS came: its only profile is an empty one, and ours takes its place
+t=/org/gnome/Ptyxis; id=$(dconf read $t/default-profile-uuid); id=${id//"'"/}
+if [ -n "$id" ] && [ "$(dconf read $t/profile-uuids)" = "['$id']" ] && [ -z "$(dconf list $t/Profiles/$id/)" ]; then
+  dconf reset $t/default-profile-uuid; dconf reset $t/profile-uuids
+fi
+
+# the alert sound the way Settings stores a choice; without one it calls the sound "Unknown"
+if [ ! -e "$data/sounds/__custom" ]; then
+  for n in bell-terminal bell-window-system; do link /usr/share/sounds/gnome/default/alerts/click.ogg "$data/sounds/__custom/$n.ogg"; done
+  printf '[Sound Theme]\nName=Custom\nInherits=freedesktop\nDirectories=.\n' > "$data/sounds/__custom/index.theme"
+fi
+
 # apps read their style from here only; a style of somebody's own stays
 [ -e "$conf/gtk-4.0/gtk.css" ] || { mkdir -p "$conf/gtk-4.0"; sed "s#@RUNTIME@#$XDG_RUNTIME_DIR#" $base/gtk-4.0/gtk.css > "$conf/gtk-4.0/gtk.css"; }
 [ -e "$conf/gtk-3.0/gtk.css" ] || link $base/gtk-3.0/gtk.css "$conf/gtk-3.0/gtk.css"

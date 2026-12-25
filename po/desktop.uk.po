@@ -593,3 +593,381 @@ msgstr "Замкнений екран"
 
 msgid "Light"
 msgstr "Світлий"
+
+msgid "Remove"
+msgstr "Вилучити"
+
+msgid "Seen Recently"
+msgstr "Нещодавно помічені"
+
+msgid "Add App"
+msgstr "Додати програму"
+
+msgid "Checking…"
+msgstr "Перевірка…"
+
+msgid "Reset DPI Bypass?"
+msgstr "Скинути DPI Bypass?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Усі методи, захищений DNS й автоматичний запуск повернуться до початкового стану. Списки програм і сайтів буде очищено. DPI Bypass залишиться ввімкненим."
+
+msgid "Reset"
+msgstr "Скинути"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Введіть адресу сайту, наприклад discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Адресу не знайдено: можливо, її заблоковано в DNS. Увімкніть захищений DNS."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "Сервер недоступний: можливо, заблоковано його IP-адресу, а цього DPI Bypass обійти не може."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "Сайт не відповів; можливо, його заблоковано."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Не вдалося встановити захищене з’єднання; можливо, хтось у нього втручається."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "З’єднання розірвано, ймовірно, через блокування. Додайте сайт вручну або спробуйте сильніший рівень."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "З’єднання розірвано, ймовірно, через блокування. Увімкніть DPI Bypass і повторіть спробу."
+
+msgid "The site could not be opened."
+msgstr "Не вдалося відкрити сайт."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Відкривається: відповідь %1$d через %2$d мс"
+
+msgid "split"
+msgstr "поділ"
+
+msgid "reordered"
+msgstr "зміна порядку"
+
+msgid "fake packet"
+msgstr "хибний пакет"
+
+msgid "no method"
+msgstr "без методу"
+
+msgid "automatic"
+msgstr "автоматично"
+
+msgid "left alone"
+msgstr "без змін"
+
+msgid "No connections yet"
+msgstr "З’єднань ще немає"
+
+msgid "They appear here as soon as you open a site."
+msgstr "Вони з’являться тут, щойно ви відкриєте сайт."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "З’єднань: %1$s, з методом: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass увімкнено"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass зупинився сам"
+
+msgid "Starting…"
+msgstr "Запуск…"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass вимкнено"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "Обходить блокування інтернет-провайдерів без VPN."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "З’єднання HTTP і HTTPS вибраних програм надсилаються наведеними нижче методами."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "З’єднання HTTP і HTTPS усього комп’ютера надсилаються наведеними нижче методами."
+
+msgid "Your internet works without it"
+msgstr "Інтернет працює без нього"
+
+msgid "The service ended several times in a short while."
+msgstr "Служба кілька разів завершилася за короткий час."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Не вдалося визначити, куди прямували з’єднання."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "З’єднання не проходили через DPI Bypass, хоча інтернет працює."
+
+msgid "DPI Bypass could not be started"
+msgstr "Не вдалося запустити DPI Bypass"
+
+msgid "Another program uses its place in the network."
+msgstr "Його місце в мережі зайняла інша програма."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "Не вдалося завантажити правила брандмауера."
+
+msgid "Secure DNS is not working"
+msgstr "Захищений DNS не працює"
+
+msgid "The DNS provider can’t be reached"
+msgstr "Постачальник DNS недоступний"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Поки що запити йдуть до звичайного DNS. Нижче можна вибрати іншого постачальника."
+
+msgid "Fake packets can’t be sent"
+msgstr "Не вдається надсилати хибні пакети"
+
+msgid "The other methods go on working."
+msgstr "Решта методів працює далі."
+
+msgid "Connections go through DPI Bypass"
+msgstr "З’єднання проходять через DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "Ще не перевірено"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "З’єднання оминули DPI Bypass; його правила завантажено знову"
+
+msgid "No internet connection"
+msgstr "Немає підключення до інтернету"
+
+msgid "That did not work; another try follows"
+msgstr "Не вдалося; буде ще одна спроба"
+
+msgid "The trial connection got no answer"
+msgstr "Пробне з’єднання не отримало відповіді"
+
+msgid "Open now: %s"
+msgstr "Зараз відкрито: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Повторено іншим методом: %1$s, відкрилося: %2$s, без змін: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Сайти, додані вручну: перше повідомлення ділиться на два записи TLS і кілька пакетів."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Сайти, додані вручну: також змінюються порядок і заголовок Host."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Сайти, додані вручну: також надсилається хибне перше повідомлення з іншим іменем сайту. Експериментально."
+
+msgid "You have chosen the methods yourself."
+msgstr "Ви вибрали методи самостійно."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Використовується, коли не вдається визначити автоматично."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Досить для фільтра, замало для сервера, зазвичай від 3 до 8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, зашифровано: %2$s, середній час: %3$s мс"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Застосовується до всіх програм, крім указаних у списку. Якщо програма має проблеми, додайте її сюди."
+
+msgid "Applies only to the apps in the list."
+msgstr "Застосовується лише до програм зі списку."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Програм ще не вибрано: зараз DPI Bypass нічого не робить."
+
+msgid "Only an administrator can change this"
+msgstr "Змінити це може лише адміністратор"
+
+msgid "The service does not answer"
+msgstr "Служба не відповідає"
+
+msgid "Try Again"
+msgstr "Повторити"
+
+msgid "Start automatically"
+msgstr "Запускати автоматично"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "Вмикається під час кожного запуску комп’ютера, навіть якщо ви його вимикали."
+
+msgid "Verify"
+msgstr "Перевірити"
+
+msgid "Relayed connections"
+msgstr "Передані з’єднання"
+
+msgid "With a method"
+msgstr "З методом"
+
+msgid "Data relayed"
+msgstr "Передані дані"
+
+msgid "Applies to"
+msgstr "Застосовувати"
+
+msgid "Whole computer"
+msgstr "До всього комп’ютера"
+
+msgid "Chosen apps"
+msgstr "До вибраних програм"
+
+msgid "Add App…"
+msgstr "Додати програму…"
+
+msgid "Methods"
+msgstr "Методи"
+
+msgid "Level"
+msgstr "Рівень"
+
+msgid "Standard"
+msgstr "Стандартний"
+
+msgid "Strong"
+msgstr "Сильний"
+
+msgid "Strongest"
+msgstr "Найсильніший"
+
+msgid "Custom"
+msgstr "Власний"
+
+msgid "Try another method when a connection does not open"
+msgstr "Пробувати інший метод, якщо з’єднання не відкривається"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Якщо сайт розриває з’єднання, не відповівши, автоматично застосовується наступний метод. Метод, що спрацював, запам’ятовується на годину."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Поділ і виміряний хибний пакет застосовуються до всіх сайтів, решта методів — лише до доданих вручну."
+
+msgid "Send a fake packet to every site"
+msgstr "Надсилати хибний пакет кожному сайту"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Заблоковані сайти відкриваються з першої спроби. Пакет проходить фільтр, але не доходить до сайту; він не надсилається всередині VPN і там, де не вдалося виміряти мережу."
+
+msgid "Split the first message"
+msgstr "Ділити перше повідомлення"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "Перша частина — один байт, другий розріз проходить посередині імені сайту."
+
+msgid "Split the TLS record"
+msgstr "Ділити запис TLS"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Фільтри, що знову збирають частини, не можуть цього прочитати. Деякі банки й установи це відхиляють."
+
+msgid "Change the order"
+msgstr "Змінювати порядок"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "Перша частина губиться в дорозі й приходить останньою. З’єднання відкриваються трохи повільніше."
+
+msgid "Send a fake first message"
+msgstr "Надсилати хибне перше повідомлення"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Повідомлення з іншим іменем сайту йде першим і не доходить до сервера. Експериментально."
+
+msgid "Fake site name"
+msgstr "Хибне ім’я сайту"
+
+msgid "Find the lifetime automatically"
+msgstr "Визначати час життя автоматично"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "У кожній мережі вимірюється шлях до провайдера, щоб пакет пройшов фільтр, але не дійшов до сервера."
+
+msgid "Lifetime (TTL)"
+msgstr "Час життя (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Неправильний порядковий номер"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Не рекомендовано: фільтри, що стежать за номерами, ігнорують такий пакет."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP і QUIC"
+
+msgid "Split HTTP requests"
+msgstr "Ділити запити HTTP"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Посередині методу й імені сайту."
+
+msgid "Change the Host header"
+msgstr "Змінювати заголовок Host"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Він пишеться як «hoSt:» без пробілу. Деякі старі сервери це відхиляють."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "Блокувати QUIC (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Тоді браузери використовують TCP, де методи працюють. Застосовується лише до всього комп’ютера."
+
+msgid "Sites Added by Hand"
+msgstr "Сайти, додані вручну"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Зазвичай не потрібно. Якщо сайт не відкривається, додайте його сюди, і до нього застосуються сильні методи. Якщо він перестав працювати, вилучіть його."
+
+msgid "Add Site"
+msgstr "Додати сайт"
+
+msgid "Strong methods for all sites"
+msgstr "Сильні методи для всіх сайтів"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Не рекомендовано: сайти банків, установ і Microsoft можуть відкриватися на кілька секунд довше."
+
+msgid "Secure DNS"
+msgstr "Захищений DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Обходить блокування за допомогою хибних відповідей DNS."
+
+msgid "Encrypt DNS lookups"
+msgstr "Шифрувати запити DNS"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Імена в локальній мережі й запити всередині VPN залишаються без змін."
+
+msgid "Provider"
+msgstr "Постачальник"
+
+msgid "Lookups"
+msgstr "Запити"
+
+msgid "Flush DNS Cache"
+msgstr "Очистити кеш DNS"
+
+msgid "Site Test"
+msgstr "Перевірка сайту"
+
+msgid "Checks whether a site opens right now."
+msgstr "Перевіряє, чи відкривається сайт просто зараз."
+
+msgid "Address"
+msgstr "Адреса"
+
+msgid "Test"
+msgstr "Тестувати"
+
+msgid "Recent Connections"
+msgstr "Недавні з’єднання"
+
+msgid "By App"
+msgstr "За програмами"
+
+msgid "Reset to Defaults…"
+msgstr "Відновити стандартні параметри…"

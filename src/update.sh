@@ -28,6 +28,8 @@ for app in gnome-tour mediawriter gnome-boxes gnome-user-docs yelp gnome-browser
   rpm -q --quiet $app || continue
   if rpm -e --test "${gone[@]}" $app; then gone+=($app); else echo "left alone, something needs it: $app"; fi
 done
+# the installer of Fedora, where PharOS was put onto one; a new disc still needs its own
+! running || ! rpm -q --quiet anaconda-live || gone+=(anaconda{-live,-webui,-tui,-core,-install-env-deps} livesys-scripts)
 [ ${#gone[@]} = 0 ] || dnf remove -y "${gone[@]}" || echo "WARNING: could not be removed: ${gone[*]}"
 for folder in fedora-workstation gnome; do [ ! -d /usr/share/backgrounds/$folder ] || rmdir --ignore-fail-on-non-empty /usr/share/backgrounds/$folder; done
 # logos without the name of Fedora; the installation disc has them from the start
@@ -142,10 +144,24 @@ if [ -e "$sys/keys/pharos-keys.$(uname -m)" ]; then
   unit keys keys
 else echo "WARNING: no key daemon for $(uname -m)"; fi
 
+say "dpi bypass"
+# off until somebody turns it on in Settings > Network; it says itself whether it starts with the computer
+if [ -e "$sys/dpi/pharos-dpi.$(uname -m)" ]; then
+  install -m755 "$sys/dpi/pharos-dpi.$(uname -m)" $lib/pharos-dpi.new; mv -f $lib/pharos-dpi.new $lib/pharos-dpi
+  install -m644 "$sys/dpi/"pharos-dpi.{service,socket} $units/
+  systemctl enable -q pharos-dpi.socket || echo "WARNING: DPI Bypass could not be enabled"
+else echo "WARNING: no DPI Bypass for $(uname -m)"; fi
+
+say "sound"
+install -Dm644 "$sys/sound/90-pharos.conf" /usr/share/wireplumber/wireplumber.conf.d/90-pharos.conf
+install -Dm644 "$sys/sound/headphones.lua" /usr/share/wireplumber/scripts/pharos/headphones.lua
+
 say "updates"
 install -m755 "$sys/update/update" $lib/update; install -m644 "$sys/update/signers" $base/signers
 install -m644 "$sys/update/org.pharos.update.policy" /usr/share/polkit-1/actions/
 for u in refresh bridge preload; do unit $u boot; done
+install -m644 "$sys/boot/40-pharos.rules" /usr/share/polkit-1/rules.d/
+install -m644 "$sys/boot/70-pharos.rules" /usr/lib/udev/rules.d/
 install -m644 "$sys/boot/pharos-bootscreen.service" $units/
 
 say "boot screen"
@@ -162,7 +178,9 @@ rm -f $base/{dark.png,backdrop.js} $lib/plymouth
 # last of all: a version that was only installed in part is offered again
 install -m644 "$src/version" $base/version; $lib/refresh
 if running; then
-  restorecon -R $data /usr/local/bin /usr/share/locale $exts $base $lib $units $user /usr/share/plymouth/themes /usr/share/icons /usr/share/pixmaps /usr/share/backgrounds /usr/share/applications /usr/share/dbus-1 /usr/share/polkit-1/actions /etc/dconf /etc/os-release
+  restorecon -R $data /usr/local/bin /usr/share/locale $exts $base $lib $units $user /usr/share/plymouth/themes /usr/share/icons /usr/share/pixmaps /usr/share/backgrounds /usr/share/applications /usr/share/dbus-1 /usr/share/polkit-1 /usr/lib/udev/rules.d /etc/dconf /etc/os-release
+  udevadm control --reload; udevadm trigger --sysname-match=rfkill
   systemctl daemon-reload; systemctl restart pharos-keys.service || echo "WARNING: the key daemon did not start"
+  systemctl start pharos-dpi.socket; systemctl try-restart pharos-dpi.service || echo "WARNING: DPI Bypass did not start"
 fi
 say "done"; sleep 0.2; ! grep -q "^WARNING" $log || exit 3

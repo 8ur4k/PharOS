@@ -20,6 +20,9 @@ cursor-theme='PharOS'
 accent-color='purple'
 icon-theme='PharOS'
 
+[org/gnome/desktop/sound]
+theme-name='__custom'
+
 [org/gnome/desktop/wm/keybindings]
 switch-input-source=['<Control>space']
 switch-input-source-backward=['<Shift><Control>space']

@@ -19,6 +19,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Genie effect** when windows are minimised into the dock and come back.
 - **Glass** drawn by a shader: live blur, refraction at the rim and a soft shadow, in dark and light.
 - **Mac keys**: a small daemon makes <kbd>Cmd</kbd>, <kbd>Option</kbd> and <kbd>Control</kbd> act the way Mac hands expect.
+- **DPI Bypass** in Settings > Network, off until you turn it on: opens sites that a provider blocks by looking into connections, for the whole computer or single apps, with encrypted DNS.
 - **Software Update** in Settings > General: new versions of PharOS and of the system underneath, checked and installed together.
 - **Boot, login and lock screens**: a still logo until everything is loaded, then the lighthouse, whose beam opens the finished desktop.
 - **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style, terminal palette and a small password app.
@@ -93,6 +94,7 @@ The version is in `src/version`. `release.sh` signs and publishes a release. A f
 | `src/system/update/` | Checks a release before it is installed |
 | `src/desktop@pharos/` | GNOME Shell extension: dock, menu bar, search, desktop files, glass |
 | `src/system/` | Login and lock screen, boot screens, key daemon, logo |
+| `src/system/dpi/` | DPI Bypass, a system service |
 | `src/system/apps/` | Library that rearranges Settings and Files |
 | `src/firefox/`, `src/gtk-*`, `src/icons/` | Styles and icon theme |
 | `scss/` | Shell styles, on top of GNOME Shell's own Sass |
@@ -100,9 +102,11 @@ The version is in `src/version`. `release.sh` signs and publishes a release. A f
 | `languages.py`, `shortcuts.py` | Check of all languages, list of shortcuts for Settings |
 | `test/` | A small test of the key daemon |
 
-## About the key daemon
+## About the key daemon and DPI Bypass
 
 `pharos-keys` runs as a system service and reads the keyboard so that it can translate shortcuts. It does not store, log or send keystrokes, and its service has no network access. The source is one file: [`pharos-keys.c`](src/system/keys/pharos-keys.c).
+
+`pharos-dpi` runs only while DPI Bypass is on or its page is open. Connections pass through it on this computer only; nothing goes to a server of ours, and what it shows as recent connections is kept in memory. DNS questions go encrypted to the provider chosen on the page. The source is one file: [`pharos-dpi.c`](src/system/dpi/pharos-dpi.c).
 
 ## License
 

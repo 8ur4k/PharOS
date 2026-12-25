@@ -3,13 +3,12 @@
  * Loaded into these two programs only (see the start scripts next to this file). It changes no file of
  * theirs: once a window has been built, its parts are found by name and moved, hidden or
  * renamed. Whatever is not found, because a newer version calls it something else, is left as it is.
- * Colours and spacing are in gtk-4.0/pharos-apps.css.
+ * Colours and spacing are in gtk-4.0/pharos-apps.css. The page of DPI Bypass is in dpi.c.
  */
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <fcntl.h>
 #include <glob.h>
-#include <libintl.h>
 #include <locale.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,79 +16,7 @@
 #include <sys/statvfs.h>
 #include <unistd.h>
 
-typedef void *W;                /* any GObject */
-typedef unsigned long GType;
-typedef int (*Sort)(W, W, void *);
-typedef int (*Filter)(W, void *);
-typedef void (*Header)(W, W, void *);
-typedef void (*Destroy)(void *);
-
-/* the few functions used here; the programs bring the libraries along */
-extern const char *g_type_name_from_instance(W), *g_intern_string(const char *);
-extern GType g_type_from_name(const char *);
-extern W g_object_new(GType, const char *, ...);
-extern void g_object_get(W, const char *, ...), g_object_set(W, const char *, ...);
-extern W g_object_ref(W); extern void g_object_unref(W); extern void g_free(void *);
-extern void *g_object_get_data(W, const char *); extern void g_object_set_data(W, const char *, void *);
-extern W g_object_bind_property(W, const char *, W, const char *, int);
-extern unsigned long g_signal_connect_data(W, const char *, void (*)(void), void *, void *, int);
-extern void g_signal_emit_by_name(W, const char *, ...);
-extern unsigned g_idle_add(int (*)(void *), void *), g_timeout_add(unsigned, int (*)(void *), void *);
-extern unsigned g_idle_add_full(int, int (*)(void *), void *, Destroy);
-extern void g_object_set_data_full(W, const char *, void *, Destroy); extern void *g_variant_new_string(const char *);
-extern const char *g_get_home_dir(void), *g_get_user_data_dir(void), *g_get_user_special_dir(int);
-extern W g_file_new_for_path(const char *); extern char *g_format_size(unsigned long long);
-extern void g_file_measure_disk_usage_async(W, int, int, W, void *, void *, void (*)(W, W, void *), void *);
-extern int g_file_measure_disk_usage_finish(W, W, unsigned long long *, unsigned long long *, unsigned long long *, void **);
-struct list { void *data; struct list *next, *before; }; extern void g_list_free(struct list *);
-extern W g_settings_new(const char *); extern W g_settings_schema_source_get_default(void);
-extern W g_settings_schema_source_lookup(W, const char *, int); extern void g_settings_schema_unref(W);
-extern void g_settings_bind(W, const char *, W, const char *, int);
-extern char *g_settings_get_string(W, const char *); extern int g_settings_set_string(W, const char *, const char *);
-extern const char *g_app_info_get_id(W); extern W g_desktop_app_info_new(const char *);
-extern int g_app_info_launch(W, void *, W, void *); extern W gtk_widget_get_display(W), gdk_display_get_app_launch_context(W);
-extern W g_list_model_get_item(W, unsigned); extern unsigned g_list_model_get_n_items(W);
-extern const char *gtk_buildable_get_buildable_id(W);
-extern W gtk_widget_get_first_child(W), gtk_widget_get_next_sibling(W), gtk_widget_get_parent(W);
-extern void gtk_widget_set_visible(W, int), gtk_widget_add_css_class(W, const char *), gtk_widget_set_size_request(W, int, int);
-extern int gtk_widget_has_css_class(W, const char *);
-extern void gtk_widget_set_margin_top(W, int), gtk_widget_set_margin_bottom(W, int), gtk_widget_set_valign(W, int);
-extern void gtk_widget_set_hexpand(W, int), gtk_widget_set_margin_start(W, int), gtk_widget_set_margin_end(W, int);
-extern void gtk_widget_add_controller(W, W);
-extern W gtk_gesture_click_new(void); extern void gtk_event_controller_set_propagation_phase(W, int);
-extern W gtk_label_new(const char *); extern const char *gtk_label_get_text(W); extern void gtk_label_set_text(W, const char *);
-extern void gtk_label_set_xalign(W, float), gtk_label_set_ellipsize(W, int);
-extern const char *gtk_image_get_icon_name(W); extern W gtk_image_new_from_icon_name(const char *);
-extern int gtk_widget_get_visible(W), gtk_widget_get_direction(W), gtk_widget_activate_action(W, const char *, const char *, ...);
-extern void gtk_widget_set_name(W, const char *);
-extern W gtk_css_provider_new(void); extern void gtk_css_provider_load_from_string(W, const char *), gtk_style_context_add_provider_for_display(W, W, unsigned);
-extern W gtk_separator_new(int); extern W gtk_scale_new_with_range(int, double, double, double); extern W gtk_range_get_adjustment(W);
-extern W gtk_string_list_new(const char *const *);
-extern W gtk_box_new(int, int); extern void gtk_box_append(W, W), gtk_box_remove(W, W);
-extern W gtk_list_box_row_new(void); extern void gtk_list_box_row_set_child(W, W), gtk_list_box_row_set_header(W, W), gtk_list_box_select_row(W, W);
-void gtk_list_box_append(W, W); W adw_navigation_view_find_page(W, const char *);        /* these two pass by here, see below */
-void gtk_list_box_set_filter_func(W, Filter, void *, Destroy);
-extern char *g_utf8_casefold(const char *, long); extern const char *gtk_editable_get_text(W);
-extern const char *gtk_stack_get_visible_child_name(W);
-extern void gtk_search_bar_set_search_mode(W, int); extern int gtk_search_bar_get_search_mode(W);
-extern void adw_header_bar_set_show_title(W, int), adw_header_bar_set_title_widget(W, W);
-extern void adw_header_bar_pack_start(W, W), adw_header_bar_pack_end(W, W), adw_header_bar_remove(W, W);
-extern W adw_clamp_new(void); extern void adw_clamp_set_child(W, W), adw_clamp_set_maximum_size(W, int), adw_clamp_set_tightening_threshold(W, int);
-extern W adw_window_title_new(const char *, const char *);
-extern W adw_navigation_view_get_navigation_stack(W), adw_navigation_view_get_visible_page(W);
-extern int adw_navigation_view_pop_to_page(W, W);
-extern void adw_navigation_view_push(W, W), adw_navigation_view_replace(W, W *, int), adw_navigation_view_add(W, W), adw_navigation_view_remove(W, W);
-extern W adw_navigation_page_new(W, const char *), adw_toolbar_view_new(void), adw_header_bar_new(void), adw_wrap_box_new(void);
-extern const char *adw_navigation_page_get_tag(W);
-extern void adw_toolbar_view_add_top_bar(W, W), adw_toolbar_view_set_content(W, W), adw_wrap_box_append(W, W);
-extern void adw_preferences_group_add(W, W), adw_preferences_group_remove(W, W), adw_preferences_group_set_title(W, const char *);
-extern W adw_preferences_group_new(void), adw_preferences_page_new(void);
-extern void adw_preferences_page_add(W, W), adw_preferences_page_insert(W, W, int), adw_preferences_page_remove(W, W);
-extern GType adw_action_row_get_type(void), adw_switch_row_get_type(void), adw_combo_row_get_type(void);
-extern void adw_action_row_add_suffix(W, W), adw_action_row_add_prefix(W, W);
-
-#define ON(object, signal, f, data) g_signal_connect_data(object, signal, (void (*)(void))(f), data, NULL, 0)
-#define AFTER(object, signal, f, data) g_signal_connect_data(object, signal, (void (*)(void))(f), data, NULL, 1)
+#include "toolkit.h"
 
 static enum { OTHER, SETTINGS, FILES } app;
 static char trying[256];
@@ -130,15 +57,13 @@ static W find(W w, const char *type, const char *id) {
     }
     return NULL;
 }
-static W above(W w, const char *type) {
+W above(W w, const char *type) {
     while (w && !is(w, type)) w = gtk_widget_get_parent(w);
     return w;
 }
 static void hide(W w) { if (w) gtk_widget_set_visible(w, 0); }
 
-/* ---- words: ours come from the same file as those of the desktop */
-#define T(text) dgettext("pharos-desktop", text)
-
+/* ---- words */
 /* the same English words may need others elsewhere: the menu says "lock the screen", Settings "the locked screen" */
 static const char *in_settings(const char *both) {
     const char *said = T(both);
@@ -175,11 +100,13 @@ static void rename_title(W w, const char *said) { g_object_set(w, "title", said,
 #define VPN "network-vpn-symbolic"
 #define DISK "drive-harddisk-symbolic"
 #define LOCK "system-lock-screen-symbolic"
+#define SHIELD "security-high-symbolic"
 static const struct { const char *icon, *tile; int group; const char *under; } PANELS[] = {
     {"network-wireless-symbolic", "blue", 0, NULL},
     {"org.gnome.Settings-bluetooth-symbolic", "blue", 0, NULL},
     {NETWORK, "blue", 0, NULL},
     {VPN, "blue", 0, NULL},
+    {SHIELD, "indigo", 0, NULL},
     {"org.gnome.Settings-mobile-network-symbolic", "green", 0, NULL},
     {"org.gnome.Settings-power-symbolic", "green", 0, NULL},
     {SYSTEM, "grey", 1, NULL},
@@ -248,7 +175,8 @@ static int in_list(W row, void *data) {
 }
 
 static W panels, chosen;        /* the list; the row that was activated last */
-static int clicked, wallpaper, storage;
+static int clicked, wallpaper;
+static void (*inner)(W);       /* a page inside the panel, to be opened with it */
 static void pressed(void) { clicked = 1; }
 
 static W panel_row(const char *icon) {
@@ -288,11 +216,13 @@ static int found(W row, void *data) {
     g_free(typed); g_free(name);
     return hit;
 }
+static void open_storage(W);
 /* the program has opened the panel by now, settle() is still to come */
 static void found_line(W box, W row) {
     const char *icon = g_object_get_data(row, "pharos-line");
     (void)box;
-    if (icon && !strcmp(icon, DISK)) storage = 1;
+    if (icon && !strcmp(icon, DISK)) inner = open_storage;
+    else if (icon && !strcmp(icon, SHIELD)) inner = open_dpi;
     else if (icon) chosen = panel_row(icon);
 }
 /* shows only the group around the widget "id", or all but that one */
@@ -307,7 +237,7 @@ static void part(W panel, const char *id, int only) {
     adw_preferences_group_set_title(group, "");         /* the page has the name already */
 }
 
-static W row_like(const char *title, const char *icon) {
+W row_like(const char *title, const char *icon) {
     W row = g_object_new(g_type_from_name("CcListRow"), "title", title, "icon-name", icon, "show-arrow", 1, "activatable", 1, "use-markup", 0, NULL);
     tile(row);
     return row;
@@ -359,14 +289,14 @@ static void open_under(const char *icon, int slide) {
 }
 static void go_to(W row, void *icon) { (void)row; open_under(icon, 1); }
 
-static void open_storage(W);
 /* After a line was activated: the right page of the panel, its name, and the right line marked. */
 static int settle(void *data) {
     W row = chosen, window = above(panels, "CcWindow"), nav = find(window, "AdwNavigationView", "navigation");
     W stack, first, seen, page, panel = NULL;
-    const int asked = clicked, wall = wallpaper, disk = storage;
+    const int asked = clicked, wall = wallpaper;
+    void (*const page_inside)(W) = inner;
     (void)data;
-    clicked = wallpaper = storage = 0; chosen = NULL;
+    clicked = wallpaper = 0; chosen = NULL; inner = NULL;
     if (row && nav) g_object_get(window, "active-panel", &panel, NULL);
     if (!panel) return 0;
     stack = adw_navigation_view_get_navigation_stack(nav);
@@ -400,7 +330,7 @@ static int settle(void *data) {
         part(panel, "background_chooser", shows(row, WALLPAPER));
         part(panel, "box_vpn", shows(row, VPN));
         gtk_list_box_select_row(panels, row);
-        if (disk) open_storage(panel);
+        if (page_inside) page_inside(panel);
     }
     g_object_unref(first); g_object_unref(stack); g_object_unref(panel);
     return 0;
@@ -630,6 +560,15 @@ static void bluetooth_panel(W panel) {
     if (none) g_object_set(none, "title", T("Bluetooth Not Available"), "description", T("PharOS found no Bluetooth on this computer."), NULL);
 }
 
+/* VPN has its own line in the list; what gets past the filters of the provider without one is here */
+static void network_panel(W panel) {
+    W page = above(find(panel, NULL, "box_vpn"), "AdwPreferencesPage"), group = adw_preferences_group_new(), row = row_like("DPI Bypass", SHIELD);
+    ON(row, "activated", open_dpi, NULL);
+    adw_preferences_group_add(group, row);
+    if (page) adw_preferences_page_add(page, group);
+    part(panel, "box_vpn", 0);
+}
+
 /* the color profiles are in Displays */
 static void display_panel(W panel) {
     W night = find(panel, NULL, "night_light_row"), row;
@@ -819,7 +758,7 @@ void gtk_widget_init_template(W widget) {
             part(widget, "background_chooser", 0);
             if (light) gtk_label_set_text(light, T("Light"));
         }
-        else if (is(widget, "CcNetworkPanel")) part(widget, "box_vpn", 0);
+        else if (is(widget, "CcNetworkPanel")) network_panel(widget);
         else if (is(widget, "CcMultitaskingPanel")) dock_panel(widget);
     } else if (app == FILES && is(widget, "NautilusWindow")) { careful(); files_window(widget); }
 }
@@ -870,6 +809,23 @@ void gtk_list_box_append(W box, W row) {
     if (shows(row, NETWORK)) own_line(box, row, VPN, T("VPN"));
     if (shows(row, PRIVACY)) own_line(box, row, LOCK, P("Lock Screen"));
     if (shows(row, SYSTEM) && box != panels) own_line(box, row, DISK, T("Storage"));
+    if (shows(row, NETWORK) && box != panels) own_line(box, row, SHIELD, "DPI Bypass");
+}
+
+/* Internet Accounts offers an account at Fedora; without its kind in the list there is no line for it. */
+int goa_provider_get_all_finish(struct list **all, W result, void **error) {
+    static int (*real)(struct list **, W, void **);
+    int fine;
+    if (!real) real = (int (*)(struct list **, W, void **))dlsym(RTLD_NEXT, "goa_provider_get_all_finish");
+    fine = real(all, result, error);
+    if (app != SETTINGS || !fine || !all) return fine;
+    for (struct list *l = *all; l; l = l->next) {
+        if (strcmp(goa_provider_get_provider_type(l->data), "fedora")) continue;
+        g_object_unref(l->data);
+        *all = g_list_delete_link(*all, l);
+        break;
+    }
+    return fine;
 }
 
 void gtk_list_box_set_filter_func(W box, Filter filter, void *data, Destroy gone) {

@@ -592,3 +592,381 @@ msgstr "Låsskärm"
 
 msgid "Light"
 msgstr "Ljust"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Seen Recently"
+msgstr "Nyligen sedda"
+
+msgid "Add App"
+msgstr "Lägg till app"
+
+msgid "Checking…"
+msgstr "Kontrollerar…"
+
+msgid "Reset DPI Bypass?"
+msgstr "Vill du återställa DPI Bypass?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Alla metoder, säker DNS och automatisk start återgår till ursprungsläget. Listorna med appar och webbplatser töms. DPI Bypass förblir på."
+
+msgid "Reset"
+msgstr "Återställ"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Ange adressen till en webbplats, till exempel discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Adressen hittades inte: den kan vara blockerad i DNS. Slå på säker DNS."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "Det går inte att nå servern: dess IP-adress kan vara blockerad, vilket DPI Bypass inte kan kringgå."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "Webbplatsen svarade inte. Den kan vara blockerad."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Det gick inte att upprätta en säker anslutning. Något kan finnas emellan."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "Anslutningen bröts, troligen av en blockering. Lägg till webbplatsen manuellt eller prova en starkare nivå."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "Anslutningen bröts, troligen av en blockering. Slå på DPI Bypass och försök igen."
+
+msgid "The site could not be opened."
+msgstr "Det gick inte att öppna webbplatsen."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Öppnas: svar %1$d efter %2$d ms"
+
+msgid "split"
+msgstr "delad"
+
+msgid "reordered"
+msgstr "omordnad"
+
+msgid "fake packet"
+msgstr "falskt paket"
+
+msgid "no method"
+msgstr "ingen metod"
+
+msgid "automatic"
+msgstr "automatiskt"
+
+msgid "left alone"
+msgstr "orörd"
+
+msgid "No connections yet"
+msgstr "Inga anslutningar ännu"
+
+msgid "They appear here as soon as you open a site."
+msgstr "De visas här så fort du öppnar en webbplats."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Anslutningar: %1$s, med en metod: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass är på"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass har stoppat sig själv"
+
+msgid "Starting…"
+msgstr "Startar…"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass är av"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "Kringgår internetleverantörers blockeringar utan VPN."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "HTTP- och HTTPS-anslutningar från valda appar skickas med metoderna nedan."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "HTTP- och HTTPS-anslutningar från hela datorn skickas med metoderna nedan."
+
+msgid "Your internet works without it"
+msgstr "Internet fungerar utan DPI Bypass"
+
+msgid "The service ended several times in a short while."
+msgstr "Tjänsten avslutades flera gånger på kort tid."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Det gick inte att ta reda på vart anslutningarna skulle."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "Anslutningarna kom inte igenom DPI Bypass trots att internet fungerar."
+
+msgid "DPI Bypass could not be started"
+msgstr "Det gick inte att starta DPI Bypass"
+
+msgid "Another program uses its place in the network."
+msgstr "Ett annat program använder dess plats i nätverket."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "Det gick inte att läsa in brandväggens regler."
+
+msgid "Secure DNS is not working"
+msgstr "Säker DNS fungerar inte"
+
+msgid "The DNS provider can’t be reached"
+msgstr "Det går inte att nå DNS-leverantören"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Tills vidare går uppslagningar till vanlig DNS. Du kan välja en annan leverantör nedan."
+
+msgid "Fake packets can’t be sent"
+msgstr "Falska paket kan inte skickas"
+
+msgid "The other methods go on working."
+msgstr "De andra metoderna fortsätter att fungera."
+
+msgid "Connections go through DPI Bypass"
+msgstr "Anslutningar går genom DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "Inte kontrollerat ännu"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "Anslutningar gick förbi DPI Bypass. Reglerna har lästs in igen"
+
+msgid "No internet connection"
+msgstr "Ingen internetanslutning"
+
+msgid "That did not work; another try follows"
+msgstr "Det fungerade inte. Ett nytt försök följer"
+
+msgid "The trial connection got no answer"
+msgstr "Testanslutningen fick inget svar"
+
+msgid "Open now: %s"
+msgstr "Öppna nu: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Nytt försök med annan metod: %1$s, öppnade: %2$s, orörda: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Manuellt tillagda webbplatser: det första meddelandet delas i två TLS-poster och flera paket."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Manuellt tillagda webbplatser: även i ändrad ordning och med ändrat Host-huvud."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Manuellt tillagda webbplatser: även ett falskt första meddelande med ett annat webbplatsnamn. Experimentellt."
+
+msgid "You have chosen the methods yourself."
+msgstr "Du har valt metoderna själv."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Används när den inte kan hittas automatiskt."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Tillräckligt lång för filtret, för kort för servern, oftast 3 till 8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, krypterade: %2$s, genomsnittlig tid: %3$s ms"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Gäller alla appar utom de i listan. Lägg till en app här om den får problem."
+
+msgid "Applies only to the apps in the list."
+msgstr "Gäller endast apparna i listan."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Ingen app har valts ännu: DPI Bypass gör ingenting just nu."
+
+msgid "Only an administrator can change this"
+msgstr "Endast en administratör kan ändra detta"
+
+msgid "The service does not answer"
+msgstr "Tjänsten svarar inte"
+
+msgid "Try Again"
+msgstr "Försök igen"
+
+msgid "Start automatically"
+msgstr "Starta automatiskt"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "På varje gång datorn startar, även om du hade stängt av det."
+
+msgid "Verify"
+msgstr "Kontrollera"
+
+msgid "Relayed connections"
+msgstr "Vidarebefordrade anslutningar"
+
+msgid "With a method"
+msgstr "Med en metod"
+
+msgid "Data relayed"
+msgstr "Vidarebefordrade data"
+
+msgid "Applies to"
+msgstr "Gäller"
+
+msgid "Whole computer"
+msgstr "Hela datorn"
+
+msgid "Chosen apps"
+msgstr "Valda appar"
+
+msgid "Add App…"
+msgstr "Lägg till app…"
+
+msgid "Methods"
+msgstr "Metoder"
+
+msgid "Level"
+msgstr "Nivå"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Strong"
+msgstr "Stark"
+
+msgid "Strongest"
+msgstr "Starkast"
+
+msgid "Custom"
+msgstr "Anpassad"
+
+msgid "Try another method when a connection does not open"
+msgstr "Prova en annan metod när en anslutning inte öppnas"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Om en webbplats bryter anslutningen innan den svarar provas nästa metod automatiskt. Det som fungerade sparas i en timme."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Delning och det uppmätta falska paketet gäller alla webbplatser, övriga metoder endast manuellt tillagda webbplatser."
+
+msgid "Send a fake packet to every site"
+msgstr "Skicka ett falskt paket till varje webbplats"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Blockerade webbplatser öppnas på första försöket. Paketet passerar filtret men når aldrig webbplatsen. Det skickas inte i ett VPN eller när nätverket inte kunde mätas."
+
+msgid "Split the first message"
+msgstr "Dela det första meddelandet"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "Den första delen är en byte och det andra snittet går mitt i webbplatsens namn."
+
+msgid "Split the TLS record"
+msgstr "Dela TLS-posten"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Filter som sätter ihop delarna igen kan inte läsa detta. Vissa banker och myndigheter nekar det."
+
+msgid "Change the order"
+msgstr "Ändra ordningen"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "Den första delen går förlorad på vägen och kommer fram sist. Anslutningar öppnas lite långsammare."
+
+msgid "Send a fake first message"
+msgstr "Skicka ett falskt första meddelande"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Ett meddelande med ett annat webbplatsnamn går före och når inte servern. Experimentellt."
+
+msgid "Fake site name"
+msgstr "Falskt webbplatsnamn"
+
+msgid "Find the lifetime automatically"
+msgstr "Hitta livslängden automatiskt"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "I varje nätverk mäts vägen till leverantören så att paketet passerar filtret men inte når servern."
+
+msgid "Lifetime (TTL)"
+msgstr "Livslängd (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Felaktigt sekvensnummer"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Rekommenderas inte: filter som följer numren ignorerar ett sådant paket."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP och QUIC"
+
+msgid "Split HTTP requests"
+msgstr "Dela HTTP-förfrågningar"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Mitt i metoden och i webbplatsens namn."
+
+msgid "Change the Host header"
+msgstr "Ändra Host-huvudet"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Det skrivs som ”hoSt:” utan mellanslag. Vissa gamla servrar nekar det."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "Blockera QUIC (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Webbläsare använder då TCP, där metoderna fungerar. Gäller endast hela datorn."
+
+msgid "Sites Added by Hand"
+msgstr "Manuellt tillagda webbplatser"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Behövs oftast inte. Lägg till en webbplats här om den inte öppnas så gäller de starka metoderna för den. Ta bort den om den slutar fungera."
+
+msgid "Add Site"
+msgstr "Lägg till webbplats"
+
+msgid "Strong methods for all sites"
+msgstr "Starka metoder för alla webbplatser"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Rekommenderas inte: banker, myndigheter och Microsoft kan ta några sekunder längre att öppna."
+
+msgid "Secure DNS"
+msgstr "Säker DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Kringgår blockeringar med falska DNS-svar."
+
+msgid "Encrypt DNS lookups"
+msgstr "Kryptera DNS-uppslagningar"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Namn i det lokala nätverket och uppslagningar i ett VPN går som de är."
+
+msgid "Provider"
+msgstr "Leverantör"
+
+msgid "Lookups"
+msgstr "Uppslagningar"
+
+msgid "Flush DNS Cache"
+msgstr "Rensa DNS-cachen"
+
+msgid "Site Test"
+msgstr "Webbplatstest"
+
+msgid "Checks whether a site opens right now."
+msgstr "Kontrollerar om en webbplats kan öppnas just nu."
+
+msgid "Address"
+msgstr "Adress"
+
+msgid "Test"
+msgstr "Testa"
+
+msgid "Recent Connections"
+msgstr "Senaste anslutningar"
+
+msgid "By App"
+msgstr "Per app"
+
+msgid "Reset to Defaults…"
+msgstr "Återställ till standard…"

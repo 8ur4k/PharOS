@@ -31,9 +31,9 @@ def texts():
     for f in sorted(glob.glob('src/desktop@pharos/*.js') + glob.glob('src/system/login@pharos/*.js')):
         for m in JS.findall(read(f)) + PLURAL.findall(read(f)):
             desktop.setdefault(m.replace("\\'", "'"), f)
-    f = 'src/system/apps/pharos-apps.c'
-    for m in [a or b for a, b in C.findall(read(f))] + NAMES.findall(read(f)) + ['Settings\4' + m for m in SETTINGS.findall(read(f))]:
-        desktop.setdefault(m, f)
+    for f in glob.glob('src/system/apps/*.c'):
+        for m in [a or b for a, b in C.findall(read(f))] + NAMES.findall(read(f)) + ['Settings\4' + m for m in SETTINGS.findall(read(f))]:
+            desktop.setdefault(m, f)
     for f in glob.glob('src/desktop@pharos/schemas/*.xml'):
         for k in ET.parse(f).getroot().iter('key'):
             if k.get('type') == 'as':

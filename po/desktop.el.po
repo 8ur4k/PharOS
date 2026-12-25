@@ -592,3 +592,381 @@ msgstr "Οθόνη κλειδώματος"
 
 msgid "Light"
 msgstr "Ανοιχτόχρωμη"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgid "Seen Recently"
+msgstr "Εμφανίστηκαν πρόσφατα"
+
+msgid "Add App"
+msgstr "Προσθήκη εφαρμογής"
+
+msgid "Checking…"
+msgstr "Γίνεται έλεγχος…"
+
+msgid "Reset DPI Bypass?"
+msgstr "Επαναφορά του DPI Bypass;"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Όλες οι μέθοδοι, το ασφαλές DNS και η αυτόματη εκκίνηση επιστρέφουν στην αρχική τους κατάσταση. Οι λίστες εφαρμογών και ιστότοπων αδειάζουν. Το DPI Bypass παραμένει ενεργό."
+
+msgid "Reset"
+msgstr "Επαναφορά"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Εισαγάγετε τη διεύθυνση ενός ιστότοπου, για παράδειγμα discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Η διεύθυνση δεν βρέθηκε: ίσως είναι αποκλεισμένη στο DNS. Ενεργοποιήστε το ασφαλές DNS."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "Δεν είναι δυνατή η πρόσβαση στον διακομιστή: ίσως είναι αποκλεισμένη η διεύθυνση IP του, κάτι που το DPI Bypass δεν μπορεί να παρακάμψει."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "Ο ιστότοπος δεν απάντησε· ίσως είναι αποκλεισμένος."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Δεν ήταν δυνατή η ασφαλής σύνδεση· ίσως παρεμβάλλεται κάτι."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "Η σύνδεση διακόπηκε, πιθανότατα λόγω αποκλεισμού. Προσθέστε τον ιστότοπο χειροκίνητα ή δοκιμάστε ισχυρότερο επίπεδο."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "Η σύνδεση διακόπηκε, πιθανότατα λόγω αποκλεισμού. Ενεργοποιήστε το DPI Bypass και δοκιμάστε ξανά."
+
+msgid "The site could not be opened."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του ιστότοπου."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Ανοίγει: απάντηση %1$d μετά από %2$d ms"
+
+msgid "split"
+msgstr "διαίρεση"
+
+msgid "reordered"
+msgstr "αλλαγή σειράς"
+
+msgid "fake packet"
+msgstr "ψεύτικο πακέτο"
+
+msgid "no method"
+msgstr "χωρίς μέθοδο"
+
+msgid "automatic"
+msgstr "αυτόματα"
+
+msgid "left alone"
+msgstr "αμετάβλητη"
+
+msgid "No connections yet"
+msgstr "Καμία σύνδεση ακόμη"
+
+msgid "They appear here as soon as you open a site."
+msgstr "Εμφανίζονται εδώ μόλις ανοίξετε έναν ιστότοπο."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Συνδέσεις: %1$s, με μέθοδο: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "Το DPI Bypass είναι ενεργό"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "Το DPI Bypass σταμάτησε από μόνο του"
+
+msgid "Starting…"
+msgstr "Εκκίνηση…"
+
+msgid "DPI Bypass is off"
+msgstr "Το DPI Bypass είναι ανενεργό"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "Παρακάμπτει τους αποκλεισμούς των παρόχων διαδικτύου χωρίς VPN."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "Οι συνδέσεις HTTP και HTTPS των επιλεγμένων εφαρμογών αποστέλλονται με τις παρακάτω μεθόδους."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "Οι συνδέσεις HTTP και HTTPS ολόκληρου του υπολογιστή αποστέλλονται με τις παρακάτω μεθόδους."
+
+msgid "Your internet works without it"
+msgstr "Το διαδίκτυο λειτουργεί χωρίς αυτό"
+
+msgid "The service ended several times in a short while."
+msgstr "Η υπηρεσία τερματίστηκε πολλές φορές σε σύντομο διάστημα."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Δεν ήταν δυνατός ο εντοπισμός του προορισμού των συνδέσεων."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "Οι συνδέσεις δεν πέρασαν από το DPI Bypass, παρόλο που το διαδίκτυο λειτουργεί."
+
+msgid "DPI Bypass could not be started"
+msgstr "Δεν ήταν δυνατή η εκκίνηση του DPI Bypass"
+
+msgid "Another program uses its place in the network."
+msgstr "Ένα άλλο πρόγραμμα χρησιμοποιεί τη θέση του στο δίκτυο."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "Δεν ήταν δυνατή η φόρτωση των κανόνων του τείχους προστασίας."
+
+msgid "Secure DNS is not working"
+msgstr "Το ασφαλές DNS δεν λειτουργεί"
+
+msgid "The DNS provider can’t be reached"
+msgstr "Δεν είναι δυνατή η πρόσβαση στον πάροχο DNS"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Προς το παρόν, τα ερωτήματα πηγαίνουν στο κανονικό DNS. Μπορείτε να επιλέξετε άλλον πάροχο παρακάτω."
+
+msgid "Fake packets can’t be sent"
+msgstr "Δεν είναι δυνατή η αποστολή ψεύτικων πακέτων"
+
+msgid "The other methods go on working."
+msgstr "Οι άλλες μέθοδοι συνεχίζουν να λειτουργούν."
+
+msgid "Connections go through DPI Bypass"
+msgstr "Οι συνδέσεις περνούν από το DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "Δεν έχει ελεγχθεί ακόμη"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "Οι συνδέσεις παρέκαμψαν το DPI Bypass· οι κανόνες του φορτώθηκαν ξανά"
+
+msgid "No internet connection"
+msgstr "Δεν υπάρχει σύνδεση στο διαδίκτυο"
+
+msgid "That did not work; another try follows"
+msgstr "Δεν πέτυχε· ακολουθεί νέα προσπάθεια"
+
+msgid "The trial connection got no answer"
+msgstr "Η δοκιμαστική σύνδεση δεν έλαβε απάντηση"
+
+msgid "Open now: %s"
+msgstr "Ανοιχτές τώρα: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Νέα προσπάθεια με άλλη μέθοδο: %1$s, άνοιξαν: %2$s, αμετάβλητες: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Ιστότοποι που προστέθηκαν χειροκίνητα: το πρώτο μήνυμα διαιρείται σε δύο εγγραφές TLS και αρκετά πακέτα."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Ιστότοποι που προστέθηκαν χειροκίνητα: αλλάζουν επίσης η σειρά και η κεφαλίδα Host."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Ιστότοποι που προστέθηκαν χειροκίνητα: αποστέλλεται επίσης ένα ψεύτικο πρώτο μήνυμα με άλλο όνομα ιστότοπου. Πειραματικό."
+
+msgid "You have chosen the methods yourself."
+msgstr "Επιλέξατε οι ίδιοι τις μεθόδους."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Χρησιμοποιείται όταν δεν μπορεί να βρεθεί αυτόματα."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Αρκετή για το φίλτρο, πολύ μικρή για τον διακομιστή, συνήθως 3 έως 8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, κρυπτογραφημένα: %2$s, μέσος χρόνος: %3$s ms"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Ισχύει για όλες τις εφαρμογές εκτός από όσες είναι στη λίστα. Αν μια εφαρμογή έχει πρόβλημα, προσθέστε την εδώ."
+
+msgid "Applies only to the apps in the list."
+msgstr "Ισχύει μόνο για τις εφαρμογές στη λίστα."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Δεν έχει επιλεγεί εφαρμογή: το DPI Bypass δεν κάνει τίποτα αυτή τη στιγμή."
+
+msgid "Only an administrator can change this"
+msgstr "Μόνο ένας διαχειριστής μπορεί να το αλλάξει"
+
+msgid "The service does not answer"
+msgstr "Η υπηρεσία δεν απαντά"
+
+msgid "Try Again"
+msgstr "Δοκιμή ξανά"
+
+msgid "Start automatically"
+msgstr "Αυτόματη εκκίνηση"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "Ενεργό σε κάθε εκκίνηση του υπολογιστή, ακόμη κι αν το είχατε απενεργοποιήσει."
+
+msgid "Verify"
+msgstr "Επαλήθευση"
+
+msgid "Relayed connections"
+msgstr "Συνδέσεις που προωθήθηκαν"
+
+msgid "With a method"
+msgstr "Με μέθοδο"
+
+msgid "Data relayed"
+msgstr "Δεδομένα που προωθήθηκαν"
+
+msgid "Applies to"
+msgstr "Ισχύει για"
+
+msgid "Whole computer"
+msgstr "Όλο τον υπολογιστή"
+
+msgid "Chosen apps"
+msgstr "Επιλεγμένες εφαρμογές"
+
+msgid "Add App…"
+msgstr "Προσθήκη εφαρμογής…"
+
+msgid "Methods"
+msgstr "Μέθοδοι"
+
+msgid "Level"
+msgstr "Επίπεδο"
+
+msgid "Standard"
+msgstr "Τυπικό"
+
+msgid "Strong"
+msgstr "Ισχυρό"
+
+msgid "Strongest"
+msgstr "Ισχυρότερο"
+
+msgid "Custom"
+msgstr "Προσαρμοσμένο"
+
+msgid "Try another method when a connection does not open"
+msgstr "Δοκιμή άλλης μεθόδου όταν μια σύνδεση δεν ανοίγει"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Αν ένας ιστότοπος διακόψει τη σύνδεση πριν απαντήσει, δοκιμάζεται αυτόματα η επόμενη μέθοδος. Όποια πέτυχε απομνημονεύεται για μία ώρα."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Η διαίρεση και το μετρημένο ψεύτικο πακέτο ισχύουν για όλους τους ιστότοπους, οι άλλες μέθοδοι μόνο για όσους προστέθηκαν χειροκίνητα."
+
+msgid "Send a fake packet to every site"
+msgstr "Αποστολή ψεύτικου πακέτου σε κάθε ιστότοπο"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Οι αποκλεισμένοι ιστότοποι ανοίγουν με την πρώτη προσπάθεια. Το πακέτο περνά το φίλτρο αλλά δεν φτάνει ποτέ στον ιστότοπο· δεν αποστέλλεται μέσα σε VPN ή όταν δεν ήταν δυνατή η μέτρηση του δικτύου."
+
+msgid "Split the first message"
+msgstr "Διαίρεση του πρώτου μηνύματος"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "Το πρώτο τμήμα είναι ένα byte, η δεύτερη τομή περνά από τη μέση του ονόματος του ιστότοπου."
+
+msgid "Split the TLS record"
+msgstr "Διαίρεση της εγγραφής TLS"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Τα φίλτρα που επανασυνθέτουν τα τμήματα δεν μπορούν να τη διαβάσουν. Ορισμένες τράπεζες και υπηρεσίες την απορρίπτουν."
+
+msgid "Change the order"
+msgstr "Αλλαγή σειράς"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "Το πρώτο τμήμα χάνεται στη διαδρομή και φτάνει τελευταίο. Οι συνδέσεις ανοίγουν λίγο πιο αργά."
+
+msgid "Send a fake first message"
+msgstr "Αποστολή ψεύτικου πρώτου μηνύματος"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Ένα μήνυμα με άλλο όνομα ιστότοπου προηγείται και δεν φτάνει στον διακομιστή. Πειραματικό."
+
+msgid "Fake site name"
+msgstr "Ψεύτικο όνομα ιστότοπου"
+
+msgid "Find the lifetime automatically"
+msgstr "Αυτόματη εύρεση διάρκειας ζωής"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "Σε κάθε δίκτυο μετράται η διαδρομή έως τον πάροχο, ώστε το πακέτο να περνά το φίλτρο αλλά να μη φτάνει στον διακομιστή."
+
+msgid "Lifetime (TTL)"
+msgstr "Διάρκεια ζωής (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Λανθασμένος αριθμός ακολουθίας"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Δεν συνιστάται: τα φίλτρα που παρακολουθούν τους αριθμούς αγνοούν ένα τέτοιο πακέτο."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP και QUIC"
+
+msgid "Split HTTP requests"
+msgstr "Διαίρεση αιτημάτων HTTP"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Στη μέση της μεθόδου και του ονόματος του ιστότοπου."
+
+msgid "Change the Host header"
+msgstr "Αλλαγή της κεφαλίδας Host"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Γράφεται ως «hoSt:» χωρίς κενό. Ορισμένοι παλιοί διακομιστές το απορρίπτουν."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "Αποκλεισμός QUIC (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Τα προγράμματα περιήγησης χρησιμοποιούν τότε TCP, όπου λειτουργούν οι μέθοδοι. Ισχύει μόνο για όλο τον υπολογιστή."
+
+msgid "Sites Added by Hand"
+msgstr "Ιστότοποι που προστέθηκαν χειροκίνητα"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Συνήθως δεν χρειάζεται. Αν ένας ιστότοπος δεν ανοίγει, προσθέστε τον εδώ για να ισχύσουν οι ισχυρές μέθοδοι. Αν σταματήσει να λειτουργεί, αφαιρέστε τον."
+
+msgid "Add Site"
+msgstr "Προσθήκη ιστότοπου"
+
+msgid "Strong methods for all sites"
+msgstr "Ισχυρές μέθοδοι για όλους τους ιστότοπους"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Δεν συνιστάται: τράπεζες, υπηρεσίες και η Microsoft ίσως ανοίγουν με καθυστέρηση λίγων δευτερολέπτων."
+
+msgid "Secure DNS"
+msgstr "Ασφαλές DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Παρακάμπτει αποκλεισμούς που γίνονται με ψευδείς απαντήσεις DNS."
+
+msgid "Encrypt DNS lookups"
+msgstr "Κρυπτογράφηση ερωτημάτων DNS"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Τα ονόματα στο τοπικό δίκτυο και τα ερωτήματα μέσα σε VPN μένουν ως έχουν."
+
+msgid "Provider"
+msgstr "Πάροχος"
+
+msgid "Lookups"
+msgstr "Ερωτήματα"
+
+msgid "Flush DNS Cache"
+msgstr "Εκκαθάριση κρυφής μνήμης DNS"
+
+msgid "Site Test"
+msgstr "Δοκιμή ιστότοπου"
+
+msgid "Checks whether a site opens right now."
+msgstr "Ελέγχει αν ένας ιστότοπος ανοίγει αυτή τη στιγμή."
+
+msgid "Address"
+msgstr "Διεύθυνση"
+
+msgid "Test"
+msgstr "Δοκιμή"
+
+msgid "Recent Connections"
+msgstr "Πρόσφατες συνδέσεις"
+
+msgid "By App"
+msgstr "Ανά εφαρμογή"
+
+msgid "Reset to Defaults…"
+msgstr "Επαναφορά προεπιλογών…"

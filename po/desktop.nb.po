@@ -592,3 +592,381 @@ msgstr "Låst skjerm"
 
 msgid "Light"
 msgstr "Lys"
+
+msgid "Remove"
+msgstr "Fjern"
+
+msgid "Seen Recently"
+msgstr "Nylig sett"
+
+msgid "Add App"
+msgstr "Legg til app"
+
+msgid "Checking…"
+msgstr "Kontrollerer …"
+
+msgid "Reset DPI Bypass?"
+msgstr "Vil du nullstille DPI Bypass?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Alle metoder, sikker DNS og automatisk start går tilbake til utgangspunktet. Listene over apper og nettsteder tømmes. DPI Bypass forblir på."
+
+msgid "Reset"
+msgstr "Nullstill"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Skriv inn adressen til et nettsted, for eksempel discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Adressen ble ikke funnet: Den kan være blokkert i DNS. Slå på sikker DNS."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "Serveren kan ikke nås: IP-adressen kan være blokkert, og det kan ikke DPI Bypass omgå."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "Nettstedet svarte ikke. Det kan være blokkert."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Det var ikke mulig å opprette en sikker forbindelse. Noe kan ligge imellom."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "Forbindelsen ble brutt, sannsynligvis av en blokkering. Legg til nettstedet manuelt, eller prøv et sterkere nivå."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "Forbindelsen ble brutt, sannsynligvis av en blokkering. Slå på DPI Bypass og prøv igjen."
+
+msgid "The site could not be opened."
+msgstr "Nettstedet kunne ikke åpnes."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Åpnes: svar %1$d etter %2$d ms"
+
+msgid "split"
+msgstr "delt"
+
+msgid "reordered"
+msgstr "endret rekkefølge"
+
+msgid "fake packet"
+msgstr "falsk pakke"
+
+msgid "no method"
+msgstr "ingen metode"
+
+msgid "automatic"
+msgstr "automatisk"
+
+msgid "left alone"
+msgstr "urørt"
+
+msgid "No connections yet"
+msgstr "Ingen forbindelser ennå"
+
+msgid "They appear here as soon as you open a site."
+msgstr "De vises her så snart du åpner et nettsted."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Forbindelser: %1$s, med en metode: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass er på"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass har stoppet seg selv"
+
+msgid "Starting…"
+msgstr "Starter …"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass er av"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "Omgår blokkeringer fra internettleverandører uten VPN."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "HTTP- og HTTPS-forbindelser fra de valgte appene sendes med metodene nedenfor."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "HTTP- og HTTPS-forbindelser fra hele datamaskinen sendes med metodene nedenfor."
+
+msgid "Your internet works without it"
+msgstr "Internett fungerer uten DPI Bypass"
+
+msgid "The service ended several times in a short while."
+msgstr "Tjenesten ble avsluttet flere ganger på kort tid."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Det var ikke mulig å finne ut hvor forbindelsene skulle."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "Forbindelsene kom ikke gjennom DPI Bypass, selv om internett fungerer."
+
+msgid "DPI Bypass could not be started"
+msgstr "DPI Bypass kunne ikke startes"
+
+msgid "Another program uses its place in the network."
+msgstr "Et annet program bruker plassen dens i nettverket."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "Reglene for brannmuren kunne ikke lastes inn."
+
+msgid "Secure DNS is not working"
+msgstr "Sikker DNS fungerer ikke"
+
+msgid "The DNS provider can’t be reached"
+msgstr "DNS-leverandøren kan ikke nås"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Inntil videre går oppslag til vanlig DNS. Du kan velge en annen leverandør nedenfor."
+
+msgid "Fake packets can’t be sent"
+msgstr "Falske pakker kan ikke sendes"
+
+msgid "The other methods go on working."
+msgstr "De andre metodene fungerer fortsatt."
+
+msgid "Connections go through DPI Bypass"
+msgstr "Forbindelser går gjennom DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "Ikke kontrollert ennå"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "Forbindelser gikk utenom DPI Bypass. Reglene er lastet inn på nytt"
+
+msgid "No internet connection"
+msgstr "Ingen internettforbindelse"
+
+msgid "That did not work; another try follows"
+msgstr "Det virket ikke. Et nytt forsøk følger"
+
+msgid "The trial connection got no answer"
+msgstr "Testforbindelsen fikk ikke svar"
+
+msgid "Open now: %s"
+msgstr "Åpne nå: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Prøvd igjen med en annen metode: %1$s, åpnet: %2$s, urørt: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Manuelt tillagte nettsteder: Den første meldingen deles i to TLS-poster og flere pakker."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Manuelt tillagte nettsteder: også i endret rekkefølge og med endret Host-felt."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Manuelt tillagte nettsteder: også en falsk første melding med et annet nettstedsnavn. Eksperimentelt."
+
+msgid "You have chosen the methods yourself."
+msgstr "Du har valgt metodene selv."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Brukes når den ikke kan finnes automatisk."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Lang nok for filteret, for kort for serveren, som regel 3 til 8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, kryptert: %2$s, gjennomsnittlig tid: %3$s ms"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Gjelder alle apper unntatt dem på listen. Legg til en app her hvis den får problemer."
+
+msgid "Applies only to the apps in the list."
+msgstr "Gjelder kun appene på listen."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Ingen app er valgt ennå: DPI Bypass gjør ingenting for øyeblikket."
+
+msgid "Only an administrator can change this"
+msgstr "Kun en administrator kan endre dette"
+
+msgid "The service does not answer"
+msgstr "Tjenesten svarer ikke"
+
+msgid "Try Again"
+msgstr "Prøv igjen"
+
+msgid "Start automatically"
+msgstr "Start automatisk"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "På hver gang datamaskinen starter, selv om du hadde slått det av."
+
+msgid "Verify"
+msgstr "Kontroller"
+
+msgid "Relayed connections"
+msgstr "Videresendte forbindelser"
+
+msgid "With a method"
+msgstr "Med en metode"
+
+msgid "Data relayed"
+msgstr "Videresendte data"
+
+msgid "Applies to"
+msgstr "Gjelder for"
+
+msgid "Whole computer"
+msgstr "Hele datamaskinen"
+
+msgid "Chosen apps"
+msgstr "Valgte apper"
+
+msgid "Add App…"
+msgstr "Legg til app …"
+
+msgid "Methods"
+msgstr "Metoder"
+
+msgid "Level"
+msgstr "Nivå"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Strong"
+msgstr "Sterk"
+
+msgid "Strongest"
+msgstr "Sterkest"
+
+msgid "Custom"
+msgstr "Tilpasset"
+
+msgid "Try another method when a connection does not open"
+msgstr "Prøv en annen metode når en forbindelse ikke åpnes"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Hvis et nettsted bryter forbindelsen før det svarer, prøves neste metode automatisk. Det som fungerte, huskes i en time."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Deling og den målte falske pakken gjelder alle nettsteder, de andre metodene kun manuelt tillagte nettsteder."
+
+msgid "Send a fake packet to every site"
+msgstr "Send en falsk pakke til alle nettsteder"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Blokkerte nettsteder åpnes på første forsøk. Pakken passerer filteret, men når aldri nettstedet. Den sendes ikke i et VPN eller når nettverket ikke kunne måles."
+
+msgid "Split the first message"
+msgstr "Del den første meldingen"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "Den første delen er på én byte, og det andre kuttet går midt i navnet på nettstedet."
+
+msgid "Split the TLS record"
+msgstr "Del TLS-posten"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Filtre som setter delene sammen igjen, kan ikke lese dette. Noen banker og myndigheter avviser det."
+
+msgid "Change the order"
+msgstr "Endre rekkefølgen"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "Den første delen går tapt underveis og kommer frem sist. Forbindelser åpnes litt saktere."
+
+msgid "Send a fake first message"
+msgstr "Send en falsk første melding"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "En melding med et annet nettstedsnavn går foran og når ikke serveren. Eksperimentelt."
+
+msgid "Fake site name"
+msgstr "Falskt nettstedsnavn"
+
+msgid "Find the lifetime automatically"
+msgstr "Finn levetiden automatisk"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "I hvert nettverk måles veien til leverandøren, slik at pakken passerer filteret, men ikke når serveren."
+
+msgid "Lifetime (TTL)"
+msgstr "Levetid (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Feil sekvensnummer"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Anbefales ikke: Filtre som følger numrene, ignorerer en slik pakke."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP og QUIC"
+
+msgid "Split HTTP requests"
+msgstr "Del HTTP-forespørsler"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Midt i metoden og i navnet på nettstedet."
+
+msgid "Change the Host header"
+msgstr "Endre Host-feltet"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Det skrives som «hoSt:» uten mellomrom. Noen gamle servere avviser det."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "Blokker QUIC (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Nettlesere bruker da TCP, der metodene fungerer. Gjelder kun for hele datamaskinen."
+
+msgid "Sites Added by Hand"
+msgstr "Manuelt tillagte nettsteder"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Som regel ikke nødvendig. Legg til et nettsted her hvis det ikke åpnes, så gjelder de sterke metodene for det. Fjern det hvis det slutter å virke."
+
+msgid "Add Site"
+msgstr "Legg til nettsted"
+
+msgid "Strong methods for all sites"
+msgstr "Sterke metoder for alle nettsteder"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Anbefales ikke: Banker, myndigheter og Microsoft kan bruke noen sekunder lenger på å åpnes."
+
+msgid "Secure DNS"
+msgstr "Sikker DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Omgår blokkeringer med falske DNS-svar."
+
+msgid "Encrypt DNS lookups"
+msgstr "Krypter DNS-oppslag"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Navn i det lokale nettverket og oppslag i et VPN sendes som de er."
+
+msgid "Provider"
+msgstr "Leverandør"
+
+msgid "Lookups"
+msgstr "Oppslag"
+
+msgid "Flush DNS Cache"
+msgstr "Tøm DNS-bufferen"
+
+msgid "Site Test"
+msgstr "Nettstedstest"
+
+msgid "Checks whether a site opens right now."
+msgstr "Kontrollerer om et nettsted kan åpnes akkurat nå."
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "Recent Connections"
+msgstr "Nylige forbindelser"
+
+msgid "By App"
+msgstr "Etter app"
+
+msgid "Reset to Defaults…"
+msgstr "Gjenopprett standardinnstillinger …"

@@ -1,0 +1,3 @@
+# The desktop starts behind the turning light, before the screen is handed to it (bridge), and GNOME opens this
+# file only once at that moment; without it Settings would find no Bluetooth.
+KERNEL=="rfkill", SUBSYSTEM=="misc", MODE="0666"

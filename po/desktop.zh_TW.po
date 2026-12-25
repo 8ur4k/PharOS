@@ -591,3 +591,381 @@ msgstr "鎖定畫面"
 
 msgid "Light"
 msgstr "淺色"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Seen Recently"
+msgstr "最近出現"
+
+msgid "Add App"
+msgstr "加入 App"
+
+msgid "Checking…"
+msgstr "正在檢查⋯"
+
+msgid "Reset DPI Bypass?"
+msgstr "要重置 DPI Bypass 嗎？"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "所有方法、安全 DNS 和自動啟動都會回復原狀。App 和網站列表會清空。DPI Bypass 會保持開啟。"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "請輸入網站位址，例如 discord.com。"
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "找不到該位址：可能已在 DNS 中遭到封鎖。請開啟安全 DNS。"
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "無法連接伺服器：其 IP 位址可能遭到封鎖，DPI Bypass 無法繞過這種封鎖。"
+
+msgid "The site did not answer; it may be blocked."
+msgstr "網站沒有回應，可能遭到封鎖。"
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "無法建立安全連線，中間可能有其他東西介入。"
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "連線遭到中斷，可能是因為封鎖。請手動加入網站，或嘗試更強的層級。"
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "連線遭到中斷，可能是因為封鎖。請開啟 DPI Bypass，然後再試一次。"
+
+msgid "The site could not be opened."
+msgstr "無法打開網站。"
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "可以打開：回應 %1$d，耗時 %2$d 毫秒"
+
+msgid "split"
+msgstr "分割"
+
+msgid "reordered"
+msgstr "調換順序"
+
+msgid "fake packet"
+msgstr "偽造封包"
+
+msgid "no method"
+msgstr "無方法"
+
+msgid "automatic"
+msgstr "自動"
+
+msgid "left alone"
+msgstr "未更動"
+
+msgid "No connections yet"
+msgstr "尚無連線"
+
+msgid "They appear here as soon as you open a site."
+msgstr "打開網站後，連線會立即顯示在這裡。"
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "連線：%1$s，使用方法：%2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass 已開啟"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass 已自行停止"
+
+msgid "Starting…"
+msgstr "正在啟動⋯"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass 已關閉"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "不需 VPN 即可繞過網路供應商的封鎖。"
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "所選 App 的 HTTP 和 HTTPS 連線會以下列方法傳送。"
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "整部電腦的 HTTP 和 HTTPS 連線會以下列方法傳送。"
+
+msgid "Your internet works without it"
+msgstr "沒有它，網際網路仍可正常使用"
+
+msgid "The service ended several times in a short while."
+msgstr "服務在短時間內多次結束。"
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "無法確定連線的目的地。"
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "雖然網際網路正常，但連線未能通過 DPI Bypass。"
+
+msgid "DPI Bypass could not be started"
+msgstr "無法啟動 DPI Bypass"
+
+msgid "Another program uses its place in the network."
+msgstr "其他程式佔用了它在網路中的位置。"
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "無法載入防火牆規則。"
+
+msgid "Secure DNS is not working"
+msgstr "安全 DNS 沒有作用"
+
+msgid "The DNS provider can’t be reached"
+msgstr "無法連接 DNS 供應商"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "查詢目前會傳送到一般 DNS。您可以在下方選擇其他供應商。"
+
+msgid "Fake packets can’t be sent"
+msgstr "無法傳送偽造封包"
+
+msgid "The other methods go on working."
+msgstr "其他方法仍會繼續運作。"
+
+msgid "Connections go through DPI Bypass"
+msgstr "連線正通過 DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "尚未檢查"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "連線繞過了 DPI Bypass，其規則已重新載入"
+
+msgid "No internet connection"
+msgstr "沒有網際網路連線"
+
+msgid "That did not work; another try follows"
+msgstr "沒有成功，稍後會再試一次"
+
+msgid "The trial connection got no answer"
+msgstr "測試連線沒有收到回應"
+
+msgid "Open now: %s"
+msgstr "目前開啟：%s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "以其他方法重試：%1$s，已打開：%2$s，未更動：%3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "手動加入的網站：第一則訊息會分割為兩個 TLS 記錄和多個封包。"
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "手動加入的網站：也會調換順序並更改 Host 標頭。"
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "手動加入的網站：也會傳送帶有其他網站名稱的偽造首則訊息。實驗性功能。"
+
+msgid "You have chosen the methods yourself."
+msgstr "您已自行選擇方法。"
+
+msgid "Used where it can’t be found automatically."
+msgstr "無法自動判斷時使用。"
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "足以到達過濾器，但不足以到達伺服器，通常為 3 到 8。"
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s，已加密：%2$s，平均時間：%3$s 毫秒"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "適用於列表以外的所有 App。如果某個 App 發生問題，請在此加入。"
+
+msgid "Applies only to the apps in the list."
+msgstr "僅適用於列表中的 App。"
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "尚未選擇 App：DPI Bypass 目前沒有作用。"
+
+msgid "Only an administrator can change this"
+msgstr "只有管理者可以更改此項目"
+
+msgid "The service does not answer"
+msgstr "服務沒有回應"
+
+msgid "Try Again"
+msgstr "再試一次"
+
+msgid "Start automatically"
+msgstr "自動啟動"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "每次啟動電腦後都會開啟，即使您先前已將其關閉。"
+
+msgid "Verify"
+msgstr "驗證"
+
+msgid "Relayed connections"
+msgstr "已轉送的連線"
+
+msgid "With a method"
+msgstr "使用方法"
+
+msgid "Data relayed"
+msgstr "已轉送的資料"
+
+msgid "Applies to"
+msgstr "適用於"
+
+msgid "Whole computer"
+msgstr "整部電腦"
+
+msgid "Chosen apps"
+msgstr "所選 App"
+
+msgid "Add App…"
+msgstr "加入 App⋯"
+
+msgid "Methods"
+msgstr "方法"
+
+msgid "Level"
+msgstr "層級"
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "Strong"
+msgstr "強"
+
+msgid "Strongest"
+msgstr "最強"
+
+msgid "Custom"
+msgstr "自訂"
+
+msgid "Try another method when a connection does not open"
+msgstr "連線無法打開時嘗試其他方法"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "如果網站在回應前中斷連線，會自動嘗試下一個方法。有效的方法會記住一小時。"
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "分割和經過測量的偽造封包適用於所有網站，其他方法僅適用於手動加入的網站。"
+
+msgid "Send a fake packet to every site"
+msgstr "傳送偽造封包到每個網站"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "遭封鎖的網站第一次嘗試即可打開。封包會通過過濾器，但不會到達網站；在 VPN 中或無法測量網路時不會傳送。"
+
+msgid "Split the first message"
+msgstr "分割第一則訊息"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "第一部分為一個位元組，第二處從網站名稱中間切開。"
+
+msgid "Split the TLS record"
+msgstr "分割 TLS 記錄"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "會重新組合各部分的過濾器也無法讀取。部分銀行和政府機關會拒絕。"
+
+msgid "Change the order"
+msgstr "更改順序"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "第一部分會在途中遺失，最後才到達。連線打開的速度會稍慢。"
+
+msgid "Send a fake first message"
+msgstr "傳送偽造的首則訊息"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "先傳送一則帶有其他網站名稱的訊息，該訊息不會到達伺服器。實驗性功能。"
+
+msgid "Fake site name"
+msgstr "偽造的網站名稱"
+
+msgid "Find the lifetime automatically"
+msgstr "自動判斷存活時間"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "在每個網路中測量到供應商的路徑，讓封包通過過濾器但不會到達伺服器。"
+
+msgid "Lifetime (TTL)"
+msgstr "存活時間（TTL）"
+
+msgid "Wrong sequence number"
+msgstr "錯誤的序號"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "不建議：會追蹤序號的過濾器會忽略這種封包。"
+
+msgid "HTTP and QUIC"
+msgstr "HTTP 和 QUIC"
+
+msgid "Split HTTP requests"
+msgstr "分割 HTTP 要求"
+
+msgid "In the middle of the method and of the site name."
+msgstr "從要求方法和網站名稱的中間分割。"
+
+msgid "Change the Host header"
+msgstr "更改 Host 標頭"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "寫為不含空格的「hoSt:」。部分舊伺服器會拒絕。"
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "阻擋 QUIC（HTTP/3）"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "瀏覽器隨後會使用 TCP，這些方法只在 TCP 上有效。僅適用於整部電腦。"
+
+msgid "Sites Added by Hand"
+msgstr "手動加入的網站"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "通常不需要。如果網站無法打開，請在此加入，強力方法就會套用到該網站。如果網站不再正常運作，請將其移除。"
+
+msgid "Add Site"
+msgstr "加入網站"
+
+msgid "Strong methods for all sites"
+msgstr "對所有網站使用強力方法"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "不建議：銀行、政府機關和 Microsoft 的網站可能需要多幾秒才能打開。"
+
+msgid "Secure DNS"
+msgstr "安全 DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "繞過以虛假 DNS 回應進行的封鎖。"
+
+msgid "Encrypt DNS lookups"
+msgstr "加密 DNS 查詢"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "區域網路中的名稱和 VPN 中的查詢會維持原樣。"
+
+msgid "Provider"
+msgstr "供應商"
+
+msgid "Lookups"
+msgstr "查詢"
+
+msgid "Flush DNS Cache"
+msgstr "清除 DNS 快取"
+
+msgid "Site Test"
+msgstr "網站測試"
+
+msgid "Checks whether a site opens right now."
+msgstr "檢查網站目前是否能打開。"
+
+msgid "Address"
+msgstr "位址"
+
+msgid "Test"
+msgstr "測試"
+
+msgid "Recent Connections"
+msgstr "最近的連線"
+
+msgid "By App"
+msgstr "依 App"
+
+msgid "Reset to Defaults…"
+msgstr "回復預設值⋯"

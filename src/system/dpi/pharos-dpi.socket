@@ -1,0 +1,10 @@
+[Unit]
+Description=PharOS DPI Bypass: the way in for Settings
+
+[Socket]
+ListenStream=/run/pharos-dpi.sock
+SocketMode=0660
+SocketGroup=wheel
+
+[Install]
+WantedBy=sockets.target

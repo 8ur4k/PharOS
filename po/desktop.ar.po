@@ -596,3 +596,381 @@ msgstr "شاشة القفل"
 
 msgid "Light"
 msgstr "فاتح"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Seen Recently"
+msgstr "شوهدت مؤخرًا"
+
+msgid "Add App"
+msgstr "إضافة تطبيق"
+
+msgid "Checking…"
+msgstr "جارٍ التحقق…"
+
+msgid "Reset DPI Bypass?"
+msgstr "هل تريد إعادة تعيين DPI Bypass؟"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "تعود كل الطرق وDNS الآمن والبدء التلقائي إلى حالتها الأصلية. تُفرَّغ قائمتا التطبيقات والمواقع. يبقى DPI Bypass قيد التشغيل."
+
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "أدخل عنوان موقع، مثل discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "لم يتم العثور على العنوان: قد يكون محظورًا في DNS. قم بتشغيل DNS الآمن."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "يتعذر الوصول إلى الخادم: قد يكون عنوان IP الخاص به محظورًا، ولا يمكن لـ DPI Bypass تجاوز ذلك."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "لم يستجب الموقع؛ قد يكون محظورًا."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "تعذر إنشاء اتصال آمن؛ قد يكون هناك ما يعترضه."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "انقطع الاتصال، على الأرجح بسبب حظر. أضف الموقع يدويًا أو جرّب مستوى أقوى."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "انقطع الاتصال، على الأرجح بسبب حظر. قم بتشغيل DPI Bypass وحاول مرة أخرى."
+
+msgid "The site could not be opened."
+msgstr "تعذر فتح الموقع."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "يفتح: الاستجابة %1$d بعد %2$d مللي ثانية"
+
+msgid "split"
+msgstr "تقسيم"
+
+msgid "reordered"
+msgstr "تغيير الترتيب"
+
+msgid "fake packet"
+msgstr "حزمة زائفة"
+
+msgid "no method"
+msgstr "بلا طريقة"
+
+msgid "automatic"
+msgstr "تلقائي"
+
+msgid "left alone"
+msgstr "دون تغيير"
+
+msgid "No connections yet"
+msgstr "لا توجد اتصالات بعد"
+
+msgid "They appear here as soon as you open a site."
+msgstr "تظهر هنا بمجرد فتح موقع."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "الاتصالات: %1$s، بطريقة: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass قيد التشغيل"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "أوقف DPI Bypass نفسه"
+
+msgid "Starting…"
+msgstr "جارٍ البدء…"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass متوقف"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "يتجاوز حظر مزودي الإنترنت دون VPN."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "تُرسل اتصالات HTTP وHTTPS للتطبيقات المختارة بالطرق أدناه."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "تُرسل اتصالات HTTP وHTTPS للكمبيوتر بأكمله بالطرق أدناه."
+
+msgid "Your internet works without it"
+msgstr "يعمل الإنترنت لديك من دونه"
+
+msgid "The service ended several times in a short while."
+msgstr "توقفت الخدمة عدة مرات خلال وقت قصير."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "تعذر تحديد وجهة الاتصالات."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "لم تمر الاتصالات عبر DPI Bypass رغم أن الإنترنت يعمل."
+
+msgid "DPI Bypass could not be started"
+msgstr "تعذر بدء DPI Bypass"
+
+msgid "Another program uses its place in the network."
+msgstr "يستخدم برنامج آخر مكانه في الشبكة."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "تعذر تحميل قواعد جدار الحماية."
+
+msgid "Secure DNS is not working"
+msgstr "DNS الآمن لا يعمل"
+
+msgid "The DNS provider can’t be reached"
+msgstr "يتعذر الوصول إلى مزود DNS"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "تذهب الاستعلامات حاليًا إلى DNS العادي. يمكنك اختيار مزود آخر أدناه."
+
+msgid "Fake packets can’t be sent"
+msgstr "يتعذر إرسال الحزم الزائفة"
+
+msgid "The other methods go on working."
+msgstr "تستمر الطرق الأخرى في العمل."
+
+msgid "Connections go through DPI Bypass"
+msgstr "تمر الاتصالات عبر DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "لم يتم التحقق بعد"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "تجاوزت الاتصالات DPI Bypass؛ أُعيد تحميل قواعده"
+
+msgid "No internet connection"
+msgstr "لا يوجد اتصال بالإنترنت"
+
+msgid "That did not work; another try follows"
+msgstr "لم ينجح ذلك؛ ستتبعه محاولة أخرى"
+
+msgid "The trial connection got no answer"
+msgstr "لم يتلقَّ الاتصال التجريبي ردًا"
+
+msgid "Open now: %s"
+msgstr "المفتوحة الآن: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "أُعيدت المحاولة بطريقة أخرى: %1$s، فُتحت: %2$s، دون تغيير: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "المواقع المضافة يدويًا: تُقسَّم الرسالة الأولى إلى سجلي TLS وعدة حزم."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "المواقع المضافة يدويًا: يتغير الترتيب وترويسة Host أيضًا."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "المواقع المضافة يدويًا: تُرسل أيضًا رسالة أولى زائفة باسم موقع آخر. تجريبي."
+
+msgid "You have chosen the methods yourself."
+msgstr "لقد اخترت الطرق بنفسك."
+
+msgid "Used where it can’t be found automatically."
+msgstr "تُستخدم عندما يتعذر تحديدها تلقائيًا."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "كافية للمرشح وقصيرة جدًا للخادم، غالبًا من 3 إلى 8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s، المشفرة: %2$s، متوسط الوقت: %3$s مللي ثانية"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "ينطبق على كل التطبيقات ما عدا الموجودة في القائمة. إذا واجه تطبيق مشكلة، فأضفه هنا."
+
+msgid "Applies only to the apps in the list."
+msgstr "ينطبق فقط على التطبيقات الموجودة في القائمة."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "لم يتم اختيار أي تطبيق بعد: لا يفعل DPI Bypass شيئًا حاليًا."
+
+msgid "Only an administrator can change this"
+msgstr "يمكن للمسؤول فقط تغيير هذا"
+
+msgid "The service does not answer"
+msgstr "الخدمة لا تستجيب"
+
+msgid "Try Again"
+msgstr "حاول مرة أخرى"
+
+msgid "Start automatically"
+msgstr "البدء تلقائيًا"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "يعمل عند كل بدء تشغيل للكمبيوتر، حتى إذا كنت قد أوقفته."
+
+msgid "Verify"
+msgstr "تحقق"
+
+msgid "Relayed connections"
+msgstr "الاتصالات المُمرَّرة"
+
+msgid "With a method"
+msgstr "بطريقة"
+
+msgid "Data relayed"
+msgstr "البيانات المُمرَّرة"
+
+msgid "Applies to"
+msgstr "ينطبق على"
+
+msgid "Whole computer"
+msgstr "الكمبيوتر بأكمله"
+
+msgid "Chosen apps"
+msgstr "التطبيقات المختارة"
+
+msgid "Add App…"
+msgstr "إضافة تطبيق…"
+
+msgid "Methods"
+msgstr "الطرق"
+
+msgid "Level"
+msgstr "المستوى"
+
+msgid "Standard"
+msgstr "قياسي"
+
+msgid "Strong"
+msgstr "قوي"
+
+msgid "Strongest"
+msgstr "الأقوى"
+
+msgid "Custom"
+msgstr "مخصص"
+
+msgid "Try another method when a connection does not open"
+msgstr "تجربة طريقة أخرى عندما لا يفتح اتصال"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "إذا قطع موقع الاتصال قبل أن يستجيب، تُجرَّب الطريقة التالية تلقائيًا. يتم تذكر الطريقة الناجحة لمدة ساعة."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "ينطبق التقسيم والحزمة الزائفة المقيسة على كل المواقع، والطرق الأخرى على المواقع المضافة يدويًا فقط."
+
+msgid "Send a fake packet to every site"
+msgstr "إرسال حزمة زائفة إلى كل موقع"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "تفتح المواقع المحظورة من المحاولة الأولى. تمر الحزمة عبر المرشح لكنها لا تصل إلى الموقع أبدًا؛ ولا تُرسل داخل VPN أو عندما يتعذر قياس الشبكة."
+
+msgid "Split the first message"
+msgstr "تقسيم الرسالة الأولى"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "الجزء الأول بايت واحد، والقطع الثاني يمر بمنتصف اسم الموقع."
+
+msgid "Split the TLS record"
+msgstr "تقسيم سجل TLS"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "لا يمكن للمرشحات التي تعيد تجميع الأجزاء قراءته. ترفضه بعض البنوك والجهات الحكومية."
+
+msgid "Change the order"
+msgstr "تغيير الترتيب"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "يضيع الجزء الأول في الطريق ويصل أخيرًا. تفتح الاتصالات بشكل أبطأ قليلًا."
+
+msgid "Send a fake first message"
+msgstr "إرسال رسالة أولى زائفة"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "تسبقها رسالة باسم موقع آخر ولا تصل إلى الخادم. تجريبي."
+
+msgid "Fake site name"
+msgstr "اسم الموقع الزائف"
+
+msgid "Find the lifetime automatically"
+msgstr "تحديد مدة البقاء تلقائيًا"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "يُقاس الطريق إلى المزود في كل شبكة، بحيث تمر الحزمة عبر المرشح لكنها لا تصل إلى الخادم."
+
+msgid "Lifetime (TTL)"
+msgstr "مدة البقاء (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "رقم تسلسلي خاطئ"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "غير مستحسن: تتجاهل المرشحات التي تتتبع الأرقام مثل هذه الحزمة."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP وQUIC"
+
+msgid "Split HTTP requests"
+msgstr "تقسيم طلبات HTTP"
+
+msgid "In the middle of the method and of the site name."
+msgstr "في منتصف الطريقة واسم الموقع."
+
+msgid "Change the Host header"
+msgstr "تغيير ترويسة Host"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "تُكتب على شكل “hoSt:” دون مسافة. ترفض بعض الخوادم القديمة ذلك."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "حظر QUIC (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "تستخدم المتصفحات عندئذٍ TCP حيث تعمل الطرق. ينطبق فقط على الكمبيوتر بأكمله."
+
+msgid "Sites Added by Hand"
+msgstr "المواقع المضافة يدويًا"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "غير ضرورية غالبًا. إذا لم يفتح موقع، فأضفه هنا لتنطبق عليه الطرق القوية. إذا توقف عن العمل، فقم بإزالته."
+
+msgid "Add Site"
+msgstr "إضافة موقع"
+
+msgid "Strong methods for all sites"
+msgstr "الطرق القوية لكل المواقع"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "غير مستحسن: قد يستغرق فتح مواقع البنوك والجهات الحكومية وMicrosoft بضع ثوانٍ إضافية."
+
+msgid "Secure DNS"
+msgstr "DNS الآمن"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "يتجاوز الحظر الذي يتم بإجابات DNS زائفة."
+
+msgid "Encrypt DNS lookups"
+msgstr "تشفير استعلامات DNS"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "تبقى الأسماء في الشبكة المحلية والاستعلامات داخل VPN كما هي."
+
+msgid "Provider"
+msgstr "المزود"
+
+msgid "Lookups"
+msgstr "الاستعلامات"
+
+msgid "Flush DNS Cache"
+msgstr "مسح ذاكرة DNS المؤقتة"
+
+msgid "Site Test"
+msgstr "اختبار موقع"
+
+msgid "Checks whether a site opens right now."
+msgstr "يتحقق مما إذا كان الموقع يفتح الآن."
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Test"
+msgstr "اختبار"
+
+msgid "Recent Connections"
+msgstr "الاتصالات الحديثة"
+
+msgid "By App"
+msgstr "حسب التطبيق"
+
+msgid "Reset to Defaults…"
+msgstr "استعادة الإعدادات الافتراضية…"

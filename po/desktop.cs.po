@@ -593,3 +593,381 @@ msgstr "Zamčená obrazovka"
 
 msgid "Light"
 msgstr "Světlý"
+
+msgid "Remove"
+msgstr "Odstranit"
+
+msgid "Seen Recently"
+msgstr "Nedávno viděné"
+
+msgid "Add App"
+msgstr "Přidat aplikaci"
+
+msgid "Checking…"
+msgstr "Probíhá kontrola…"
+
+msgid "Reset DPI Bypass?"
+msgstr "Resetovat DPI Bypass?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Všechny metody, zabezpečené DNS a automatické spouštění se vrátí do původního stavu. Seznamy aplikací a webů se vyprázdní. DPI Bypass zůstane zapnutý."
+
+msgid "Reset"
+msgstr "Resetovat"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Zadejte adresu webu, například discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Adresa nebyla nalezena: může být blokovaná v DNS. Zapněte zabezpečené DNS."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "Server není dostupný: jeho IP adresa může být blokovaná a to DPI Bypass neobejde."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "Web neodpověděl, může být blokovaný."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Zabezpečené připojení se nezdařilo, něco může být mezi vámi a webem."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "Připojení bylo přerušeno, pravděpodobně blokováním. Přidejte web ručně nebo zkuste silnější úroveň."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "Připojení bylo přerušeno, pravděpodobně blokováním. Zapněte DPI Bypass a zkuste to znovu."
+
+msgid "The site could not be opened."
+msgstr "Web se nepodařilo otevřít."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Otevírá se: odpověď %1$d za %2$d ms"
+
+msgid "split"
+msgstr "rozdělení"
+
+msgid "reordered"
+msgstr "změna pořadí"
+
+msgid "fake packet"
+msgstr "falešný paket"
+
+msgid "no method"
+msgstr "bez metody"
+
+msgid "automatic"
+msgstr "automaticky"
+
+msgid "left alone"
+msgstr "beze změny"
+
+msgid "No connections yet"
+msgstr "Zatím žádná připojení"
+
+msgid "They appear here as soon as you open a site."
+msgstr "Objeví se zde, jakmile otevřete nějaký web."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Připojení: %1$s, s metodou: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass je zapnutý"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass se sám zastavil"
+
+msgid "Starting…"
+msgstr "Spouštění…"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass je vypnutý"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "Obchází blokování poskytovatelů internetu bez VPN."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "Připojení HTTP a HTTPS vybraných aplikací se odesílají níže uvedenými metodami."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "Připojení HTTP a HTTPS celého počítače se odesílají níže uvedenými metodami."
+
+msgid "Your internet works without it"
+msgstr "Internet funguje i bez něj"
+
+msgid "The service ended several times in a short while."
+msgstr "Služba se během krátké doby několikrát ukončila."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Nepodařilo se zjistit, kam připojení směřovala."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "Připojení neprošla přes DPI Bypass, přestože internet funguje."
+
+msgid "DPI Bypass could not be started"
+msgstr "DPI Bypass se nepodařilo spustit"
+
+msgid "Another program uses its place in the network."
+msgstr "Jeho místo v síti používá jiný program."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "Pravidla firewallu se nepodařilo načíst."
+
+msgid "Secure DNS is not working"
+msgstr "Zabezpečené DNS nefunguje"
+
+msgid "The DNS provider can’t be reached"
+msgstr "Poskytovatel DNS není dostupný"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Dotazy zatím směřují na běžné DNS. Níže můžete vybrat jiného poskytovatele."
+
+msgid "Fake packets can’t be sent"
+msgstr "Falešné pakety nelze odesílat"
+
+msgid "The other methods go on working."
+msgstr "Ostatní metody fungují dál."
+
+msgid "Connections go through DPI Bypass"
+msgstr "Připojení procházejí přes DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "Zatím neověřeno"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "Připojení DPI Bypass minula, jeho pravidla byla znovu načtena"
+
+msgid "No internet connection"
+msgstr "Žádné připojení k internetu"
+
+msgid "That did not work; another try follows"
+msgstr "Nezdařilo se, bude následovat další pokus"
+
+msgid "The trial connection got no answer"
+msgstr "Zkušební připojení nedostalo odpověď"
+
+msgid "Open now: %s"
+msgstr "Nyní otevřeno: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Opakováno jinou metodou: %1$s, otevřeno: %2$s, beze změny: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Ručně přidané weby: první zpráva se rozdělí do dvou záznamů TLS a několika paketů."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Ručně přidané weby: navíc se změní pořadí a hlavička Host."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Ručně přidané weby: navíc se odešle falešná první zpráva s jiným názvem webu. Experimentální."
+
+msgid "You have chosen the methods yourself."
+msgstr "Metody jste vybrali sami."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Použije se, když ji nelze zjistit automaticky."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Dost dlouhá pro filtr, příliš krátká pro server, většinou 3 až 8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, šifrované: %2$s, průměrná doba: %3$s ms"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Platí pro všechny aplikace kromě těch v seznamu. Pokud má aplikace potíže, přidejte ji sem."
+
+msgid "Applies only to the apps in the list."
+msgstr "Platí jen pro aplikace v seznamu."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Zatím není vybrána žádná aplikace: DPI Bypass teď nic nedělá."
+
+msgid "Only an administrator can change this"
+msgstr "Toto může změnit jen správce"
+
+msgid "The service does not answer"
+msgstr "Služba neodpovídá"
+
+msgid "Try Again"
+msgstr "Zkusit znovu"
+
+msgid "Start automatically"
+msgstr "Spouštět automaticky"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "Zapnutý po každém spuštění počítače, i když jste ho vypnuli."
+
+msgid "Verify"
+msgstr "Ověřit"
+
+msgid "Relayed connections"
+msgstr "Předaná připojení"
+
+msgid "With a method"
+msgstr "S metodou"
+
+msgid "Data relayed"
+msgstr "Předaná data"
+
+msgid "Applies to"
+msgstr "Platí pro"
+
+msgid "Whole computer"
+msgstr "Celý počítač"
+
+msgid "Chosen apps"
+msgstr "Vybrané aplikace"
+
+msgid "Add App…"
+msgstr "Přidat aplikaci…"
+
+msgid "Methods"
+msgstr "Metody"
+
+msgid "Level"
+msgstr "Úroveň"
+
+msgid "Standard"
+msgstr "Standardní"
+
+msgid "Strong"
+msgstr "Silná"
+
+msgid "Strongest"
+msgstr "Nejsilnější"
+
+msgid "Custom"
+msgstr "Vlastní"
+
+msgid "Try another method when a connection does not open"
+msgstr "Zkusit jinou metodu, když se připojení neotevře"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Pokud web přeruší připojení dříve, než odpoví, automaticky se použije další metoda. Ta, která fungovala, se pamatuje hodinu."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Rozdělení a změřený falešný paket platí pro všechny weby, ostatní metody jen pro weby přidané ručně."
+
+msgid "Send a fake packet to every site"
+msgstr "Posílat falešný paket každému webu"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Blokované weby se otevřou na první pokus. Paket projde filtrem, ale k webu nikdy nedorazí. Neodesílá se uvnitř VPN ani tam, kde síť nešlo změřit."
+
+msgid "Split the first message"
+msgstr "Rozdělit první zprávu"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "První část má jeden bajt, druhý řez vede prostředkem názvu webu."
+
+msgid "Split the TLS record"
+msgstr "Rozdělit záznam TLS"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Filtry, které části znovu skládají, to nepřečtou. Některé banky a úřady to odmítají."
+
+msgid "Change the order"
+msgstr "Změnit pořadí"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "První část se cestou ztratí a dorazí jako poslední. Připojení se otevírají o něco pomaleji."
+
+msgid "Send a fake first message"
+msgstr "Posílat falešnou první zprávu"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Zpráva s jiným názvem webu jde napřed a k serveru nedorazí. Experimentální."
+
+msgid "Fake site name"
+msgstr "Falešný název webu"
+
+msgid "Find the lifetime automatically"
+msgstr "Zjišťovat životnost automaticky"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "V každé síti se změří cesta k poskytovateli, aby paket prošel filtrem, ale nedorazil k serveru."
+
+msgid "Lifetime (TTL)"
+msgstr "Životnost (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Chybné pořadové číslo"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Nedoporučuje se: filtry, které čísla sledují, takový paket ignorují."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP a QUIC"
+
+msgid "Split HTTP requests"
+msgstr "Rozdělovat požadavky HTTP"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Uprostřed metody a názvu webu."
+
+msgid "Change the Host header"
+msgstr "Změnit hlavičku Host"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Zapíše se jako „hoSt:“ bez mezery. Některé staré servery to odmítají."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "Blokovat QUIC (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Prohlížeče pak používají TCP, kde metody fungují. Platí jen pro celý počítač."
+
+msgid "Sites Added by Hand"
+msgstr "Ručně přidané weby"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Většinou není potřeba. Pokud se web neotevře, přidejte ho sem a budou pro něj platit silné metody. Pokud přestane fungovat, odstraňte ho."
+
+msgid "Add Site"
+msgstr "Přidat web"
+
+msgid "Strong methods for all sites"
+msgstr "Silné metody pro všechny weby"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Nedoporučuje se: banky, úřady a Microsoft se mohou otevírat o několik sekund déle."
+
+msgid "Secure DNS"
+msgstr "Zabezpečené DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Obchází blokování pomocí falešných odpovědí DNS."
+
+msgid "Encrypt DNS lookups"
+msgstr "Šifrovat dotazy DNS"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Názvy v místní síti a dotazy uvnitř VPN zůstávají beze změny."
+
+msgid "Provider"
+msgstr "Poskytovatel"
+
+msgid "Lookups"
+msgstr "Dotazy"
+
+msgid "Flush DNS Cache"
+msgstr "Vyprázdnit mezipaměť DNS"
+
+msgid "Site Test"
+msgstr "Test webu"
+
+msgid "Checks whether a site opens right now."
+msgstr "Zkontroluje, zda se web právě teď otevře."
+
+msgid "Address"
+msgstr "Adresa"
+
+msgid "Test"
+msgstr "Otestovat"
+
+msgid "Recent Connections"
+msgstr "Poslední připojení"
+
+msgid "By App"
+msgstr "Podle aplikace"
+
+msgid "Reset to Defaults…"
+msgstr "Obnovit výchozí nastavení…"

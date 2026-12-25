@@ -591,3 +591,381 @@ msgstr "ロック画面"
 
 msgid "Light"
 msgstr "ライト"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Seen Recently"
+msgstr "最近使用されたアプリ"
+
+msgid "Add App"
+msgstr "アプリを追加"
+
+msgid "Checking…"
+msgstr "確認中…"
+
+msgid "Reset DPI Bypass?"
+msgstr "DPI Bypassをリセットしますか？"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "すべての方式、セキュアDNS、自動起動が初期状態に戻ります。アプリとサイトのリストは空になります。DPI Bypassはオンのままです。"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "サイトのアドレスを入力してください（例: discord.com）。"
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "アドレスが見つかりませんでした。DNSでブロックされている可能性があります。セキュアDNSをオンにしてください。"
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "サーバに接続できません。IPアドレスがブロックされている可能性があり、これはDPI Bypassでは回避できません。"
+
+msgid "The site did not answer; it may be blocked."
+msgstr "サイトが応答しませんでした。ブロックされている可能性があります。"
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "安全な接続を確立できませんでした。何かが通信に介入している可能性があります。"
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "接続が切断されました。ブロックが原因と思われます。サイトを手動で追加するか、より強いレベルを試してください。"
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "接続が切断されました。ブロックが原因と思われます。DPI Bypassをオンにして、もう一度試してください。"
+
+msgid "The site could not be opened."
+msgstr "サイトを開けませんでした。"
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "開けます: 応答%1$d（%2$dミリ秒）"
+
+msgid "split"
+msgstr "分割"
+
+msgid "reordered"
+msgstr "順序変更"
+
+msgid "fake packet"
+msgstr "偽パケット"
+
+msgid "no method"
+msgstr "方式なし"
+
+msgid "automatic"
+msgstr "自動"
+
+msgid "left alone"
+msgstr "変更なし"
+
+msgid "No connections yet"
+msgstr "接続はまだありません"
+
+msgid "They appear here as soon as you open a site."
+msgstr "サイトを開くとここに表示されます。"
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "接続: %1$s、方式を適用: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypassはオンです"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypassは自動的に停止しました"
+
+msgid "Starting…"
+msgstr "開始中…"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypassはオフです"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "VPNを使わずにインターネットプロバイダのブロックを回避します。"
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "選択したアプリのHTTPおよびHTTPS接続は、以下の方式で送信されます。"
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "コンピュータ全体のHTTPおよびHTTPS接続は、以下の方式で送信されます。"
+
+msgid "Your internet works without it"
+msgstr "インターネットはそのまま使用できます"
+
+msgid "The service ended several times in a short while."
+msgstr "サービスが短時間に何度も終了しました。"
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "接続先を特定できませんでした。"
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "インターネットは動作していますが、接続がDPI Bypassを通過できませんでした。"
+
+msgid "DPI Bypass could not be started"
+msgstr "DPI Bypassを開始できませんでした"
+
+msgid "Another program uses its place in the network."
+msgstr "別のプログラムがネットワーク上の同じ場所を使用しています。"
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "ファイアウォールのルールを読み込めませんでした。"
+
+msgid "Secure DNS is not working"
+msgstr "セキュアDNSが動作していません"
+
+msgid "The DNS provider can’t be reached"
+msgstr "DNSプロバイダに接続できません"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "現在、問い合わせは通常のDNSに送信されています。以下で別のプロバイダを選択できます。"
+
+msgid "Fake packets can’t be sent"
+msgstr "偽パケットを送信できません"
+
+msgid "The other methods go on working."
+msgstr "ほかの方式は引き続き動作します。"
+
+msgid "Connections go through DPI Bypass"
+msgstr "接続はDPI Bypassを経由しています"
+
+msgid "Not checked yet"
+msgstr "まだ確認されていません"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "接続がDPI Bypassを経由しなかったため、ルールを再度読み込みました"
+
+msgid "No internet connection"
+msgstr "インターネット接続がありません"
+
+msgid "That did not work; another try follows"
+msgstr "うまくいきませんでした。もう一度試します"
+
+msgid "The trial connection got no answer"
+msgstr "テスト接続に応答がありませんでした"
+
+msgid "Open now: %s"
+msgstr "現在開いている接続: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "別の方式で再試行: %1$s、成功: %2$s、変更なし: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "手動で追加したサイト: 最初のメッセージを2つのTLSレコードと複数のパケットに分割します。"
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "手動で追加したサイト: さらに順序とHostヘッダを変更します。"
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "手動で追加したサイト: さらに別のサイト名を含む偽の最初のメッセージを送信します。試験的な機能です。"
+
+msgid "You have chosen the methods yourself."
+msgstr "方式は個別に選択されています。"
+
+msgid "Used where it can’t be found automatically."
+msgstr "自動で検出できないときに使用されます。"
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "フィルタには届き、サーバには届かない長さにします。通常は3〜8です。"
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s、暗号化: %2$s、平均時間: %3$sミリ秒"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "リストにあるものを除くすべてのアプリに適用されます。アプリに問題がある場合は、ここに追加してください。"
+
+msgid "Applies only to the apps in the list."
+msgstr "リストにあるアプリにのみ適用されます。"
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "アプリがまだ選択されていないため、DPI Bypassは現在何も行いません。"
+
+msgid "Only an administrator can change this"
+msgstr "管理者のみが変更できます"
+
+msgid "The service does not answer"
+msgstr "サービスが応答しません"
+
+msgid "Try Again"
+msgstr "やり直す"
+
+msgid "Start automatically"
+msgstr "自動的に開始"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "オフにしていた場合でも、コンピュータを起動するたびにオンになります。"
+
+msgid "Verify"
+msgstr "検証"
+
+msgid "Relayed connections"
+msgstr "中継した接続"
+
+msgid "With a method"
+msgstr "方式を適用"
+
+msgid "Data relayed"
+msgstr "中継したデータ"
+
+msgid "Applies to"
+msgstr "適用先"
+
+msgid "Whole computer"
+msgstr "コンピュータ全体"
+
+msgid "Chosen apps"
+msgstr "選択したアプリ"
+
+msgid "Add App…"
+msgstr "アプリを追加…"
+
+msgid "Methods"
+msgstr "方式"
+
+msgid "Level"
+msgstr "レベル"
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "Strong"
+msgstr "強"
+
+msgid "Strongest"
+msgstr "最強"
+
+msgid "Custom"
+msgstr "カスタム"
+
+msgid "Try another method when a connection does not open"
+msgstr "接続が開かないときに別の方式を試す"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "サイトが応答前に接続を切断した場合、自動的に次の方式を試します。成功した方式は1時間記憶されます。"
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "分割と測定済みの偽パケットはすべてのサイトに、その他の方式は手動で追加したサイトにのみ適用されます。"
+
+msgid "Send a fake packet to every site"
+msgstr "すべてのサイトに偽パケットを送信"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "ブロックされたサイトが1回目で開きます。パケットはフィルタを通過しますが、サイトには届きません。VPN内やネットワークを測定できなかった場合は送信されません。"
+
+msgid "Split the first message"
+msgstr "最初のメッセージを分割"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "最初の部分は1バイトで、2つ目の分割はサイト名の中央で行います。"
+
+msgid "Split the TLS record"
+msgstr "TLSレコードを分割"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "分割された部分を再構成するフィルタでも読み取れません。一部の銀行や官公庁では拒否されます。"
+
+msgid "Change the order"
+msgstr "順序を変更"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "最初の部分が途中で失われ、最後に届きます。接続が開くのが少し遅くなります。"
+
+msgid "Send a fake first message"
+msgstr "偽の最初のメッセージを送信"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "別のサイト名を含むメッセージを先に送信します。サーバには届きません。試験的な機能です。"
+
+msgid "Fake site name"
+msgstr "偽のサイト名"
+
+msgid "Find the lifetime automatically"
+msgstr "有効期間を自動で検出"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "ネットワークごとにプロバイダまでの経路を測定し、パケットがフィルタを通過してもサーバには届かないようにします。"
+
+msgid "Lifetime (TTL)"
+msgstr "有効期間（TTL）"
+
+msgid "Wrong sequence number"
+msgstr "誤ったシーケンス番号"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "推奨されません。番号を追跡するフィルタはこのようなパケットを無視します。"
+
+msgid "HTTP and QUIC"
+msgstr "HTTPとQUIC"
+
+msgid "Split HTTP requests"
+msgstr "HTTPリクエストを分割"
+
+msgid "In the middle of the method and of the site name."
+msgstr "メソッドとサイト名の中央で分割します。"
+
+msgid "Change the Host header"
+msgstr "Hostヘッダを変更"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "スペースなしの“hoSt:”と書き換えます。一部の古いサーバでは拒否されます。"
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "QUICをブロック（HTTP/3）"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "ブラウザは、方式が有効なTCPを使用するようになります。コンピュータ全体の場合にのみ適用されます。"
+
+msgid "Sites Added by Hand"
+msgstr "手動で追加したサイト"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "通常は必要ありません。サイトが開かない場合はここに追加すると、強い方式が適用されます。サイトが動作しなくなった場合は削除してください。"
+
+msgid "Add Site"
+msgstr "サイトを追加"
+
+msgid "Strong methods for all sites"
+msgstr "すべてのサイトに強い方式を適用"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "推奨されません。銀行、官公庁、Microsoftのサイトが開くまでに数秒長くかかることがあります。"
+
+msgid "Secure DNS"
+msgstr "セキュアDNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "偽のDNS応答によるブロックを回避します。"
+
+msgid "Encrypt DNS lookups"
+msgstr "DNSの問い合わせを暗号化"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "ローカルネットワークの名前とVPN内の問い合わせはそのまま送信されます。"
+
+msgid "Provider"
+msgstr "プロバイダ"
+
+msgid "Lookups"
+msgstr "問い合わせ"
+
+msgid "Flush DNS Cache"
+msgstr "DNSキャッシュを消去"
+
+msgid "Site Test"
+msgstr "サイトのテスト"
+
+msgid "Checks whether a site opens right now."
+msgstr "サイトが今開けるかどうかを確認します。"
+
+msgid "Address"
+msgstr "アドレス"
+
+msgid "Test"
+msgstr "テスト"
+
+msgid "Recent Connections"
+msgstr "最近の接続"
+
+msgid "By App"
+msgstr "アプリ別"
+
+msgid "Reset to Defaults…"
+msgstr "デフォルトに戻す…"

@@ -592,3 +592,381 @@ msgstr "Zárolási képernyő"
 
 msgid "Light"
 msgstr "Világos"
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Seen Recently"
+msgstr "Nemrég látott"
+
+msgid "Add App"
+msgstr "App hozzáadása"
+
+msgid "Checking…"
+msgstr "Ellenőrzés…"
+
+msgid "Reset DPI Bypass?"
+msgstr "Visszaállítja a DPI Bypasst?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Minden módszer, a Biztonságos DNS és az automatikus indítás visszaáll az eredeti állapotra. Az appok és webhelyek listái kiürülnek. A DPI Bypass bekapcsolva marad."
+
+msgid "Reset"
+msgstr "Visszaállítás"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Adja meg egy webhely címét, például: discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "A cím nem található: lehet, hogy a DNS-ben le van tiltva. Kapcsolja be a Biztonságos DNS-t."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "A szerver nem érhető el: lehet, hogy az IP-címe le van tiltva, ezt a DPI Bypass nem tudja megkerülni."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "A webhely nem válaszolt; lehet, hogy le van tiltva."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Nem sikerült biztonságos kapcsolatot létesíteni; lehet, hogy valami közbeékelődött."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "A kapcsolat megszakadt, valószínűleg egy tiltás miatt. Adja hozzá kézzel a webhelyet, vagy próbáljon erősebb szintet."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "A kapcsolat megszakadt, valószínűleg egy tiltás miatt. Kapcsolja be a DPI Bypasst, és próbálja újra."
+
+msgid "The site could not be opened."
+msgstr "A webhelyet nem sikerült megnyitni."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Megnyílik: %1$d válasz %2$d ms után"
+
+msgid "split"
+msgstr "felosztás"
+
+msgid "reordered"
+msgstr "átrendezés"
+
+msgid "fake packet"
+msgstr "hamis csomag"
+
+msgid "no method"
+msgstr "módszer nélkül"
+
+msgid "automatic"
+msgstr "automatikus"
+
+msgid "left alone"
+msgstr "érintetlen"
+
+msgid "No connections yet"
+msgstr "Még nincsenek kapcsolatok"
+
+msgid "They appear here as soon as you open a site."
+msgstr "Itt jelennek meg, amint megnyit egy webhelyet."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Kapcsolatok: %1$s, módszerrel: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "A DPI Bypass be van kapcsolva"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "A DPI Bypass leállította magát"
+
+msgid "Starting…"
+msgstr "Indítás…"
+
+msgid "DPI Bypass is off"
+msgstr "A DPI Bypass ki van kapcsolva"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "VPN nélkül megkerüli az internetszolgáltatók tiltásait."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "A kiválasztott appok HTTP- és HTTPS-kapcsolatai az alábbi módszerekkel mennek ki."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "Az egész számítógép HTTP- és HTTPS-kapcsolatai az alábbi módszerekkel mennek ki."
+
+msgid "Your internet works without it"
+msgstr "Az internet nélküle is működik"
+
+msgid "The service ended several times in a short while."
+msgstr "A szolgáltatás rövid idő alatt többször leállt."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Nem sikerült megállapítani a kapcsolatok célját."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "A kapcsolatok nem jutottak át a DPI Bypasson, bár az internet működik."
+
+msgid "DPI Bypass could not be started"
+msgstr "A DPI Bypasst nem sikerült elindítani"
+
+msgid "Another program uses its place in the network."
+msgstr "Egy másik program foglalja a helyét a hálózaton."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "A tűzfal szabályait nem sikerült betölteni."
+
+msgid "Secure DNS is not working"
+msgstr "A Biztonságos DNS nem működik"
+
+msgid "The DNS provider can’t be reached"
+msgstr "A DNS-szolgáltató nem érhető el"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "A lekérdezések egyelőre a szokásos DNS-hez mennek. Lent másik szolgáltatót választhat."
+
+msgid "Fake packets can’t be sent"
+msgstr "Hamis csomagok nem küldhetők"
+
+msgid "The other methods go on working."
+msgstr "A többi módszer továbbra is működik."
+
+msgid "Connections go through DPI Bypass"
+msgstr "A kapcsolatok a DPI Bypasson mennek át"
+
+msgid "Not checked yet"
+msgstr "Még nincs ellenőrizve"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "A kapcsolatok elkerülték a DPI Bypasst; a szabályai újra betöltődtek"
+
+msgid "No internet connection"
+msgstr "Nincs internetkapcsolat"
+
+msgid "That did not work; another try follows"
+msgstr "Nem sikerült; újabb próbálkozás következik"
+
+msgid "The trial connection got no answer"
+msgstr "A próbakapcsolat nem kapott választ"
+
+msgid "Open now: %s"
+msgstr "Most megnyitva: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Más módszerrel újrapróbálva: %1$s, megnyílt: %2$s, érintetlen: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Kézzel hozzáadott webhelyek: az első üzenet két TLS-rekordra és több csomagra oszlik."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Kézzel hozzáadott webhelyek: a sorrend és a Host fejléc is megváltozik."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Kézzel hozzáadott webhelyek: más webhelynevű hamis első üzenet is indul. Kísérleti."
+
+msgid "You have chosen the methods yourself."
+msgstr "A módszereket Ön választotta ki."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Akkor használatos, ha automatikusan nem állapítható meg."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "A szűrőhöz elég hosszú, a szerverhez túl rövid, többnyire 3–8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, titkosítva: %2$s, átlagos idő: %3$s ms"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "A listában lévők kivételével minden appra vonatkozik. Ha egy app hibásan működik, adja hozzá itt."
+
+msgid "Applies only to the apps in the list."
+msgstr "Csak a listában lévő appokra vonatkozik."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Még nincs kiválasztva app: a DPI Bypass jelenleg nem csinál semmit."
+
+msgid "Only an administrator can change this"
+msgstr "Ezt csak rendszergazda módosíthatja"
+
+msgid "The service does not answer"
+msgstr "A szolgáltatás nem válaszol"
+
+msgid "Try Again"
+msgstr "Újra"
+
+msgid "Start automatically"
+msgstr "Automatikus indítás"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "A számítógép minden indításakor be van kapcsolva, akkor is, ha előtte kikapcsolta."
+
+msgid "Verify"
+msgstr "Ellenőrzés most"
+
+msgid "Relayed connections"
+msgstr "Továbbított kapcsolatok"
+
+msgid "With a method"
+msgstr "Módszerrel"
+
+msgid "Data relayed"
+msgstr "Továbbított adatok"
+
+msgid "Applies to"
+msgstr "Hatókör"
+
+msgid "Whole computer"
+msgstr "Egész számítógép"
+
+msgid "Chosen apps"
+msgstr "Kiválasztott appok"
+
+msgid "Add App…"
+msgstr "App hozzáadása…"
+
+msgid "Methods"
+msgstr "Módszerek"
+
+msgid "Level"
+msgstr "Szint"
+
+msgid "Standard"
+msgstr "Normál"
+
+msgid "Strong"
+msgstr "Erős"
+
+msgid "Strongest"
+msgstr "Legerősebb"
+
+msgid "Custom"
+msgstr "Egyéni"
+
+msgid "Try another method when a connection does not open"
+msgstr "Más módszer kipróbálása, ha egy kapcsolat nem nyílik meg"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Ha egy webhely válasz előtt bontja a kapcsolatot, automatikusan a következő módszer jön. A bevált módszert egy óráig megjegyzi."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "A felosztás és a kimért hamis csomag minden webhelyre, a többi módszer csak a kézzel hozzáadottakra vonatkozik."
+
+msgid "Send a fake packet to every site"
+msgstr "Hamis csomag küldése minden webhelynek"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "A letiltott webhelyek elsőre megnyílnak. A csomag átmegy a szűrőn, de sosem éri el a webhelyet; VPN-ben, vagy ha a hálózatot nem sikerült kimérni, nem indul el."
+
+msgid "Split the first message"
+msgstr "Az első üzenet felosztása"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "Az első rész egy bájt, a második vágás a webhely nevének közepén megy át."
+
+msgid "Split the TLS record"
+msgstr "A TLS-rekord felosztása"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "A részeket újra összerakó szűrők ezt nem tudják olvasni. Egyes bankok és hatóságok elutasítják."
+
+msgid "Change the order"
+msgstr "A sorrend módosítása"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "Az első rész útközben elvész, és utolsóként érkezik meg. A kapcsolatok kissé lassabban nyílnak meg."
+
+msgid "Send a fake first message"
+msgstr "Hamis első üzenet küldése"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Egy más webhelynevű üzenet megy előre, és nem éri el a szervert. Kísérleti."
+
+msgid "Fake site name"
+msgstr "Hamis webhelynév"
+
+msgid "Find the lifetime automatically"
+msgstr "Az élettartam automatikus megállapítása"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "Minden hálózaton kiméri az utat a szolgáltatóig, így a csomag átmegy a szűrőn, de nem éri el a szervert."
+
+msgid "Lifetime (TTL)"
+msgstr "Élettartam (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Hibás sorszám"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Nem ajánlott: a számokat követő szűrők figyelmen kívül hagyják az ilyen csomagot."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP és QUIC"
+
+msgid "Split HTTP requests"
+msgstr "HTTP-kérések felosztása"
+
+msgid "In the middle of the method and of the site name."
+msgstr "A metódus és a webhely nevének közepén."
+
+msgid "Change the Host header"
+msgstr "A Host fejléc módosítása"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "„hoSt:” alakban, szóköz nélkül íródik. Néhány régi szerver ezt elutasítja."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "QUIC letiltása (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "A böngészők ekkor TCP-t használnak, ahol a módszerek működnek. Csak az egész számítógépre vonatkozik."
+
+msgid "Sites Added by Hand"
+msgstr "Kézzel hozzáadott webhelyek"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Többnyire nem szükséges. Ha egy webhely nem nyílik meg, adja hozzá itt, és az erős módszerek vonatkoznak rá. Ha már nem működik, távolítsa el."
+
+msgid "Add Site"
+msgstr "Webhely hozzáadása"
+
+msgid "Strong methods for all sites"
+msgstr "Erős módszerek minden webhelyhez"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Nem ajánlott: a bankok, a hatóságok és a Microsoft néhány másodperccel később nyílhatnak meg."
+
+msgid "Secure DNS"
+msgstr "Biztonságos DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Megkerüli a hamis DNS-válaszokkal végzett tiltásokat."
+
+msgid "Encrypt DNS lookups"
+msgstr "DNS-lekérdezések titkosítása"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "A helyi hálózat nevei és a VPN-en belüli lekérdezések változatlanul mennek."
+
+msgid "Provider"
+msgstr "Szolgáltató"
+
+msgid "Lookups"
+msgstr "Lekérdezések"
+
+msgid "Flush DNS Cache"
+msgstr "DNS-gyorsítótár ürítése"
+
+msgid "Site Test"
+msgstr "Webhelyteszt"
+
+msgid "Checks whether a site opens right now."
+msgstr "Ellenőrzi, hogy egy webhely most megnyílik-e."
+
+msgid "Address"
+msgstr "Cím"
+
+msgid "Test"
+msgstr "Teszt"
+
+msgid "Recent Connections"
+msgstr "Legutóbbi kapcsolatok"
+
+msgid "By App"
+msgstr "Appok szerint"
+
+msgid "Reset to Defaults…"
+msgstr "Alapértékek visszaállítása…"

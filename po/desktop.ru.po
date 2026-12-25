@@ -593,3 +593,381 @@ msgstr "Заблокированный экран"
 
 msgid "Light"
 msgstr "Светлое"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Seen Recently"
+msgstr "Недавно замеченные"
+
+msgid "Add App"
+msgstr "Добавить приложение"
+
+msgid "Checking…"
+msgstr "Проверка…"
+
+msgid "Reset DPI Bypass?"
+msgstr "Сбросить DPI Bypass?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Все методы, защищенный DNS и автоматический запуск вернутся к исходному состоянию. Списки приложений и сайтов будут очищены. DPI Bypass останется включенным."
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Введите адрес сайта, например discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Адрес не найден: возможно, он заблокирован в DNS. Включите защищенный DNS."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "Сервер недоступен: возможно, заблокирован его IP-адрес, а это DPI Bypass обойти не может."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "Сайт не ответил; возможно, он заблокирован."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Не удалось установить защищенное соединение; возможно, в него кто-то вмешивается."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "Соединение разорвано, вероятно, из-за блокировки. Добавьте сайт вручную или попробуйте более сильный уровень."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "Соединение разорвано, вероятно, из-за блокировки. Включите DPI Bypass и повторите попытку."
+
+msgid "The site could not be opened."
+msgstr "Не удалось открыть сайт."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Открывается: ответ %1$d через %2$d мс"
+
+msgid "split"
+msgstr "разделение"
+
+msgid "reordered"
+msgstr "смена порядка"
+
+msgid "fake packet"
+msgstr "ложный пакет"
+
+msgid "no method"
+msgstr "без метода"
+
+msgid "automatic"
+msgstr "автоматически"
+
+msgid "left alone"
+msgstr "без изменений"
+
+msgid "No connections yet"
+msgstr "Соединений пока нет"
+
+msgid "They appear here as soon as you open a site."
+msgstr "Они появятся здесь, как только Вы откроете сайт."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Соединений: %1$s, с методом: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass включен"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass остановился сам"
+
+msgid "Starting…"
+msgstr "Запуск…"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass выключен"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "Обходит блокировки интернет-провайдеров без VPN."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "Соединения HTTP и HTTPS выбранных приложений отправляются указанными ниже методами."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "Соединения HTTP и HTTPS всего компьютера отправляются указанными ниже методами."
+
+msgid "Your internet works without it"
+msgstr "Интернет работает без него"
+
+msgid "The service ended several times in a short while."
+msgstr "Служба несколько раз завершилась за короткое время."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Не удалось определить, куда направлялись соединения."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "Соединения не проходили через DPI Bypass, хотя интернет работает."
+
+msgid "DPI Bypass could not be started"
+msgstr "Не удалось запустить DPI Bypass"
+
+msgid "Another program uses its place in the network."
+msgstr "Его место в сети занято другой программой."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "Не удалось загрузить правила брандмауэра."
+
+msgid "Secure DNS is not working"
+msgstr "Защищенный DNS не работает"
+
+msgid "The DNS provider can’t be reached"
+msgstr "Поставщик DNS недоступен"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Пока запросы идут в обычный DNS. Ниже можно выбрать другого поставщика."
+
+msgid "Fake packets can’t be sent"
+msgstr "Не удается отправлять ложные пакеты"
+
+msgid "The other methods go on working."
+msgstr "Остальные методы продолжают работать."
+
+msgid "Connections go through DPI Bypass"
+msgstr "Соединения проходят через DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "Еще не проверено"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "Соединения прошли мимо DPI Bypass; его правила загружены заново"
+
+msgid "No internet connection"
+msgstr "Нет подключения к интернету"
+
+msgid "That did not work; another try follows"
+msgstr "Не получилось; будет еще одна попытка"
+
+msgid "The trial connection got no answer"
+msgstr "Пробное соединение не получило ответа"
+
+msgid "Open now: %s"
+msgstr "Сейчас открыто: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Повторено другим методом: %1$s, открылось: %2$s, без изменений: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Сайты, добавленные вручную: первое сообщение делится на две записи TLS и несколько пакетов."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Сайты, добавленные вручную: также меняются порядок и заголовок Host."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Сайты, добавленные вручную: также отправляется ложное первое сообщение с другим именем сайта. Экспериментально."
+
+msgid "You have chosen the methods yourself."
+msgstr "Вы выбрали методы самостоятельно."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Используется, если не удается определить автоматически."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Достаточно для фильтра, но мало для сервера, обычно от 3 до 8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, зашифровано: %2$s, среднее время: %3$s мс"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Применяется ко всем приложениям, кроме указанных в списке. Если в приложении возникли проблемы, добавьте его сюда."
+
+msgid "Applies only to the apps in the list."
+msgstr "Применяется только к приложениям из списка."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Приложения еще не выбраны: сейчас DPI Bypass ничего не делает."
+
+msgid "Only an administrator can change this"
+msgstr "Изменить это может только администратор"
+
+msgid "The service does not answer"
+msgstr "Служба не отвечает"
+
+msgid "Try Again"
+msgstr "Повторить"
+
+msgid "Start automatically"
+msgstr "Запускать автоматически"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "Включается при каждом запуске компьютера, даже если Вы его выключали."
+
+msgid "Verify"
+msgstr "Проверить"
+
+msgid "Relayed connections"
+msgstr "Переданные соединения"
+
+msgid "With a method"
+msgstr "С методом"
+
+msgid "Data relayed"
+msgstr "Переданные данные"
+
+msgid "Applies to"
+msgstr "Применять"
+
+msgid "Whole computer"
+msgstr "Ко всему компьютеру"
+
+msgid "Chosen apps"
+msgstr "К выбранным приложениям"
+
+msgid "Add App…"
+msgstr "Добавить приложение…"
+
+msgid "Methods"
+msgstr "Методы"
+
+msgid "Level"
+msgstr "Уровень"
+
+msgid "Standard"
+msgstr "Стандартный"
+
+msgid "Strong"
+msgstr "Сильный"
+
+msgid "Strongest"
+msgstr "Самый сильный"
+
+msgid "Custom"
+msgstr "Свой"
+
+msgid "Try another method when a connection does not open"
+msgstr "Пробовать другой метод, если соединение не открывается"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Если сайт разрывает соединение, не ответив, автоматически применяется следующий метод. Сработавший метод запоминается на час."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Разделение и измеренный ложный пакет применяются ко всем сайтам, остальные методы — только к добавленным вручную."
+
+msgid "Send a fake packet to every site"
+msgstr "Отправлять ложный пакет каждому сайту"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Заблокированные сайты открываются с первой попытки. Пакет проходит фильтр, но не доходит до сайта; он не отправляется внутри VPN и там, где не удалось измерить сеть."
+
+msgid "Split the first message"
+msgstr "Разделять первое сообщение"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "Первая часть — один байт, второй разрез проходит посередине имени сайта."
+
+msgid "Split the TLS record"
+msgstr "Разделять запись TLS"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Фильтры, которые снова собирают части, не могут это прочитать. Некоторые банки и ведомства это отклоняют."
+
+msgid "Change the order"
+msgstr "Менять порядок"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "Первая часть теряется в пути и приходит последней. Соединения открываются чуть медленнее."
+
+msgid "Send a fake first message"
+msgstr "Отправлять ложное первое сообщение"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Сообщение с другим именем сайта идет первым и не доходит до сервера. Экспериментально."
+
+msgid "Fake site name"
+msgstr "Ложное имя сайта"
+
+msgid "Find the lifetime automatically"
+msgstr "Определять время жизни автоматически"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "В каждой сети измеряется путь до провайдера, чтобы пакет прошел фильтр, но не дошел до сервера."
+
+msgid "Lifetime (TTL)"
+msgstr "Время жизни (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Неверный порядковый номер"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Не рекомендуется: фильтры, которые следят за номерами, игнорируют такой пакет."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP и QUIC"
+
+msgid "Split HTTP requests"
+msgstr "Разделять запросы HTTP"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Посередине метода и имени сайта."
+
+msgid "Change the Host header"
+msgstr "Менять заголовок Host"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Он пишется как «hoSt:» без пробела. Некоторые старые серверы это отклоняют."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "Блокировать QUIC (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Тогда браузеры используют TCP, где методы работают. Применяется только ко всему компьютеру."
+
+msgid "Sites Added by Hand"
+msgstr "Сайты, добавленные вручную"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Обычно не требуется. Если сайт не открывается, добавьте его сюда, и к нему применятся сильные методы. Если он перестал работать, удалите его."
+
+msgid "Add Site"
+msgstr "Добавить сайт"
+
+msgid "Strong methods for all sites"
+msgstr "Сильные методы для всех сайтов"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Не рекомендуется: сайты банков, ведомств и Microsoft могут открываться на несколько секунд дольше."
+
+msgid "Secure DNS"
+msgstr "Защищенный DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Обходит блокировки с помощью ложных ответов DNS."
+
+msgid "Encrypt DNS lookups"
+msgstr "Шифровать запросы DNS"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Имена в локальной сети и запросы внутри VPN остаются без изменений."
+
+msgid "Provider"
+msgstr "Поставщик"
+
+msgid "Lookups"
+msgstr "Запросы"
+
+msgid "Flush DNS Cache"
+msgstr "Очистить кэш DNS"
+
+msgid "Site Test"
+msgstr "Проверка сайта"
+
+msgid "Checks whether a site opens right now."
+msgstr "Проверяет, открывается ли сайт прямо сейчас."
+
+msgid "Address"
+msgstr "Адрес"
+
+msgid "Test"
+msgstr "Проверить"
+
+msgid "Recent Connections"
+msgstr "Недавние соединения"
+
+msgid "By App"
+msgstr "По приложениям"
+
+msgid "Reset to Defaults…"
+msgstr "Восстановить настройки по умолчанию…"

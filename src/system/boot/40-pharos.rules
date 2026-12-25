@@ -1,0 +1,11 @@
+// The desktop starts behind the turning light, before the screen is handed to it (bridge). What GNOME asks for
+// only once at that moment is granted to whoever sits at the computer, as if the screen were theirs already.
+polkit.addRule(function (action, subject) {
+    if (subject.local && ['org.freedesktop.color-manager.create-device', 'org.freedesktop.color-manager.create-profile',
+        'org.freedesktop.color-manager.modify-device', 'org.freedesktop.color-manager.modify-profile',
+        'org.freedesktop.color-manager.delete-device', 'org.freedesktop.color-manager.delete-profile',
+        'net.hadess.SensorProxy.claim-sensor', 'org.debian.pcsc-lite.access_pcsc',
+        'org.freedesktop.udisks2.filesystem-mount' /* a stick that is there from the start */].indexOf(action.id) >= 0)
+        return polkit.Result.YES;
+    return polkit.Result.NOT_HANDLED;
+});

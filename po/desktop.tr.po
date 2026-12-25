@@ -592,3 +592,381 @@ msgstr "Kilitli Ekran"
 
 msgid "Light"
 msgstr "Açık"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Seen Recently"
+msgstr "Son Görülenler"
+
+msgid "Add App"
+msgstr "Uygulama Ekle"
+
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+msgid "Reset DPI Bypass?"
+msgstr "DPI Bypass sıfırlansın mı?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Tüm yöntemler, Güvenli DNS ve otomatik başlatma ilk hâline döner. Uygulama ve site listeleri boşaltılır. DPI Bypass açık kalır."
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Bir site adresi girin, örneğin discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Adres bulunamadı: DNS’te engellenmiş olabilir. Güvenli DNS’i açın."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "Sunucuya ulaşılamıyor: IP adresi engellenmiş olabilir, DPI Bypass bunu aşamaz."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "Site yanıt vermedi; engellenmiş olabilir."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Güvenli bağlantı kurulamadı; araya giren bir şey olabilir."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "Bağlantı kesildi, büyük olasılıkla bir engel yüzünden. Siteyi elle ekleyin veya daha güçlü bir düzey deneyin."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "Bağlantı kesildi, büyük olasılıkla bir engel yüzünden. DPI Bypass’ı açıp yeniden deneyin."
+
+msgid "The site could not be opened."
+msgstr "Site açılamadı."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Açılıyor: %2$d ms sonra %1$d yanıtı geldi"
+
+msgid "split"
+msgstr "parçalama"
+
+msgid "reordered"
+msgstr "sıra değiştirme"
+
+msgid "fake packet"
+msgstr "sahte paket"
+
+msgid "no method"
+msgstr "yöntemsiz"
+
+msgid "automatic"
+msgstr "otomatik"
+
+msgid "left alone"
+msgstr "dokunulmadı"
+
+msgid "No connections yet"
+msgstr "Henüz bağlantı yok"
+
+msgid "They appear here as soon as you open a site."
+msgstr "Bir site açtığınızda burada görünürler."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Bağlantı: %1$s, yöntem uygulanan: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass açık"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass kendini durdurdu"
+
+msgid "Starting…"
+msgstr "Başlatılıyor…"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass kapalı"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "İnternet sağlayıcılarının engellerini VPN olmadan aşar."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "Seçili uygulamaların HTTP ve HTTPS bağlantıları aşağıdaki yöntemlerle gönderilir."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "Tüm bilgisayarın HTTP ve HTTPS bağlantıları aşağıdaki yöntemlerle gönderilir."
+
+msgid "Your internet works without it"
+msgstr "İnternetiniz onsuz çalışmayı sürdürüyor"
+
+msgid "The service ended several times in a short while."
+msgstr "Servis kısa sürede birkaç kez kapandı."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Bağlantıların nereye gitmek istediği bulunamadı."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "İnternet çalıştığı hâlde bağlantılar DPI Bypass’tan geçemedi."
+
+msgid "DPI Bypass could not be started"
+msgstr "DPI Bypass başlatılamadı"
+
+msgid "Another program uses its place in the network."
+msgstr "Ağdaki yerini başka bir program kullanıyor."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "Güvenlik duvarı kuralları yüklenemedi."
+
+msgid "Secure DNS is not working"
+msgstr "Güvenli DNS çalışmıyor"
+
+msgid "The DNS provider can’t be reached"
+msgstr "DNS sağlayıcısına ulaşılamıyor"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Sorgular şimdilik normal DNS’e gidiyor. Aşağıdan başka bir sağlayıcı seçebilirsiniz."
+
+msgid "Fake packets can’t be sent"
+msgstr "Sahte paket gönderilemiyor"
+
+msgid "The other methods go on working."
+msgstr "Diğer yöntemler çalışmayı sürdürüyor."
+
+msgid "Connections go through DPI Bypass"
+msgstr "Bağlantılar DPI Bypass’tan geçiyor"
+
+msgid "Not checked yet"
+msgstr "Henüz doğrulanmadı"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "Bağlantılar DPI Bypass’a uğramadan geçti; kuralları yeniden yüklendi"
+
+msgid "No internet connection"
+msgstr "İnternet bağlantısı yok"
+
+msgid "That did not work; another try follows"
+msgstr "Olmadı; bir kez daha denenecek"
+
+msgid "The trial connection got no answer"
+msgstr "Deneme bağlantısı yanıt almadı"
+
+msgid "Open now: %s"
+msgstr "Şu an açık: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Başka yöntemle yeniden denenen: %1$s, açılan: %2$s, dokunulmayan: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Elle eklenen siteler: ilk mesaj iki TLS kaydına ve birkaç pakete bölünür."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Elle eklenen siteler: ayrıca sırası bozulur ve Host başlığı değiştirilir."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Elle eklenen siteler: ayrıca başka site adı taşıyan sahte bir ilk mesaj gönderilir. Deneyseldir."
+
+msgid "You have chosen the methods yourself."
+msgstr "Yöntemleri kendiniz seçtiniz."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Otomatik olarak bulunamadığında kullanılır."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Filtreye yetecek kadar uzun, sunucuya ulaşmayacak kadar kısa; çoğunlukla 3–8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, şifreli: %2$s, ortalama süre: %3$s ms"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Listedekiler dışında tüm uygulamalara uygulanır. Bir uygulama sorun yaşarsa buraya ekleyin."
+
+msgid "Applies only to the apps in the list."
+msgstr "Yalnızca listedeki uygulamalara uygulanır."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Henüz uygulama seçilmedi: DPI Bypass şu anda hiçbir şey yapmıyor."
+
+msgid "Only an administrator can change this"
+msgstr "Bunu yalnızca bir yönetici değiştirebilir"
+
+msgid "The service does not answer"
+msgstr "Servis yanıt vermiyor"
+
+msgid "Try Again"
+msgstr "Yeniden Dene"
+
+msgid "Start automatically"
+msgstr "Otomatik olarak başlat"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "Kapatmış olsanız bile bilgisayar her açıldığında açık başlar."
+
+msgid "Verify"
+msgstr "Doğrula"
+
+msgid "Relayed connections"
+msgstr "Aktarılan bağlantılar"
+
+msgid "With a method"
+msgstr "Yöntem uygulanan"
+
+msgid "Data relayed"
+msgstr "Aktarılan veri"
+
+msgid "Applies to"
+msgstr "Uygulanacağı yer"
+
+msgid "Whole computer"
+msgstr "Tüm bilgisayar"
+
+msgid "Chosen apps"
+msgstr "Seçili uygulamalar"
+
+msgid "Add App…"
+msgstr "Uygulama Ekle…"
+
+msgid "Methods"
+msgstr "Yöntemler"
+
+msgid "Level"
+msgstr "Düzey"
+
+msgid "Standard"
+msgstr "Standart"
+
+msgid "Strong"
+msgstr "Güçlü"
+
+msgid "Strongest"
+msgstr "En güçlü"
+
+msgid "Custom"
+msgstr "Özel"
+
+msgid "Try another method when a connection does not open"
+msgstr "Açılmayan bağlantıda başka bir yöntem dene"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Bir site yanıt vermeden bağlantıyı keserse kendiliğinden sıradaki yöntem denenir. İşe yarayan bir saat hatırlanır."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Parçalama ve ölçülmüş sahte paket her siteye, diğer yöntemler yalnızca elle eklenen sitelere uygulanır."
+
+msgid "Send a fake packet to every site"
+msgstr "Her siteye sahte paket gönder"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Engelli siteler ilk denemede açılır. Paket filtreden geçer ama siteye hiç ulaşmaz; VPN içindeyken veya ağ ölçülemediğinde gönderilmez."
+
+msgid "Split the first message"
+msgstr "İlk mesajı parçala"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "İlk parça bir bayttır, ikinci kesim site adının ortasından geçer."
+
+msgid "Split the TLS record"
+msgstr "TLS kaydını böl"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Parçaları yeniden birleştiren filtreler bunu okuyamaz. Bazı bankalar ve resmî kurumlar reddeder."
+
+msgid "Change the order"
+msgstr "Sırayı değiştir"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "İlk parça yolda kaybolup en son ulaşır. Bağlantılar biraz daha yavaş açılır."
+
+msgid "Send a fake first message"
+msgstr "Sahte ilk mesaj gönder"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Başka site adı taşıyan bir mesaj önden gider ve sunucuya ulaşmaz. Deneyseldir."
+
+msgid "Fake site name"
+msgstr "Sahte site adı"
+
+msgid "Find the lifetime automatically"
+msgstr "Yaşam süresini otomatik olarak bul"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "Her ağda sağlayıcıya giden yol ölçülür; böylece paket filtreyi geçer ama sunucuya ulaşmaz."
+
+msgid "Lifetime (TTL)"
+msgstr "Yaşam süresi (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Yanlış sıra numarası"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Önerilmez: numaraları izleyen filtreler böyle bir paketi yok sayar."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP ve QUIC"
+
+msgid "Split HTTP requests"
+msgstr "HTTP isteklerini parçala"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Yöntemin ve site adının ortasından."
+
+msgid "Change the Host header"
+msgstr "Host başlığını değiştir"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Boşluksuz “hoSt:” olarak yazılır. Bazı eski sunucular bunu reddeder."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "QUIC’i engelle (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Tarayıcılar TCP’ye geçer; yöntemler yalnızca orada çalışır. Yalnızca tüm bilgisayar seçiliyken uygulanır."
+
+msgid "Sites Added by Hand"
+msgstr "Elle Eklenen Siteler"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Çoğunlukla gerekmez. Bir site açılmazsa buraya ekleyin; güçlü yöntemler ona uygulanır. Eklediğiniz site bozulursa kaldırın."
+
+msgid "Add Site"
+msgstr "Site Ekle"
+
+msgid "Strong methods for all sites"
+msgstr "Güçlü yöntemleri tüm sitelere uygula"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Önerilmez: bankalar, resmî kurumlar ve Microsoft birkaç saniye geç açılabilir."
+
+msgid "Secure DNS"
+msgstr "Güvenli DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Sahte DNS yanıtlarıyla yapılan engelleri aşar."
+
+msgid "Encrypt DNS lookups"
+msgstr "DNS sorgularını şifrele"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Yerel ağdaki adlar ve VPN içindeki sorgular olduğu gibi gider."
+
+msgid "Provider"
+msgstr "Sağlayıcı"
+
+msgid "Lookups"
+msgstr "Sorgular"
+
+msgid "Flush DNS Cache"
+msgstr "DNS Önbelleğini Temizle"
+
+msgid "Site Test"
+msgstr "Site Testi"
+
+msgid "Checks whether a site opens right now."
+msgstr "Bir sitenin şu anda açılıp açılmadığına bakar."
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Test"
+msgstr "Test Et"
+
+msgid "Recent Connections"
+msgstr "Son Bağlantılar"
+
+msgid "By App"
+msgstr "Uygulamaya Göre"
+
+msgid "Reset to Defaults…"
+msgstr "Saptanmış Ayarlara Döndür…"

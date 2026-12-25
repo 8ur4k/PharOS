@@ -592,3 +592,381 @@ msgstr "Sperrbildschirm"
 
 msgid "Light"
 msgstr "Hell"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Seen Recently"
+msgstr "Zuletzt gesehen"
+
+msgid "Add App"
+msgstr "App hinzufügen"
+
+msgid "Checking…"
+msgstr "Wird geprüft …"
+
+msgid "Reset DPI Bypass?"
+msgstr "DPI Bypass zurücksetzen?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Alle Methoden, Sicheres DNS und das automatische Starten werden auf den Ausgangszustand zurückgesetzt. Die Listen der Apps und Websites werden geleert. DPI Bypass bleibt eingeschaltet."
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Gib die Adresse einer Website ein, zum Beispiel discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Die Adresse wurde nicht gefunden: möglicherweise im DNS blockiert. Schalte Sicheres DNS ein."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "Der Server ist nicht erreichbar: Seine IP-Adresse ist möglicherweise blockiert, das kann DPI Bypass nicht umgehen."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "Die Website hat nicht geantwortet; sie ist möglicherweise blockiert."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Es war keine sichere Verbindung möglich; etwas könnte dazwischengeschaltet sein."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "Die Verbindung wurde getrennt, wahrscheinlich durch eine Sperre. Füge die Website manuell hinzu oder versuche eine stärkere Stufe."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "Die Verbindung wurde getrennt, wahrscheinlich durch eine Sperre. Schalte DPI Bypass ein und versuche es erneut."
+
+msgid "The site could not be opened."
+msgstr "Die Website konnte nicht geöffnet werden."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Öffnet sich: Antwort %1$d nach %2$d ms"
+
+msgid "split"
+msgstr "aufgeteilt"
+
+msgid "reordered"
+msgstr "umgeordnet"
+
+msgid "fake packet"
+msgstr "falsches Paket"
+
+msgid "no method"
+msgstr "ohne Methode"
+
+msgid "automatic"
+msgstr "automatisch"
+
+msgid "left alone"
+msgstr "unverändert"
+
+msgid "No connections yet"
+msgstr "Noch keine Verbindungen"
+
+msgid "They appear here as soon as you open a site."
+msgstr "Sie erscheinen hier, sobald du eine Website öffnest."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Verbindungen: %1$s, mit Methode: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass ist eingeschaltet"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass hat sich selbst angehalten"
+
+msgid "Starting…"
+msgstr "Wird gestartet …"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass ist ausgeschaltet"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "Umgeht Sperren von Internetanbietern ohne VPN."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "HTTP- und HTTPS-Verbindungen der ausgewählten Apps werden mit den folgenden Methoden gesendet."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "HTTP- und HTTPS-Verbindungen des gesamten Computers werden mit den folgenden Methoden gesendet."
+
+msgid "Your internet works without it"
+msgstr "Dein Internet funktioniert ohne DPI Bypass weiter"
+
+msgid "The service ended several times in a short while."
+msgstr "Der Dienst wurde in kurzer Zeit mehrmals beendet."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Das Ziel der Verbindungen konnte nicht ermittelt werden."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "Verbindungen kamen nicht durch DPI Bypass, obwohl das Internet funktioniert."
+
+msgid "DPI Bypass could not be started"
+msgstr "DPI Bypass konnte nicht gestartet werden"
+
+msgid "Another program uses its place in the network."
+msgstr "Ein anderes Programm belegt den benötigten Platz im Netzwerk."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "Die Regeln der Firewall konnten nicht geladen werden."
+
+msgid "Secure DNS is not working"
+msgstr "Sicheres DNS funktioniert nicht"
+
+msgid "The DNS provider can’t be reached"
+msgstr "Der DNS-Anbieter ist nicht erreichbar"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Anfragen gehen vorerst an das normale DNS. Du kannst unten einen anderen Anbieter auswählen."
+
+msgid "Fake packets can’t be sent"
+msgstr "Falsche Pakete können nicht gesendet werden"
+
+msgid "The other methods go on working."
+msgstr "Die anderen Methoden funktionieren weiterhin."
+
+msgid "Connections go through DPI Bypass"
+msgstr "Verbindungen laufen über DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "Noch nicht überprüft"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "Verbindungen liefen an DPI Bypass vorbei; die Regeln wurden neu geladen"
+
+msgid "No internet connection"
+msgstr "Keine Internetverbindung"
+
+msgid "That did not work; another try follows"
+msgstr "Das hat nicht funktioniert; ein weiterer Versuch folgt"
+
+msgid "The trial connection got no answer"
+msgstr "Die Testverbindung erhielt keine Antwort"
+
+msgid "Open now: %s"
+msgstr "Jetzt geöffnet: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Mit anderer Methode wiederholt: %1$s, geöffnet: %2$s, unverändert: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Manuell hinzugefügte Websites: Die erste Nachricht wird in zwei TLS-Records und mehrere Pakete aufgeteilt."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Manuell hinzugefügte Websites: zusätzlich in anderer Reihenfolge und mit geändertem Host-Header."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Manuell hinzugefügte Websites: zusätzlich eine falsche erste Nachricht mit anderem Websitenamen. Experimentell."
+
+msgid "You have chosen the methods yourself."
+msgstr "Du hast die Methoden selbst ausgewählt."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Wird verwendet, wenn sie nicht automatisch ermittelt werden kann."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Lang genug für den Filter, zu kurz für den Server, meist 3 bis 8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, verschlüsselt: %2$s, durchschnittliche Dauer: %3$s ms"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Gilt für alle Apps außer denen in der Liste. Wenn eine App Probleme hat, füge sie hier hinzu."
+
+msgid "Applies only to the apps in the list."
+msgstr "Gilt nur für die Apps in der Liste."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Noch keine App ausgewählt: DPI Bypass ist derzeit wirkungslos."
+
+msgid "Only an administrator can change this"
+msgstr "Nur ein Administrator kann dies ändern"
+
+msgid "The service does not answer"
+msgstr "Der Dienst antwortet nicht"
+
+msgid "Try Again"
+msgstr "Erneut versuchen"
+
+msgid "Start automatically"
+msgstr "Automatisch starten"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "Nach jedem Start des Computers eingeschaltet, auch wenn du es ausgeschaltet hattest."
+
+msgid "Verify"
+msgstr "Überprüfen"
+
+msgid "Relayed connections"
+msgstr "Weitergeleitete Verbindungen"
+
+msgid "With a method"
+msgstr "Mit Methode"
+
+msgid "Data relayed"
+msgstr "Übertragene Daten"
+
+msgid "Applies to"
+msgstr "Gilt für"
+
+msgid "Whole computer"
+msgstr "Gesamter Computer"
+
+msgid "Chosen apps"
+msgstr "Ausgewählte Apps"
+
+msgid "Add App…"
+msgstr "App hinzufügen …"
+
+msgid "Methods"
+msgstr "Methoden"
+
+msgid "Level"
+msgstr "Stufe"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Strong"
+msgstr "Stark"
+
+msgid "Strongest"
+msgstr "Am stärksten"
+
+msgid "Custom"
+msgstr "Eigene"
+
+msgid "Try another method when a connection does not open"
+msgstr "Andere Methode versuchen, wenn sich eine Verbindung nicht öffnet"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Trennt eine Website die Verbindung, bevor sie antwortet, folgt automatisch die nächste Methode. Was funktioniert hat, wird eine Stunde lang gemerkt."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Das Aufteilen und das gemessene falsche Paket gelten für alle Websites, die anderen Methoden nur für manuell hinzugefügte."
+
+msgid "Send a fake packet to every site"
+msgstr "Falsches Paket an jede Website senden"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Blockierte Websites öffnen sich beim ersten Versuch. Das Paket passiert den Filter, erreicht aber nie die Website; es wird nicht innerhalb eines VPN gesendet oder wenn das Netzwerk nicht gemessen werden konnte."
+
+msgid "Split the first message"
+msgstr "Erste Nachricht aufteilen"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "Das erste Stück ist ein Byte lang, der zweite Schnitt geht mitten durch den Websitenamen."
+
+msgid "Split the TLS record"
+msgstr "TLS-Record aufteilen"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Filter, die die Stücke wieder zusammensetzen, können dies nicht lesen. Einige Banken und Behörden lehnen es ab."
+
+msgid "Change the order"
+msgstr "Reihenfolge ändern"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "Das erste Stück geht unterwegs verloren und kommt zuletzt an. Verbindungen öffnen sich etwas langsamer."
+
+msgid "Send a fake first message"
+msgstr "Falsche erste Nachricht senden"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Eine Nachricht mit anderem Websitenamen geht voraus und erreicht den Server nicht. Experimentell."
+
+msgid "Fake site name"
+msgstr "Falscher Websitename"
+
+msgid "Find the lifetime automatically"
+msgstr "Lebensdauer automatisch ermitteln"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "In jedem Netzwerk wird der Weg zum Anbieter gemessen, damit das Paket den Filter passiert, aber den Server nicht erreicht."
+
+msgid "Lifetime (TTL)"
+msgstr "Lebensdauer (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Falsche Sequenznummer"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Nicht empfohlen: Filter, die die Nummern verfolgen, ignorieren ein solches Paket."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP und QUIC"
+
+msgid "Split HTTP requests"
+msgstr "HTTP-Anfragen aufteilen"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Mitten in der Methode und im Websitenamen."
+
+msgid "Change the Host header"
+msgstr "Host-Header ändern"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Er wird als „hoSt:“ ohne Leerzeichen geschrieben. Einige alte Server lehnen dies ab."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "QUIC blockieren (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Browser verwenden dann TCP; nur dort wirken die Methoden. Gilt nur für den gesamten Computer."
+
+msgid "Sites Added by Hand"
+msgstr "Manuell hinzugefügte Websites"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Meist nicht nötig. Öffnet sich eine Website nicht, füge sie hier hinzu; dann gelten die starken Methoden für sie. Funktioniert sie nicht mehr, entferne sie."
+
+msgid "Add Site"
+msgstr "Website hinzufügen"
+
+msgid "Strong methods for all sites"
+msgstr "Starke Methoden für alle Websites"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Nicht empfohlen: Banken, Behörden und Microsoft öffnen sich eventuell einige Sekunden später."
+
+msgid "Secure DNS"
+msgstr "Sicheres DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Umgeht Sperren durch falsche DNS-Antworten."
+
+msgid "Encrypt DNS lookups"
+msgstr "DNS-Anfragen verschlüsseln"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Namen im lokalen Netzwerk und Anfragen innerhalb eines VPN bleiben unverändert."
+
+msgid "Provider"
+msgstr "Anbieter"
+
+msgid "Lookups"
+msgstr "Anfragen"
+
+msgid "Flush DNS Cache"
+msgstr "DNS-Cache leeren"
+
+msgid "Site Test"
+msgstr "Websitetest"
+
+msgid "Checks whether a site opens right now."
+msgstr "Prüft, ob sich eine Website gerade öffnen lässt."
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Test"
+msgstr "Testen"
+
+msgid "Recent Connections"
+msgstr "Letzte Verbindungen"
+
+msgid "By App"
+msgstr "Nach App"
+
+msgid "Reset to Defaults…"
+msgstr "Auf Standard zurücksetzen …"

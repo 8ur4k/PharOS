@@ -592,3 +592,381 @@ msgstr "Lukittu näyttö"
 
 msgid "Light"
 msgstr "Vaalea"
+
+msgid "Remove"
+msgstr "Poista"
+
+msgid "Seen Recently"
+msgstr "Äskettäin nähdyt"
+
+msgid "Add App"
+msgstr "Lisää appi"
+
+msgid "Checking…"
+msgstr "Tarkistetaan…"
+
+msgid "Reset DPI Bypass?"
+msgstr "Nollataanko DPI Bypass?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Kaikki menetelmät, suojattu DNS ja automaattinen käynnistys palautetaan alkutilaan. Appien ja sivustojen luettelot tyhjennetään. DPI Bypass pysyy päällä."
+
+msgid "Reset"
+msgstr "Nollaa"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Syötä sivuston osoite, esimerkiksi discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Osoitetta ei löytynyt: se voi olla estetty DNS:ssä. Laita suojattu DNS päälle."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "Palvelimeen ei saada yhteyttä: sen IP-osoite voi olla estetty, eikä DPI Bypass voi kiertää sitä."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "Sivusto ei vastannut. Se voi olla estetty."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Suojattua yhteyttä ei voitu muodostaa. Välissä voi olla jotain."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "Yhteys katkaistiin, luultavasti eston takia. Lisää sivusto käsin tai kokeile vahvempaa tasoa."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "Yhteys katkaistiin, luultavasti eston takia. Laita DPI Bypass päälle ja yritä uudelleen."
+
+msgid "The site could not be opened."
+msgstr "Sivustoa ei voitu avata."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Avautuu: vastaus %1$d, aika %2$d ms"
+
+msgid "split"
+msgstr "jaettu"
+
+msgid "reordered"
+msgstr "järjestys vaihdettu"
+
+msgid "fake packet"
+msgstr "valepaketti"
+
+msgid "no method"
+msgstr "ei menetelmää"
+
+msgid "automatic"
+msgstr "automaattinen"
+
+msgid "left alone"
+msgstr "koskematon"
+
+msgid "No connections yet"
+msgstr "Ei vielä yhteyksiä"
+
+msgid "They appear here as soon as you open a site."
+msgstr "Ne näkyvät täällä heti, kun avaat sivuston."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Yhteyksiä: %1$s, menetelmällä: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass on päällä"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass pysäytti itsensä"
+
+msgid "Starting…"
+msgstr "Käynnistetään…"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass on pois päältä"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "Kiertää internetpalveluntarjoajien estot ilman VPN:ää."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "Valittujen appien HTTP- ja HTTPS-yhteydet lähetetään alla olevilla menetelmillä."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "Koko tietokoneen HTTP- ja HTTPS-yhteydet lähetetään alla olevilla menetelmillä."
+
+msgid "Your internet works without it"
+msgstr "Internet toimii ilman sitä"
+
+msgid "The service ended several times in a short while."
+msgstr "Palvelu päättyi monta kertaa lyhyessä ajassa."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "Yhteyksien kohdetta ei saatu selville."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "Yhteydet eivät päässeet DPI Bypassin läpi, vaikka internet toimii."
+
+msgid "DPI Bypass could not be started"
+msgstr "DPI Bypassia ei voitu käynnistää"
+
+msgid "Another program uses its place in the network."
+msgstr "Toinen ohjelma käyttää sen paikkaa verkossa."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "Palomuurin sääntöjä ei voitu ladata."
+
+msgid "Secure DNS is not working"
+msgstr "Suojattu DNS ei toimi"
+
+msgid "The DNS provider can’t be reached"
+msgstr "DNS-palveluntarjoajaan ei saada yhteyttä"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Toistaiseksi kyselyt menevät tavalliseen DNS:ään. Voit valita alta toisen palveluntarjoajan."
+
+msgid "Fake packets can’t be sent"
+msgstr "Valepaketteja ei voi lähettää"
+
+msgid "The other methods go on working."
+msgstr "Muut menetelmät toimivat edelleen."
+
+msgid "Connections go through DPI Bypass"
+msgstr "Yhteydet kulkevat DPI Bypassin kautta"
+
+msgid "Not checked yet"
+msgstr "Ei vielä tarkistettu"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "Yhteydet ohittivat DPI Bypassin. Säännöt ladattiin uudelleen"
+
+msgid "No internet connection"
+msgstr "Ei internetyhteyttä"
+
+msgid "That did not work; another try follows"
+msgstr "Se ei onnistunut. Uusi yritys seuraa"
+
+msgid "The trial connection got no answer"
+msgstr "Kokeiluyhteys ei saanut vastausta"
+
+msgid "Open now: %s"
+msgstr "Avoinna nyt: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Yritetty uudelleen toisella menetelmällä: %1$s, avautui: %2$s, koskemattomia: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Käsin lisätyt sivustot: ensimmäinen viesti jaetaan kahteen TLS-tietueeseen ja useaan pakettiin."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Käsin lisätyt sivustot: myös järjestys vaihdetaan ja Host-otsaketta muutetaan."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Käsin lisätyt sivustot: lähetetään myös valeviesti, jossa on toinen sivuston nimi. Kokeellinen."
+
+msgid "You have chosen the methods yourself."
+msgstr "Olet valinnut menetelmät itse."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Käytetään, kun sitä ei löydetä automaattisesti."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Riittävän pitkä suodattimelle, liian lyhyt palvelimelle, yleensä 3–8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, salattu: %2$s, keskimääräinen aika: %3$s ms"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Koskee kaikkia appeja paitsi luettelossa olevia. Jos apilla on ongelmia, lisää se tähän."
+
+msgid "Applies only to the apps in the list."
+msgstr "Koskee vain luettelossa olevia appeja."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Appeja ei ole vielä valittu: DPI Bypass ei tee nyt mitään."
+
+msgid "Only an administrator can change this"
+msgstr "Vain ylläpitäjä voi muuttaa tätä"
+
+msgid "The service does not answer"
+msgstr "Palvelu ei vastaa"
+
+msgid "Try Again"
+msgstr "Yritä uudelleen"
+
+msgid "Start automatically"
+msgstr "Käynnistä automaattisesti"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "Päällä aina, kun tietokone käynnistyy, vaikka olisit laittanut sen pois päältä."
+
+msgid "Verify"
+msgstr "Vahvista"
+
+msgid "Relayed connections"
+msgstr "Välitetyt yhteydet"
+
+msgid "With a method"
+msgstr "Menetelmällä"
+
+msgid "Data relayed"
+msgstr "Välitetty data"
+
+msgid "Applies to"
+msgstr "Koskee"
+
+msgid "Whole computer"
+msgstr "Koko tietokone"
+
+msgid "Chosen apps"
+msgstr "Valitut apit"
+
+msgid "Add App…"
+msgstr "Lisää appi…"
+
+msgid "Methods"
+msgstr "Menetelmät"
+
+msgid "Level"
+msgstr "Taso"
+
+msgid "Standard"
+msgstr "Vakio"
+
+msgid "Strong"
+msgstr "Vahva"
+
+msgid "Strongest"
+msgstr "Vahvin"
+
+msgid "Custom"
+msgstr "Muokattu"
+
+msgid "Try another method when a connection does not open"
+msgstr "Kokeile toista menetelmää, kun yhteys ei avaudu"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Jos sivusto katkaisee yhteyden ennen vastaamista, seuraavaa menetelmää kokeillaan automaattisesti. Toiminut menetelmä muistetaan tunnin ajan."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Jakaminen ja mitattu valepaketti koskevat kaikkia sivustoja, muut menetelmät vain käsin lisättyjä."
+
+msgid "Send a fake packet to every site"
+msgstr "Lähetä valepaketti jokaiselle sivustolle"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Estetyt sivustot avautuvat ensimmäisellä yrityksellä. Paketti läpäisee suodattimen mutta ei koskaan saavuta sivustoa. Sitä ei lähetetä VPN:ssä tai jos verkkoa ei voitu mitata."
+
+msgid "Split the first message"
+msgstr "Jaa ensimmäinen viesti"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "Ensimmäinen osa on yksi tavu, toinen katkaisu osuu keskelle sivuston nimeä."
+
+msgid "Split the TLS record"
+msgstr "Jaa TLS-tietue"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Osat uudelleen kokoavat suodattimet eivät pysty lukemaan tätä. Jotkin pankit ja viranomaiset hylkäävät sen."
+
+msgid "Change the order"
+msgstr "Vaihda järjestystä"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "Ensimmäinen osa katoaa matkalla ja saapuu viimeisenä. Yhteydet avautuvat hieman hitaammin."
+
+msgid "Send a fake first message"
+msgstr "Lähetä valeviesti ensin"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Toisen sivuston nimellä varustettu viesti menee edeltä eikä saavuta palvelinta. Kokeellinen."
+
+msgid "Fake site name"
+msgstr "Valesivuston nimi"
+
+msgid "Find the lifetime automatically"
+msgstr "Selvitä elinikä automaattisesti"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "Jokaisessa verkossa mitataan matka palveluntarjoajalle, jotta paketti läpäisee suodattimen mutta ei saavuta palvelinta."
+
+msgid "Lifetime (TTL)"
+msgstr "Elinikä (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Väärä järjestysnumero"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Ei suositella: numeroita seuraavat suodattimet ohittavat tällaisen paketin."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP ja QUIC"
+
+msgid "Split HTTP requests"
+msgstr "Jaa HTTP-pyynnöt"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Keskeltä menetelmää ja sivuston nimeä."
+
+msgid "Change the Host header"
+msgstr "Muuta Host-otsaketta"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Se kirjoitetaan muodossa ”hoSt:” ilman välilyöntiä. Jotkin vanhat palvelimet hylkäävät sen."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "Estä QUIC (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Selaimet käyttävät silloin TCP:tä, jossa menetelmät toimivat. Koskee vain koko tietokonetta."
+
+msgid "Sites Added by Hand"
+msgstr "Käsin lisätyt sivustot"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Yleensä tarpeeton. Jos sivusto ei avaudu, lisää se tähän, niin siihen käytetään vahvoja menetelmiä. Jos sivusto lakkaa toimimasta, poista se."
+
+msgid "Add Site"
+msgstr "Lisää sivusto"
+
+msgid "Strong methods for all sites"
+msgstr "Vahvat menetelmät kaikille sivustoille"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Ei suositella: pankit, viranomaiset ja Microsoft voivat avautua muutaman sekunnin hitaammin."
+
+msgid "Secure DNS"
+msgstr "Suojattu DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Kiertää väärillä DNS-vastauksilla tehdyt estot."
+
+msgid "Encrypt DNS lookups"
+msgstr "Salaa DNS-kyselyt"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Paikallisverkon nimet ja VPN:n sisäiset kyselyt lähetetään sellaisinaan."
+
+msgid "Provider"
+msgstr "Palveluntarjoaja"
+
+msgid "Lookups"
+msgstr "Kyselyt"
+
+msgid "Flush DNS Cache"
+msgstr "Tyhjennä DNS-välimuisti"
+
+msgid "Site Test"
+msgstr "Sivustotesti"
+
+msgid "Checks whether a site opens right now."
+msgstr "Tarkistaa, avautuuko sivusto juuri nyt."
+
+msgid "Address"
+msgstr "Osoite"
+
+msgid "Test"
+msgstr "Testaa"
+
+msgid "Recent Connections"
+msgstr "Viimeisimmät yhteydet"
+
+msgid "By App"
+msgstr "Apeittain"
+
+msgid "Reset to Defaults…"
+msgstr "Palauta oletusasetukset…"

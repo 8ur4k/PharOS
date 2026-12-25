@@ -592,3 +592,381 @@ msgstr "Toegangsscherm"
 
 msgid "Light"
 msgstr "Licht"
+
+msgid "Remove"
+msgstr "Verwijder"
+
+msgid "Seen Recently"
+msgstr "Onlangs gezien"
+
+msgid "Add App"
+msgstr "Voeg app toe"
+
+msgid "Checking…"
+msgstr "Controleren…"
+
+msgid "Reset DPI Bypass?"
+msgstr "DPI Bypass opnieuw instellen?"
+
+msgid "All methods, Secure DNS and starting automatically go back to how they came. The lists of apps and sites are emptied. DPI Bypass stays on."
+msgstr "Alle methoden, Veilige DNS en automatisch starten gaan terug naar de beginstand. De lijsten met apps en sites worden leeggemaakt. DPI Bypass blijft ingeschakeld."
+
+msgid "Reset"
+msgstr "Stel opnieuw in"
+
+msgid "Enter the address of a site, for example discord.com."
+msgstr "Voer het adres van een site in, bijvoorbeeld discord.com."
+
+msgid "The address was not found: possibly blocked in the DNS. Turn on Secure DNS."
+msgstr "Het adres is niet gevonden: mogelijk geblokkeerd in de DNS. Schakel Veilige DNS in."
+
+msgid "The server can’t be reached: its address may be blocked, which DPI Bypass can’t get past."
+msgstr "De server is niet bereikbaar: het IP-adres is mogelijk geblokkeerd en dat kan DPI Bypass niet omzeilen."
+
+msgid "The site did not answer; it may be blocked."
+msgstr "De site heeft niet geantwoord en is mogelijk geblokkeerd."
+
+msgid "No secure connection was possible; something may be in between."
+msgstr "Er was geen beveiligde verbinding mogelijk; er zit mogelijk iets tussen."
+
+msgid "The connection was cut, probably by a block. Add the site by hand or try a stronger level."
+msgstr "De verbinding is verbroken, waarschijnlijk door een blokkade. Voeg de site handmatig toe of probeer een sterker niveau."
+
+msgid "The connection was cut, probably by a block. Turn on DPI Bypass and try again."
+msgstr "De verbinding is verbroken, waarschijnlijk door een blokkade. Schakel DPI Bypass in en probeer het opnieuw."
+
+msgid "The site could not be opened."
+msgstr "De site kon niet worden geopend."
+
+msgid "Opens: answer %1$d after %2$d ms"
+msgstr "Wordt geopend: antwoord %1$d na %2$d ms"
+
+msgid "split"
+msgstr "gesplitst"
+
+msgid "reordered"
+msgstr "andere volgorde"
+
+msgid "fake packet"
+msgstr "nep-pakket"
+
+msgid "no method"
+msgstr "geen methode"
+
+msgid "automatic"
+msgstr "automatisch"
+
+msgid "left alone"
+msgstr "ongewijzigd"
+
+msgid "No connections yet"
+msgstr "Nog geen verbindingen"
+
+msgid "They appear here as soon as you open a site."
+msgstr "Ze verschijnen hier zodra je een site opent."
+
+msgid "Connections: %1$s, with a method: %2$s"
+msgstr "Verbindingen: %1$s, met een methode: %2$s"
+
+msgid "DPI Bypass is on"
+msgstr "DPI Bypass is ingeschakeld"
+
+msgid "DPI Bypass has stopped itself"
+msgstr "DPI Bypass heeft zichzelf gestopt"
+
+msgid "Starting…"
+msgstr "Starten…"
+
+msgid "DPI Bypass is off"
+msgstr "DPI Bypass is uitgeschakeld"
+
+msgid "Gets past blocks of internet providers without a VPN."
+msgstr "Omzeilt blokkades van internetaanbieders zonder VPN."
+
+msgid "HTTP and HTTPS connections of the chosen apps go out with the methods below."
+msgstr "HTTP- en HTTPS-verbindingen van de gekozen apps worden met de onderstaande methoden verstuurd."
+
+msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
+msgstr "HTTP- en HTTPS-verbindingen van de hele computer worden met de onderstaande methoden verstuurd."
+
+msgid "Your internet works without it"
+msgstr "Je internet werkt zonder DPI Bypass gewoon door"
+
+msgid "The service ended several times in a short while."
+msgstr "De voorziening is in korte tijd meerdere keren gestopt."
+
+msgid "It could not be found out where the connections wanted to go."
+msgstr "De bestemming van de verbindingen kon niet worden bepaald."
+
+msgid "Connections did not get through DPI Bypass, although the internet works."
+msgstr "Verbindingen kwamen niet door DPI Bypass, hoewel het internet werkt."
+
+msgid "DPI Bypass could not be started"
+msgstr "DPI Bypass kon niet worden gestart"
+
+msgid "Another program uses its place in the network."
+msgstr "Een ander programma gebruikt de plek in het netwerk."
+
+msgid "The rules of the firewall could not be loaded."
+msgstr "De regels van de firewall konden niet worden geladen."
+
+msgid "Secure DNS is not working"
+msgstr "Veilige DNS werkt niet"
+
+msgid "The DNS provider can’t be reached"
+msgstr "De DNS-aanbieder is niet bereikbaar"
+
+msgid "For now lookups go to the normal DNS. You can choose another provider below."
+msgstr "Voorlopig gaan opzoekingen naar de gewone DNS. Je kunt hieronder een andere aanbieder kiezen."
+
+msgid "Fake packets can’t be sent"
+msgstr "Nep-pakketten kunnen niet worden verstuurd"
+
+msgid "The other methods go on working."
+msgstr "De andere methoden blijven werken."
+
+msgid "Connections go through DPI Bypass"
+msgstr "Verbindingen lopen via DPI Bypass"
+
+msgid "Not checked yet"
+msgstr "Nog niet gecontroleerd"
+
+msgid "Connections went past DPI Bypass; its rules were loaded again"
+msgstr "Verbindingen gingen buiten DPI Bypass om; de regels zijn opnieuw geladen"
+
+msgid "No internet connection"
+msgstr "Geen internetverbinding"
+
+msgid "That did not work; another try follows"
+msgstr "Dat is niet gelukt; er volgt nog een poging"
+
+msgid "The trial connection got no answer"
+msgstr "De proefverbinding kreeg geen antwoord"
+
+msgid "Open now: %s"
+msgstr "Nu geopend: %s"
+
+msgid "Tried again with another method: %1$s, opened: %2$s, left alone: %3$s"
+msgstr "Opnieuw geprobeerd met een andere methode: %1$s, geopend: %2$s, ongewijzigd: %3$s"
+
+msgid "Sites added by hand: the first message is split into two TLS records and several packets."
+msgstr "Handmatig toegevoegde sites: het eerste bericht wordt gesplitst in twee TLS-records en meerdere pakketten."
+
+msgid "Sites added by hand: also out of order, and with a changed Host header."
+msgstr "Handmatig toegevoegde sites: ook in een andere volgorde en met een gewijzigde Host-header."
+
+msgid "Sites added by hand: also a fake first message with another site name. Experimental."
+msgstr "Handmatig toegevoegde sites: ook een nep-bericht vooraf met een andere sitenaam. Experimenteel."
+
+msgid "You have chosen the methods yourself."
+msgstr "Je hebt de methoden zelf gekozen."
+
+msgid "Used where it can’t be found automatically."
+msgstr "Wordt gebruikt als deze niet automatisch kan worden bepaald."
+
+msgid "Long enough for the filter, too short for the server, mostly 3 to 8."
+msgstr "Lang genoeg voor het filter, te kort voor de server, meestal 3 tot 8."
+
+msgid "%1$s, encrypted: %2$s, average time: %3$s ms"
+msgstr "%1$s, versleuteld: %2$s, gemiddelde tijd: %3$s ms"
+
+msgid "Applies to all apps except those in the list. If an app has trouble, add it here."
+msgstr "Geldt voor alle apps behalve die in de lijst. Voeg een app hier toe als deze problemen heeft."
+
+msgid "Applies only to the apps in the list."
+msgstr "Geldt alleen voor de apps in de lijst."
+
+msgid "No app chosen yet: DPI Bypass does nothing at the moment."
+msgstr "Nog geen app gekozen: DPI Bypass doet op dit moment niets."
+
+msgid "Only an administrator can change this"
+msgstr "Alleen een beheerder kan dit wijzigen"
+
+msgid "The service does not answer"
+msgstr "De voorziening reageert niet"
+
+msgid "Try Again"
+msgstr "Probeer opnieuw"
+
+msgid "Start automatically"
+msgstr "Start automatisch"
+
+msgid "On after every start of the computer, even if you had turned it off."
+msgstr "Ingeschakeld telkens wanneer de computer opstart, ook als je het had uitgeschakeld."
+
+msgid "Verify"
+msgstr "Controleer"
+
+msgid "Relayed connections"
+msgstr "Doorgestuurde verbindingen"
+
+msgid "With a method"
+msgstr "Met een methode"
+
+msgid "Data relayed"
+msgstr "Doorgestuurde gegevens"
+
+msgid "Applies to"
+msgstr "Geldt voor"
+
+msgid "Whole computer"
+msgstr "Hele computer"
+
+msgid "Chosen apps"
+msgstr "Gekozen apps"
+
+msgid "Add App…"
+msgstr "Voeg app toe…"
+
+msgid "Methods"
+msgstr "Methoden"
+
+msgid "Level"
+msgstr "Niveau"
+
+msgid "Standard"
+msgstr "Standaard"
+
+msgid "Strong"
+msgstr "Sterk"
+
+msgid "Strongest"
+msgstr "Sterkst"
+
+msgid "Custom"
+msgstr "Aangepast"
+
+msgid "Try another method when a connection does not open"
+msgstr "Probeer een andere methode als een verbinding niet wordt geopend"
+
+msgid "If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."
+msgstr "Als een site de verbinding verbreekt voordat deze antwoordt, volgt automatisch de volgende methode. Wat werkte, wordt een uur onthouden."
+
+msgid "Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand."
+msgstr "Splitsen en het gemeten nep-pakket gelden voor alle sites, de andere methoden alleen voor handmatig toegevoegde sites."
+
+msgid "Send a fake packet to every site"
+msgstr "Stuur een nep-pakket naar elke site"
+
+msgid "Blocked sites open at the first try. It passes the filter but never reaches the site; it is not sent inside a VPN or where the network could not be measured."
+msgstr "Geblokkeerde sites worden bij de eerste poging geopend. Het pakket passeert het filter maar bereikt de site nooit; het wordt niet verstuurd binnen een VPN of als het netwerk niet kon worden gemeten."
+
+msgid "Split the first message"
+msgstr "Splits het eerste bericht"
+
+msgid "The first piece is one byte, the second cut goes through the middle of the site name."
+msgstr "Het eerste stuk is één byte, de tweede snede gaat midden door de sitenaam."
+
+msgid "Split the TLS record"
+msgstr "Splits het TLS-record"
+
+msgid "Filters that put the pieces together again can’t read this. Some banks and authorities refuse it."
+msgstr "Filters die de stukken weer samenvoegen, kunnen dit niet lezen. Sommige banken en overheden weigeren het."
+
+msgid "Change the order"
+msgstr "Wijzig de volgorde"
+
+msgid "The first piece gets lost on the way and arrives last. Connections open a little more slowly."
+msgstr "Het eerste stuk gaat onderweg verloren en komt als laatste aan. Verbindingen worden iets langzamer geopend."
+
+msgid "Send a fake first message"
+msgstr "Stuur een nep-bericht vooraf"
+
+msgid "One with another site name goes ahead and does not reach the server. Experimental."
+msgstr "Een bericht met een andere sitenaam gaat voorop en bereikt de server niet. Experimenteel."
+
+msgid "Fake site name"
+msgstr "Nep-sitenaam"
+
+msgid "Find the lifetime automatically"
+msgstr "Bepaal levensduur automatisch"
+
+msgid "In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."
+msgstr "In elk netwerk wordt de weg naar de aanbieder gemeten, zodat het pakket het filter passeert maar de server niet bereikt."
+
+msgid "Lifetime (TTL)"
+msgstr "Levensduur (TTL)"
+
+msgid "Wrong sequence number"
+msgstr "Onjuist volgnummer"
+
+msgid "Not recommended: filters that follow the numbers ignore such a packet."
+msgstr "Niet aanbevolen: filters die de nummers volgen, negeren zo’n pakket."
+
+msgid "HTTP and QUIC"
+msgstr "HTTP en QUIC"
+
+msgid "Split HTTP requests"
+msgstr "Splits HTTP-verzoeken"
+
+msgid "In the middle of the method and of the site name."
+msgstr "Midden in de methode en de sitenaam."
+
+msgid "Change the Host header"
+msgstr "Wijzig de Host-header"
+
+msgid "It is written as “hoSt:” without a space. Some old servers refuse that."
+msgstr "Deze wordt geschreven als ‘hoSt:’ zonder spatie. Sommige oude servers weigeren dat."
+
+msgid "Block QUIC (HTTP/3)"
+msgstr "Blokkeer QUIC (HTTP/3)"
+
+msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
+msgstr "Browsers gebruiken dan TCP; alleen daar werken de methoden. Geldt alleen voor de hele computer."
+
+msgid "Sites Added by Hand"
+msgstr "Handmatig toegevoegde sites"
+
+msgid "Mostly not needed. If a site does not open, add it here; the strong methods apply to it. If a site stops working, remove it."
+msgstr "Meestal niet nodig. Voeg een site hier toe als deze niet wordt geopend; dan gelden de sterke methoden. Verwijder de site als deze niet meer werkt."
+
+msgid "Add Site"
+msgstr "Voeg site toe"
+
+msgid "Strong methods for all sites"
+msgstr "Sterke methoden voor alle sites"
+
+msgid "Not recommended: banks, authorities and Microsoft may take a few seconds longer to open."
+msgstr "Niet aanbevolen: banken, overheden en Microsoft worden mogelijk enkele seconden later geopend."
+
+msgid "Secure DNS"
+msgstr "Veilige DNS"
+
+msgid "Gets past blocks made with false DNS answers."
+msgstr "Omzeilt blokkades met valse DNS-antwoorden."
+
+msgid "Encrypt DNS lookups"
+msgstr "Versleutel DNS-opzoekingen"
+
+msgid "Names in the local network and lookups inside a VPN go as they are."
+msgstr "Namen in het lokale netwerk en opzoekingen binnen een VPN blijven ongewijzigd."
+
+msgid "Provider"
+msgstr "Aanbieder"
+
+msgid "Lookups"
+msgstr "Opzoekingen"
+
+msgid "Flush DNS Cache"
+msgstr "Leeg DNS-cache"
+
+msgid "Site Test"
+msgstr "Sitetest"
+
+msgid "Checks whether a site opens right now."
+msgstr "Controleert of een site op dit moment kan worden geopend."
+
+msgid "Address"
+msgstr "Adres"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "Recent Connections"
+msgstr "Recente verbindingen"
+
+msgid "By App"
+msgstr "Per app"
+
+msgid "Reset to Defaults…"
+msgstr "Herstel standaardinstellingen…"
