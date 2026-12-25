@@ -38,7 +38,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 
 This is a personal project at an early stage.
 
-- PharOS 3 stands on **Fedora 45 with GNOME 51**.
+- PharOS stands on **Fedora 45 with GNOME 51**.
 - It has been used on one setup: an aarch64 virtual machine in UTM on an Apple silicon Mac. A key daemon for x86_64 is included, but PharOS has **not been tested on real hardware**.
 - The interface is in English, Arabic, Chinese (simplified and traditional), Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Swedish, Turkish and Ukrainian. Only English and Turkish have been in daily use; corrections to the others are welcome.
 - A desktop file dropped on a window of Files goes into the folder shown there; dropped on another app it opens in that app. It cannot be dropped at a particular place inside a window, such as an upload field.
