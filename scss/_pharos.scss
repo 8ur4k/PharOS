@@ -135,10 +135,8 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
 .pharos-heat { spacing: 10px; }
 .pharos-heat-faces { spacing: 16px; }
 .pharos-heat-words { font-size: 12.5px; font-weight: 600; color: $ink; text-align: center; }
-.pharos-heat-face { margin-bottom: 5px; border-radius: 10px; background-color: w(.07); }
-.pharos-heat-whole { border: 1px solid w(.22); }
-.pharos-heat-plain { background-color: rgba(20,10,32,.42); }
-.pharos-heat-spot { border: 1px solid rgba(20,10,32,.35); &:hover { border: 2px solid #fff; } }
+.pharos-heat-face { margin-bottom: 5px; }
+.pharos-heat-spot:hover { border: 2px solid #fff; }
 .pharos-heat-list { spacing: 8px; }
 .pharos-heat-row { spacing: 26px; }
 .pharos-heat-value { font-weight: 600; color: $ink; font-feature-settings: "tnum"; }

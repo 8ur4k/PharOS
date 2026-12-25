@@ -5154,21 +5154,8 @@ stage {
 
 .pharos-heat-face {
   margin-bottom: 5px;
-  border-radius: 10px;
-  background-color: rgba(232, 208, 255, 0.07);
 }
 
-.pharos-heat-whole {
-  border: 1px solid rgba(232, 208, 255, 0.22);
-}
-
-.pharos-heat-plain {
-  background-color: rgba(20, 10, 32, 0.42);
-}
-
-.pharos-heat-spot {
-  border: 1px solid rgba(20, 10, 32, 0.35);
-}
 .pharos-heat-spot:hover {
   border: 2px solid #fff;
 }

@@ -1,7 +1,8 @@
-// The temperatures of the computer: a map that shows every part in its place, green while it is cold and red when it is hot,
+// The temperatures of the computer: a map that shows every part in its place, green up to the temperature that is expected of it and red when it is much too hot,
 // and below it the same parts as a list. On Macs with a T2 chip they come from system/fans/pharos-fans.c, which also lets
 // every part be kept colder than usual, never warmer; elsewhere from the sensors of the kernel. Only what a computer
 // really tells is shown, and the map only where models.js knows the inside of it.
+import Cairo from 'cairo';
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -25,9 +26,10 @@ const NAMES = {
 };
 const FACES = {top: () => _('Upper Side'), bottom: () => _('Underside'), front: () => _('Front')};
 const TRACKPAD = 'Ts2S';
-const COLDEST = 20, COLD = 25;      // that may be chosen, that is quite green
+const COLDEST = 20;                 // that may be chosen
 const TALL = 190;                   // of a face of the map; WIDE: of all of them together
 const WIDE = 500;
+const CASE = 11;                    // how round its corners are
 const SENSORS = '/sys/class/hwmon', MODEL = '/sys/class/dmi/id/product_name';
 // what the kernel calls the sensor of a part, up to where it is usually warm, and how many degrees further it is too hot
 const CHIPS = [
@@ -38,6 +40,8 @@ const CHIPS = [
 const {CENTER} = Clutter.ActorAlign;
 const {VERTICAL} = Clutter.Orientation;
 const degrees = value => `${value}°`;
+// keeps its own direction between words that run the other way
+const apart = words => `\u2068${words}\u2069`;
 
 const read = path => {
     try {
@@ -94,10 +98,107 @@ function watch(actor, tell) {
     });
 }
 
-// green, yellow, red; yellow is about where a part is usually warm
-function colour(now, {most, way}) {
-    const heat = Math.min(1, Math.max(0, (now - COLD) / (most + way - COLD)));
-    return [40 + 200 * Math.min(1, 2 * heat), 45 + 150 * Math.min(1, 2 - 2 * heat), 60].map(Math.round).join(',');
+// how much too hot a part is: 0 up to the temperature expected of it, 1 where the fans are at full speed. That somebody
+// wants it colder than usual does not count, so red always means that it is really hot.
+const excess = (now, {most, way}) => Math.min(1, Math.max(0, (now - most) / way));
+
+const COLOURS = [[0, 62, 196, 120], [0.35, 246, 205, 70], [0.65, 250, 140, 50], [1, 255, 52, 48]];
+
+// red, green and blue between 0 and 1
+function colour(heat) {
+    const next = Math.max(1, COLOURS.findIndex(([at]) => heat <= at)), [from, ...one] = COLOURS[next - 1], [to, ...two] = COLOURS[next];
+    return one.map((value, n) => (value + (two[n] - value) * (heat - from) / (to - from)) / 255);
+}
+
+// ---- the picture, drawn with cairo; a box is x, y, width, height
+function outline(cr, [x, y, width, height], round) {
+    const right = Math.PI / 2;
+    cr.newSubPath();
+    [[x + width - round, y + round], [x + width - round, y + height - round], [x + round, y + height - round], [x + round, y + round]]
+        .forEach(([cx, cy], n) => cr.arc(cx, cy, round, (n - 1) * right, n * right));
+    cr.closePath();
+}
+
+// from top to bottom between two colours
+function fade(cr, [, y,, height], top, bottom) {
+    const pattern = new Cairo.LinearGradient(0, y, 0, y + height);
+    pattern.addColorStopRGBA(0, ...top);
+    pattern.addColorStopRGBA(1, ...bottom);
+    cr.setSource(pattern);
+}
+
+const SHAPES = {
+    box(cr, box) {
+        outline(cr, box, 4);
+        fade(cr, box, [0, 0, 0, 0.34], [0, 0, 0, 0.2]);
+        cr.fillPreserve();
+        cr.setSourceRGBA(1, 1, 1, 0.09);
+        cr.stroke();
+    },
+    keys(cr, [x, y, width, height]) {
+        const rows = 6, columns = 14, gap = 1.6, wide = (width + gap) / columns, high = (height + gap) / rows;
+        for (let row = 0; row < rows; row++) {
+            for (let column = 0; column < columns; column++) {
+                // the space bar
+                if (row === rows - 1 && column > 4 && column < 9)
+                    continue;
+                const long = row === rows - 1 && column === 4 ? 5 : 1;
+                outline(cr, [x + column * wide, y + row * high, long * wide - gap, high - gap], 1.6);
+            }
+        }
+        cr.setSourceRGBA(0, 0, 0, 0.42);
+        cr.fill();
+    },
+    fan(cr, box) {
+        const [x, y, width, height] = box, radius = Math.min(width, height) / 2, blades = 26;
+        cr.save();
+        cr.translate(x + width / 2, y + height / 2);
+        cr.arc(0, 0, radius, 0, 2 * Math.PI);
+        fade(cr, [0, -radius, 0, 2 * radius], [0.05, 0.04, 0.08, 0.85], [0.12, 0.1, 0.17, 0.85]);
+        cr.fillPreserve();
+        cr.setSourceRGBA(1, 1, 1, 0.2);
+        cr.stroke();
+        cr.setSourceRGBA(1, 1, 1, 0.17);
+        for (let n = 0; n < blades; n++) {
+            cr.rotate(2 * Math.PI / blades);
+            cr.moveTo(0, -0.4 * radius);
+            cr.curveTo(0.1 * radius, -0.6 * radius, 0.1 * radius, -0.75 * radius, 0.02 * radius, -0.9 * radius);
+        }
+        cr.stroke();
+        cr.arc(0, 0, 0.32 * radius, 0, 2 * Math.PI);
+        fade(cr, [0, -0.3 * radius, 0, 0.6 * radius], [0.36, 0.32, 0.44, 1], [0.2, 0.17, 0.26, 1]);
+        cr.fill();
+        cr.restore();
+    },
+};
+
+// the light around something that is too hot
+function glow(cr, [x, y, width, height], heat) {
+    const reach = 16 + 10 * heat, light = new Cairo.RadialGradient(0, 0, 0, 0, 0, 1);
+    light.addColorStopRGBA(0, ...colour(heat), 0.85 * heat);
+    light.addColorStopRGBA(0.5, ...colour(heat), 0.4 * heat);
+    light.addColorStopRGBA(1, ...colour(heat), 0);
+    cr.save();
+    cr.translate(x + width / 2, y + height / 2);
+    cr.scale(width / 2 + reach, height / 2 + reach);
+    cr.setSource(light);
+    cr.arc(0, 0, 1, 0, 2 * Math.PI);
+    cr.fill();
+    cr.restore();
+}
+
+function part(cr, box, round, heat) {
+    const paint = colour(heat), [x, y, width] = box;
+    outline(cr, box, round);
+    fade(cr, box, [...paint.map(value => value + (1 - value) * 0.18), 0.95], [...paint.map(value => value * 0.68), 0.95]);
+    cr.fillPreserve();
+    cr.setSourceRGBA(0, 0, 0, 0.4);
+    cr.stroke();
+    // light from above
+    cr.moveTo(x + round, y + 1);
+    cr.lineTo(x + width - round, y + 1);
+    cr.setSourceRGBA(1, 1, 1, 0.4);
+    cr.stroke();
 }
 
 // parts: what is known of each, by its id. Returns the picture and what paints it anew.
@@ -122,23 +223,24 @@ function heatMap(faces, parts) {
     const tell = () => {
         const at = over && state(over.names);
         words.text = at
-            ? `${over.names === TRACKPAD ? _('Trackpad') : NAMES[at.id]()}  ·  ${degrees(at.now)}  ·  ${_('Expected: up to %s').format(degrees(at.part.goal))}`
+            ? `${apart(over.names === TRACKPAD ? _('Trackpad') : NAMES[at.id]())}  ·  ${apart(degrees(at.now))}  ·  ${apart(_('Expected: up to %s').format(apart(degrees(at.part.most))))}`
             : _('Point at a part to see what it is and how warm it is.');
     };
     for (const {face, frame, plain, parts: places} of faces) {
         const [width, height] = size(frame), k = tall / height;
-        const picture = new St.Widget({layout_manager: new Clutter.FixedLayout(), style_class: 'pharos-heat-face', x_align: CENTER, width: width * k * scale, height: tall * scale});
-        const put = ([x1, y1, x2, y2], style_class, round) => {
-            const spot = new St.Widget({style_class, width: (x2 - x1) * k * scale, height: (y2 - y1) * k * scale});
-            spot.set_position((x1 - frame[0]) * k * scale, (y1 - frame[1]) * k * scale);
-            spot.radius = Math.min(round, (x2 - x1) * k / 2, (y2 - y1) * k / 2);
-            spot.style = `border-radius: ${spot.radius}px;`;
-            picture.add_child(spot);
-            return spot;
-        };
-        const place = ([names, ...corners], style_class, round) => {
-            const spot = put(corners, style_class, round);
-            Object.assign(spot, {names, reactive: true, track_hover: true, visible: false});
+        const box = ([x1, y1, x2, y2]) => [(x1 - frame[0]) * k, (y1 - frame[1]) * k, (x2 - x1) * k, (y2 - y1) * k];
+        const picture = new St.Widget({layout_manager: new Clutter.FixedLayout(), style_class: 'pharos-heat-face', x_align: CENTER});
+        const canvas = new St.DrawingArea({width: width * k * scale, height: tall * scale}), own = [];
+        picture.add_child(canvas);
+        for (const [names, ...corners] of places) {
+            // the case itself lies below everything
+            const [x, y, wide, high] = box(corners), whole = corners.every((corner, n) => corner === frame[n]), round = whole ? CASE : Math.min(4, wide / 4, high / 4);
+            const spot = new St.Widget({
+                style_class: whole ? '' : 'pharos-heat-spot', style: `border-radius: ${round}px;`, reactive: true, track_hover: true, visible: false,
+                width: wide * scale, height: high * scale,
+            });
+            spot.set_position(x * scale, y * scale);
+            Object.assign(spot, {names, whole, round, box: [x, y, wide, high], canvas});
             spot.connect('notify::hover', () => {
                 if (spot.hover)
                     over = spot;
@@ -146,13 +248,31 @@ function heatMap(faces, parts) {
                     over = null;
                 tell();
             });
-            spots.push(spot);
-        };
-        // the case itself lies below everything
-        const whole = ([, ...corners]) => corners.every((corner, n) => corner === frame[n]);
-        places.filter(whole).forEach(part => place(part, 'pharos-heat-whole', 10));
-        plain.forEach(([x1, y1, x2, y2, round]) => put([x1, y1, x2, y2], 'pharos-heat-plain', round));
-        places.filter(part => !whole(part)).forEach(part => place(part, 'pharos-heat-spot', 3));
+            picture.add_child(spot);
+            own.push(spot);
+        }
+        spots.push(...own);
+        canvas.connect('repaint', () => {
+            const cr = canvas.get_context(), body = [0, 0, width * k, tall], seen = own.filter(spot => spot.visible), inside = seen.filter(spot => !spot.whole);
+            cr.scale(scale, scale);
+            cr.setLineWidth(1);
+            outline(cr, body, CASE);
+            cr.clip();
+            fade(cr, body, [0.29, 0.26, 0.36, 1], [0.15, 0.13, 0.2, 1]);
+            cr.paint();
+            for (const {heat} of seen.filter(spot => spot.whole)) {
+                cr.setSourceRGBA(...colour(heat), 0.16 + 0.4 * heat);
+                cr.paint();
+            }
+            plain.forEach(([kind, ...corners]) => SHAPES[kind](cr, box(corners)));
+            inside.filter(spot => spot.heat).forEach(spot => glow(cr, spot.box, spot.heat));
+            inside.forEach(spot => part(cr, spot.box, spot.round, spot.heat));
+            // the edge of the case
+            outline(cr, [0.5, 0.5, width * k - 1, tall - 1], CASE);
+            cr.setSourceRGBA(1, 1, 1, 0.24);
+            cr.stroke();
+            cr.$dispose();
+        });
         const side = new St.BoxLayout({orientation: VERTICAL});
         side.add_child(picture);
         side.add_child(new St.Label({text: FACES[face](), style_class: 'pharos-pill-state', x_align: CENTER}));
@@ -162,15 +282,15 @@ function heatMap(faces, parts) {
     all.add_child(words);
     tell();
     return [all, () => {
+        const changed = new Set();
         for (const spot of spots) {
-            const at = state(spot.names);
-            spot.visible = !!at;
-            const paint = at && colour(at.now, at.part);
-            if (paint && paint !== spot.paint) {
-                spot.paint = paint;
-                spot.style = `border-radius: ${spot.radius}px; background-color: rgb(${paint});`;
-            }
+            const at = state(spot.names), heat = at ? excess(at.now, at.part) : 0;
+            if (spot.visible === !!at && spot.heat === heat)
+                continue;
+            Object.assign(spot, {visible: !!at, heat});
+            changed.add(spot.canvas);
         }
+        changed.forEach(canvas => canvas.queue_repaint());
         tell();
     }];
 }
@@ -204,7 +324,8 @@ export function heatPage(menu) {
     const show = part => {
         part.goal = automatic ? part.most : Math.round(part.slider.value * (part.most - COLDEST)) + COLDEST;
         part.label.text = degrees(part.now);
-        part.label[part.now > part.goal ? 'add_style_class_name' : 'remove_style_class_name']('pharos-fan-low');
+        // red here as on the map: really hot, not a degree too much
+        part.label[excess(part.now, part) > 0.5 ? 'add_style_class_name' : 'remove_style_class_name']('pharos-fan-low');
         if (part.slider) {
             part.words.text = degrees(part.goal);
             part.slider.set({reactive: !automatic, can_focus: !automatic, opacity: automatic ? 150 : 255});
@@ -274,7 +395,6 @@ export function heatPage(menu) {
         automatic = on;
         sway(on);
         parts.forEach(set);
-        paint();
     };
     say = listen(DOOR, end, {targets: on => turn(on === '1'), part: heard});
     sway = automaticSwitch(end, on => {

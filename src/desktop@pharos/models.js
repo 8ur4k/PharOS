@@ -4,19 +4,18 @@
 //
 // A model has faces that are shown side by side: face (name), frame (its corners in the photograph), and parts, those
 // further down in the list lying above the others. A part is [names, x1, y1, x2, y2]; the names are sensors as Apple calls
-// them, the warmest counts, or a part of heat.js. "plain" are shapes without a sensor, for finding one's way: a number after
-// the corners is how round they are. A place that no source shows is left out; its temperature is still in the list below.
+// them, the warmest counts, or a part of heat.js. "plain" are shapes without a sensor, for finding one's way: before the
+// corners stands what they are, "fan", "keys" or, for anything else, "box". A place that no source shows is left out; its temperature is still in the list below.
 // Sources: the teardowns and repair guides of iFixit for the Macs, the repair guide of Framework for its laptop.
 
 const {round} = Math;
-const ROUND = 999;
 
 // the side with the keyboard, in millimetres: the trackpad lies in the middle, a palm rest on each side of it
 function keyboard(width, depth, [padWidth, padDepth], keysEnd) {
     const left = round((width - padWidth) / 2), right = left + padWidth, top = keysEnd + 5, side = 16;
     return {
         face: 'top', frame: [0, 0, width, depth],
-        plain: [[side + 12, 24, width - side - 12, keysEnd, 2]],
+        plain: [['keys', side + 12, 24, width - side - 12, keysEnd]],
         parts: [
             ['Ts1S', side, 6, width - side, 20],
             ['Ts0P Ts1P', side, top + 4, left - 6, depth - 10], ['Ts0P Ts1P', right + 6, top + 4, width - side, depth - 10],
@@ -27,7 +26,7 @@ function keyboard(width, depth, [padWidth, padDepth], keysEnd) {
 
 const pro15 = [keyboard(349, 241, [160, 100], 126), {
     face: 'bottom', frame: [68, 82, 1148, 825],
-    plain: [[180, 190, 390, 412, ROUND], [822, 190, 1042, 412, ROUND]],
+    plain: [['fan', 180, 190, 390, 412], ['fan', 822, 190, 1042, 412]],
     parts: [
         ['bottom', 68, 82, 1148, 825],
         ['battery', 165, 505, 348, 652], ['battery', 115, 655, 342, 778], ['battery', 388, 530, 600, 740],
@@ -43,7 +42,7 @@ const pro15 = [keyboard(349, 241, [160, 100], 126), {
 
 const pro16 = [keyboard(358, 246, [160, 100], 130), {
     face: 'bottom', frame: [30, 57, 1180, 845],
-    plain: [[142, 180, 380, 412, ROUND], [828, 180, 1066, 412, ROUND]],
+    plain: [['fan', 142, 180, 380, 412], ['fan', 828, 180, 1066, 412]],
     parts: [
         ['bottom', 30, 57, 1180, 845],
         ['battery', 128, 500, 352, 655], ['battery', 90, 660, 332, 810], ['battery', 378, 533, 598, 748],
@@ -59,7 +58,7 @@ const pro16 = [keyboard(358, 246, [160, 100], 130), {
 
 const pro13 = [keyboard(304, 212, [134, 83], 118), {
     face: 'bottom', frame: [82, 87, 1125, 815],
-    plain: [[180, 212, 395, 422, ROUND], [815, 212, 1030, 422, ROUND]],
+    plain: [['fan', 180, 212, 395, 422], ['fan', 815, 212, 1030, 422]],
     parts: [
         ['bottom', 82, 87, 1125, 815],
         ['battery', 180, 520, 328, 760], ['battery', 332, 520, 430, 748], ['battery', 458, 474, 603, 722],
@@ -74,7 +73,7 @@ const pro13 = [keyboard(304, 212, [134, 83], 118), {
 
 const pro13ports2 = [keyboard(304, 212, [134, 83], 118), {
     face: 'bottom', frame: [0, 0, 1672, 1166],
-    plain: [[125, 255, 507, 637, ROUND]],
+    plain: [['fan', 125, 255, 507, 637]],
     parts: [
         ['bottom', 0, 0, 1672, 1166],
         ['battery', 60, 680, 585, 1105], ['battery', 620, 600, 1062, 1080], ['battery', 1090, 680, 1620, 1105],
@@ -86,7 +85,7 @@ const pro13ports2 = [keyboard(304, 212, [134, 83], 118), {
 
 const air13 = [keyboard(304, 212, [121, 81], 118), {
     face: 'bottom', frame: [97, 99, 1118, 808],
-    plain: [[172, 157, 380, 322, ROUND]],
+    plain: [['fan', 172, 157, 380, 322]],
     parts: [
         ['bottom', 97, 99, 1118, 808],
         ['battery', 190, 327, 400, 707], ['battery', 428, 295, 800, 499], ['battery', 820, 327, 1026, 702],
@@ -102,7 +101,7 @@ const MODELS = {
 
     'Macmini8,1': [{
         face: 'bottom', frame: [198, 55, 1002, 858],
-        plain: [[428, 180, 745, 500, ROUND], [778, 120, 985, 790, 12]],
+        plain: [['fan', 428, 180, 745, 500], ['box', 778, 120, 985, 790]],
         parts: [
             ['bottom', 198, 55, 1002, 858],
             ['heatsink', 455, 510, 745, 765], ['TCVP', 528, 218, 591, 497], ['processor', 361, 259, 481, 434], ['memory', 215, 167, 350, 505],
@@ -113,7 +112,7 @@ const MODELS = {
     // seen from the front, without the display
     'iMacPro1,1': [{
         face: 'front', frame: [130, 78, 1088, 733],
-        plain: [[130, 638, 1088, 733, 0], [398, 195, 552, 349, ROUND], [672, 195, 826, 349, ROUND]],
+        plain: [['box', 130, 638, 1088, 733], ['fan', 398, 195, 552, 349], ['fan', 672, 195, 826, 349]],
         parts: [
             ['TaLC', 185, 165, 268, 625], ['TaRC', 950, 165, 1035, 625],
             ['heatsink', 525, 378, 697, 525], ['processor', 745, 446, 850, 540], ['graphics', 370, 545, 450, 632],
@@ -124,13 +123,13 @@ const MODELS = {
 };
 MODELS['iMac20,1'] = MODELS['iMac20,2'] = [{
     face: 'front', frame: [0, 0, 650, 448],
-    plain: [[0, 383, 650, 448, 0]],
+    plain: [['box', 0, 383, 650, 448]],
     parts: [['heatsink', 262, 192, 377, 243], ['processor', 321, 278, 359, 316], ['graphics', 426, 221, 466, 259], ['wireless', 515, 173, 544, 194]],
 }];
 // seen from above, without the keyboard
 MODELS['Laptop 13 (AMD Ryzen AI 300 Series)'] = [{
     face: 'top', frame: [62, -13, 1145, 822],
-    plain: [[278, 110, 515, 347, ROUND]],
+    plain: [['fan', 278, 110, 515, 347]],
     parts: [
         ['battery', 165, 515, 1045, 780], ['speakers', 85, 495, 160, 795], ['speakers', 1050, 495, 1130, 795],
         ['heatsink', 278, 50, 515, 105], ['processor', 590, 190, 690, 310], ['memory', 720, 95, 980, 365],
