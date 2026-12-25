@@ -57,9 +57,9 @@ printf '[Service]\nExecStart=\nExecStart=%s/after-crash\n' $lib > $user/org.gnom
 # after a change of language the folders keep their names, without a question at every login
 ln -sfn /dev/null $user/user-dirs-update-gtk.service
 install -Dm644 "$src/defaults" /etc/dconf/db/local.d/90-pharos
-# the assistant that greets a new computer looks the same and does not ask about sources of software
+# the assistant that greets a new computer looks the same, asks for the keyboard and not about sources of software
 printf 'user-db:user\nsystem-db:local\nfile-db:/usr/share/gnome-initial-setup/initial-setup-dconf-defaults\n' > /etc/dconf/profile/gnome-initial-setup
-mkdir -p /etc/gnome-initial-setup; printf '[pages]\nexisting_user_only=language;keyboard\nskip=software\n' > /etc/gnome-initial-setup/vendor.conf
+mkdir -p /etc/gnome-initial-setup; printf '[pages]\nexisting_user_only=language\nskip=software\n' > /etc/gnome-initial-setup/vendor.conf
 
 say "login and lock screens"
 fresh "$sys/login@pharos" $exts/login@pharos

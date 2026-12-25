@@ -57,7 +57,7 @@ This is a personal project at an early stage.
    | Virtual machine on a Mac with Apple silicon | `PharOS-…-aarch64.iso` |
 
 2. Write it to a USB drive of 4 GB or more, for example with [balenaEtcher](https://etcher.balena.io). This erases the drive. A virtual machine takes the file as it is.
-3. Start the computer from the drive. On a Mac hold <kbd>Option</kbd> while it starts and choose **EFI Boot**; a Mac with a T2 chip first needs *No Security* and *Allow booting from external media* in [Startup Security Utility](https://support.apple.com/102522).
+3. Start the computer from the drive. On a PC press the key of its start menu right after switching it on (<kbd>Esc</kbd> on ASUS laptops, often <kbd>F12</kbd> elsewhere) and choose the drive; if the screen stays black, start again and take *Troubleshooting*, *basic graphics mode*. On a Mac hold <kbd>Option</kbd> while it starts and choose **EFI Boot**; a Mac with a T2 chip first needs *No Security* and *Allow booting from external media* in [Startup Security Utility](https://support.apple.com/102522).
 4. Look around, then open **Install PharOS**.
 
 The disc has a browser and the everyday apps. An office suite would not fit; LibreOffice is one click away in **Software**.

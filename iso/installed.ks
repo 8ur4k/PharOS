@@ -4,6 +4,10 @@ grubby --update-kernel=ALL --args="rhgb quiet plymouth.ignore-serial-consoles"
 # the installer has done its work, and realmd is there for it alone
 dnf remove -y 'anaconda*' realmd livesys-scripts dracut-live
 rm -f /etc/dracut.conf.d/90-disc.conf
+# The installer leaves the American keyboard whatever the language is. Without it the first setup proposes the one of the
+# language. An encrypted disk keeps the keyboard its password was typed with, so nothing asks for another one there.
+if [ -s /etc/crypttab ]; then sed -i 's/^existing_user_only=language$/&;keyboard/' /etc/gnome-initial-setup/vendor.conf
+elif grep -qs '"XkbLayout" "us"$' /etc/X11/xorg.conf.d/00-keyboard.conf; then rm /etc/X11/xorg.conf.d/00-keyboard.conf; sed -i '/^KEYMAP=/d' /etc/vconsole.conf; fi
 # the language is known now
 /usr/local/libexec/pharos/bootscreen
 %end

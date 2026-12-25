@@ -20,7 +20,7 @@ sed 's/#[0-9a-fA-F]\{6\}/#ffffff/g' /pharos/system/logo/pharos-logo-symbolic.svg
 cd /usr/share/anaconda/gnome
 sed -i "s/iconName: 'fedora-logo-icon'/iconName: 'pharos-logo'/" fedora-welcome
 sed -i -e 's/Fedora/PharOS/g' -e 's/^Icon=.*/Icon=pharos-logo/' org.fedoraproject.welcome-screen.desktop
-sed -i 's/^Icon=.*/Icon=pharos-logo/' /usr/share/applications/liveinst.desktop
+sed -i -e 's/^Icon=.*/Icon=pharos-logo/' -e 's/^Name=.*/Name=Install PharOS/' /usr/share/applications/liveinst.desktop
 
 cat /disc/installed.ks >> /usr/share/anaconda/interactive-defaults.ks
 rm -r /disc /pharos /var/log/pharos.log
