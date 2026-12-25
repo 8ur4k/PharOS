@@ -3,6 +3,7 @@ import Cogl from 'gi://Cogl';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
+import Mtk from 'gi://Mtk';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -169,6 +170,19 @@ export default class PharosDesktop extends Extension {
             });
         });
 
+        // From light to dark and back. GNOME skips the fade while the last one still runs;
+        // here the new one starts from whatever is on the screen at that moment.
+        this._inject.overrideMethod(Object.getPrototypeOf(Main.layoutManager.screenTransition), 'run', () => function () {
+            const rect = new Mtk.Rectangle({width: global.screen_width, height: global.screen_height});
+            const [, , , scale] = global.stage.get_capture_final_size(rect);
+            this.content = global.stage.paint_to_content(rect, scale, null, Clutter.PaintFlag.NO_CURSORS);
+            this.remove_all_transitions();
+            this.opacity = 255;
+            Main.uiGroup.set_child_above_sibling(this, null);
+            this.show();
+            self._fade();
+        });
+
         this._signals.on(global.window_manager, 'map', (_wm, a) => this._addWindow(a));
         for (const a of global.get_window_actors())
             this._addWindow(a);
@@ -289,7 +303,21 @@ export default class PharosDesktop extends Extension {
         return LOOKS[this._variant][kind];
     }
 
+    // The old picture waits until the shell has drawn itself anew, however long that takes,
+    // and then a moment longer for the apps.
+    _fade() {
+        const old = Main.layoutManager.screenTransition;
+        global.stage.disconnectObject(old);
+        global.stage.connectObject('after-paint', () => {
+            global.stage.disconnectObject(old);
+            old.ease({opacity: 0, delay: 250, duration: 500, mode: Clutter.AnimationMode.EASE_OUT_QUAD, onComplete: () => old.hide()});
+        }, old);
+    }
+
     _syncVariant() {
+        // Settings asks for the fade first and changes the style a moment later
+        if (Main.layoutManager.screenTransition.visible)
+            this._fade();
         this._variant = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
         this._spotlightGlass.setLook(this._look('menu'));
         this._dockGlass.setLook(this._look('dock'));

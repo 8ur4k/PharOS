@@ -1,4 +1,78 @@
 {
+ "0.1.2": {
+  "en": [
+   "Switching between light and dark always fades softly, even when you switch again quickly."
+  ],
+  "ar": [
+   "أصبح التبديل بين المظهر الفاتح والداكن يتم دائمًا بتلاشٍ ناعم، حتى عند التبديل مجددًا بسرعة."
+  ],
+  "cs": [
+   "Přepínání mezi světlým a tmavým vzhledem se vždy plynule prolne, i když ho rychle přepnete znovu."
+  ],
+  "da": [
+   "Skift mellem lys og mørk toner altid blødt over, også når du hurtigt skifter igen."
+  ],
+  "de": [
+   "Der Wechsel zwischen Hell und Dunkel blendet immer sanft über, auch wenn Sie schnell noch einmal wechseln."
+  ],
+  "el": [
+   "Η εναλλαγή μεταξύ φωτεινής και σκούρας εμφάνισης γίνεται πάντα ομαλά, ακόμη και όταν αλλάζετε ξανά γρήγορα."
+  ],
+  "es": [
+   "El cambio entre claro y oscuro siempre se funde con suavidad, incluso si vuelve a cambiar enseguida."
+  ],
+  "fi": [
+   "Vaihto vaalean ja tumman välillä häivytetään aina pehmeästi, vaikka vaihtaisit nopeasti uudelleen."
+  ],
+  "fr": [
+   "Le passage entre clair et sombre se fait toujours en fondu, même si vous changez de nouveau rapidement."
+  ],
+  "hu": [
+   "A világos és a sötét megjelenés közötti váltás mindig lágyan úszik át, akkor is, ha gyorsan újra vált."
+  ],
+  "it": [
+   "Il passaggio tra chiaro e scuro avviene sempre con una dissolvenza graduale, anche se cambi di nuovo rapidamente."
+  ],
+  "ja": [
+   "ライトとダークの切り替えが、続けて素早く切り替えたときも、常になめらかにフェードするようになりました。"
+  ],
+  "ko": [
+   "라이트 모드와 다크 모드를 빠르게 다시 전환해도 항상 부드럽게 바뀝니다."
+  ],
+  "nb": [
+   "Bytte mellom lys og mørk toner alltid mykt over, også når du raskt bytter igjen."
+  ],
+  "nl": [
+   "Wisselen tussen licht en donker verloopt altijd vloeiend, ook als je snel opnieuw wisselt."
+  ],
+  "pl": [
+   "Przełączanie między jasnym i ciemnym wyglądem zawsze przebiega płynnie, nawet gdy szybko przełączysz ponownie."
+  ],
+  "pt": [
+   "A mudança entre claro e escuro é sempre feita com uma transição suave, mesmo quando muda novamente logo a seguir."
+  ],
+  "pt_BR": [
+   "A mudança entre claro e escuro sempre acontece com uma transição suave, mesmo quando você muda de novo rapidamente."
+  ],
+  "ru": [
+   "Переключение между светлым и тёмным оформлением всегда происходит плавно, даже если быстро переключить его снова."
+  ],
+  "sv": [
+   "Växling mellan ljust och mörkt tonar alltid mjukt, även när du snabbt växlar igen."
+  ],
+  "tr": [
+   "Açık ve koyu görünüm arasındaki geçiş, arka arkaya hızlıca değiştirseniz bile her zaman yumuşaktır."
+  ],
+  "uk": [
+   "Перемикання між світлим і темним оформленням завжди відбувається плавно, навіть якщо швидко перемкнути його знову."
+  ],
+  "zh_CN": [
+   "在浅色与深色外观之间切换时始终平滑过渡，即使快速再次切换也是如此。"
+  ],
+  "zh_TW": [
+   "在淺色與深色外觀之間切換時一律會平滑過渡，即使快速再次切換也一樣。"
+  ]
+ },
  "0.1.1": {
   "en": [
    "No password question right after login any more when the app store renews its lists.",
