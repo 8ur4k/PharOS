@@ -34,9 +34,11 @@ stage { color: $ink; }
   .system-status-icon { icon-size: 15px; padding: 0; margin: 0 3px; }
   .pharos-bar-logo { icon-size: 17px; margin: 0 2px; }
   .pharos-bar-app { font-weight: 700; }
+  .pharos-keys StLabel { border: 1.5px solid; border-radius: 4px; padding: 1px 4px; font-size: 10.5px; font-weight: 700; }
   .panel-status-indicators-box, .panel-status-menu-box { spacing: 2px; }
 }
 @mixin bar($letters, $veil) {
+  .pharos-keys StLabel { border-color: $letters; }
   .panel-button, .panel-button .clock { color: $letters !important; }
   .panel-button:hover, .panel-button:focus { box-shadow: none !important; }
   .panel-button.clock-display:hover .clock { box-shadow: none !important; }
@@ -47,7 +49,7 @@ stage { color: $ink; }
 #panel.pharos-on-light { @include bar(#1c0d2f, rgba(28,13,47,.14)); }
 
 // menus of the bar and of the desktop: small, tight, the row under the pointer in colour
-.pharos-bar-menu, .pharos-dock-menu, .background-menu, .window-menu {
+.pharos-bar-menu, .pharos-dock-menu, .background-menu, .window-menu, .pharos-control-page {
   -arrow-rise: 3px; min-width: 190px; font-size: 13.5px;
   .popup-menu-content { border-radius: 13px; padding: 5px; }
   .popup-menu-item { padding: 4px 10px; border-radius: 8px; spacing: 6px; min-height: 0; transition-duration: 0ms;
@@ -106,28 +108,44 @@ stage { color: $ink; }
 .popup-sub-menu { background-color: w(.07); border-radius: 0 0 14px 14px; border: none; .popup-menu-item { background-color: transparent; &:hover, &:focus { background-color: w(.12); } } }
 .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: w(.16); }
 
-// --- quick settings
-.quick-settings { padding: 18px; border-radius: 34px;
-  .icon-button, .button { @include plate; }
-}
-.quick-toggle, .quick-toggle-has-menu .quick-toggle { @include plate; min-height: 50px;
-  &:checked { @include glow; &:hover, &:focus { @include glow-hover; } &:active { @include glow-hover; } }
-}
-.quick-toggle-has-menu .quick-toggle { border-right-width: 0; }
-.quick-toggle-has-menu .quick-toggle:checked { background-gradient-start: #d9219f; background-gradient-end: #a22ed4; }
-.quick-toggle-has-menu .quick-toggle-menu-button { @include plate; border-left-width: 0;
-  &:checked { @include glow; background-gradient-start: #a22ed4; background-gradient-end: #8a35f5; &:hover, &:focus { background-gradient-start: #b344e4; background-gradient-end: #9a4bff; } }
-}
-.quick-toggle-has-menu .quick-toggle-separator { width: 1px; background-color: w(.18); }
-.quick-toggle-has-menu:checked .quick-toggle-separator { background-color: rgba(255,255,255,.28); }
-.quick-toggle .quick-toggle-subtitle { color: $dim; }
-.quick-toggle:checked .quick-toggle-subtitle { color: rgba(255,255,255,.85); }
-.quick-toggle-menu { background-color: $solid; border: 1px solid if($dark, rgba(226,198,255,.16), rgba(140,80,210,.16)); border-radius: 24px; box-shadow: 0 12px 30px 0 rgba(20,4,40,if($dark,.45,.16));
-  .popup-menu-item { &:hover, &:focus { background-color: w(.13); } } 
-  .header .icon { background-color: w(.16); color: $ink; &.active { background-color: $ph_accent; color: #fff; } }
-}
+// --- control centre: round signs and cards on a grid
+.quick-settings { padding: 14px; border-radius: 34px; }
+.pharos-control { width: 326px; }
+@mixin sign($size, $icon) { width: $size; height: $size; min-height: 0; padding: 0; border-radius: 999px; StIcon { icon-size: $icon; } }
+// light glass is almost white, so what lies on it is a shade darker there
+$tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(150,90,220,.18));
+.pharos-round { @include plate; background-color: $tile; &:hover, &:focus { background-color: $tile_h; } @include sign(58px, 20px);
+  &:checked { @include glow; &:hover, &:focus { @include glow-hover; } } }
+.pharos-pill, .pharos-card { @include plate; background-color: $tile; border-radius: 29px; &:hover { background-color: $tile; } }
+.pharos-pill { height: 56px; &:hover { background-color: $tile_h; } padding: 0 10px 0 9px; spacing: 9px;
+  .pharos-round { @include sign(38px, 17px); background-color: w(.16); border: none; &:checked { @include glow; } } }
+.pharos-pill-name { font-size: 13px; font-weight: 700; color: $ink; }
+.pharos-pill-state { font-size: 12px; color: $dim; }
+.pharos-card { padding: 11px 14px; }
+.pharos-playing-top { spacing: 10px; }
+.pharos-cover { icon-size: 44px; border-radius: 10px; }
+.pharos-no-cover { icon-size: 20px; padding: 12px; background-color: w(.14); color: $dim; }
+.pharos-playing-keys { spacing: 10px; }
+.pharos-playing-key { @include sign(32px, 16px); color: $ink; &:hover, &:focus { background-color: w(.14); } &:insensitive { color: w(.38); } }
+.pharos-level { spacing: 12px; .pharos-round { @include sign(38px, 17px); background-color: w(.16); border: none; } }
+.pharos-level-line { spacing: 8px; padding-top: 5px; .popup-menu-icon { icon-size: 14px; color: $dim; } }
+.pharos-back { @include sign(24px, 14px); color: $ink; &:hover, &:focus { background-color: w(.14); } }
+
+// --- sound mixer
+.pharos-mixer { min-width: 340px; .pharos-status-note { padding-left: 10px; } }
+.pharos-mixer-list { max-height: 460px; }
+.pharos-mixer-app { spacing: 10px !important; padding: 6px 8px !important; &:hover, &:focus, &:selected { background-color: transparent !important; color: $ink !important; } }
+.pharos-mixer-sign { icon-size: 20px; padding: 4px; }
+.pharos-mixer-name { font-weight: 600; }
+.pharos-mixer-line { spacing: 8px; }
+.pharos-mixer-mute, .pharos-mixer-more { @include sign(24px, 14px); color: $dim; &:hover, &:focus { background-color: w(.14); color: $ink; } }
+.pharos-mixer-more:checked { background-color: w(.18); color: $ink; }
+.pharos-mixer-percent { min-width: 46px; text-align: right; font-size: 12px; color: $dim; font-feature-settings: "tnum"; }
+.pharos-mixer-loud { color: if($dark, #ff8ad8, #b3128a); font-weight: 700; }
+.pharos-mixer-side { padding-left: 44px !important; font-size: 12px; }
+.pharos-mixer-device { padding-left: 38px !important; }
 .slider { -slider-height: 6px; -slider-handle-radius: 9px; -slider-handle-border-width: 0;
-  -barlevel-height: 6px; -barlevel-background-color: w(.20); -barlevel-active-background-color: if($dark, #cf5cf5, #a32be0); color: if($dark, #fff, #fff); }
+  -barlevel-height: 6px; -barlevel-overdrive-color: if($dark, #ff5fc4, #d9219f); -barlevel-background-color: w(.20); -barlevel-active-background-color: if($dark, #cf5cf5, #a32be0); color: if($dark, #fff, #8a35f5); }
 .toggle-switch { background-color: w(.24); border-radius: 999px; &:checked { background-color: $ph_accent; } }
 
 // --- calendar & messages
@@ -163,7 +181,7 @@ stage { color: $ink; }
 
 // --- network, sound, battery
 .pharos-status-title { font-weight: 700; &:hover, &:focus, &:selected { background-color: transparent !important; color: $ink !important; } }
-.pharos-status-value, .pharos-status-note { color: $dim; font-weight: 400; }
+.pharos-status-value, .pharos-status-note { color: $dim !important; font-weight: 400; }
 .pharos-status-slider { padding: 6px 10px; &:hover, &:focus, &:selected { background-color: transparent !important; color: $ink !important; } }
 
 .notification-banner { background-color: transparent; border: none; box-shadow: none; border-radius: 22px; margin: 8px 10px; &:hover, &:focus { background-color: w(.05); } }

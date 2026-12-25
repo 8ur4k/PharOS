@@ -970,3 +970,105 @@ msgstr "Apeittain"
 
 msgid "Reset to Defaults…"
 msgstr "Palauta oletusasetukset…"
+
+msgid "Connected"
+msgstr "Yhdistetty"
+
+msgid "Not Connected"
+msgstr "Ei yhdistetty"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Näyttökuva"
+
+msgid "Screen Recording"
+msgstr "Näytön tallennus"
+
+msgid "Display"
+msgstr "Näyttö"
+
+msgid "Keyboard Brightness"
+msgstr "Näppäimistön kirkkaus"
+
+msgid "On"
+msgstr "Päällä"
+
+msgid "Off"
+msgstr "Pois"
+
+msgid "Not Playing"
+msgstr "Ei toisteta"
+
+msgid "Previous"
+msgstr "Edellinen"
+
+msgid "Play or Pause"
+msgstr "Toista tai keskeytä"
+
+msgid "Next"
+msgstr "Seuraava"
+
+msgid "Sound Mixer"
+msgstr "Äänimikseri"
+
+msgid "No apps are using sound"
+msgstr "Mikään appi ei käytä ääntä"
+
+msgid "System Sounds"
+msgstr "Järjestelmän äänet"
+
+msgid "Devices"
+msgstr "Laitteet"
+
+msgid "Mute"
+msgstr "Mykistä"
+
+msgid "Microphone"
+msgstr "Mikrofoni"
+
+msgid "Muted"
+msgstr "Mykistetty"
+
+msgid "%d%%"
+msgstr "%d %%"
+
+msgid "Input"
+msgstr "Sisääntulo"
+
+msgid "Automatic"
+msgstr "Automaattinen"
+
+msgid "No Devices"
+msgstr "Ei laitteita"
+
+msgid "Bluetooth Settings…"
+msgstr "Bluetooth-asetukset…"
+
+msgid "Input Device"
+msgstr "Sisääntulolaite"
+
+msgid "Output Device"
+msgstr "Ulostulolaite"
+
+msgid "Move Up"
+msgstr "Siirrä ylös"
+
+msgid "Move Down"
+msgstr "Siirrä alas"
+
+msgid "Output Priority"
+msgstr "Ulostulon tärkeysjärjestys"
+
+msgid "Input Priority"
+msgstr "Sisääntulon tärkeysjärjestys"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Jokaisen apin äänenvoimakkuus ja laitteet. Yli 100% arvolla appi kuuluu kovempaa kuin se yksin pystyisi."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Yhdistettävä laite ottaa äänen alempana olevilta. Uudet kuulokkeet aloittavat ylimpänä."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Yhdistettävä mikrofoni korvaa alempana olevat."

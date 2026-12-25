@@ -970,3 +970,105 @@ msgstr "Por App"
 
 msgid "Reset to Defaults…"
 msgstr "Restaurar Padrões…"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Not Connected"
+msgstr "Não Conectado"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Captura de Tela"
+
+msgid "Screen Recording"
+msgstr "Gravação de Tela"
+
+msgid "Display"
+msgstr "Tela"
+
+msgid "Keyboard Brightness"
+msgstr "Brilho do Teclado"
+
+msgid "On"
+msgstr "Ativado"
+
+msgid "Off"
+msgstr "Desativado"
+
+msgid "Not Playing"
+msgstr "Não Reproduzindo"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Play or Pause"
+msgstr "Reproduzir ou Pausar"
+
+msgid "Next"
+msgstr "Próxima"
+
+msgid "Sound Mixer"
+msgstr "Mixer de Som"
+
+msgid "No apps are using sound"
+msgstr "Nenhum app está usando som"
+
+msgid "System Sounds"
+msgstr "Sons do Sistema"
+
+msgid "Devices"
+msgstr "Dispositivos"
+
+msgid "Mute"
+msgstr "Silenciar"
+
+msgid "Microphone"
+msgstr "Microfone"
+
+msgid "Muted"
+msgstr "Silenciado"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "Entrada"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "No Devices"
+msgstr "Nenhum Dispositivo"
+
+msgid "Bluetooth Settings…"
+msgstr "Ajustes de Bluetooth…"
+
+msgid "Input Device"
+msgstr "Dispositivo de Entrada"
+
+msgid "Output Device"
+msgstr "Dispositivo de Saída"
+
+msgid "Move Up"
+msgstr "Mover para Cima"
+
+msgid "Move Down"
+msgstr "Mover para Baixo"
+
+msgid "Output Priority"
+msgstr "Prioridade de Saída"
+
+msgid "Input Priority"
+msgstr "Prioridade de Entrada"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Volume e dispositivos de cada app. Acima de 100%, um app fica mais alto do que consegue sozinho."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Um dispositivo conectado assume o som dos que estão abaixo dele. Fones de ouvido novos começam no topo."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Um microfone conectado substitui os que estão abaixo dele."

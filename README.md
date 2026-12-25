@@ -11,6 +11,8 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 
 - **Dock** with Files at the left end, autohide, optional magnification, bouncing icons, Downloads and Trash. It can sit at the bottom, left or right.
 - **Menu bar** with menus for the app in front, separate network, sound, battery and control center items, and notifications with a small calendar behind the clock.
+- **Control center** with round switches and cards: network, Bluetooth, what is playing, brightness, sound.
+- **Sound mixer** in the menu bar: volume and microphone of every app from 0 to 300%, each with an output and input device of its own. Settings > Sound also has the order in which devices take over.
 - **Settings and Files** in the order and layout Mac users know. The apps are GNOME's own; a small library rearranges them when they start.
 - **Shortcuts** listed and changeable in Settings > Keyboard.
 - **Search** (<kbd>Cmd</kbd> <kbd>Space</kbd>) for apps, settings, files and quick sums.

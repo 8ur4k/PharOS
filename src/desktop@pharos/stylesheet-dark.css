@@ -4601,10 +4601,20 @@ stage {
 #panel.pharos-bar .pharos-bar-app {
   font-weight: 700;
 }
+#panel.pharos-bar .pharos-keys StLabel {
+  border: 1.5px solid;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
 #panel.pharos-bar .panel-status-indicators-box, #panel.pharos-bar .panel-status-menu-box {
   spacing: 2px;
 }
 
+#panel.pharos-on-dark .pharos-keys StLabel {
+  border-color: #fff;
+}
 #panel.pharos-on-dark .panel-button, #panel.pharos-on-dark .panel-button .clock {
   color: #fff !important;
 }
@@ -4621,6 +4631,9 @@ stage {
   box-shadow: none !important;
 }
 
+#panel.pharos-on-light .pharos-keys StLabel {
+  border-color: #1c0d2f;
+}
 #panel.pharos-on-light .panel-button, #panel.pharos-on-light .panel-button .clock {
   color: #1c0d2f !important;
 }
@@ -4637,54 +4650,54 @@ stage {
   box-shadow: none !important;
 }
 
-.pharos-bar-menu, .pharos-dock-menu, .background-menu, .window-menu {
+.pharos-bar-menu, .pharos-dock-menu, .background-menu, .window-menu, .pharos-control-page {
   -arrow-rise: 3px;
   min-width: 190px;
   font-size: 13.5px;
 }
-.pharos-bar-menu .popup-menu-content, .pharos-bar-menu .candidate-popup-content, .pharos-dock-menu .popup-menu-content, .pharos-dock-menu .candidate-popup-content, .background-menu .popup-menu-content, .background-menu .candidate-popup-content, .window-menu .popup-menu-content, .window-menu .candidate-popup-content {
+.pharos-bar-menu .popup-menu-content, .pharos-bar-menu .candidate-popup-content, .pharos-dock-menu .popup-menu-content, .pharos-dock-menu .candidate-popup-content, .background-menu .popup-menu-content, .background-menu .candidate-popup-content, .window-menu .popup-menu-content, .window-menu .candidate-popup-content, .pharos-control-page .popup-menu-content, .pharos-control-page .candidate-popup-content {
   border-radius: 13px;
   padding: 5px;
 }
-.pharos-bar-menu .popup-menu-item, .pharos-dock-menu .popup-menu-item, .background-menu .popup-menu-item, .window-menu .popup-menu-item {
+.pharos-bar-menu .popup-menu-item, .pharos-dock-menu .popup-menu-item, .background-menu .popup-menu-item, .window-menu .popup-menu-item, .pharos-control-page .popup-menu-item {
   padding: 4px 10px;
   border-radius: 8px;
   spacing: 6px;
   min-height: 0;
   transition-duration: 0ms;
 }
-.pharos-bar-menu .popup-menu-item:hover, .pharos-bar-menu .popup-menu-item:focus, .pharos-bar-menu .popup-menu-item:selected, .pharos-dock-menu .popup-menu-item:hover, .pharos-dock-menu .popup-menu-item:focus, .pharos-dock-menu .popup-menu-item:selected, .background-menu .popup-menu-item:hover, .background-menu .popup-menu-item:focus, .background-menu .popup-menu-item:selected, .window-menu .popup-menu-item:hover, .window-menu .popup-menu-item:focus, .window-menu .popup-menu-item:selected {
+.pharos-bar-menu .popup-menu-item:hover, .pharos-bar-menu .popup-menu-item:focus, .pharos-bar-menu .popup-menu-item:selected, .pharos-dock-menu .popup-menu-item:hover, .pharos-dock-menu .popup-menu-item:focus, .pharos-dock-menu .popup-menu-item:selected, .background-menu .popup-menu-item:hover, .background-menu .popup-menu-item:focus, .background-menu .popup-menu-item:selected, .window-menu .popup-menu-item:hover, .window-menu .popup-menu-item:focus, .window-menu .popup-menu-item:selected, .pharos-control-page .popup-menu-item:hover, .pharos-control-page .popup-menu-item:focus, .pharos-control-page .popup-menu-item:selected {
   background-color: #a62bf0;
   color: #fff;
 }
-.pharos-bar-menu .popup-menu-item:hover .pharos-shortcut, .pharos-bar-menu .popup-menu-item:focus .pharos-shortcut, .pharos-bar-menu .popup-menu-item:selected .pharos-shortcut, .pharos-dock-menu .popup-menu-item:hover .pharos-shortcut, .pharos-dock-menu .popup-menu-item:focus .pharos-shortcut, .pharos-dock-menu .popup-menu-item:selected .pharos-shortcut, .background-menu .popup-menu-item:hover .pharos-shortcut, .background-menu .popup-menu-item:focus .pharos-shortcut, .background-menu .popup-menu-item:selected .pharos-shortcut, .window-menu .popup-menu-item:hover .pharos-shortcut, .window-menu .popup-menu-item:focus .pharos-shortcut, .window-menu .popup-menu-item:selected .pharos-shortcut {
+.pharos-bar-menu .popup-menu-item:hover .pharos-shortcut, .pharos-bar-menu .popup-menu-item:focus .pharos-shortcut, .pharos-bar-menu .popup-menu-item:selected .pharos-shortcut, .pharos-dock-menu .popup-menu-item:hover .pharos-shortcut, .pharos-dock-menu .popup-menu-item:focus .pharos-shortcut, .pharos-dock-menu .popup-menu-item:selected .pharos-shortcut, .background-menu .popup-menu-item:hover .pharos-shortcut, .background-menu .popup-menu-item:focus .pharos-shortcut, .background-menu .popup-menu-item:selected .pharos-shortcut, .window-menu .popup-menu-item:hover .pharos-shortcut, .window-menu .popup-menu-item:focus .pharos-shortcut, .window-menu .popup-menu-item:selected .pharos-shortcut, .pharos-control-page .popup-menu-item:hover .pharos-shortcut, .pharos-control-page .popup-menu-item:focus .pharos-shortcut, .pharos-control-page .popup-menu-item:selected .pharos-shortcut {
   color: rgba(255, 255, 255, 0.85);
 }
-.pharos-bar-menu .popup-menu-item:insensitive, .pharos-dock-menu .popup-menu-item:insensitive, .background-menu .popup-menu-item:insensitive, .window-menu .popup-menu-item:insensitive {
+.pharos-bar-menu .popup-menu-item:insensitive, .pharos-dock-menu .popup-menu-item:insensitive, .background-menu .popup-menu-item:insensitive, .window-menu .popup-menu-item:insensitive, .pharos-control-page .popup-menu-item:insensitive {
   color: rgba(232, 208, 255, 0.38);
 }
-.pharos-bar-menu .popup-menu-item:checked, .pharos-dock-menu .popup-menu-item:checked, .background-menu .popup-menu-item:checked, .window-menu .popup-menu-item:checked {
+.pharos-bar-menu .popup-menu-item:checked, .pharos-dock-menu .popup-menu-item:checked, .background-menu .popup-menu-item:checked, .window-menu .popup-menu-item:checked, .pharos-control-page .popup-menu-item:checked {
   border-radius: 8px !important;
   background-color: transparent;
   color: #f7f0ff;
 }
-.pharos-bar-menu .popup-menu-item:checked:hover, .pharos-bar-menu .popup-menu-item:checked:focus, .pharos-dock-menu .popup-menu-item:checked:hover, .pharos-dock-menu .popup-menu-item:checked:focus, .background-menu .popup-menu-item:checked:hover, .background-menu .popup-menu-item:checked:focus, .window-menu .popup-menu-item:checked:hover, .window-menu .popup-menu-item:checked:focus {
+.pharos-bar-menu .popup-menu-item:checked:hover, .pharos-bar-menu .popup-menu-item:checked:focus, .pharos-dock-menu .popup-menu-item:checked:hover, .pharos-dock-menu .popup-menu-item:checked:focus, .background-menu .popup-menu-item:checked:hover, .background-menu .popup-menu-item:checked:focus, .window-menu .popup-menu-item:checked:hover, .window-menu .popup-menu-item:checked:focus, .pharos-control-page .popup-menu-item:checked:hover, .pharos-control-page .popup-menu-item:checked:focus {
   background-color: #a62bf0;
   color: #fff;
 }
-.pharos-bar-menu .popup-sub-menu, .pharos-dock-menu .popup-sub-menu, .background-menu .popup-sub-menu, .window-menu .popup-sub-menu {
+.pharos-bar-menu .popup-sub-menu, .pharos-dock-menu .popup-sub-menu, .background-menu .popup-sub-menu, .window-menu .popup-sub-menu, .pharos-control-page .popup-sub-menu {
   background-color: transparent;
 }
-.pharos-bar-menu .popup-sub-menu .popup-menu-item, .pharos-dock-menu .popup-sub-menu .popup-menu-item, .background-menu .popup-sub-menu .popup-menu-item, .window-menu .popup-sub-menu .popup-menu-item {
+.pharos-bar-menu .popup-sub-menu .popup-menu-item, .pharos-dock-menu .popup-sub-menu .popup-menu-item, .background-menu .popup-sub-menu .popup-menu-item, .window-menu .popup-sub-menu .popup-menu-item, .pharos-control-page .popup-sub-menu .popup-menu-item {
   padding-left: 24px;
 }
-.pharos-bar-menu .popup-separator-menu-item, .pharos-dock-menu .popup-separator-menu-item, .background-menu .popup-separator-menu-item, .window-menu .popup-separator-menu-item {
+.pharos-bar-menu .popup-separator-menu-item, .pharos-dock-menu .popup-separator-menu-item, .background-menu .popup-separator-menu-item, .window-menu .popup-separator-menu-item, .pharos-control-page .popup-separator-menu-item {
   padding: 4px 10px;
 }
-.pharos-bar-menu .popup-separator-menu-item:hover, .pharos-bar-menu .popup-separator-menu-item:focus, .pharos-dock-menu .popup-separator-menu-item:hover, .pharos-dock-menu .popup-separator-menu-item:focus, .background-menu .popup-separator-menu-item:hover, .background-menu .popup-separator-menu-item:focus, .window-menu .popup-separator-menu-item:hover, .window-menu .popup-separator-menu-item:focus {
+.pharos-bar-menu .popup-separator-menu-item:hover, .pharos-bar-menu .popup-separator-menu-item:focus, .pharos-dock-menu .popup-separator-menu-item:hover, .pharos-dock-menu .popup-separator-menu-item:focus, .background-menu .popup-separator-menu-item:hover, .background-menu .popup-separator-menu-item:focus, .window-menu .popup-separator-menu-item:hover, .window-menu .popup-separator-menu-item:focus, .pharos-control-page .popup-separator-menu-item:hover, .pharos-control-page .popup-separator-menu-item:focus {
   background-color: transparent;
 }
-.pharos-bar-menu .popup-menu-ornament, .pharos-dock-menu .popup-menu-ornament, .background-menu .popup-menu-ornament, .window-menu .popup-menu-ornament {
+.pharos-bar-menu .popup-menu-ornament, .pharos-dock-menu .popup-menu-ornament, .background-menu .popup-menu-ornament, .window-menu .popup-menu-ornament, .pharos-control-page .popup-menu-ornament {
   width: 14px;
   icon-size: 14px;
 }
@@ -4926,48 +4939,44 @@ stage {
 }
 
 .quick-settings {
-  padding: 18px;
+  padding: 14px;
   border-radius: 34px;
 }
-.quick-settings .icon-button, .quick-settings .calendar .calendar-month-header .pager-button, .calendar .calendar-month-header .quick-settings .pager-button, .quick-settings .message-notification-group .message-collapse-button, .message-notification-group .quick-settings .message-collapse-button, .quick-settings .message .message-header .message-expand-button, .message .message-header .quick-settings .message-expand-button,
-.quick-settings .message .message-header .message-close-button,
-.message .message-header .quick-settings .message-close-button, .quick-settings .screenshot-ui-show-pointer-button, .quick-settings .login-dialog-button.next-button, .quick-settings .login-dialog-button.a11y-button, .quick-settings .login-dialog-button.cancel-button, .quick-settings .login-dialog-button.switch-user-button, .quick-settings .login-dialog-button.login-dialog-auth-menu-button, .quick-settings .login-dialog-button.login-dialog-session-list-button, .quick-settings .button {
-  background-gradient-direction: none;
-  background-color: rgba(214, 178, 255, 0.085);
-  border: 1px solid rgba(226, 198, 255, 0.13);
-  box-shadow: none;
-  color: #f7f0ff;
-}
-.quick-settings .icon-button:hover, .quick-settings .calendar .calendar-month-header .pager-button:hover, .calendar .calendar-month-header .quick-settings .pager-button:hover, .quick-settings .message-notification-group .message-collapse-button:hover, .message-notification-group .quick-settings .message-collapse-button:hover, .quick-settings .message .message-header .message-expand-button:hover, .message .message-header .quick-settings .message-expand-button:hover,
-.quick-settings .message .message-header .message-close-button:hover,
-.message .message-header .quick-settings .message-close-button:hover, .quick-settings .screenshot-ui-show-pointer-button:hover, .quick-settings .login-dialog-button.next-button:hover, .quick-settings .login-dialog-button.a11y-button:hover, .quick-settings .login-dialog-button.cancel-button:hover, .quick-settings .login-dialog-button.switch-user-button:hover, .quick-settings .login-dialog-button.login-dialog-auth-menu-button:hover, .quick-settings .login-dialog-button.login-dialog-session-list-button:hover, .quick-settings .icon-button:focus, .quick-settings .calendar .calendar-month-header .pager-button:focus, .calendar .calendar-month-header .quick-settings .pager-button:focus, .quick-settings .message-notification-group .message-collapse-button:focus, .message-notification-group .quick-settings .message-collapse-button:focus, .quick-settings .message .message-header .message-expand-button:focus, .message .message-header .quick-settings .message-expand-button:focus,
-.quick-settings .message .message-header .message-close-button:focus,
-.message .message-header .quick-settings .message-close-button:focus, .quick-settings .screenshot-ui-show-pointer-button:focus, .quick-settings .login-dialog-button.next-button:focus, .quick-settings .login-dialog-button.a11y-button:focus, .quick-settings .login-dialog-button.cancel-button:focus, .quick-settings .login-dialog-button.switch-user-button:focus, .quick-settings .login-dialog-button.login-dialog-auth-menu-button:focus, .quick-settings .login-dialog-button.login-dialog-session-list-button:focus, .quick-settings .button:hover, .quick-settings .button:focus {
-  background-color: rgba(214, 178, 255, 0.15);
-}
-.quick-settings .icon-button:active, .quick-settings .calendar .calendar-month-header .pager-button:active, .calendar .calendar-month-header .quick-settings .pager-button:active, .quick-settings .message-notification-group .message-collapse-button:active, .message-notification-group .quick-settings .message-collapse-button:active, .quick-settings .message .message-header .message-expand-button:active, .message .message-header .quick-settings .message-expand-button:active,
-.quick-settings .message .message-header .message-close-button:active,
-.message .message-header .quick-settings .message-close-button:active, .quick-settings .screenshot-ui-show-pointer-button:active, .quick-settings .login-dialog-button.next-button:active, .quick-settings .login-dialog-button.a11y-button:active, .quick-settings .login-dialog-button.cancel-button:active, .quick-settings .login-dialog-button.switch-user-button:active, .quick-settings .login-dialog-button.login-dialog-auth-menu-button:active, .quick-settings .login-dialog-button.login-dialog-session-list-button:active, .quick-settings .button:active {
-  background-color: rgba(214, 178, 255, 0.21);
+
+.pharos-control {
+  width: 326px;
 }
 
-.quick-toggle, .quick-toggle-has-menu .quick-toggle {
+.pharos-round {
   background-gradient-direction: none;
   background-color: rgba(214, 178, 255, 0.085);
   border: 1px solid rgba(226, 198, 255, 0.13);
   box-shadow: none;
   color: #f7f0ff;
 }
-.quick-toggle:hover, .quick-toggle:focus, .quick-toggle-has-menu .quick-toggle:hover, .quick-toggle-has-menu .quick-toggle:focus {
+.pharos-round:hover, .pharos-round:focus {
   background-color: rgba(214, 178, 255, 0.15);
 }
-.quick-toggle:active, .quick-toggle-has-menu .quick-toggle:active {
+.pharos-round:active {
   background-color: rgba(214, 178, 255, 0.21);
 }
-.quick-toggle, .quick-toggle-has-menu .quick-toggle {
-  min-height: 50px;
+.pharos-round {
+  background-color: rgba(214, 178, 255, 0.085);
 }
-.quick-toggle:checked, .quick-toggle-has-menu .quick-toggle:checked {
+.pharos-round:hover, .pharos-round:focus {
+  background-color: rgba(214, 178, 255, 0.15);
+}
+.pharos-round {
+  width: 58px;
+  height: 58px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 999px;
+}
+.pharos-round StIcon {
+  icon-size: 20px;
+}
+.pharos-round:checked {
   background-color: #d9219f;
   background-gradient-direction: horizontal;
   background-gradient-start: #d9219f;
@@ -4975,88 +4984,240 @@ stage {
   color: #fff;
   border: none;
 }
-.quick-toggle:checked:hover, .quick-toggle:checked:focus, .quick-toggle-has-menu .quick-toggle:checked:hover, .quick-toggle-has-menu .quick-toggle:checked:focus {
-  background-gradient-start: #e63aae;
-  background-gradient-end: #9a4bff;
-}
-.quick-toggle:checked:active, .quick-toggle-has-menu .quick-toggle:checked:active {
+.pharos-round:checked:hover, .pharos-round:checked:focus {
   background-gradient-start: #e63aae;
   background-gradient-end: #9a4bff;
 }
 
-.quick-toggle-has-menu .quick-toggle {
-  border-right-width: 0;
-}
-
-.quick-toggle-has-menu .quick-toggle:checked {
-  background-gradient-start: #d9219f;
-  background-gradient-end: #a22ed4;
-}
-
-.quick-toggle-has-menu .quick-toggle-menu-button {
+.pharos-pill, .pharos-card {
   background-gradient-direction: none;
   background-color: rgba(214, 178, 255, 0.085);
   border: 1px solid rgba(226, 198, 255, 0.13);
   box-shadow: none;
   color: #f7f0ff;
 }
-.quick-toggle-has-menu .quick-toggle-menu-button:hover, .quick-toggle-has-menu .quick-toggle-menu-button:focus {
+.pharos-pill:hover, .pharos-pill:focus, .pharos-card:hover, .pharos-card:focus {
   background-color: rgba(214, 178, 255, 0.15);
 }
-.quick-toggle-has-menu .quick-toggle-menu-button:active {
+.pharos-pill:active, .pharos-card:active {
   background-color: rgba(214, 178, 255, 0.21);
 }
-.quick-toggle-has-menu .quick-toggle-menu-button {
-  border-left-width: 0;
+.pharos-pill, .pharos-card {
+  background-color: rgba(214, 178, 255, 0.085);
+  border-radius: 29px;
 }
-.quick-toggle-has-menu .quick-toggle-menu-button:checked {
+.pharos-pill:hover, .pharos-card:hover {
+  background-color: rgba(214, 178, 255, 0.085);
+}
+
+.pharos-pill {
+  height: 56px;
+}
+.pharos-pill:hover {
+  background-color: rgba(214, 178, 255, 0.15);
+}
+.pharos-pill {
+  padding: 0 10px 0 9px;
+  spacing: 9px;
+}
+.pharos-pill .pharos-round {
+  width: 38px;
+  height: 38px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 999px;
+}
+.pharos-pill .pharos-round StIcon {
+  icon-size: 17px;
+}
+.pharos-pill .pharos-round {
+  background-color: rgba(232, 208, 255, 0.16);
+  border: none;
+}
+.pharos-pill .pharos-round:checked {
   background-color: #d9219f;
   background-gradient-direction: horizontal;
   background-gradient-start: #d9219f;
   background-gradient-end: #8a35f5;
   color: #fff;
   border: none;
-  background-gradient-start: #a22ed4;
-  background-gradient-end: #8a35f5;
-}
-.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover, .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus {
-  background-gradient-start: #b344e4;
-  background-gradient-end: #9a4bff;
 }
 
-.quick-toggle-has-menu .quick-toggle-separator {
-  width: 1px;
-  background-color: rgba(232, 208, 255, 0.18);
+.pharos-pill-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f7f0ff;
 }
 
-.quick-toggle-has-menu:checked .quick-toggle-separator {
-  background-color: rgba(255, 255, 255, 0.28);
-}
-
-.quick-toggle .quick-toggle-subtitle {
+.pharos-pill-state {
+  font-size: 12px;
   color: rgba(236, 220, 255, 0.66);
 }
 
-.quick-toggle:checked .quick-toggle-subtitle {
-  color: rgba(255, 255, 255, 0.85);
+.pharos-card {
+  padding: 11px 14px;
 }
 
-.quick-toggle-menu {
-  background-color: #1c0d2f;
-  border: 1px solid rgba(226, 198, 255, 0.16);
-  border-radius: 24px;
-  box-shadow: 0 12px 30px 0 rgba(20, 4, 40, 0.45);
+.pharos-playing-top {
+  spacing: 10px;
 }
-.quick-toggle-menu .popup-menu-item:hover, .quick-toggle-menu .popup-menu-item:focus {
-  background-color: rgba(232, 208, 255, 0.13);
+
+.pharos-cover {
+  icon-size: 44px;
+  border-radius: 10px;
 }
-.quick-toggle-menu .header .icon {
-  background-color: rgba(232, 208, 255, 0.16);
+
+.pharos-no-cover {
+  icon-size: 20px;
+  padding: 12px;
+  background-color: rgba(232, 208, 255, 0.14);
+  color: rgba(236, 220, 255, 0.66);
+}
+
+.pharos-playing-keys {
+  spacing: 10px;
+}
+
+.pharos-playing-key {
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 999px;
+}
+.pharos-playing-key StIcon {
+  icon-size: 16px;
+}
+.pharos-playing-key {
   color: #f7f0ff;
 }
-.quick-toggle-menu .header .icon.active {
-  background-color: #a62bf0;
-  color: #fff;
+.pharos-playing-key:hover, .pharos-playing-key:focus {
+  background-color: rgba(232, 208, 255, 0.14);
+}
+.pharos-playing-key:insensitive {
+  color: rgba(232, 208, 255, 0.38);
+}
+
+.pharos-level {
+  spacing: 12px;
+}
+.pharos-level .pharos-round {
+  width: 38px;
+  height: 38px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 999px;
+}
+.pharos-level .pharos-round StIcon {
+  icon-size: 17px;
+}
+.pharos-level .pharos-round {
+  background-color: rgba(232, 208, 255, 0.16);
+  border: none;
+}
+
+.pharos-level-line {
+  spacing: 8px;
+  padding-top: 5px;
+}
+.pharos-level-line .popup-menu-icon {
+  icon-size: 14px;
+  color: rgba(236, 220, 255, 0.66);
+}
+
+.pharos-back {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 999px;
+}
+.pharos-back StIcon {
+  icon-size: 14px;
+}
+.pharos-back {
+  color: #f7f0ff;
+}
+.pharos-back:hover, .pharos-back:focus {
+  background-color: rgba(232, 208, 255, 0.14);
+}
+
+.pharos-mixer {
+  min-width: 340px;
+}
+.pharos-mixer .pharos-status-note {
+  padding-left: 10px;
+}
+
+.pharos-mixer-list {
+  max-height: 460px;
+}
+
+.pharos-mixer-app {
+  spacing: 10px !important;
+  padding: 6px 8px !important;
+}
+.pharos-mixer-app:hover, .pharos-mixer-app:focus, .pharos-mixer-app:selected {
+  background-color: transparent !important;
+  color: #f7f0ff !important;
+}
+
+.pharos-mixer-sign {
+  icon-size: 20px;
+  padding: 4px;
+}
+
+.pharos-mixer-name {
+  font-weight: 600;
+}
+
+.pharos-mixer-line {
+  spacing: 8px;
+}
+
+.pharos-mixer-mute, .pharos-mixer-more {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 999px;
+}
+.pharos-mixer-mute StIcon, .pharos-mixer-more StIcon {
+  icon-size: 14px;
+}
+.pharos-mixer-mute, .pharos-mixer-more {
+  color: rgba(236, 220, 255, 0.66);
+}
+.pharos-mixer-mute:hover, .pharos-mixer-mute:focus, .pharos-mixer-more:hover, .pharos-mixer-more:focus {
+  background-color: rgba(232, 208, 255, 0.14);
+  color: #f7f0ff;
+}
+
+.pharos-mixer-more:checked {
+  background-color: rgba(232, 208, 255, 0.18);
+  color: #f7f0ff;
+}
+
+.pharos-mixer-percent {
+  min-width: 46px;
+  text-align: right;
+  font-size: 12px;
+  color: rgba(236, 220, 255, 0.66);
+  font-feature-settings: "tnum";
+}
+
+.pharos-mixer-loud {
+  color: #ff8ad8;
+  font-weight: 700;
+}
+
+.pharos-mixer-side {
+  padding-left: 44px !important;
+  font-size: 12px;
+}
+
+.pharos-mixer-device {
+  padding-left: 38px !important;
 }
 
 .slider {
@@ -5064,6 +5225,7 @@ stage {
   -slider-handle-radius: 9px;
   -slider-handle-border-width: 0;
   -barlevel-height: 6px;
+  -barlevel-overdrive-color: #ff5fc4;
   -barlevel-background-color: rgba(232, 208, 255, 0.2);
   -barlevel-active-background-color: #cf5cf5;
   color: #fff;
@@ -5274,7 +5436,7 @@ stage {
 }
 
 .pharos-status-value, .pharos-status-note {
-  color: rgba(236, 220, 255, 0.66);
+  color: rgba(236, 220, 255, 0.66) !important;
   font-weight: 400;
 }
 

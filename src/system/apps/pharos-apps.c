@@ -569,6 +569,14 @@ static void network_panel(W panel) {
     part(panel, "box_vpn", 0);
 }
 
+/* the apps have groups of their own (sound.c) in place of GNOME's window "Volume Levels" */
+static void sound_panel(W panel) {
+    W alert = find(panel, NULL, "alert_sound_row"), page = above(alert, "AdwPreferencesPage");
+    if (!page) return;
+    for (W c = gtk_widget_get_first_child(gtk_widget_get_parent(alert)); c; c = gtk_widget_get_next_sibling(c)) if (c != alert) hide(c);
+    sound_page(panel, page);
+}
+
 /* the color profiles are in Displays */
 static void display_panel(W panel) {
     W night = find(panel, NULL, "night_light_row"), row;
@@ -758,6 +766,7 @@ void gtk_widget_init_template(W widget) {
             part(widget, "background_chooser", 0);
             if (light) gtk_label_set_text(light, T("Light"));
         }
+        else if (is(widget, "CcSoundPanel")) sound_panel(widget);
         else if (is(widget, "CcNetworkPanel")) network_panel(widget);
         else if (is(widget, "CcMultitaskingPanel")) dock_panel(widget);
     } else if (app == FILES && is(widget, "NautilusWindow")) { careful(); files_window(widget); }

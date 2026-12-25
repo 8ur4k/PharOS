@@ -970,3 +970,105 @@ msgstr "Por aplicação"
 
 msgid "Reset to Defaults…"
 msgstr "Repor predefinições…"
+
+msgid "Connected"
+msgstr "Ligado"
+
+msgid "Not Connected"
+msgstr "Não ligado"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Captura de ecrã"
+
+msgid "Screen Recording"
+msgstr "Gravação de ecrã"
+
+msgid "Display"
+msgstr "Ecrã"
+
+msgid "Keyboard Brightness"
+msgstr "Brilho do teclado"
+
+msgid "On"
+msgstr "Ativado"
+
+msgid "Off"
+msgstr "Desativado"
+
+msgid "Not Playing"
+msgstr "Sem reprodução"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Play or Pause"
+msgstr "Reproduzir ou pausar"
+
+msgid "Next"
+msgstr "Seguinte"
+
+msgid "Sound Mixer"
+msgstr "Misturador de som"
+
+msgid "No apps are using sound"
+msgstr "Nenhuma app está a usar som"
+
+msgid "System Sounds"
+msgstr "Sons do sistema"
+
+msgid "Devices"
+msgstr "Dispositivos"
+
+msgid "Mute"
+msgstr "Silenciar"
+
+msgid "Microphone"
+msgstr "Microfone"
+
+msgid "Muted"
+msgstr "Silenciado"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "Entrada"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "No Devices"
+msgstr "Nenhum dispositivo"
+
+msgid "Bluetooth Settings…"
+msgstr "Definições de Bluetooth…"
+
+msgid "Input Device"
+msgstr "Dispositivo de entrada"
+
+msgid "Output Device"
+msgstr "Dispositivo de saída"
+
+msgid "Move Up"
+msgstr "Mover para cima"
+
+msgid "Move Down"
+msgstr "Mover para baixo"
+
+msgid "Output Priority"
+msgstr "Prioridade de saída"
+
+msgid "Input Priority"
+msgstr "Prioridade de entrada"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Volume e dispositivos de cada app. Acima de 100% uma app fica mais alta do que consegue por si só."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Um dispositivo que se liga assume o som dos que estão abaixo. Os auscultadores novos começam no topo."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Um microfone que se liga substitui os que estão abaixo."

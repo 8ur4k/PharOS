@@ -971,3 +971,105 @@ msgstr "Według aplikacji"
 
 msgid "Reset to Defaults…"
 msgstr "Przywróć ustawienia domyślne…"
+
+msgid "Connected"
+msgstr "Połączono"
+
+msgid "Not Connected"
+msgstr "Nie połączono"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Zrzut ekranu"
+
+msgid "Screen Recording"
+msgstr "Nagrywanie ekranu"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Keyboard Brightness"
+msgstr "Jasność klawiatury"
+
+msgid "On"
+msgstr "Włączone"
+
+msgid "Off"
+msgstr "Wyłączone"
+
+msgid "Not Playing"
+msgstr "Nieodtwarzane"
+
+msgid "Previous"
+msgstr "Poprzednie"
+
+msgid "Play or Pause"
+msgstr "Odtwórz lub wstrzymaj"
+
+msgid "Next"
+msgstr "Następne"
+
+msgid "Sound Mixer"
+msgstr "Mikser dźwięku"
+
+msgid "No apps are using sound"
+msgstr "Żadna aplikacja nie używa dźwięku"
+
+msgid "System Sounds"
+msgstr "Dźwięki systemowe"
+
+msgid "Devices"
+msgstr "Urządzenia"
+
+msgid "Mute"
+msgstr "Wycisz"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Muted"
+msgstr "Wyciszone"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "Wejście"
+
+msgid "Automatic"
+msgstr "Automatycznie"
+
+msgid "No Devices"
+msgstr "Brak urządzeń"
+
+msgid "Bluetooth Settings…"
+msgstr "Ustawienia Bluetooth…"
+
+msgid "Input Device"
+msgstr "Urządzenie wejściowe"
+
+msgid "Output Device"
+msgstr "Urządzenie wyjściowe"
+
+msgid "Move Up"
+msgstr "Przenieś w górę"
+
+msgid "Move Down"
+msgstr "Przenieś w dół"
+
+msgid "Output Priority"
+msgstr "Priorytet wyjścia"
+
+msgid "Input Priority"
+msgstr "Priorytet wejścia"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Głośność i urządzenia każdej aplikacji. Powyżej 100% aplikacja jest głośniejsza, niż potrafi być sama."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Podłączone urządzenie przejmuje dźwięk od tych poniżej. Nowe słuchawki trafiają na samą górę."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Podłączony mikrofon przejmuje rolę tych poniżej."

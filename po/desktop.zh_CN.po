@@ -969,3 +969,105 @@ msgstr "按 App"
 
 msgid "Reset to Defaults…"
 msgstr "恢复默认设置…"
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Not Connected"
+msgstr "未连接"
+
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+msgid "Screenshot"
+msgstr "截屏"
+
+msgid "Screen Recording"
+msgstr "录屏"
+
+msgid "Display"
+msgstr "显示器"
+
+msgid "Keyboard Brightness"
+msgstr "键盘亮度"
+
+msgid "On"
+msgstr "打开"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "Not Playing"
+msgstr "未在播放"
+
+msgid "Previous"
+msgstr "上一首"
+
+msgid "Play or Pause"
+msgstr "播放或暂停"
+
+msgid "Next"
+msgstr "下一首"
+
+msgid "Sound Mixer"
+msgstr "声音混合器"
+
+msgid "No apps are using sound"
+msgstr "没有 App 正在使用声音"
+
+msgid "System Sounds"
+msgstr "系统声音"
+
+msgid "Devices"
+msgstr "设备"
+
+msgid "Mute"
+msgstr "静音"
+
+msgid "Microphone"
+msgstr "麦克风"
+
+msgid "Muted"
+msgstr "已静音"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "输入"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "No Devices"
+msgstr "无设备"
+
+msgid "Bluetooth Settings…"
+msgstr "蓝牙设置…"
+
+msgid "Input Device"
+msgstr "输入设备"
+
+msgid "Output Device"
+msgstr "输出设备"
+
+msgid "Move Up"
+msgstr "上移"
+
+msgid "Move Down"
+msgstr "下移"
+
+msgid "Output Priority"
+msgstr "输出优先级"
+
+msgid "Input Priority"
+msgstr "输入优先级"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "每个 App 的音量和设备。超过 100% 时，App 的声音会比其自身所能达到的更大。"
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "设备连接后会取代排在其下方的设备。新耳机从最上方开始。"
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "麦克风连接后会取代排在其下方的麦克风。"

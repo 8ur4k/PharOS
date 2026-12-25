@@ -77,6 +77,8 @@
 		<namedCollection name="guest-desktop-agents"/>
 		<namedCollection name="workstation-product-environment"/>
 		<package name="plymouth-plugin-script"/>
+		<!-- pw-metadata: the sound mixer and Settings speak through it -->
+		<package name="pipewire-utils"/>
 		<!-- logos and pictures without the name of Fedora -->
 		<package name="generic-logos"/>
 		<ignore name="fedora-logos*"/>

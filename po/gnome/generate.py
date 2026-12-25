@@ -61,6 +61,9 @@ EXACT = {
         'Go Online for Weather Information': 'Hava Durumu İçin İnternete Bağlanın',
     },
     'gnome-control-center-2.0': {
+        'Input': 'Giriş', 'Output': 'Çıkış', 'Input Device': 'Giriş Aygıtı', 'Output Device': 'Çıkış Aygıtı', '_Input Device': '_Giriş Aygıtı', '_Output Device': '_Çıkış Aygıtı',
+        'Input Volume': 'Giriş Sesi', 'Output Volume': 'Çıkış Sesi', 'I_nput Volume': '_Giriş Sesi', 'O_utput Volume': '_Çıkış Sesi',
+        'No Input Devices': 'Giriş Aygıtı Yok', 'No Output Devices': 'Çıkış Aygıtı Yok',
         'Style': 'Tema', 'Automatic Screen _Blank': 'Ekranı Otomatik K_arart',
         'Some settings are locked': 'Bazı ayarlar kilitli', 'Error — some settings cannot be unlocked': 'Hata: Bazı ayarların kilidi açılamadı',
         'Some settings are being managed by the Parental Controls app': 'Bazı ayarları Ebeveyn Denetimleri uygulaması yönetiyor',

@@ -5,7 +5,7 @@ set -e; cd "$(dirname "$0")"
 same() { grep -qxF "$1 $(cat $2 | sha256sum | cut -c1-64)" built.txt; }
 built() { { grep -v "^$1 " built.txt || true; echo "$1 $(cat $2 | sha256sum | cut -c1-64)"; } > built.new; mv built.new built.txt; }
 scss=$(find scss -name '*.scss' | LC_ALL=C sort); keys=src/system/keys/pharos-keys.c; dpi=src/system/dpi/pharos-dpi.c
-apps="src/system/apps/pharos-apps.c src/system/apps/dpi.c src/system/apps/toolkit.h"
+apps="src/system/apps/pharos-apps.c src/system/apps/dpi.c src/system/apps/sound.c src/system/apps/toolkit.h"
 if ! same scss "$scss"; then
   # Sass 2 no longer knows the colour functions of the GNOME styles
   for v in dark light; do npx sass@1 --no-source-map -q --style=expanded scss/$v.scss $v.new.css; mv $v.new.css src/desktop@pharos/stylesheet-$v.css; done

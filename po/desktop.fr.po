@@ -970,3 +970,105 @@ msgstr "Par app"
 
 msgid "Reset to Defaults…"
 msgstr "Rétablir les réglages par défaut…"
+
+msgid "Connected"
+msgstr "Connecté"
+
+msgid "Not Connected"
+msgstr "Non connecté"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Capture d’écran"
+
+msgid "Screen Recording"
+msgstr "Enregistrement de l’écran"
+
+msgid "Display"
+msgstr "Moniteur"
+
+msgid "Keyboard Brightness"
+msgstr "Luminosité du clavier"
+
+msgid "On"
+msgstr "Activé"
+
+msgid "Off"
+msgstr "Désactivé"
+
+msgid "Not Playing"
+msgstr "Aucune lecture"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Play or Pause"
+msgstr "Lecture ou pause"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "Sound Mixer"
+msgstr "Mélangeur de son"
+
+msgid "No apps are using sound"
+msgstr "Aucune app n’utilise le son"
+
+msgid "System Sounds"
+msgstr "Sons du système"
+
+msgid "Devices"
+msgstr "Appareils"
+
+msgid "Mute"
+msgstr "Couper le son"
+
+msgid "Microphone"
+msgstr "Micro"
+
+msgid "Muted"
+msgstr "Muet"
+
+msgid "%d%%"
+msgstr "%d %%"
+
+msgid "Input"
+msgstr "Entrée"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "No Devices"
+msgstr "Aucun appareil"
+
+msgid "Bluetooth Settings…"
+msgstr "Réglages Bluetooth…"
+
+msgid "Input Device"
+msgstr "Appareil d’entrée"
+
+msgid "Output Device"
+msgstr "Appareil de sortie"
+
+msgid "Move Up"
+msgstr "Déplacer vers le haut"
+
+msgid "Move Down"
+msgstr "Déplacer vers le bas"
+
+msgid "Output Priority"
+msgstr "Priorité de sortie"
+
+msgid "Input Priority"
+msgstr "Priorité d’entrée"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Volume et appareils de chaque app. Au-delà de 100%, une app est plus forte qu’elle ne peut l’être seule."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Un appareil qui se connecte prend le relais de ceux situés en dessous. Les nouveaux écouteurs commencent tout en haut."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Un micro qui se connecte prend le relais de ceux situés en dessous."

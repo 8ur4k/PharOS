@@ -969,3 +969,105 @@ msgstr "アプリ別"
 
 msgid "Reset to Defaults…"
 msgstr "デフォルトに戻す…"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Not Connected"
+msgstr "未接続"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+msgid "Screen Recording"
+msgstr "画面収録"
+
+msgid "Display"
+msgstr "ディスプレイ"
+
+msgid "Keyboard Brightness"
+msgstr "キーボードの輝度"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Not Playing"
+msgstr "再生停止中"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Play or Pause"
+msgstr "再生または一時停止"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Sound Mixer"
+msgstr "サウンドミキサー"
+
+msgid "No apps are using sound"
+msgstr "サウンドを使用中のアプリはありません"
+
+msgid "System Sounds"
+msgstr "システムサウンド"
+
+msgid "Devices"
+msgstr "デバイス"
+
+msgid "Mute"
+msgstr "消音"
+
+msgid "Microphone"
+msgstr "マイク"
+
+msgid "Muted"
+msgstr "消音中"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "入力"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "No Devices"
+msgstr "デバイスなし"
+
+msgid "Bluetooth Settings…"
+msgstr "Bluetooth設定…"
+
+msgid "Input Device"
+msgstr "入力デバイス"
+
+msgid "Output Device"
+msgstr "出力デバイス"
+
+msgid "Move Up"
+msgstr "上に移動"
+
+msgid "Move Down"
+msgstr "下に移動"
+
+msgid "Output Priority"
+msgstr "出力の優先順位"
+
+msgid "Input Priority"
+msgstr "入力の優先順位"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "アプリごとの音量とデバイス。100%を超えると、アプリ単体で出せる音より大きくなります。"
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "デバイスを接続すると、下にあるデバイスから切り替わります。新しいヘッドフォンは一番上に入ります。"
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "マイクを接続すると、下にあるマイクから切り替わります。"

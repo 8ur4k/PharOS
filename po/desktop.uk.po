@@ -971,3 +971,105 @@ msgstr "За програмами"
 
 msgid "Reset to Defaults…"
 msgstr "Відновити стандартні параметри…"
+
+msgid "Connected"
+msgstr "Під’єднано"
+
+msgid "Not Connected"
+msgstr "Не під’єднано"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Знімок екрана"
+
+msgid "Screen Recording"
+msgstr "Запис екрана"
+
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "Keyboard Brightness"
+msgstr "Яскравість клавіатури"
+
+msgid "On"
+msgstr "Увімкнено"
+
+msgid "Off"
+msgstr "Вимкнено"
+
+msgid "Not Playing"
+msgstr "Не відтворюється"
+
+msgid "Previous"
+msgstr "Попередній"
+
+msgid "Play or Pause"
+msgstr "Відтворити або призупинити"
+
+msgid "Next"
+msgstr "Наступний"
+
+msgid "Sound Mixer"
+msgstr "Мікшер звуку"
+
+msgid "No apps are using sound"
+msgstr "Жодна програма не використовує звук"
+
+msgid "System Sounds"
+msgstr "Системні звуки"
+
+msgid "Devices"
+msgstr "Пристрої"
+
+msgid "Mute"
+msgstr "Вимкнути звук"
+
+msgid "Microphone"
+msgstr "Мікрофон"
+
+msgid "Muted"
+msgstr "Без звуку"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "Вхід"
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "No Devices"
+msgstr "Немає пристроїв"
+
+msgid "Bluetooth Settings…"
+msgstr "Параметри Bluetooth…"
+
+msgid "Input Device"
+msgstr "Пристрій входу"
+
+msgid "Output Device"
+msgstr "Пристрій виходу"
+
+msgid "Move Up"
+msgstr "Перемістити вгору"
+
+msgid "Move Down"
+msgstr "Перемістити вниз"
+
+msgid "Output Priority"
+msgstr "Пріоритет виходу"
+
+msgid "Input Priority"
+msgstr "Пріоритет входу"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Гучність і пристрої кожної програми. Понад 100% програма звучить гучніше, ніж може сама."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Під’єднаний пристрій перебирає звук у тих, що нижче. Нові навушники починають згори."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Під’єднаний мікрофон замінює ті, що нижче."

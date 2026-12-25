@@ -969,3 +969,105 @@ msgstr "앱별"
 
 msgid "Reset to Defaults…"
 msgstr "기본값으로 재설정…"
+
+msgid "Connected"
+msgstr "연결됨"
+
+msgid "Not Connected"
+msgstr "연결 안 됨"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "스크린샷"
+
+msgid "Screen Recording"
+msgstr "화면 기록"
+
+msgid "Display"
+msgstr "디스플레이"
+
+msgid "Keyboard Brightness"
+msgstr "키보드 밝기"
+
+msgid "On"
+msgstr "켬"
+
+msgid "Off"
+msgstr "끔"
+
+msgid "Not Playing"
+msgstr "재생 중이 아님"
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Play or Pause"
+msgstr "재생 또는 일시 정지"
+
+msgid "Next"
+msgstr "다음"
+
+msgid "Sound Mixer"
+msgstr "사운드 믹서"
+
+msgid "No apps are using sound"
+msgstr "사운드를 사용하는 앱 없음"
+
+msgid "System Sounds"
+msgstr "시스템 사운드"
+
+msgid "Devices"
+msgstr "기기"
+
+msgid "Mute"
+msgstr "소리 끔"
+
+msgid "Microphone"
+msgstr "마이크"
+
+msgid "Muted"
+msgstr "음소거됨"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "입력"
+
+msgid "Automatic"
+msgstr "자동"
+
+msgid "No Devices"
+msgstr "기기 없음"
+
+msgid "Bluetooth Settings…"
+msgstr "Bluetooth 설정…"
+
+msgid "Input Device"
+msgstr "입력 기기"
+
+msgid "Output Device"
+msgstr "출력 기기"
+
+msgid "Move Up"
+msgstr "위로 이동"
+
+msgid "Move Down"
+msgstr "아래로 이동"
+
+msgid "Output Priority"
+msgstr "출력 우선순위"
+
+msgid "Input Priority"
+msgstr "입력 우선순위"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "각 앱의 음량과 기기입니다. 100%를 넘으면 앱이 자체로 낼 수 있는 소리보다 커집니다."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "기기를 연결하면 그 아래에 있는 기기 대신 사용됩니다. 새 헤드폰은 맨 위에서 시작합니다."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "마이크를 연결하면 그 아래에 있는 마이크 대신 사용됩니다."

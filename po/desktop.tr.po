@@ -970,3 +970,105 @@ msgstr "Uygulamaya Göre"
 
 msgid "Reset to Defaults…"
 msgstr "Saptanmış Ayarlara Döndür…"
+
+msgid "Connected"
+msgstr "Bağlı"
+
+msgid "Not Connected"
+msgstr "Bağlı Değil"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Ekran Resmi"
+
+msgid "Screen Recording"
+msgstr "Ekran Kaydı"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Keyboard Brightness"
+msgstr "Klavye Parlaklığı"
+
+msgid "On"
+msgstr "Açık"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "Not Playing"
+msgstr "Çalmıyor"
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Play or Pause"
+msgstr "Çal veya Duraklat"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "Sound Mixer"
+msgstr "Ses Mikseri"
+
+msgid "No apps are using sound"
+msgstr "Ses kullanan uygulama yok"
+
+msgid "System Sounds"
+msgstr "Sistem Sesleri"
+
+msgid "Devices"
+msgstr "Aygıtlar"
+
+msgid "Mute"
+msgstr "Sesi Kapat"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Muted"
+msgstr "Sessiz"
+
+msgid "%d%%"
+msgstr "%%%d"
+
+msgid "Input"
+msgstr "Giriş"
+
+msgid "Automatic"
+msgstr "Otomatik"
+
+msgid "No Devices"
+msgstr "Aygıt Yok"
+
+msgid "Bluetooth Settings…"
+msgstr "Bluetooth Ayarları…"
+
+msgid "Input Device"
+msgstr "Giriş Aygıtı"
+
+msgid "Output Device"
+msgstr "Çıkış Aygıtı"
+
+msgid "Move Up"
+msgstr "Yukarı Taşı"
+
+msgid "Move Down"
+msgstr "Aşağı Taşı"
+
+msgid "Output Priority"
+msgstr "Çıkış Önceliği"
+
+msgid "Input Priority"
+msgstr "Giriş Önceliği"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Her uygulamanın ses düzeyi ve aygıtları. %100’ün üzerinde uygulama, kendi başına çıkabileceğinden daha yüksek sesli olur."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Bağlanan bir aygıt, sesi altındakilerden devralır. Yeni kulaklıklar en üstten başlar."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Bağlanan bir mikrofon, altındakilerin yerini alır."

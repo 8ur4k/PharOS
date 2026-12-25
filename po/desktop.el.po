@@ -970,3 +970,105 @@ msgstr "Ανά εφαρμογή"
 
 msgid "Reset to Defaults…"
 msgstr "Επαναφορά προεπιλογών…"
+
+msgid "Connected"
+msgstr "Συνδεδεμένο"
+
+msgid "Not Connected"
+msgstr "Μη συνδεδεμένο"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Στιγμιότυπο οθόνης"
+
+msgid "Screen Recording"
+msgstr "Εγγραφή οθόνης"
+
+msgid "Display"
+msgstr "Οθόνη"
+
+msgid "Keyboard Brightness"
+msgstr "Φωτεινότητα πληκτρολογίου"
+
+msgid "On"
+msgstr "Ενεργό"
+
+msgid "Off"
+msgstr "Ανενεργό"
+
+msgid "Not Playing"
+msgstr "Δεν αναπαράγεται"
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+msgid "Play or Pause"
+msgstr "Αναπαραγωγή ή παύση"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "Sound Mixer"
+msgstr "Μίκτης ήχου"
+
+msgid "No apps are using sound"
+msgstr "Καμία εφαρμογή δεν χρησιμοποιεί ήχο"
+
+msgid "System Sounds"
+msgstr "Ήχοι συστήματος"
+
+msgid "Devices"
+msgstr "Συσκευές"
+
+msgid "Mute"
+msgstr "Σίγαση"
+
+msgid "Microphone"
+msgstr "Μικρόφωνο"
+
+msgid "Muted"
+msgstr "Σε σίγαση"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "Είσοδος"
+
+msgid "Automatic"
+msgstr "Αυτόματα"
+
+msgid "No Devices"
+msgstr "Καμία συσκευή"
+
+msgid "Bluetooth Settings…"
+msgstr "Ρυθμίσεις Bluetooth…"
+
+msgid "Input Device"
+msgstr "Συσκευή εισόδου"
+
+msgid "Output Device"
+msgstr "Συσκευή εξόδου"
+
+msgid "Move Up"
+msgstr "Μετακίνηση πάνω"
+
+msgid "Move Down"
+msgstr "Μετακίνηση κάτω"
+
+msgid "Output Priority"
+msgstr "Προτεραιότητα εξόδου"
+
+msgid "Input Priority"
+msgstr "Προτεραιότητα εισόδου"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Ένταση και συσκευές κάθε εφαρμογής. Πάνω από 100% μια εφαρμογή ακούγεται πιο δυνατά από όσο μπορεί μόνη της."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Μια συσκευή που συνδέεται παίρνει τον ήχο από όσες βρίσκονται κάτω της. Τα νέα ακουστικά ξεκινούν από την κορυφή."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Ένα μικρόφωνο που συνδέεται αντικαθιστά όσα βρίσκονται κάτω του."

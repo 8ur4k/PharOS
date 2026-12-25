@@ -1,4 +1,4 @@
-/* What the two parts of PharOS apps use of GTK, libadwaita and GLib: the programs bring the libraries along, so
+/* What the parts of PharOS apps use of GTK, libadwaita and GLib: the programs bring the libraries along, so
  * nothing is needed to build this. */
 #include <libintl.h>
 
@@ -84,14 +84,31 @@ extern struct list *g_app_info_get_all(void), *g_list_sort(struct list *, int (*
 extern int g_app_info_should_show(W), g_utf8_collate(const char *, const char *); extern const char *g_app_info_get_display_name(W); extern W g_app_info_get_icon(W);
 extern unsigned g_unix_fd_add(int, int, int (*)(int, int, void *), void *); extern int g_source_remove(unsigned);
 
+/* Sound */
+extern W g_subprocess_new(int, void **, const char *, ...), g_subprocess_newv(const char *const *, int, void **), g_subprocess_get_stdout_pipe(W);
+extern void g_subprocess_force_exit(W), g_subprocess_wait_async(W, W, void (*)(W, W, void *), void *); extern int g_subprocess_wait_finish(W, W, void **);
+extern int g_unix_input_stream_get_fd(W), g_source_remove_by_user_data(void *); extern const char *g_app_info_get_executable(W);
+extern GType adw_expander_row_get_type(void); extern void adw_expander_row_add_row(W, W), adw_expander_row_add_prefix(W, W);
+extern void gtk_button_set_icon_name(W, const char *), gtk_scale_add_mark(W, double, int, const char *), gtk_adjustment_set_value(W, double);
+extern W json_from_string(const char *, void **), json_node_new(int), json_node_get_object(W), json_node_get_array(W); extern char *json_to_string(W, int);
+extern int json_node_equal(W, W); extern void json_node_unref(W), json_node_take_array(W, W);
+extern W json_object_new(void), json_object_ref(W), json_object_get_object_member(W, const char *); extern struct list *json_object_get_members(W);
+extern int json_object_has_member(W, const char *), json_object_get_boolean_member(W, const char *);
+extern const char *json_object_get_string_member(W, const char *); extern double json_object_get_double_member(W, const char *);
+extern void json_object_set_object_member(W, const char *, W), json_object_set_string_member(W, const char *, const char *), json_object_remove_member(W, const char *);
+extern void json_object_set_double_member(W, const char *, double), json_object_set_boolean_member(W, const char *, int);
+extern W json_array_new(void), json_array_get_object_element(W, unsigned); extern unsigned json_array_get_length(W);
+extern const char *json_array_get_string_element(W, unsigned); extern void json_array_add_object_element(W, W);
+
 #define ON(object, signal, f, data) g_signal_connect_data(object, signal, (void (*)(void))(f), data, NULL, 0)
 #define AFTER(object, signal, f, data) g_signal_connect_data(object, signal, (void (*)(void))(f), data, NULL, 1)
 
 /* ours come from the same file as those of the desktop */
 #define T(text) dgettext("pharos-desktop", text)
 
-/* shared by the two parts, invisible to the programs */
+/* shared by the parts, invisible to the programs */
 #define OURS __attribute__((visibility("hidden")))
 OURS W row_like(const char *title, const char *icon);
 OURS W above(W, const char *type);
 OURS void open_dpi(W from);
+OURS void sound_page(W panel, W page);

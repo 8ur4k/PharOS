@@ -970,3 +970,105 @@ msgstr "Per app"
 
 msgid "Reset to Defaults…"
 msgstr "Herstel standaardinstellingen…"
+
+msgid "Connected"
+msgstr "Verbonden"
+
+msgid "Not Connected"
+msgstr "Niet verbonden"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Schermafbeelding"
+
+msgid "Screen Recording"
+msgstr "Schermopname"
+
+msgid "Display"
+msgstr "Beeldscherm"
+
+msgid "Keyboard Brightness"
+msgstr "Helderheid toetsenbord"
+
+msgid "On"
+msgstr "Aan"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Not Playing"
+msgstr "Speelt niet af"
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Play or Pause"
+msgstr "Speel af of pauzeer"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Sound Mixer"
+msgstr "Geluidsmixer"
+
+msgid "No apps are using sound"
+msgstr "Geen enkele app gebruikt geluid"
+
+msgid "System Sounds"
+msgstr "Systeemgeluiden"
+
+msgid "Devices"
+msgstr "Apparaten"
+
+msgid "Mute"
+msgstr "Zet geluid uit"
+
+msgid "Microphone"
+msgstr "Microfoon"
+
+msgid "Muted"
+msgstr "Geluid uit"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "Invoer"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "No Devices"
+msgstr "Geen apparaten"
+
+msgid "Bluetooth Settings…"
+msgstr "Bluetooth-instellingen…"
+
+msgid "Input Device"
+msgstr "Invoerapparaat"
+
+msgid "Output Device"
+msgstr "Uitvoerapparaat"
+
+msgid "Move Up"
+msgstr "Verplaats omhoog"
+
+msgid "Move Down"
+msgstr "Verplaats omlaag"
+
+msgid "Output Priority"
+msgstr "Prioriteit van uitvoer"
+
+msgid "Input Priority"
+msgstr "Prioriteit van invoer"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Volume en apparaten van elke app. Boven 100% klinkt een app harder dan de app zelf kan."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Een apparaat dat wordt verbonden, neemt het over van de apparaten eronder. Nieuwe koptelefoons beginnen bovenaan."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Een microfoon die wordt verbonden, neemt het over van de microfoons eronder."

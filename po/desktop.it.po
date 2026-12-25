@@ -970,3 +970,105 @@ msgstr "Per app"
 
 msgid "Reset to Defaults…"
 msgstr "Ripristina impostazioni di default…"
+
+msgid "Connected"
+msgstr "Connesso"
+
+msgid "Not Connected"
+msgstr "Non connesso"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Istantanea schermo"
+
+msgid "Screen Recording"
+msgstr "Registrazione schermo"
+
+msgid "Display"
+msgstr "Monitor"
+
+msgid "Keyboard Brightness"
+msgstr "Luminosità tastiera"
+
+msgid "On"
+msgstr "Attivo"
+
+msgid "Off"
+msgstr "Non attivo"
+
+msgid "Not Playing"
+msgstr "Non in riproduzione"
+
+msgid "Previous"
+msgstr "Precedente"
+
+msgid "Play or Pause"
+msgstr "Riproduci o metti in pausa"
+
+msgid "Next"
+msgstr "Successivo"
+
+msgid "Sound Mixer"
+msgstr "Mixer suono"
+
+msgid "No apps are using sound"
+msgstr "Nessuna app sta usando il suono"
+
+msgid "System Sounds"
+msgstr "Suoni di sistema"
+
+msgid "Devices"
+msgstr "Dispositivi"
+
+msgid "Mute"
+msgstr "Disattiva audio"
+
+msgid "Microphone"
+msgstr "Microfono"
+
+msgid "Muted"
+msgstr "Muto"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "Ingresso"
+
+msgid "Automatic"
+msgstr "Automatico"
+
+msgid "No Devices"
+msgstr "Nessun dispositivo"
+
+msgid "Bluetooth Settings…"
+msgstr "Impostazioni Bluetooth…"
+
+msgid "Input Device"
+msgstr "Dispositivo di ingresso"
+
+msgid "Output Device"
+msgstr "Dispositivo di uscita"
+
+msgid "Move Up"
+msgstr "Sposta in alto"
+
+msgid "Move Down"
+msgstr "Sposta in basso"
+
+msgid "Output Priority"
+msgstr "Priorità di uscita"
+
+msgid "Input Priority"
+msgstr "Priorità di ingresso"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Volume e dispositivi di ogni app. Oltre il 100% un’app è più forte di quanto possa esserlo da sola."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Un dispositivo che si connette subentra a quelli sotto di esso. Le nuove cuffie partono dall’alto."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Un microfono che si connette subentra a quelli sotto di esso."

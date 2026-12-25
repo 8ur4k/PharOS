@@ -155,21 +155,6 @@ export default class PharosDesktop extends Extension {
         this._corner();
         this._language = new Language();
 
-        // Quick settings dims itself behind a submenu. At stock strength that turns
-        // light glass grey, so the light style uses a gentler step.
-        const qs = Main.panel.statusArea.quickSettings.menu;
-        this._qs = qs;
-        qs._setDimmed = dim => {
-            const v = 127 * (dim ? (this._variant === 'light' ? 0.90 : 0.62) : 1);
-            qs._boxPointer.ease_property('@effects.dim.brightness',
-                new Cogl.Color({red: v, green: v, blue: v, alpha: 255}), {
-                    mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-                    duration: 200,
-                    onStopped: () => (qs._dimEffect.enabled = dim),
-                });
-            qs._dimEffect.enabled = true;
-        };
-
         // The step back behind a dialog: full strength turns light glass to mud.
         this._inject = new InjectionManager();
         const self = this;
@@ -241,8 +226,6 @@ export default class PharosDesktop extends Extension {
         this._plates.destroy();
         this._settings = this._plates = null;
         this._melt.destroy();
-        delete this._qs._setDimmed;
-        this._qs = null;
         for (const b of this._bgManagers)
             b.destroy();
         this._bgGroup.destroy();

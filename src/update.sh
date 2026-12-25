@@ -154,7 +154,8 @@ else echo "WARNING: no DPI Bypass for $(uname -m)"; fi
 
 say "sound"
 install -Dm644 "$sys/sound/90-pharos.conf" /usr/share/wireplumber/wireplumber.conf.d/90-pharos.conf
-install -Dm644 "$sys/sound/headphones.lua" /usr/share/wireplumber/scripts/pharos/headphones.lua
+install -Dm644 "$sys/sound/sound.lua" /usr/share/wireplumber/scripts/pharos/sound.lua
+rm -f /usr/share/wireplumber/scripts/pharos/headphones.lua   # 3.2.0
 
 say "updates"
 install -m755 "$sys/update/update" $lib/update; install -m644 "$sys/update/signers" $base/signers

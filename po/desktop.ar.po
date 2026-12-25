@@ -974,3 +974,105 @@ msgstr "حسب التطبيق"
 
 msgid "Reset to Defaults…"
 msgstr "استعادة الإعدادات الافتراضية…"
+
+msgid "Connected"
+msgstr "متصل"
+
+msgid "Not Connected"
+msgstr "غير متصل"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "لقطة شاشة"
+
+msgid "Screen Recording"
+msgstr "تسجيل الشاشة"
+
+msgid "Display"
+msgstr "الشاشة"
+
+msgid "Keyboard Brightness"
+msgstr "إضاءة لوحة المفاتيح"
+
+msgid "On"
+msgstr "تشغيل"
+
+msgid "Off"
+msgstr "إيقاف"
+
+msgid "Not Playing"
+msgstr "لا يتم التشغيل"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Play or Pause"
+msgstr "تشغيل أو إيقاف مؤقت"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "Sound Mixer"
+msgstr "خالط الصوت"
+
+msgid "No apps are using sound"
+msgstr "لا توجد تطبيقات تستخدم الصوت"
+
+msgid "System Sounds"
+msgstr "أصوات النظام"
+
+msgid "Devices"
+msgstr "الأجهزة"
+
+msgid "Mute"
+msgstr "كتم الصوت"
+
+msgid "Microphone"
+msgstr "الميكروفون"
+
+msgid "Muted"
+msgstr "مكتوم"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "الإدخال"
+
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgid "No Devices"
+msgstr "لا توجد أجهزة"
+
+msgid "Bluetooth Settings…"
+msgstr "إعدادات Bluetooth…"
+
+msgid "Input Device"
+msgstr "جهاز الإدخال"
+
+msgid "Output Device"
+msgstr "جهاز الإخراج"
+
+msgid "Move Up"
+msgstr "تحريك لأعلى"
+
+msgid "Move Down"
+msgstr "تحريك لأسفل"
+
+msgid "Output Priority"
+msgstr "أولوية الإخراج"
+
+msgid "Input Priority"
+msgstr "أولوية الإدخال"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "مستوى الصوت والأجهزة لكل تطبيق. فوق 100% يصبح التطبيق أعلى صوتًا مما يمكنه بمفرده."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "يتولى الجهاز عند توصيله الصوت من الأجهزة التي تحته. تبدأ سماعات الرأس الجديدة في الأعلى."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "يتولى الميكروفون عند توصيله العمل من الميكروفونات التي تحته."

@@ -971,3 +971,105 @@ msgstr "По приложениям"
 
 msgid "Reset to Defaults…"
 msgstr "Восстановить настройки по умолчанию…"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Not Connected"
+msgstr "Не подключено"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Снимок экрана"
+
+msgid "Screen Recording"
+msgstr "Запись экрана"
+
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "Keyboard Brightness"
+msgstr "Яркость клавиатуры"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Not Playing"
+msgstr "Не воспроизводится"
+
+msgid "Previous"
+msgstr "Предыдущий"
+
+msgid "Play or Pause"
+msgstr "Воспроизвести или приостановить"
+
+msgid "Next"
+msgstr "Следующий"
+
+msgid "Sound Mixer"
+msgstr "Микшер звука"
+
+msgid "No apps are using sound"
+msgstr "Нет приложений, использующих звук"
+
+msgid "System Sounds"
+msgstr "Системные звуки"
+
+msgid "Devices"
+msgstr "Устройства"
+
+msgid "Mute"
+msgstr "Выключить звук"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Muted"
+msgstr "Без звука"
+
+msgid "%d%%"
+msgstr "%d %%"
+
+msgid "Input"
+msgstr "Вход"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "No Devices"
+msgstr "Нет устройств"
+
+msgid "Bluetooth Settings…"
+msgstr "Настройки Bluetooth…"
+
+msgid "Input Device"
+msgstr "Устройство ввода"
+
+msgid "Output Device"
+msgstr "Устройство вывода"
+
+msgid "Move Up"
+msgstr "Переместить вверх"
+
+msgid "Move Down"
+msgstr "Переместить вниз"
+
+msgid "Output Priority"
+msgstr "Приоритет вывода"
+
+msgid "Input Priority"
+msgstr "Приоритет ввода"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Громкость и устройства каждого приложения. Выше 100% приложение звучит громче, чем может само."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Подключённое устройство перехватывает звук у тех, что ниже. Новые наушники попадают на самый верх."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Подключённый микрофон заменяет те, что ниже."

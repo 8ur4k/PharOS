@@ -971,3 +971,105 @@ msgstr "Podle aplikace"
 
 msgid "Reset to Defaults…"
 msgstr "Obnovit výchozí nastavení…"
+
+msgid "Connected"
+msgstr "Připojeno"
+
+msgid "Not Connected"
+msgstr "Nepřipojeno"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Snímek obrazovky"
+
+msgid "Screen Recording"
+msgstr "Nahrávání obrazovky"
+
+msgid "Display"
+msgstr "Displej"
+
+msgid "Keyboard Brightness"
+msgstr "Jas klávesnice"
+
+msgid "On"
+msgstr "Zapnuto"
+
+msgid "Off"
+msgstr "Vypnuto"
+
+msgid "Not Playing"
+msgstr "Nepřehrává se"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "Play or Pause"
+msgstr "Přehrát nebo pozastavit"
+
+msgid "Next"
+msgstr "Další"
+
+msgid "Sound Mixer"
+msgstr "Směšovač zvuku"
+
+msgid "No apps are using sound"
+msgstr "Žádná aplikace nepoužívá zvuk"
+
+msgid "System Sounds"
+msgstr "Systémové zvuky"
+
+msgid "Devices"
+msgstr "Zařízení"
+
+msgid "Mute"
+msgstr "Vypnout zvuk"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Muted"
+msgstr "Ztlumeno"
+
+msgid "%d%%"
+msgstr "%d %%"
+
+msgid "Input"
+msgstr "Vstup"
+
+msgid "Automatic"
+msgstr "Automaticky"
+
+msgid "No Devices"
+msgstr "Žádná zařízení"
+
+msgid "Bluetooth Settings…"
+msgstr "Nastavení Bluetooth…"
+
+msgid "Input Device"
+msgstr "Vstupní zařízení"
+
+msgid "Output Device"
+msgstr "Výstupní zařízení"
+
+msgid "Move Up"
+msgstr "Posunout nahoru"
+
+msgid "Move Down"
+msgstr "Posunout dolů"
+
+msgid "Output Priority"
+msgstr "Priorita výstupu"
+
+msgid "Input Priority"
+msgstr "Priorita vstupu"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Hlasitost a zařízení každé aplikace. Nad 100% je aplikace hlasitější, než dokáže být sama."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Připojené zařízení převezme zvuk od těch pod ním. Nová sluchátka začínají nahoře."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Připojený mikrofon převezme funkci od těch pod ním."

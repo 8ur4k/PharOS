@@ -1,5 +1,5 @@
 // The menu bar: the PharOS menu, the name of the app in front and its menus on the left;
-// battery, network, sound, search, control centre and the clock on the right (status.js, notifications.js).
+// battery, network, sound, mixer, search, control centre and the clock on the right (status.js, notifications.js).
 import Clutter from 'gi://Clutter';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
@@ -14,43 +14,13 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as SystemActions from 'resource:///org/gnome/shell/misc/systemActions.js';
 
-import {Signals, findApp, kindOf, openUri, rtl, run, typeKeys, visibleWindows} from './util.js';
+import {Signals, findApp, kindOf, openUri, run, typeKeys, visibleWindows} from './util.js';
+import {LiveMenu} from './livemenu.js';
 import {NotificationCentre} from './notifications.js';
 import {Status} from './status.js';
 import {FILES} from './windows.js';
 
 const RECENT = GLib.build_filenamev([GLib.get_user_data_dir(), 'recently-used.xbel']);
-
-// A menu that is written anew each time it opens, so it always tells the truth.
-class LiveMenu extends PopupMenu.PopupMenu {
-    constructor(source, fill) {
-        super(source, 0, St.Side.TOP);
-        this._fill = fill;
-        this.actor.add_style_class_name('pharos-bar-menu');
-        this.setSourceAlignment(rtl() ? 1 : 0);
-    }
-
-    open(params) {
-        this.removeAll();
-        this._fill(this);
-        super.open(params);
-    }
-
-    // hint: the shortcut shown at the right edge
-    item(text, hint, action, sensitive = true) {
-        const item = this.addAction(text, action);
-        if (hint) {
-            item.label.x_expand = true;
-            item.add_child(new St.Label({text: hint, style_class: 'pharos-shortcut', y_align: Clutter.ActorAlign.CENTER}));
-        }
-        item.setSensitive(sensitive);
-        return item;
-    }
-
-    rule() {
-        this.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-    }
-}
 
 const BarButton = GObject.registerClass({GTypeName: 'PharosBarButton'}, class extends PanelMenu.Button {
     _init(name, child, fill) {
@@ -117,7 +87,7 @@ export class MenuBar {
         panel.addToStatusArea('pharosSearch', find, this._before('quickSettings'), 'right');
         this._buttons = [...left.map(l => l[1]), find];
 
-        this._status = new Status(icon('control-center'), (name, child, fill) => new BarButton(name, child, fill));
+        this._status = new Status(icon, (name, child, fill) => new BarButton(name, child, fill));
         for (const [name, button] of Object.entries(this._status.buttons))
             panel.addToStatusArea(`pharos-${name}`, button, this._before('pharosSearch'), 'right');
         this._buttons.push(...Object.values(this._status.buttons));

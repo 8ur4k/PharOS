@@ -970,3 +970,105 @@ msgstr "Nach App"
 
 msgid "Reset to Defaults…"
 msgstr "Auf Standard zurücksetzen …"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "Not Connected"
+msgstr "Nicht verbunden"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Bildschirmfoto"
+
+msgid "Screen Recording"
+msgstr "Bildschirmaufnahme"
+
+msgid "Display"
+msgstr "Display"
+
+msgid "Keyboard Brightness"
+msgstr "Tastaturhelligkeit"
+
+msgid "On"
+msgstr "Ein"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Not Playing"
+msgstr "Keine Wiedergabe"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Play or Pause"
+msgstr "Wiedergabe oder Pause"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Sound Mixer"
+msgstr "Tonmixer"
+
+msgid "No apps are using sound"
+msgstr "Keine App verwendet Ton"
+
+msgid "System Sounds"
+msgstr "Systemtöne"
+
+msgid "Devices"
+msgstr "Geräte"
+
+msgid "Mute"
+msgstr "Ton aus"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Muted"
+msgstr "Stumm"
+
+msgid "%d%%"
+msgstr "%d %%"
+
+msgid "Input"
+msgstr "Eingabe"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "No Devices"
+msgstr "Keine Geräte"
+
+msgid "Bluetooth Settings…"
+msgstr "Bluetooth-Einstellungen …"
+
+msgid "Input Device"
+msgstr "Eingabegerät"
+
+msgid "Output Device"
+msgstr "Ausgabegerät"
+
+msgid "Move Up"
+msgstr "Nach oben"
+
+msgid "Move Down"
+msgstr "Nach unten"
+
+msgid "Output Priority"
+msgstr "Priorität der Ausgabe"
+
+msgid "Input Priority"
+msgstr "Priorität der Eingabe"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Lautstärke und Geräte jeder App. Über 100% ist eine App lauter, als sie es von sich aus sein kann."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "Ein Gerät, das verbunden wird, übernimmt den Ton von denen darunter. Neue Kopfhörer beginnen ganz oben."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "Ein Mikrofon, das verbunden wird, löst die darunter ab."

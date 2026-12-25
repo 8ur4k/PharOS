@@ -970,3 +970,105 @@ msgstr "Appok szerint"
 
 msgid "Reset to Defaults…"
 msgstr "Alapértékek visszaállítása…"
+
+msgid "Connected"
+msgstr "Csatlakoztatva"
+
+msgid "Not Connected"
+msgstr "Nincs csatlakoztatva"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Képernyőfotó"
+
+msgid "Screen Recording"
+msgstr "Képernyőfelvétel"
+
+msgid "Display"
+msgstr "Kijelző"
+
+msgid "Keyboard Brightness"
+msgstr "Billentyűzet fényereje"
+
+msgid "On"
+msgstr "Be"
+
+msgid "Off"
+msgstr "Ki"
+
+msgid "Not Playing"
+msgstr "Nincs lejátszás"
+
+msgid "Previous"
+msgstr "Előző"
+
+msgid "Play or Pause"
+msgstr "Lejátszás vagy szünet"
+
+msgid "Next"
+msgstr "Következő"
+
+msgid "Sound Mixer"
+msgstr "Hangkeverő"
+
+msgid "No apps are using sound"
+msgstr "Egyetlen app sem használ hangot"
+
+msgid "System Sounds"
+msgstr "Rendszerhangok"
+
+msgid "Devices"
+msgstr "Eszközök"
+
+msgid "Mute"
+msgstr "Némítás"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Muted"
+msgstr "Némítva"
+
+msgid "%d%%"
+msgstr "%d%%"
+
+msgid "Input"
+msgstr "Bemenet"
+
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "No Devices"
+msgstr "Nincsenek eszközök"
+
+msgid "Bluetooth Settings…"
+msgstr "Bluetooth-beállítások…"
+
+msgid "Input Device"
+msgstr "Bemeneti eszköz"
+
+msgid "Output Device"
+msgstr "Kimeneti eszköz"
+
+msgid "Move Up"
+msgstr "Mozgatás fel"
+
+msgid "Move Down"
+msgstr "Mozgatás le"
+
+msgid "Output Priority"
+msgstr "Kimenet prioritása"
+
+msgid "Input Priority"
+msgstr "Bemenet prioritása"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Az egyes appok hangereje és eszközei. 100% felett az app hangosabb, mint amire magától képes."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "A csatlakoztatott eszköz átveszi a hangot az alatta lévőktől. Az új fejhallgatók legfelülre kerülnek."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "A csatlakoztatott mikrofon átveszi az alatta lévők szerepét."

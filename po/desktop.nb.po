@@ -970,3 +970,105 @@ msgstr "Etter app"
 
 msgid "Reset to Defaults…"
 msgstr "Gjenopprett standardinnstillinger …"
+
+msgid "Connected"
+msgstr "Tilkoblet"
+
+msgid "Not Connected"
+msgstr "Ikke tilkoblet"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Screenshot"
+msgstr "Skjermbilde"
+
+msgid "Screen Recording"
+msgstr "Skjermopptak"
+
+msgid "Display"
+msgstr "Skjerm"
+
+msgid "Keyboard Brightness"
+msgstr "Lysstyrke for tastatur"
+
+msgid "On"
+msgstr "På"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "Not Playing"
+msgstr "Spiller ikke"
+
+msgid "Previous"
+msgstr "Forrige"
+
+msgid "Play or Pause"
+msgstr "Spill eller pause"
+
+msgid "Next"
+msgstr "Neste"
+
+msgid "Sound Mixer"
+msgstr "Lydmikser"
+
+msgid "No apps are using sound"
+msgstr "Ingen apper bruker lyd"
+
+msgid "System Sounds"
+msgstr "Systemlyder"
+
+msgid "Devices"
+msgstr "Enheter"
+
+msgid "Mute"
+msgstr "Lyd av"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Muted"
+msgstr "Lyd av"
+
+msgid "%d%%"
+msgstr "%d %%"
+
+msgid "Input"
+msgstr "Inngang"
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "No Devices"
+msgstr "Ingen enheter"
+
+msgid "Bluetooth Settings…"
+msgstr "Bluetooth-innstillinger…"
+
+msgid "Input Device"
+msgstr "Inngangsenhet"
+
+msgid "Output Device"
+msgstr "Utgangsenhet"
+
+msgid "Move Up"
+msgstr "Flytt opp"
+
+msgid "Move Down"
+msgstr "Flytt ned"
+
+msgid "Output Priority"
+msgstr "Prioritet for utgang"
+
+msgid "Input Priority"
+msgstr "Prioritet for inngang"
+
+msgid "Volume and devices of each app. Above 100% an app is louder than it can be on its own."
+msgstr "Volum og enheter for hver app. Over 100% er en app høyere enn den kan være på egen hånd."
+
+msgid "A device that is connected takes over from those below it. New headphones start at the top."
+msgstr "En enhet som kobles til, overtar lyden fra dem under den. Nye hodetelefoner starter øverst."
+
+msgid "A microphone that is connected takes over from those below it."
+msgstr "En mikrofon som kobles til, overtar for dem under den."

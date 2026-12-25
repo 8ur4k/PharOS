@@ -333,6 +333,18 @@ msgstr "Ana Klasör"
 msgid "Home folder"
 msgstr "Ana klasör"
 
+msgid "I_nput Volume"
+msgstr "_Giriş Sesi"
+
+msgid "Input"
+msgstr "Giriş"
+
+msgid "Input Device"
+msgstr "Giriş Aygıtı"
+
+msgid "Input Volume"
+msgstr "Giriş Sesi"
+
 msgid "Lap detected: performance mode temporarily unavailable. Move the device to a stable surface to restore."
 msgstr "Diz saptandı: performans modu geçici olarak kullanılamıyor. Düzeltmek için aygıtı sabit yüzeye taşıyın."
 
@@ -387,8 +399,17 @@ msgstr "Sesi Kapat"
 msgid "Network Mode"
 msgstr "Ağ Modu"
 
+msgid "No Input Devices"
+msgstr "Giriş Aygıtı Yok"
+
+msgid "No Output Devices"
+msgstr "Çıkış Aygıtı Yok"
+
 msgid "No Wi-Fi Adapter Found"
 msgstr "Wi-Fi Bağdaştırıcısı Bulunamadı"
+
+msgid "O_utput Volume"
+msgstr "_Çıkış Sesi"
 
 msgid "Offline"
 msgstr "Çevrimdışı"
@@ -404,6 +425,15 @@ msgstr "İşletim Sistemi Yapımı"
 
 msgid "Out of paper"
 msgstr "Kâğıt tükendi"
+
+msgid "Output"
+msgstr "Çıkış"
+
+msgid "Output Device"
+msgstr "Çıkış Aygıtı"
+
+msgid "Output Volume"
+msgstr "Çıkış Sesi"
 
 msgid "Paper"
 msgstr "Kâğıt"
@@ -654,8 +684,14 @@ msgstr "_Dosya Geçmişi ve Çöp Sepeti"
 msgid "_High Contrast"
 msgstr "_Yüksek Kontrast"
 
+msgid "_Input Device"
+msgstr "_Giriş Aygıtı"
+
 msgid "_Network Mode"
 msgstr "_Ağ Modu"
+
+msgid "_Output Device"
+msgstr "_Çıkış Aygıtı"
 
 msgid "_Power Saving"
 msgstr "_Güç Tasarrufu"
