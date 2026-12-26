@@ -1195,3 +1195,276 @@ msgstr "암호가 없으면 누구나 이 컴퓨터를 사용할 수 있고 앱�
 
 msgid "Remove Password…"
 msgstr "암호 제거…"
+
+msgid "Save Clip"
+msgstr "클립 저장"
+
+msgid "Screen Privacy"
+msgstr "화면 개인정보 보호"
+
+msgid "%d sec"
+msgstr "%d초"
+
+msgid "%d min"
+msgstr "%d분"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer가 일시 정지됨"
+
+msgid "Not enough free space on the disk"
+msgstr "디스크에 사용 가능한 공간이 부족함"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "지금은 화면을 기록할 수 없음"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer가 꺼져 있음"
+
+msgid "Turn On"
+msgstr "켜기"
+
+msgid "Recent Clips"
+msgstr "최근 클립"
+
+msgid "Open Folder"
+msgstr "폴더 열기"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Replay Buffer 끄기"
+
+msgid "Replay Buffer Settings…"
+msgstr "Replay Buffer 설정…"
+
+msgid "Shortening…"
+msgstr "줄이는 중…"
+
+msgid "Saving…"
+msgstr "저장 중…"
+
+msgid "Clip Shortened"
+msgstr "클립 길이를 줄임"
+
+msgid "Clip Ready"
+msgstr "클립 준비됨"
+
+msgid "The previous version is in the Trash."
+msgstr "이전 버전은 휴지통에 있습니다."
+
+msgid "Nothing to Save Yet"
+msgstr "아직 저장할 내용이 없음"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "클립을 저장할 수 없음"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Edit Clip"
+msgstr "클립 편집"
+
+msgid "Opens when it is ready"
+msgstr "준비되면 열림"
+
+msgid "Last %d min"
+msgstr "최근 %d분"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "화면 개인정보 보호에 PharOS 업데이트가 필요하여 기록이 중단되었습니다."
+
+msgid "%d hr"
+msgstr "%d시간"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "화면의 최근 몇 분을 항상 보관합니다. 단축키를 누르면 클립으로 저장됩니다."
+
+msgid "Recording"
+msgstr "기록 중"
+
+msgid "Waits while the screen is locked"
+msgstr "화면이 잠겨 있는 동안 대기함"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "선택됨: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "선택한 클립을 휴지통으로 이동하겠습니까? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "휴지통에서 되돌릴 수 있습니다."
+
+msgid "Show All (%d)"
+msgstr "모두 보기(%d)"
+
+msgid "Show Less"
+msgstr "간략히 보기"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "보조 키(⌘ ⌥ ⌃ ⇧)를 추가하거나 F 키를 사용하십시오."
+
+msgid "These keys are in use already. Choose others."
+msgstr "이미 사용 중인 키입니다. 다른 키를 선택하십시오."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "새로운 키를 누르십시오. Backspace는 단축키를 제거하고 Esc는 취소합니다."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "최대 %1$s, 분당 %2$s. 화면의 움직임이 적으면 훨씬 적습니다. 각 클립도 비슷한 공간을 추가로 차지합니다."
+
+msgid "Codec"
+msgstr "코덱"
+
+msgid "Ready to Save"
+msgstr "저장할 준비가 됨"
+
+msgid "Clips"
+msgstr "클립"
+
+msgid "Select"
+msgstr "선택"
+
+msgid "Clips you save appear here."
+msgstr "저장한 클립이 여기에 나타납니다."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Replay Buffer 켜기 또는 끄기"
+
+msgid "Length and Quality"
+msgstr "길이 및 품질"
+
+msgid "Length"
+msgstr "길이"
+
+msgid "Space on the disk"
+msgstr "디스크 공간"
+
+msgid "Main display"
+msgstr "기본 디스플레이"
+
+msgid "Resolution"
+msgstr "해상도"
+
+msgid "As on the display"
+msgstr "디스플레이와 동일"
+
+msgid "Frame Rate"
+msgstr "프레임률"
+
+msgid "Quality"
+msgstr "품질"
+
+msgid "Low"
+msgstr "낮음"
+
+msgid "Fair"
+msgstr "중간"
+
+msgid "High"
+msgstr "높음"
+
+msgid "Highest"
+msgstr "최고"
+
+msgid "File Format"
+msgstr "파일 포맷"
+
+msgid "Show the mouse pointer"
+msgstr "마우스 포인터 보기"
+
+msgid "Record"
+msgstr "기록"
+
+msgid "Whole screen"
+msgstr "전체 화면"
+
+msgid "Selected apps"
+msgstr "선택한 앱"
+
+msgid "Record without Screen Privacy"
+msgstr "화면 개인정보 보호 없이 기록"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "클립에 모든 내용이 소리와 함께 가려지지 않고 포함됩니다. 다른 앱에는 계속 가려진 화면이 표시됩니다."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "이 앱의 윈도우와 소리만 기록됩니다."
+
+msgid "System Sound"
+msgstr "시스템 사운드"
+
+msgid "Volume"
+msgstr "음량"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "별도의 트랙에 저장되어 나중에 변경할 수 있습니다."
+
+msgid "Microphone Volume"
+msgstr "마이크 음량"
+
+msgid "Noise Suppression"
+msgstr "소음 억제"
+
+msgid "Strength"
+msgstr "강도"
+
+msgid "Silence below"
+msgstr "무음 처리 기준"
+
+msgid "Cut low rumble"
+msgstr "낮은 울림 제거"
+
+msgid "Microphone Priority"
+msgstr "마이크 우선순위"
+
+msgid "Saving"
+msgstr "저장"
+
+msgid "Show a notice after saving"
+msgstr "저장 후 알림 표시"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "클립을 바로 편집하거나 줄일 수 있는 버튼이 표시됩니다."
+
+msgid "Play a sound"
+msgstr "사운드 재생"
+
+msgid "Keep free on the disk (GB)"
+msgstr "디스크에 남겨 둘 공간(GB)"
+
+msgid "Recording stops when there is less."
+msgstr "공간이 이보다 적으면 기록이 중단됩니다."
+
+msgid "Folder"
+msgstr "폴더"
+
+msgid "Default"
+msgstr "기본값"
+
+msgid "Choose…"
+msgstr "선택…"
+
+msgid "Blurred"
+msgstr "흐리게"
+
+msgid "Pixelated"
+msgstr "픽셀화"
+
+msgid "Black"
+msgstr "검은색"
+
+msgid "Hidden"
+msgstr "가림"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "스크린샷, 화면 기록 및 공유된 화면에서 여기서 선택한 앱은 가려지고 소리도 제외됩니다. 사용자의 화면에서는 모든 것이 그대로 유지됩니다."
+
+msgid "Censor Notifications"
+msgstr "알림 가리기"
+
+msgid "Appearance"
+msgstr "모양"
+
+msgid "Save a clip of the last minutes"
+msgstr "최근 몇 분을 클립으로 저장"

@@ -48,7 +48,7 @@ mkdir -p /usr/share/gnome-background-properties; mv /usr/share/backgrounds/pharo
 for d in gtk-3.0 gtk-4.0 firefox terminal apps locale; do fresh "$src/$d" $base/$d; done
 install -m755 "$src/account" $lib/account
 install -m755 "$src/apps/after-crash" $lib/after-crash; rm $base/apps/after-crash
-mv $base/apps/org.pharos.Update.desktop /usr/share/applications/
+mv $base/apps/org.pharos.{Update,VideoEditor}.desktop /usr/share/applications/
 mv $base/apps/org.pharos.Update.service /usr/share/dbus-1/services/
 mv $base/apps/pharos-update.{service,timer} $user/; systemctl --global enable -q pharos-update.timer
 # one crash does not take PharOS away for good
@@ -119,7 +119,8 @@ for s in "" -text -text-dark; do
   install -Dm644 "$sys/logo/pharos-logo$s.svg" /usr/share/icons/hicolor/scalable/apps/pharos-logo$s.svg
   install -Dm644 "$sys/logo/pharos-logo$s.svg" /usr/share/pixmaps/pharos-logo$s.svg
 done
-install -Dm644 "$sys/logo/pharos-logo-symbolic.svg" /usr/share/icons/hicolor/symbolic/apps/pharos-logo-symbolic.svg
+for s in logo replay; do install -Dm644 "$sys/logo/pharos-$s-symbolic.svg" /usr/share/icons/hicolor/symbolic/apps/pharos-$s-symbolic.svg; done
+install -Dm644 "$sys/logo/org.pharos.VideoEditor.svg" /usr/share/icons/hicolor/scalable/apps/org.pharos.VideoEditor.svg
 gtk-update-icon-cache -q -f /usr/share/icons/hicolor
 
 # Parts that depend on the installed version are made by "refresh", now and at every boot
@@ -167,6 +168,21 @@ say "sound"
 install -Dm644 "$sys/sound/90-pharos.conf" /usr/share/wireplumber/wireplumber.conf.d/90-pharos.conf
 install -Dm644 "$sys/sound/sound.lua" /usr/share/wireplumber/scripts/pharos/sound.lua
 rm -f /usr/share/wireplumber/scripts/pharos/headphones.lua   # 3.2.0
+
+say "screen privacy"
+if [ -e "$sys/privacy/pharos-privacy.$(uname -m).so" ]; then
+  # the shell takes every library in this folder whose name begins with lib
+  mkdir -p $lib/privacy; install -m755 "$sys/privacy/pharos-privacy.$(uname -m).so" $lib/privacy/new; mv -f $lib/privacy/new $lib/privacy/libpharos-privacy.so
+else echo "WARNING: no Screen Privacy for $(uname -m)"; fi
+
+say "replay buffer"
+fresh "$sys/replay" $base/replay
+mv $base/replay/org.pharos.Replay.service /usr/share/dbus-1/services/
+mv $base/replay/pharos-replay.service $user/
+# what it records and shows films with; the disc has all of it
+need=()
+for p in pipewire-gstreamer gstreamer1-plugins-{good,bad-free} gstreamer1-plugin-{libav,gtk4,openh264} openh264; do rpm -q --quiet $p || need+=($p); done
+! running || [ ${#need[@]} = 0 ] || dnf install -y --allowerasing "${need[@]}" || echo "WARNING: Replay Buffer needs: ${need[*]}"
 
 say "updates"
 install -m755 "$sys/update/update" $lib/update; install -m644 "$sys/update/signers" $base/signers

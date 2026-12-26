@@ -8,6 +8,8 @@ import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import {ownPicture, privacy} from './util.js';
+
 const DURATION = 400, TYPES = [Meta.WindowType.NORMAL, Meta.WindowType.DIALOG, Meta.WindowType.MODAL_DIALOG];
 
 const soft = x => (x = Math.max(0, Math.min(1, x)), x * x * (3 - 2 * x));
@@ -84,7 +86,7 @@ export class Genie {
             actor.show();
         // a picture of the window does the moving; the window itself is out of the way at once
         const box = actor.meta_window.get_buffer_rect(), pad = 4;
-        const content = actor.paint_to_content(null);
+        const content = ownPicture(() => actor.paint_to_content(null));
         if (!content) {
             finish();
             return;
@@ -92,7 +94,9 @@ export class Genie {
         const x0 = Math.min(box.x, icon.x) - pad, y0 = Math.min(box.y, icon.y) - pad;
         const x1 = Math.max(box.x + box.width, icon.x + icon.width) + pad, y1 = Math.max(box.y + box.height, icon.y + icon.height) + pad;
         const canvas = new St.Widget({name: 'pharosGenie', reactive: false, x: x0, y: y0, width: x1 - x0, height: y1 - y0});
-        canvas.add_child(new Clutter.Actor({content, x: box.x - x0, y: box.y - y0, width: box.width, height: box.height}));
+        const picture = new Clutter.Actor({content, x: box.x - x0, y: box.y - y0, width: box.width, height: box.height});
+        canvas.add_child(picture);
+        privacy()?.like?.(picture, actor);
         const neck = new Neck(), side = this._dock.position;
         canvas.add_effect(neck);
         const show = p => neck.set({

@@ -1196,3 +1196,276 @@ msgstr "Χωρίς συνθηματικό, οποιοσδήποτε μπορεί
 
 msgid "Remove Password…"
 msgstr "Αφαίρεση συνθηματικού…"
+
+msgid "Save Clip"
+msgstr "Αποθήκευση κλιπ"
+
+msgid "Screen Privacy"
+msgstr "Απόρρητο οθόνης"
+
+msgid "%d sec"
+msgstr "%d δ."
+
+msgid "%d min"
+msgstr "%d λ."
+
+msgid "Replay Buffer Is Paused"
+msgstr "Το Replay Buffer είναι σε παύση"
+
+msgid "Not enough free space on the disk"
+msgstr "Δεν υπάρχει αρκετός ελεύθερος χώρος στον δίσκο"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "Δεν είναι δυνατή η εγγραφή της οθόνης αυτήν τη στιγμή"
+
+msgid "Replay Buffer Is Off"
+msgstr "Το Replay Buffer είναι ανενεργό"
+
+msgid "Turn On"
+msgstr "Ενεργοποίηση"
+
+msgid "Recent Clips"
+msgstr "Πρόσφατα κλιπ"
+
+msgid "Open Folder"
+msgstr "Άνοιγμα φακέλου"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Απενεργοποίηση του Replay Buffer"
+
+msgid "Replay Buffer Settings…"
+msgstr "Ρυθμίσεις Replay Buffer…"
+
+msgid "Shortening…"
+msgstr "Σύντμηση…"
+
+msgid "Saving…"
+msgstr "Αποθήκευση…"
+
+msgid "Clip Shortened"
+msgstr "Το κλιπ συντομεύτηκε"
+
+msgid "Clip Ready"
+msgstr "Το κλιπ είναι έτοιμο"
+
+msgid "The previous version is in the Trash."
+msgstr "Η προηγούμενη έκδοση βρίσκεται στον Κάδο."
+
+msgid "Nothing to Save Yet"
+msgstr "Δεν υπάρχει ακόμη τίποτα για αποθήκευση"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του κλιπ"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Edit Clip"
+msgstr "Επεξεργασία κλιπ"
+
+msgid "Opens when it is ready"
+msgstr "Ανοίγει μόλις είναι έτοιμο"
+
+msgid "Last %d min"
+msgstr "Τελευταία %d λ."
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "Η εγγραφή διακόπηκε, επειδή το Απόρρητο οθόνης χρειάζεται ενημέρωση του PharOS."
+
+msgid "%d hr"
+msgstr "%d ώ."
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Διατηρεί πάντα έτοιμα τα τελευταία λεπτά της οθόνης σας· μια συντόμευση τα αποθηκεύει ως κλιπ."
+
+msgid "Recording"
+msgstr "Γίνεται εγγραφή"
+
+msgid "Waits while the screen is locked"
+msgstr "Σε αναμονή όσο η οθόνη είναι κλειδωμένη"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Επιλεγμένα: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Μετακίνηση των επιλεγμένων κλιπ στον Κάδο; (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "Μπορείτε να τα επαναφέρετε από τον Κάδο."
+
+msgid "Show All (%d)"
+msgstr "Εμφάνιση όλων (%d)"
+
+msgid "Show Less"
+msgstr "Εμφάνιση λιγότερων"
+
+msgid "None"
+msgstr "Κανένα"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Προσθέστε ένα πλήκτρο τροποποίησης (⌘ ⌥ ⌃ ⇧) ή χρησιμοποιήστε ένα πλήκτρο F."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Αυτά τα πλήκτρα χρησιμοποιούνται ήδη. Επιλέξτε άλλα."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Πατήστε τα νέα πλήκτρα. Το Backspace αφαιρεί τη συντόμευση, το Esc ακυρώνει."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "Το πολύ %1$s, %2$s ανά λεπτό. Πολύ λιγότερο όταν η κίνηση στην οθόνη είναι μικρή. Κάθε κλιπ καταλαμβάνει περίπου άλλο τόσο."
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Ready to Save"
+msgstr "Έτοιμα για αποθήκευση"
+
+msgid "Clips"
+msgstr "Κλιπ"
+
+msgid "Select"
+msgstr "Επιλογή"
+
+msgid "Clips you save appear here."
+msgstr "Τα κλιπ που αποθηκεύετε εμφανίζονται εδώ."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Ενεργοποίηση ή απενεργοποίηση του Replay Buffer"
+
+msgid "Length and Quality"
+msgstr "Διάρκεια και ποιότητα"
+
+msgid "Length"
+msgstr "Διάρκεια"
+
+msgid "Space on the disk"
+msgstr "Χώρος στον δίσκο"
+
+msgid "Main display"
+msgstr "Κύρια οθόνη"
+
+msgid "Resolution"
+msgstr "Ανάλυση"
+
+msgid "As on the display"
+msgstr "Όπως στην οθόνη"
+
+msgid "Frame Rate"
+msgstr "Ρυθμός καρέ"
+
+msgid "Quality"
+msgstr "Ποιότητα"
+
+msgid "Low"
+msgstr "Χαμηλή"
+
+msgid "Fair"
+msgstr "Μέτρια"
+
+msgid "High"
+msgstr "Υψηλή"
+
+msgid "Highest"
+msgstr "Υψηλότερη"
+
+msgid "File Format"
+msgstr "Μορφή αρχείου"
+
+msgid "Show the mouse pointer"
+msgstr "Εμφάνιση του δείκτη ποντικιού"
+
+msgid "Record"
+msgstr "Εγγραφή"
+
+msgid "Whole screen"
+msgstr "Ολόκληρη η οθόνη"
+
+msgid "Selected apps"
+msgstr "Επιλεγμένες εφαρμογές"
+
+msgid "Record without Screen Privacy"
+msgstr "Εγγραφή χωρίς Απόρρητο οθόνης"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Τα κλιπ περιέχουν τότε τα πάντα χωρίς λογοκρισία, μαζί με τον ήχο. Οι άλλες εφαρμογές εξακολουθούν να βλέπουν τη λογοκριμένη οθόνη."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Εγγράφονται μόνο τα παράθυρα και ο ήχος αυτών των εφαρμογών."
+
+msgid "System Sound"
+msgstr "Ήχος συστήματος"
+
+msgid "Volume"
+msgstr "Ένταση ήχου"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "Σε δικό του κομμάτι, ώστε να μπορεί να αλλάξει αργότερα."
+
+msgid "Microphone Volume"
+msgstr "Ένταση μικροφώνου"
+
+msgid "Noise Suppression"
+msgstr "Καταστολή θορύβου"
+
+msgid "Strength"
+msgstr "Ισχύς"
+
+msgid "Silence below"
+msgstr "Σιωπή κάτω από"
+
+msgid "Cut low rumble"
+msgstr "Αποκοπή χαμηλού βόμβου"
+
+msgid "Microphone Priority"
+msgstr "Προτεραιότητα μικροφώνων"
+
+msgid "Saving"
+msgstr "Αποθήκευση"
+
+msgid "Show a notice after saving"
+msgstr "Εμφάνιση ειδοποίησης μετά την αποθήκευση"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "Με κουμπιά για άμεση επεξεργασία ή σύντμηση του κλιπ."
+
+msgid "Play a sound"
+msgstr "Αναπαραγωγή ήχου"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Ελεύθερος χώρος που διατηρείται στον δίσκο (GB)"
+
+msgid "Recording stops when there is less."
+msgstr "Η εγγραφή σταματά όταν ο χώρος είναι λιγότερος."
+
+msgid "Folder"
+msgstr "Φάκελος"
+
+msgid "Default"
+msgstr "Προεπιλογή"
+
+msgid "Choose…"
+msgstr "Επιλογή…"
+
+msgid "Blurred"
+msgstr "Θόλωμα"
+
+msgid "Pixelated"
+msgstr "Pixel"
+
+msgid "Black"
+msgstr "Μαύρο"
+
+msgid "Hidden"
+msgstr "Απόκρυψη"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "Σε στιγμιότυπα, εγγραφές και κοινόχρηστες οθόνες, οι εφαρμογές που επιλέγονται εδώ λογοκρίνονται και ο ήχος τους παραλείπεται. Στη δική σας οθόνη όλα μένουν όπως είναι."
+
+msgid "Censor Notifications"
+msgstr "Λογοκρισία γνωστοποιήσεων"
+
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgid "Save a clip of the last minutes"
+msgstr "Αποθήκευση κλιπ των τελευταίων λεπτών"

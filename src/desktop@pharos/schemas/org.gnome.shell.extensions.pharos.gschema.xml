@@ -22,6 +22,57 @@
     <key name="quit-app" type="as"><default>['&lt;Super&gt;q']</default><summary>Quit the app in front</summary></key>
     <key name="close-window" type="as"><default>['&lt;Super&gt;w']</default><summary>Close the window</summary></key>
     <key name="force-quit" type="as"><default>['&lt;Alt&gt;&lt;Super&gt;Escape']</default><summary>Force quit apps</summary></key>
+    <key name="replay-save" type="as"><default>['&lt;Super&gt;0']</default><summary>Save a clip of the last minutes</summary></key>
+    <key name="replay-toggle" type="as"><default>[]</default><summary>Turn Replay Buffer on or off</summary></key>
     <key name="dock-hiding" type="as"><default>['&lt;Alt&gt;&lt;Super&gt;d']</default><summary>Turn Dock hiding on or off</summary></key>
+  </schema>
+  <!-- Screen Privacy (login@pharos/privacy.js): the style of each app, and which notifications -->
+  <schema id="org.gnome.shell.extensions.pharos.privacy" path="/org/gnome/shell/extensions/pharos/privacy/">
+    <key name="enabled" type="b"><default>false</default></key>
+    <key name="apps" type="a{ss}"><default>{}</default></key>
+    <key name="notes" type="s"><choices><choice value="off"/><choice value="apps"/><choice value="all"/></choices><default>'off'</default></key>
+    <key name="notes-style" type="s"><choices><choice value="blurred"/><choice value="pixelated"/><choice value="black"/><choice value="hidden"/></choices><default>'hidden'</default></key>
+    <key name="notes-apps" type="as"><default>[]</default></key>
+  </schema>
+  <!-- Replay Buffer (system/replay) -->
+  <schema id="org.gnome.shell.extensions.pharos.replay" path="/org/gnome/shell/extensions/pharos/replay/">
+    <key name="enabled" type="b"><default>false</default></key>
+    <key name="length" type="u"><range min="15" max="7200"/><default>300</default></key>
+    <!-- connector of the display, empty: the main one; height 0: as it is -->
+    <key name="display" type="s"><default>''</default></key>
+    <key name="height" type="u"><default>1440</default></key>
+    <key name="fps" type="u"><range min="24" max="120"/><default>60</default></key>
+    <key name="quality" type="s"><choices><choice value="low"/><choice value="fair"/><choice value="high"/><choice value="highest"/></choices><default>'high'</default></key>
+    <key name="codec" type="s"><choices><choice value="h264"/><choice value="hevc"/></choices><default>'h264'</default></key>
+    <key name="container" type="s"><choices><choice value="mp4"/><choice value="mov"/></choices><default>'mp4'</default></key>
+    <key name="cursor" type="b"><default>true</default></key>
+    <key name="sound" type="b"><default>true</default></key>
+    <key name="sound-level" type="d"><range min="-20" max="20"/><default>0</default></key>
+    <key name="mic" type="b"><default>false</default></key>
+    <key name="mic-level" type="d"><range min="-20" max="20"/><default>0</default></key>
+    <!-- microphones by name, the first one that is connected is used, else the one of the system -->
+    <key name="mics" type="as"><default>[]</default></key>
+    <key name="noise" type="s"><choices><choice value="off"/><choice value="auto"/><choice value="manual"/></choices><default>'auto'</default></key>
+    <key name="noise-strength" type="u"><range min="0" max="100"/><default>80</default></key>
+    <key name="noise-gate" type="i"><range min="-90" max="-30"/><default>-55</default></key>
+    <key name="noise-low-cut" type="b"><default>true</default></key>
+    <key name="notice" type="b"><default>true</default></key>
+    <key name="chime" type="b"><default>true</default></key>
+    <key name="min-free" type="u"><range min="1" max="500"/><default>5</default></key>
+    <key name="folder" type="s"><default>''</default></key>
+    <key name="chosen-only" type="b"><default>false</default></key>
+    <key name="apps" type="as"><default>[]</default></key>
+    <key name="uncensored" type="b"><default>false</default></key>
+  </schema>
+  <!-- how the video editor writes: height and fps 0: as they are; replace: in place of the original, which goes to the Trash -->
+  <schema id="org.gnome.shell.extensions.pharos.editor" path="/org/gnome/shell/extensions/pharos/editor/">
+    <key name="replace" type="b"><default>false</default></key>
+    <key name="container" type="s"><choices><choice value="mp4"/><choice value="mov"/></choices><default>'mp4'</default></key>
+    <key name="codec" type="s"><choices><choice value="h264"/><choice value="hevc"/></choices><default>'h264'</default></key>
+    <key name="quality" type="s"><choices><choice value="source"/><choice value="high"/><choice value="fair"/><choice value="low"/></choices><default>'source'</default></key>
+    <key name="height" type="u"><default>0</default></key>
+    <key name="fps" type="u"><default>0</default></key>
+    <key name="lanes" type="b"><default>true</default></key>
+    <key name="clean" type="b"><default>false</default></key>
   </schema>
 </schemalist>

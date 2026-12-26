@@ -1195,3 +1195,276 @@ msgstr "パスワードがないと、誰でもこのコンピュータを使う
 
 msgid "Remove Password…"
 msgstr "パスワードを削除…"
+
+msgid "Save Clip"
+msgstr "クリップを保存"
+
+msgid "Screen Privacy"
+msgstr "画面のプライバシー"
+
+msgid "%d sec"
+msgstr "%d秒"
+
+msgid "%d min"
+msgstr "%d分"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Bufferは一時停止中です"
+
+msgid "Not enough free space on the disk"
+msgstr "ディスクの空き領域が足りません"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "現在、画面を収録できません"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Bufferはオフです"
+
+msgid "Turn On"
+msgstr "オンにする"
+
+msgid "Recent Clips"
+msgstr "最近のクリップ"
+
+msgid "Open Folder"
+msgstr "フォルダを開く"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Replay Bufferをオフにする"
+
+msgid "Replay Buffer Settings…"
+msgstr "Replay Buffer設定…"
+
+msgid "Shortening…"
+msgstr "短縮中…"
+
+msgid "Saving…"
+msgstr "保存中…"
+
+msgid "Clip Shortened"
+msgstr "クリップを短縮しました"
+
+msgid "Clip Ready"
+msgstr "クリップの準備ができました"
+
+msgid "The previous version is in the Trash."
+msgstr "以前のバージョンはゴミ箱にあります。"
+
+msgid "Nothing to Save Yet"
+msgstr "まだ保存するものがありません"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "クリップを保存できませんでした"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Edit Clip"
+msgstr "クリップを編集"
+
+msgid "Opens when it is ready"
+msgstr "準備ができると開きます"
+
+msgid "Last %d min"
+msgstr "直近%d分"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "“画面のプライバシー”にはPharOSのアップデートが必要なため、収録を停止しました。"
+
+msgid "%d hr"
+msgstr "%d時間"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "画面の直近の数分間を常に保持し、ショートカットでクリップとして保存します。"
+
+msgid "Recording"
+msgstr "収録中"
+
+msgid "Waits while the screen is locked"
+msgstr "画面のロック中は待機します"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "選択中: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "選択したクリップをゴミ箱に入れますか？（%d）"
+
+msgid "You can get them back from the Trash."
+msgstr "ゴミ箱から戻すことができます。"
+
+msgid "Show All (%d)"
+msgstr "すべてを表示（%d）"
+
+msgid "Show Less"
+msgstr "表示を減らす"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "修飾キー（⌘ ⌥ ⌃ ⇧）を追加するか、Fキーを使用してください。"
+
+msgid "These keys are in use already. Choose others."
+msgstr "これらのキーはすでに使用されています。ほかのキーを選択してください。"
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "新しいキーを押してください。Backspaceでショートカットを削除、Escでキャンセルします。"
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "最大%1$s、1分あたり%2$s。画面の動きが少ないときははるかに少なくなります。クリップごとに、さらに同じくらいの領域を使用します。"
+
+msgid "Codec"
+msgstr "コーデック"
+
+msgid "Ready to Save"
+msgstr "保存可能"
+
+msgid "Clips"
+msgstr "クリップ"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Clips you save appear here."
+msgstr "保存したクリップがここに表示されます。"
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Replay Bufferをオン/オフ"
+
+msgid "Length and Quality"
+msgstr "長さと画質"
+
+msgid "Length"
+msgstr "長さ"
+
+msgid "Space on the disk"
+msgstr "ディスクの使用領域"
+
+msgid "Main display"
+msgstr "メインディスプレイ"
+
+msgid "Resolution"
+msgstr "解像度"
+
+msgid "As on the display"
+msgstr "ディスプレイと同じ"
+
+msgid "Frame Rate"
+msgstr "フレームレート"
+
+msgid "Quality"
+msgstr "画質"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Fair"
+msgstr "中"
+
+msgid "High"
+msgstr "高"
+
+msgid "Highest"
+msgstr "最高"
+
+msgid "File Format"
+msgstr "ファイル形式"
+
+msgid "Show the mouse pointer"
+msgstr "マウスポインタを表示"
+
+msgid "Record"
+msgstr "収録対象"
+
+msgid "Whole screen"
+msgstr "画面全体"
+
+msgid "Selected apps"
+msgstr "選択したアプリ"
+
+msgid "Record without Screen Privacy"
+msgstr "“画面のプライバシー”なしで収録"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "クリップには、すべてが音声付きで隠されずに含まれます。ほかのアプリには引き続き隠された画面が表示されます。"
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "これらのアプリのウインドウと音声だけが収録されます。"
+
+msgid "System Sound"
+msgstr "システムの音声"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "専用のトラックに入るため、あとから変更できます。"
+
+msgid "Microphone Volume"
+msgstr "マイクの音量"
+
+msgid "Noise Suppression"
+msgstr "ノイズ抑制"
+
+msgid "Strength"
+msgstr "強さ"
+
+msgid "Silence below"
+msgstr "無音にするレベル"
+
+msgid "Cut low rumble"
+msgstr "低いうなり音をカット"
+
+msgid "Microphone Priority"
+msgstr "マイクの優先順位"
+
+msgid "Saving"
+msgstr "保存"
+
+msgid "Show a notice after saving"
+msgstr "保存後に通知を表示"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "クリップをすぐに編集または短縮するボタンが付きます。"
+
+msgid "Play a sound"
+msgstr "サウンドを再生"
+
+msgid "Keep free on the disk (GB)"
+msgstr "ディスクに残す空き領域（GB）"
+
+msgid "Recording stops when there is less."
+msgstr "これより少なくなると収録を停止します。"
+
+msgid "Folder"
+msgstr "フォルダ"
+
+msgid "Default"
+msgstr "デフォルト"
+
+msgid "Choose…"
+msgstr "選択…"
+
+msgid "Blurred"
+msgstr "ぼかし"
+
+msgid "Pixelated"
+msgstr "モザイク"
+
+msgid "Black"
+msgstr "黒"
+
+msgid "Hidden"
+msgstr "非表示"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "スクリーンショット、画面収録、画面共有では、ここで選択したアプリが隠され、音声も含まれません。自分の画面には何も変化はありません。"
+
+msgid "Censor Notifications"
+msgstr "通知を隠す"
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "Save a clip of the last minutes"
+msgstr "直近の数分間をクリップとして保存"

@@ -22,11 +22,13 @@ const MOST = 12;     // networks in the menu
 
 export class Status {
     // icon(name): a picture of ours; button(name, child, fill, press): makes a button of the menu bar
-    constructor(icon, button, settings) {
+    // save: keeps the last minutes of the screen (replay.js)
+    constructor(icon, button, settings, save) {
         const quick = this._quick = Main.panel.statusArea.quickSettings;
         const glyph = this._glyph = icon('control-center');
         this._icon = icon;
         this._button = button;
+        this._save = save;
         this._settings = settings;
         this._moved = [];            // signs taken out of the control centre's button
         this._bar = new Map();       // the buttons that stand in the bar, by the names of their controls
@@ -74,7 +76,7 @@ export class Status {
         this._toggle = quick._system._systemItem.powerToggle;
         const pages = {
             network: m => this._network(m), bluetooth: m => this._bluetooth(m), sound: m => this._sound(m), volume: () => this._volume(),
-            battery: m => this._battery(m), mixer: m => new Mixer().fill(m), icon: this._icon,
+            battery: m => this._battery(m), mixer: m => new Mixer().fill(m), icon: this._icon, save: this._save,
         };
         this._all = controls(quick, pages, action => {
             Main.panel.menuManager.activeMenu?.close();

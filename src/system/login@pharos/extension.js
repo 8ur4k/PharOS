@@ -9,6 +9,7 @@ import {UnlockDialog} from 'resource:///org/gnome/shell/ui/unlockDialog.js';
 
 import {Card, Clock, clockBox, places, sizeUp} from './front.js';
 import {Curtain, bridged, heard, quiet, say, state} from './opening.js';
+import {openPrivacy} from './privacy.js';
 import {Shore, setOut} from './scene.js';
 
 // Same places as on the login screen; the hint and the password take turns.
@@ -46,6 +47,8 @@ export default class PharOS extends Extension {
     enable() {
         this._inject = new InjectionManager();
         this._lockScreen();
+        if (!Main.sessionMode.isGreeter)
+            this.privacy = openPrivacy(this._inject);
         // menus outside the lighthouse belong to it only while it is on screen
         const dress = () => {
             if (Main.sessionMode.isGreeter || Main.sessionMode.isLocked)
@@ -83,6 +86,8 @@ export default class PharOS extends Extension {
         Main.layoutManager.uiGroup.remove_style_class_name('pharos-stage');
         this._inject.clear();
         this._inject = null;
+        this.privacy?.destroy();
+        this.privacy = null;
         if (this._dialog)
             this._leaveGreeter();
     }
@@ -246,6 +251,7 @@ export default class PharOS extends Extension {
 
     // ---- lock
     _lockScreen() {
+        const self = this;
         this._inject.overrideMethod(UnlockDialog.prototype, '_createBackground', original => function (monitorIndex) {
             const m = Main.layoutManager.monitors[monitorIndex];
             let shore;
@@ -272,6 +278,7 @@ export default class PharOS extends Extension {
                     logError(err, 'PharOS');
                     plain(this);
                 }
+                self.privacy?.lockScreen?.(this);
             });
         });
         this._inject.overrideMethod(UnlockDialog.prototype, '_updateBackgroundEffects', original => function () {

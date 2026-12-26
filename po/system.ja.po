@@ -97,3 +97,294 @@ msgstr "PharOS %sをインストールできます"
 
 msgid "Updates are ready to install"
 msgstr "アップデートをインストールできます"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Blurred"
+msgstr "ぼかし"
+
+msgid "Pixelated"
+msgstr "モザイク"
+
+msgid "Black"
+msgstr "黒"
+
+msgid "%s (edited)"
+msgstr "%s（編集済み）"
+
+msgid "This video can’t be played."
+msgstr "このビデオは再生できません。"
+
+msgid "Undo"
+msgstr "取り消す"
+
+msgid "Redo"
+msgstr "やり直す"
+
+msgid "Remove all edits"
+msgstr "すべての編集を取り除く"
+
+msgid "Save with Other Settings…"
+msgstr "ほかの設定で保存…"
+
+msgid "Save Settings…"
+msgstr "保存設定…"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Shortcuts"
+msgstr "ショートカット"
+
+msgid "Play"
+msgstr "再生"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Go to Start"
+msgstr "先頭に移動"
+
+msgid "Back 5 Seconds"
+msgstr "5秒戻る"
+
+msgid "Forward 5 Seconds"
+msgstr "5秒進む"
+
+msgid "Go to End"
+msgstr "末尾に移動"
+
+msgid "Save This Frame as a Picture"
+msgstr "このフレームをピクチャとして保存"
+
+msgid "Split"
+msgstr "分割"
+
+msgid "Split at the playhead"
+msgstr "再生ヘッドの位置で分割"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete the selected part"
+msgstr "選択した部分を削除"
+
+msgid "Zoom Out"
+msgstr "縮小"
+
+msgid "Zoom In"
+msgstr "拡大"
+
+msgid "Show the Whole Video"
+msgstr "ビデオ全体を表示"
+
+msgid "Right click"
+msgstr "右クリック"
+
+msgid "Effects and volume of a part"
+msgstr "部分のエフェクトと音量"
+
+msgid "Click or drag"
+msgstr "クリックまたはドラッグ"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "部分または範囲を選択、⇧で複数選択"
+
+msgid "Ruler"
+msgstr "ルーラ"
+
+msgid "Move the playhead"
+msgstr "再生ヘッドを移動"
+
+msgid "Space"
+msgstr "スペース"
+
+msgid "Play or pause"
+msgstr "再生または一時停止"
+
+msgid "Mute"
+msgstr "消音"
+
+msgid "One frame, with ⇧ one second"
+msgstr "1フレーム、⇧で1秒"
+
+msgid "⌃ and scroll"
+msgstr "⌃とスクロール"
+
+msgid "Zoom"
+msgstr "拡大／縮小"
+
+msgid "⇧ and scroll"
+msgstr "⇧とスクロール"
+
+msgid "Move the time line"
+msgstr "タイムラインを移動"
+
+msgid "Select All"
+msgstr "すべてを選択"
+
+msgid "Length of the Result"
+msgstr "完成後の長さ"
+
+msgid "Join Sound"
+msgstr "音声を結合"
+
+msgid "Separate Sound"
+msgstr "音声を分離"
+
+msgid "Show the sound together with the picture again"
+msgstr "音声を映像と一緒に再び表示"
+
+msgid "Edit each sound in a row of its own"
+msgstr "音声をそれぞれ別の列で編集"
+
+msgid "Picture"
+msgstr "映像"
+
+msgid "Picture and Sound"
+msgstr "映像と音声"
+
+msgid "System Sound"
+msgstr "システムの音声"
+
+msgid "Microphone"
+msgstr "マイク"
+
+msgid "Sound"
+msgstr "サウンド"
+
+msgid "Select the Whole Row"
+msgstr "列全体を選択"
+
+msgid "Unmute"
+msgstr "消音を解除"
+
+msgid "A gap: black and silent"
+msgstr "空白: 黒の画面、無音"
+
+msgid "Not part of the result"
+msgstr "完成後のビデオに含まれません"
+
+msgid "Fade"
+msgstr "フェード"
+
+msgid "Muted"
+msgstr "消音中"
+
+msgid "Put Back"
+msgstr "元に戻す"
+
+msgid "Close Gap"
+msgstr "空白を閉じる"
+
+msgid "Effects"
+msgstr "エフェクト"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Fade in from black"
+msgstr "黒からフェードイン"
+
+msgid "Fade out to black"
+msgstr "黒にフェードアウト"
+
+msgid "Level"
+msgstr "レベル"
+
+msgid "Fade in"
+msgstr "フェードイン"
+
+msgid "Fade out"
+msgstr "フェードアウト"
+
+msgid "Picture saved"
+msgstr "ピクチャを保存しました"
+
+msgid "Show in Files"
+msgstr "“ファイル”に表示"
+
+msgid "The picture could not be saved."
+msgstr "ピクチャを保存できませんでした。"
+
+msgid "Save as"
+msgstr "保存方法"
+
+msgid "A Copy"
+msgstr "コピー"
+
+msgid "Replace the Original"
+msgstr "オリジナルを置き換える"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "Codec"
+msgstr "コーデック"
+
+msgid "Quality"
+msgstr "画質"
+
+msgid "Like the Original"
+msgstr "オリジナルと同じ"
+
+msgid "High"
+msgstr "高"
+
+msgid "Fair"
+msgstr "中"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Resolution"
+msgstr "解像度"
+
+msgid "Frame Rate"
+msgstr "フレームレート"
+
+msgid "Keep Separate Sounds"
+msgstr "音声を別々に保持"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "システムの音声とマイクをあとから再び編集できます。"
+
+msgid "Reduce Microphone Noise"
+msgstr "マイクのノイズを低減"
+
+msgid "Length %s, about %s"
+msgstr "長さ%s、約%s"
+
+msgid "The original goes to the Trash."
+msgstr "オリジナルはゴミ箱に入ります。"
+
+msgid "Save the changes?"
+msgstr "変更内容を保存しますか？"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "保存しないと、変更内容は失われます。"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Don’t Save"
+msgstr "保存しない"
+
+msgid "Video Editor"
+msgstr "ビデオエディタ"
+
+msgid "The video could not be opened."
+msgstr "ビデオを開けませんでした。"
+
+msgid "Videos"
+msgstr "ビデオ"
+
+msgid "Open a Video"
+msgstr "ビデオを開く"
+
+msgid "Cut and edit clips"
+msgstr "クリップをカットして編集"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "ビデオ;編集;カット;トリム;クリップ;replay;"

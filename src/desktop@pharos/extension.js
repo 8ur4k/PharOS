@@ -23,7 +23,7 @@ import {MenuBar} from './menubar.js';
 import {Plates} from './plates.js';
 import {Shortcuts} from './shortcuts.js';
 import {Spotlight} from './spotlight.js';
-import {Signals, dropKeyboard, run} from './util.js';
+import {Signals, dropKeyboard, ownPicture, privacy, run} from './util.js';
 import {Windows} from './windows.js';
 
 const APPS = 'toggle-application-view';
@@ -35,6 +35,7 @@ const SURFACES = {
     'osd-window': 'bar',
     'switcher-list': 'menu',
     'resize-popup': 'bar',
+    'pharos-clip-notice': 'menu',
 };
 
 function findSurface(actor, depth = 0) {
@@ -175,7 +176,7 @@ export default class PharosDesktop extends Extension {
         this._inject.overrideMethod(Object.getPrototypeOf(Main.layoutManager.screenTransition), 'run', () => function () {
             const rect = new Mtk.Rectangle({width: global.screen_width, height: global.screen_height});
             const [, , , scale] = global.stage.get_capture_final_size(rect);
-            this.content = global.stage.paint_to_content(rect, scale, null, Clutter.PaintFlag.NO_CURSORS);
+            this.content = ownPicture(() => global.stage.paint_to_content(rect, scale, null, Clutter.PaintFlag.NO_CURSORS));
             this.remove_all_transitions();
             this.opacity = 255;
             Main.uiGroup.set_child_above_sibling(this, null);
@@ -373,6 +374,8 @@ export default class PharosDesktop extends Extension {
             if (!t) {
                 const glass = new Glass({source: global.window_group, look: this._look(kind), pad: 44});
                 uiGroup.insert_child_below(glass, top);
+                if (target.has_style_class_name('notification-banner'))
+                    privacy()?.vanish?.(glass, target);
                 t = {glass, kind};
                 this._tracked.set(target, t);
                 target.connect('destroy', () => {

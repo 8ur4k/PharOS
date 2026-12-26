@@ -1196,3 +1196,276 @@ msgstr "Jelszó nélkül bárki használhatja ezt a számítógépet, és az app
 
 msgid "Remove Password…"
 msgstr "Jelszó eltávolítása…"
+
+msgid "Save Clip"
+msgstr "Klip mentése"
+
+msgid "Screen Privacy"
+msgstr "Képernyővédelem"
+
+msgid "%d sec"
+msgstr "%d mp"
+
+msgid "%d min"
+msgstr "%d p"
+
+msgid "Replay Buffer Is Paused"
+msgstr "A Replay Buffer szünetel"
+
+msgid "Not enough free space on the disk"
+msgstr "Nincs elég szabad hely a lemezen"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "A képernyő jelenleg nem rögzíthető"
+
+msgid "Replay Buffer Is Off"
+msgstr "A Replay Buffer ki van kapcsolva"
+
+msgid "Turn On"
+msgstr "Bekapcsolás"
+
+msgid "Recent Clips"
+msgstr "Legutóbbi klipek"
+
+msgid "Open Folder"
+msgstr "Mappa megnyitása"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Replay Buffer kikapcsolása"
+
+msgid "Replay Buffer Settings…"
+msgstr "Replay Buffer beállításai…"
+
+msgid "Shortening…"
+msgstr "Rövidítés…"
+
+msgid "Saving…"
+msgstr "Mentés…"
+
+msgid "Clip Shortened"
+msgstr "Klip lerövidítve"
+
+msgid "Clip Ready"
+msgstr "A klip elkészült"
+
+msgid "The previous version is in the Trash."
+msgstr "Az előző verzió a Kukában van."
+
+msgid "Nothing to Save Yet"
+msgstr "Még nincs mit menteni"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "A klipet nem sikerült menteni"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Edit Clip"
+msgstr "Klip szerkesztése"
+
+msgid "Opens when it is ready"
+msgstr "Megnyílik, amint elkészült"
+
+msgid "Last %d min"
+msgstr "Utolsó %d p"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "A rögzítés leállt, mert a Képernyővédelemhez a PharOS frissítése szükséges."
+
+msgid "%d hr"
+msgstr "%d ó"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Mindig készen tartja a képernyő utolsó perceit; egy billentyűparancs klipként menti őket."
+
+msgid "Recording"
+msgstr "Rögzítés"
+
+msgid "Waits while the screen is locked"
+msgstr "Várakozik, amíg a képernyő zárolva van"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Kijelölve: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Áthelyezi a kijelölt klipeket a Kukába? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "A Kukából visszaszerezheti őket."
+
+msgid "Show All (%d)"
+msgstr "Összes megjelenítése (%d)"
+
+msgid "Show Less"
+msgstr "Kevesebb megjelenítése"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Adjon hozzá egy módosítóbillentyűt (⌘ ⌥ ⌃ ⇧), vagy használjon egy F billentyűt."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Ezek a billentyűk már használatban vannak. Válasszon másokat."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Nyomja le az új billentyűket. A Backspace eltávolítja a billentyűparancsot, az Esc megszakítja a műveletet."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "Legfeljebb %1$s, percenként %2$s. Jóval kevesebb, amikor kevés mozog a képernyőn. Minden klip még egyszer nagyjából ennyi helyet foglal."
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Ready to Save"
+msgstr "Mentésre kész"
+
+msgid "Clips"
+msgstr "Klipek"
+
+msgid "Select"
+msgstr "Kijelölés"
+
+msgid "Clips you save appear here."
+msgstr "A mentett klipek itt jelennek meg."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Replay Buffer be- vagy kikapcsolása"
+
+msgid "Length and Quality"
+msgstr "Hossz és minőség"
+
+msgid "Length"
+msgstr "Hossz"
+
+msgid "Space on the disk"
+msgstr "Hely a lemezen"
+
+msgid "Main display"
+msgstr "Fő kijelző"
+
+msgid "Resolution"
+msgstr "Felbontás"
+
+msgid "As on the display"
+msgstr "Mint a kijelzőn"
+
+msgid "Frame Rate"
+msgstr "Képkockasebesség"
+
+msgid "Quality"
+msgstr "Minőség"
+
+msgid "Low"
+msgstr "Alacsony"
+
+msgid "Fair"
+msgstr "Közepes"
+
+msgid "High"
+msgstr "Magas"
+
+msgid "Highest"
+msgstr "Legmagasabb"
+
+msgid "File Format"
+msgstr "Fájlformátum"
+
+msgid "Show the mouse pointer"
+msgstr "Egérmutató megjelenítése"
+
+msgid "Record"
+msgstr "Rögzítés"
+
+msgid "Whole screen"
+msgstr "Teljes képernyő"
+
+msgid "Selected apps"
+msgstr "Kiválasztott appok"
+
+msgid "Record without Screen Privacy"
+msgstr "Rögzítés Képernyővédelem nélkül"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Ekkor a klipek mindent cenzúrázatlanul, hanggal együtt tartalmaznak. A többi app továbbra is a cenzúrázott képernyőt látja."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Csak ezeknek az appoknak az ablakait és hangját rögzíti."
+
+msgid "System Sound"
+msgstr "Rendszerhang"
+
+msgid "Volume"
+msgstr "Hangerő"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "Külön sávon, így később módosítható."
+
+msgid "Microphone Volume"
+msgstr "Mikrofon hangereje"
+
+msgid "Noise Suppression"
+msgstr "Zajcsökkentés"
+
+msgid "Strength"
+msgstr "Erősség"
+
+msgid "Silence below"
+msgstr "Csend ez alatt"
+
+msgid "Cut low rumble"
+msgstr "Mély morajlás kiszűrése"
+
+msgid "Microphone Priority"
+msgstr "Mikrofonok sorrendje"
+
+msgid "Saving"
+msgstr "Mentés"
+
+msgid "Show a notice after saving"
+msgstr "Értesítés megjelenítése mentés után"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "Gombokkal a klip azonnali szerkesztéséhez vagy rövidítéséhez."
+
+msgid "Play a sound"
+msgstr "Hang lejátszása"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Szabadon hagyandó a lemezen (GB)"
+
+msgid "Recording stops when there is less."
+msgstr "Ha ennél kevesebb van, a rögzítés leáll."
+
+msgid "Folder"
+msgstr "Mappa"
+
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "Choose…"
+msgstr "Kiválasztás…"
+
+msgid "Blurred"
+msgstr "Homályos"
+
+msgid "Pixelated"
+msgstr "Pixeles"
+
+msgid "Black"
+msgstr "Fekete"
+
+msgid "Hidden"
+msgstr "Rejtett"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "A képernyőfotókon, felvételeken és megosztott képernyőkön az itt kiválasztott appok cenzúrázva jelennek meg, a hangjuk pedig kimarad. A saját képernyőjén minden változatlan marad."
+
+msgid "Censor Notifications"
+msgstr "Értesítések cenzúrázása"
+
+msgid "Appearance"
+msgstr "Megjelenés"
+
+msgid "Save a clip of the last minutes"
+msgstr "Klip mentése az utolsó percekről"

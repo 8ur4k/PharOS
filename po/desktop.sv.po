@@ -1196,3 +1196,276 @@ msgstr "Utan lösenord kan vem som helst använda datorn, och appar kan få admi
 
 msgid "Remove Password…"
 msgstr "Ta bort lösenord…"
+
+msgid "Save Clip"
+msgstr "Spara klipp"
+
+msgid "Screen Privacy"
+msgstr "Skärmintegritet"
+
+msgid "%d sec"
+msgstr "%d s"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer är pausad"
+
+msgid "Not enough free space on the disk"
+msgstr "Inte tillräckligt med ledigt utrymme på skivan"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "Skärmen kan inte spelas in just nu"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer är av"
+
+msgid "Turn On"
+msgstr "Slå på"
+
+msgid "Recent Clips"
+msgstr "Senaste klipp"
+
+msgid "Open Folder"
+msgstr "Öppna mapp"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Stäng av Replay Buffer"
+
+msgid "Replay Buffer Settings…"
+msgstr "Inställningar för Replay Buffer…"
+
+msgid "Shortening…"
+msgstr "Kortar…"
+
+msgid "Saving…"
+msgstr "Sparar…"
+
+msgid "Clip Shortened"
+msgstr "Klippet kortat"
+
+msgid "Clip Ready"
+msgstr "Klippet är klart"
+
+msgid "The previous version is in the Trash."
+msgstr "Den tidigare versionen ligger i papperskorgen."
+
+msgid "Nothing to Save Yet"
+msgstr "Inget att spara ännu"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "Klippet kunde inte sparas"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Edit Clip"
+msgstr "Redigera klipp"
+
+msgid "Opens when it is ready"
+msgstr "Öppnas när det är klart"
+
+msgid "Last %d min"
+msgstr "Senaste %d min"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "Inspelningen stoppades eftersom Skärmintegritet behöver en uppdatering av PharOS."
+
+msgid "%d hr"
+msgstr "%d tim"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Håller alltid de senaste minuterna av skärmen redo; ett kortkommando sparar dem som ett klipp."
+
+msgid "Recording"
+msgstr "Spelar in"
+
+msgid "Waits while the screen is locked"
+msgstr "Väntar medan skärmen är låst"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Markerade: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Flytta de markerade klippen till papperskorgen? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "Du kan hämta tillbaka dem från papperskorgen."
+
+msgid "Show All (%d)"
+msgstr "Visa alla (%d)"
+
+msgid "Show Less"
+msgstr "Visa färre"
+
+msgid "None"
+msgstr "Inget"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Lägg till en specialtangent (⌘ ⌥ ⌃ ⇧) eller använd en F-tangent."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Tangenterna används redan. Välj andra."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Tryck på de nya tangenterna. Backsteg tar bort kortkommandot, Esc avbryter."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "Högst %1$s, %2$s per minut. Mycket mindre när lite rör sig på skärmen. Varje klipp tar ungefär lika mycket till."
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Ready to Save"
+msgstr "Redo att sparas"
+
+msgid "Clips"
+msgstr "Klipp"
+
+msgid "Select"
+msgstr "Markera"
+
+msgid "Clips you save appear here."
+msgstr "Klipp som du sparar visas här."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Slå på eller stäng av Replay Buffer"
+
+msgid "Length and Quality"
+msgstr "Längd och kvalitet"
+
+msgid "Length"
+msgstr "Längd"
+
+msgid "Space on the disk"
+msgstr "Utrymme på skivan"
+
+msgid "Main display"
+msgstr "Huvudskärm"
+
+msgid "Resolution"
+msgstr "Upplösning"
+
+msgid "As on the display"
+msgstr "Som på skärmen"
+
+msgid "Frame Rate"
+msgstr "Bildfrekvens"
+
+msgid "Quality"
+msgstr "Kvalitet"
+
+msgid "Low"
+msgstr "Låg"
+
+msgid "Fair"
+msgstr "Medel"
+
+msgid "High"
+msgstr "Hög"
+
+msgid "Highest"
+msgstr "Högsta"
+
+msgid "File Format"
+msgstr "Filformat"
+
+msgid "Show the mouse pointer"
+msgstr "Visa muspekaren"
+
+msgid "Record"
+msgstr "Spela in"
+
+msgid "Whole screen"
+msgstr "Hela skärmen"
+
+msgid "Selected apps"
+msgstr "Valda appar"
+
+msgid "Record without Screen Privacy"
+msgstr "Spela in utan Skärmintegritet"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Klippen innehåller då allt ocensurerat, med ljud. Andra appar ser fortfarande den censurerade skärmen."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Bara de här apparnas fönster och ljud spelas in."
+
+msgid "System Sound"
+msgstr "Systemljud"
+
+msgid "Volume"
+msgstr "Volym"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "På ett eget spår, så att det kan ändras senare."
+
+msgid "Microphone Volume"
+msgstr "Mikrofonvolym"
+
+msgid "Noise Suppression"
+msgstr "Brusreducering"
+
+msgid "Strength"
+msgstr "Styrka"
+
+msgid "Silence below"
+msgstr "Tystnad under"
+
+msgid "Cut low rumble"
+msgstr "Ta bort dovt muller"
+
+msgid "Microphone Priority"
+msgstr "Mikrofonprioritet"
+
+msgid "Saving"
+msgstr "Spara"
+
+msgid "Show a notice after saving"
+msgstr "Visa ett meddelande efter att ha sparat"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "Med knappar för att redigera eller korta klippet direkt."
+
+msgid "Play a sound"
+msgstr "Spela upp ett ljud"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Håll ledigt på skivan (GB)"
+
+msgid "Recording stops when there is less."
+msgstr "Inspelningen stoppas när det finns mindre."
+
+msgid "Folder"
+msgstr "Mapp"
+
+msgid "Default"
+msgstr "Förval"
+
+msgid "Choose…"
+msgstr "Välj…"
+
+msgid "Blurred"
+msgstr "Suddig"
+
+msgid "Pixelated"
+msgstr "Pixlad"
+
+msgid "Black"
+msgstr "Svart"
+
+msgid "Hidden"
+msgstr "Gömd"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "I skärmavbilder, inspelningar och delade skärmar censureras apparna som väljs här och deras ljud utelämnas. På din egen skärm förblir allt som det är."
+
+msgid "Censor Notifications"
+msgstr "Censurera notiser"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "Save a clip of the last minutes"
+msgstr "Spara ett klipp av de senaste minuterna"

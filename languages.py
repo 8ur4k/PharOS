@@ -37,10 +37,10 @@ def texts():
         for m in [a or b for a, b in C.findall(read(f))] + NAMES.findall(read(f)) + ['Settings\4' + m for m in SETTINGS.findall(read(f))]:
             desktop.setdefault(m, f)
     for f in glob.glob('src/desktop@pharos/schemas/*.xml'):
-        for k in ET.parse(f).getroot().iter('key'):
+        for k in ET.parse(f).getroot().find('schema').iter('key'):
             if k.get('type') == 'as':
                 desktop.setdefault(k.findtext('summary'), f)
-    for f in glob.glob('src/apps/*.js'):
+    for f in sorted(glob.glob('src/apps/*.js') + glob.glob('src/system/replay/*.js')):
         for m in JS.findall(read(f)):
             system.setdefault(m.replace("\\'", "'"), f)
     for f in glob.glob('po/*.desktop.in'):

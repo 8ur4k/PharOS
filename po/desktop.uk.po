@@ -1197,3 +1197,276 @@ msgstr "Без пароля цим комп’ютером може корист
 
 msgid "Remove Password…"
 msgstr "Вилучити пароль…"
+
+msgid "Save Clip"
+msgstr "Зберегти кліп"
+
+msgid "Screen Privacy"
+msgstr "Приватність екрана"
+
+msgid "%d sec"
+msgstr "%d с"
+
+msgid "%d min"
+msgstr "%d хв"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer призупинено"
+
+msgid "Not enough free space on the disk"
+msgstr "Недостатньо вільного місця на диску"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "Зараз неможливо записати екран"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer вимкнено"
+
+msgid "Turn On"
+msgstr "Увімкнути"
+
+msgid "Recent Clips"
+msgstr "Недавні кліпи"
+
+msgid "Open Folder"
+msgstr "Відкрити папку"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Вимкнути Replay Buffer"
+
+msgid "Replay Buffer Settings…"
+msgstr "Параметри Replay Buffer…"
+
+msgid "Shortening…"
+msgstr "Скорочення…"
+
+msgid "Saving…"
+msgstr "Збереження…"
+
+msgid "Clip Shortened"
+msgstr "Кліп скорочено"
+
+msgid "Clip Ready"
+msgstr "Кліп готовий"
+
+msgid "The previous version is in the Trash."
+msgstr "Попередня версія у Смітнику."
+
+msgid "Nothing to Save Yet"
+msgstr "Поки що нічого зберігати"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "Не вдалося зберегти кліп"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Edit Clip"
+msgstr "Редагувати кліп"
+
+msgid "Opens when it is ready"
+msgstr "Відкриється, коли буде готовий"
+
+msgid "Last %d min"
+msgstr "Останні %d хв"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "Запис зупинено, оскільки функція «Приватність екрана» потребує оновлення PharOS."
+
+msgid "%d hr"
+msgstr "%d год"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Завжди тримає напоготові останні хвилини вашого екрана; клавіатурне скорочення зберігає їх як кліп."
+
+msgid "Recording"
+msgstr "Триває запис"
+
+msgid "Waits while the screen is locked"
+msgstr "Очікує, доки екран замкнено"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Вибрано: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Перемістити вибрані кліпи в Смітник? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "Їх можна повернути зі Смітника."
+
+msgid "Show All (%d)"
+msgstr "Показати всі (%d)"
+
+msgid "Show Less"
+msgstr "Показати менше"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Додайте клавішу-модифікатор (⌘ ⌥ ⌃ ⇧) або скористайтеся клавішею F."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Ці клавіші вже використовуються. Виберіть інші."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Натисніть нові клавіші. Backspace вилучає скорочення, Esc скасовує."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "Щонайбільше %1$s, %2$s на хвилину. Значно менше, коли на екрані мало руху. Кожен кліп займає ще приблизно стільки ж."
+
+msgid "Codec"
+msgstr "Кодек"
+
+msgid "Ready to Save"
+msgstr "Готово до збереження"
+
+msgid "Clips"
+msgstr "Кліпи"
+
+msgid "Select"
+msgstr "Вибрати"
+
+msgid "Clips you save appear here."
+msgstr "Тут з’являться збережені кліпи."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Увімкнути або вимкнути Replay Buffer"
+
+msgid "Length and Quality"
+msgstr "Тривалість і якість"
+
+msgid "Length"
+msgstr "Тривалість"
+
+msgid "Space on the disk"
+msgstr "Місце на диску"
+
+msgid "Main display"
+msgstr "Основний дисплей"
+
+msgid "Resolution"
+msgstr "Роздільна здатність"
+
+msgid "As on the display"
+msgstr "Як на дисплеї"
+
+msgid "Frame Rate"
+msgstr "Частота кадрів"
+
+msgid "Quality"
+msgstr "Якість"
+
+msgid "Low"
+msgstr "Низька"
+
+msgid "Fair"
+msgstr "Середня"
+
+msgid "High"
+msgstr "Висока"
+
+msgid "Highest"
+msgstr "Найвища"
+
+msgid "File Format"
+msgstr "Формат файлу"
+
+msgid "Show the mouse pointer"
+msgstr "Показувати вказівник миші"
+
+msgid "Record"
+msgstr "Записувати"
+
+msgid "Whole screen"
+msgstr "Увесь екран"
+
+msgid "Selected apps"
+msgstr "Вибрані програми"
+
+msgid "Record without Screen Privacy"
+msgstr "Записувати без приватності екрана"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Тоді кліпи містять усе без цензури, разом зі звуком. Інші програми й далі бачать екран із цензурою."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Записуються лише вікна та звук цих програм."
+
+msgid "System Sound"
+msgstr "Звук системи"
+
+msgid "Volume"
+msgstr "Гучність"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "На окремій доріжці, щоб його можна було змінити пізніше."
+
+msgid "Microphone Volume"
+msgstr "Гучність мікрофона"
+
+msgid "Noise Suppression"
+msgstr "Приглушення шуму"
+
+msgid "Strength"
+msgstr "Сила"
+
+msgid "Silence below"
+msgstr "Тиша нижче"
+
+msgid "Cut low rumble"
+msgstr "Прибирати низький гул"
+
+msgid "Microphone Priority"
+msgstr "Пріоритет мікрофонів"
+
+msgid "Saving"
+msgstr "Збереження"
+
+msgid "Show a notice after saving"
+msgstr "Показувати сповіщення після збереження"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "З кнопками, щоб одразу редагувати або скоротити кліп."
+
+msgid "Play a sound"
+msgstr "Відтворювати звук"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Залишати вільним на диску (ГБ)"
+
+msgid "Recording stops when there is less."
+msgstr "Запис зупиняється, коли місця менше."
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Default"
+msgstr "Типово"
+
+msgid "Choose…"
+msgstr "Вибрати…"
+
+msgid "Blurred"
+msgstr "Розмиття"
+
+msgid "Pixelated"
+msgstr "Пікселізація"
+
+msgid "Black"
+msgstr "Чорний колір"
+
+msgid "Hidden"
+msgstr "Приховання"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "На знімках екрана, у записах і під час показу екрана вибрані тут програми приховуються, а їхній звук не передається. На вашому власному екрані все лишається як є."
+
+msgid "Censor Notifications"
+msgstr "Приховувати сповіщення"
+
+msgid "Appearance"
+msgstr "Вигляд"
+
+msgid "Save a clip of the last minutes"
+msgstr "Зберегти кліп останніх хвилин"

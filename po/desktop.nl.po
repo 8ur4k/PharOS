@@ -1196,3 +1196,276 @@ msgstr "Zonder wachtwoord kan iedereen deze computer gebruiken en kunnen apps zo
 
 msgid "Remove Password…"
 msgstr "Verwijder wachtwoord…"
+
+msgid "Save Clip"
+msgstr "Bewaar clip"
+
+msgid "Screen Privacy"
+msgstr "Schermprivacy"
+
+msgid "%d sec"
+msgstr "%d sec"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer is gepauzeerd"
+
+msgid "Not enough free space on the disk"
+msgstr "Onvoldoende vrije ruimte op de schijf"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "Het scherm kan momenteel niet worden opgenomen"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer is uitgeschakeld"
+
+msgid "Turn On"
+msgstr "Schakel in"
+
+msgid "Recent Clips"
+msgstr "Recente clips"
+
+msgid "Open Folder"
+msgstr "Open map"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Schakel Replay Buffer uit"
+
+msgid "Replay Buffer Settings…"
+msgstr "Instellingen voor Replay Buffer…"
+
+msgid "Shortening…"
+msgstr "Inkorten…"
+
+msgid "Saving…"
+msgstr "Bewaren…"
+
+msgid "Clip Shortened"
+msgstr "Clip ingekort"
+
+msgid "Clip Ready"
+msgstr "Clip gereed"
+
+msgid "The previous version is in the Trash."
+msgstr "De vorige versie staat in de prullenmand."
+
+msgid "Nothing to Save Yet"
+msgstr "Nog niets om te bewaren"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "De clip kon niet worden bewaard"
+
+msgid "Close"
+msgstr "Sluit"
+
+msgid "Edit Clip"
+msgstr "Bewerk clip"
+
+msgid "Opens when it is ready"
+msgstr "Wordt geopend zodra de clip gereed is"
+
+msgid "Last %d min"
+msgstr "Laatste %d min"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "De opname is gestopt, omdat Schermprivacy een update van PharOS nodig heeft."
+
+msgid "%d hr"
+msgstr "%d u"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Houdt de laatste minuten van je scherm altijd gereed; met een toetscombinatie bewaar je ze als clip."
+
+msgid "Recording"
+msgstr "Neemt op"
+
+msgid "Waits while the screen is locked"
+msgstr "Wacht zolang het scherm is vergrendeld"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Geselecteerd: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Geselecteerde clips naar de prullenmand verplaatsen? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "Je kunt ze terughalen uit de prullenmand."
+
+msgid "Show All (%d)"
+msgstr "Toon alles (%d)"
+
+msgid "Show Less"
+msgstr "Toon minder"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Voeg een speciale toets (⌘ ⌥ ⌃ ⇧) toe of gebruik een F-toets."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Deze toetsen zijn al in gebruik. Kies andere."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Druk op de nieuwe toetsen. Met Backspace verwijder je de toetscombinatie, met Esc annuleer je."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "Hoogstens %1$s, %2$s per minuut. Veel minder als er weinig beweegt op het scherm. Elke clip neemt nog eens ongeveer evenveel ruimte in."
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Ready to Save"
+msgstr "Gereed om te bewaren"
+
+msgid "Clips"
+msgstr "Clips"
+
+msgid "Select"
+msgstr "Selecteer"
+
+msgid "Clips you save appear here."
+msgstr "Clips die je bewaart, verschijnen hier."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Schakel Replay Buffer in of uit"
+
+msgid "Length and Quality"
+msgstr "Duur en kwaliteit"
+
+msgid "Length"
+msgstr "Duur"
+
+msgid "Space on the disk"
+msgstr "Ruimte op de schijf"
+
+msgid "Main display"
+msgstr "Hoofdbeeldscherm"
+
+msgid "Resolution"
+msgstr "Resolutie"
+
+msgid "As on the display"
+msgstr "Zoals op het beeldscherm"
+
+msgid "Frame Rate"
+msgstr "Beeldsnelheid"
+
+msgid "Quality"
+msgstr "Kwaliteit"
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "Fair"
+msgstr "Redelijk"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Highest"
+msgstr "Hoogst"
+
+msgid "File Format"
+msgstr "Bestandsstructuur"
+
+msgid "Show the mouse pointer"
+msgstr "Toon de muisaanwijzer"
+
+msgid "Record"
+msgstr "Neem op"
+
+msgid "Whole screen"
+msgstr "Hele scherm"
+
+msgid "Selected apps"
+msgstr "Geselecteerde apps"
+
+msgid "Record without Screen Privacy"
+msgstr "Neem op zonder Schermprivacy"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Clips bevatten dan alles ongecensureerd, met geluid. Andere apps zien nog steeds het gecensureerde scherm."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Alleen de vensters en het geluid van deze apps worden opgenomen."
+
+msgid "System Sound"
+msgstr "Systeemgeluid"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "Op een eigen spoor, zodat je het later kunt aanpassen."
+
+msgid "Microphone Volume"
+msgstr "Microfoonvolume"
+
+msgid "Noise Suppression"
+msgstr "Ruisonderdrukking"
+
+msgid "Strength"
+msgstr "Sterkte"
+
+msgid "Silence below"
+msgstr "Stilte onder"
+
+msgid "Cut low rumble"
+msgstr "Verwijder laag gebrom"
+
+msgid "Microphone Priority"
+msgstr "Microfoonprioriteit"
+
+msgid "Saving"
+msgstr "Bewaren"
+
+msgid "Show a notice after saving"
+msgstr "Toon een melding na het bewaren"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "Met knoppen om de clip meteen te bewerken of in te korten."
+
+msgid "Play a sound"
+msgstr "Speel een geluid af"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Houd vrij op de schijf (GB)"
+
+msgid "Recording stops when there is less."
+msgstr "De opname stopt als er minder is."
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "Choose…"
+msgstr "Kies…"
+
+msgid "Blurred"
+msgstr "Vervaagd"
+
+msgid "Pixelated"
+msgstr "Gepixeld"
+
+msgid "Black"
+msgstr "Zwart"
+
+msgid "Hidden"
+msgstr "Verborgen"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "In schermafbeeldingen, opnamen en gedeelde schermen worden de hier gekozen apps gecensureerd en wordt hun geluid weggelaten. Op je eigen scherm blijft alles zoals het is."
+
+msgid "Censor Notifications"
+msgstr "Censureer meldingen"
+
+msgid "Appearance"
+msgstr "Weergave"
+
+msgid "Save a clip of the last minutes"
+msgstr "Bewaar een clip van de laatste minuten"

@@ -18,12 +18,11 @@ typedef struct One One;
 typedef struct { One *one; const char *key; W mute, scale, percent, device; const char *name[64]; unsigned away; } Side;   /* away: chosen, not connected */
 struct One { Page *p; char id[256], *name; W row; Side side[2]; };
 struct Page {
-    W tool, writing, group[3], order[2][64], none;     /* group: apps, output, input */
-    unsigned hearing;
+    W writing, group[3], order[2][64], none;           /* group: apps, output, input */
+    Ear *ear;
     W part[PARTS];                      /* JSON */
     int changed[PARTS], n, orders[2], loading;
     One *one[64];
-    char *in; size_t length;
     int closed;
 };
 
@@ -134,13 +133,6 @@ static int connected(Page *p, const char *name) {
     for (unsigned i = 0; here && i < json_array_get_length(here); i++) if (!strcmp(json_array_get_string_element(here, i), name)) return 1;
     return 0;
 }
-static W icon_button(const char *icon, const char *name, void *f, void *data) {
-    W b = gtk_button_new_from_icon_name(icon);
-    g_object_set(b, "tooltip-text", name, NULL);
-    gtk_widget_set_valign(b, 3); gtk_widget_add_css_class(b, "flat");
-    ON(b, "clicked", (void (*)(void))f, data);
-    return b;
-}
 static void side_rows(One *o, int i) {
     Side *s = &o->side[i];
     W row = g_object_new(adw_action_row_get_type(), "title", i ? T("Input") : T("Output"), NULL), list = json_array_of(o->p, i ? SOURCES : SINKS), names, w = wish(o->p, o->id, o->name, SIDE[i], 0);
@@ -148,7 +140,7 @@ static void side_rows(One *o, int i) {
     int n = 1;
     s->one = o; s->key = SIDE[i];
     s->mute = icon_button("audio-volume-high-symbolic", T("Mute"), muted, s);
-    s->scale = gtk_scale_new_with_range(0, 0, MOST, 1);
+    s->scale = gtk_scale_new_with_range(0, 0, MOST, 1); calm(s->scale);
     gtk_scale_add_mark(s->scale, 100, 3, NULL);
     gtk_widget_set_size_request(s->scale, 220, -1); gtk_widget_set_valign(s->scale, 3);
     ON(s->scale, "change-value", moved, s);
@@ -277,12 +269,9 @@ static void show_order(Page *p, int side) {
 static void show_all(Page *p) { show_apps(p); show_order(p, 0); show_order(p, 1); }
 static int again(void *data) { show_all(data); return 0; }
 
-/* ---- reading: lines  update: id:0 key:'here' value:'[…]' type:'Spa:String:JSON' */
-static void line(Page *p, char *text) {
-    char *key = strstr(text, "key:'"), *value = key ? strstr(key, "' value:'") : NULL, *end = value ? strstr(value, "' type:'") : NULL, *next;
-    if (!end) return;
-    while ((next = strstr(end + 1, "' type:'"))) end = next;
-    *value = *end = 0; key += 5; value += 9;
+/* ---- reading */
+static void heard(void *data, const char *key, const char *value) {
+    Page *p = data;
     for (int i = 0; i < PARTS; i++) if (!strcmp(key, PART[i])) {
         /* what comes back of our own writing is older than what is being chosen now */
         if (p->changed[i] || (i == APPS && p->writing)) return;
@@ -303,34 +292,56 @@ static void line(Page *p, char *text) {
         return;
     }
 }
+
+/* lines  update: id:0 key:'here' value:'[…]' type:'Spa:String:JSON' */
+struct Ear { W tool; unsigned hearing; char *in; size_t length; void (*said)(void *, const char *, const char *); void *data; };
+static void take(Ear *e, char *text) {
+    char *key = strstr(text, "key:'"), *value = key ? strstr(key, "' value:'") : NULL, *end = value ? strstr(value, "' type:'") : NULL, *next;
+    if (!end) return;
+    while ((next = strstr(end + 1, "' type:'"))) end = next;
+    *value = *end = 0;
+    e->said(e->data, key + 5, value + 9);
+}
 static int hear(int fd, int what, void *data) {
-    Page *p = data;
+    Ear *e = data;
     char part[16384], *end;
     const ssize_t n = read(fd, part, sizeof part);
     (void)what;
-    if (n <= 0) { p->hearing = 0; return 0; }
-    char *in = realloc(p->in, p->length + n + 1);
+    if (n <= 0) { e->hearing = 0; return 0; }
+    char *in = realloc(e->in, e->length + n + 1);
     if (!in) return 1;
-    p->in = in; memcpy(in + p->length, part, n); p->length += n; in[p->length] = 0;
+    e->in = in; memcpy(in + e->length, part, n); e->length += n; in[e->length] = 0;
     while ((end = strchr(in, '\n'))) {
         *end = 0;
-        line(p, in);
-        p->length -= end + 1 - in; memmove(in, end + 1, p->length + 1);
+        take(e, in);
+        e->length -= end + 1 - in; memmove(in, end + 1, e->length + 1);
     }
     return 1;
+}
+Ear *ear_open(void (*said)(void *, const char *, const char *), void *data) {
+    Ear *e = calloc(1, sizeof *e);
+    if (!e) return NULL;
+    e->said = said; e->data = data;
+    if ((e->tool = g_subprocess_new(1 << 2, NULL, "pw-metadata", "-m", "-n", "pharos-sound", NULL)))
+        e->hearing = g_unix_fd_add(g_unix_input_stream_get_fd(g_subprocess_get_stdout_pipe(e->tool)), 1 | 16, hear, e);
+    return e;
+}
+void ear_close(Ear *e) {
+    if (!e) return;
+    if (e->hearing) g_source_remove(e->hearing);
+    if (e->tool) { g_subprocess_force_exit(e->tool); g_object_unref(e->tool); }
+    free(e->in); free(e);
 }
 static void gone(void *data) {
     Page *p = data;
     while (g_source_remove_by_user_data(p)) {}
-    if (p->tool) { g_subprocess_force_exit(p->tool); g_object_unref(p->tool); }
+    ear_close(p->ear);
     for (int i = 0; i < p->n; i++) { free(p->one[i]->name); free(p->one[i]); }
     for (int i = 0; i < PARTS; i++) if (p->part[i]) json_node_unref(p->part[i]);
-    free(p->in);
     if (p->writing) p->closed = 1; else free(p);
 }
 
 void sound_page(W panel, W page) {
-    static const char *const argv[] = {"pw-metadata", "-m", "-n", "pharos-sound", NULL};
     Page *p = calloc(1, sizeof *p);
     if (!p) return;
     const char *title[] = {T("Apps"), T("Output Priority"), T("Input Priority")};
@@ -344,6 +355,5 @@ void sound_page(W panel, W page) {
     p->none = g_object_new(adw_action_row_get_type(), "title", T("No apps are using sound"), "sensitive", 0, NULL);
     adw_preferences_group_add(p->group[0], p->none);
     g_object_set_data_full(panel, "pharos-sound", p, gone);
-    p->tool = g_subprocess_newv(argv, 1 << 2, NULL);
-    if (p->tool) p->hearing = g_unix_fd_add(g_unix_input_stream_get_fd(g_subprocess_get_stdout_pipe(p->tool)), 1 | 16, hear, p);
+    p->ear = ear_open(heard, p);
 }

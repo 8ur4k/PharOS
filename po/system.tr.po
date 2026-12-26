@@ -97,3 +97,294 @@ msgstr "PharOS %s yüklenmeye hazır"
 
 msgid "Updates are ready to install"
 msgstr "Güncellemeler yüklenmeye hazır"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Blurred"
+msgstr "Bulanık"
+
+msgid "Pixelated"
+msgstr "Pikselli"
+
+msgid "Black"
+msgstr "Siyah"
+
+msgid "%s (edited)"
+msgstr "%s (düzenlenmiş)"
+
+msgid "This video can’t be played."
+msgstr "Bu video oynatılamıyor."
+
+msgid "Undo"
+msgstr "Geri Al"
+
+msgid "Redo"
+msgstr "Yinele"
+
+msgid "Remove all edits"
+msgstr "Tüm düzenlemeleri kaldır"
+
+msgid "Save with Other Settings…"
+msgstr "Farklı Ayarlarla Kaydet…"
+
+msgid "Save Settings…"
+msgstr "Kaydetme Ayarları…"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Shortcuts"
+msgstr "Kısayollar"
+
+msgid "Play"
+msgstr "Oynat"
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Go to Start"
+msgstr "Başa Git"
+
+msgid "Back 5 Seconds"
+msgstr "5 Saniye Geri"
+
+msgid "Forward 5 Seconds"
+msgstr "5 Saniye İleri"
+
+msgid "Go to End"
+msgstr "Sona Git"
+
+msgid "Save This Frame as a Picture"
+msgstr "Bu Kareyi Resim Olarak Kaydet"
+
+msgid "Split"
+msgstr "Böl"
+
+msgid "Split at the playhead"
+msgstr "Oynatma çizgisinden böl"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Delete the selected part"
+msgstr "Seçili bölümü sil"
+
+msgid "Zoom Out"
+msgstr "Uzaklaştır"
+
+msgid "Zoom In"
+msgstr "Yakınlaştır"
+
+msgid "Show the Whole Video"
+msgstr "Tüm Videoyu Göster"
+
+msgid "Right click"
+msgstr "Sağ tıklama"
+
+msgid "Effects and volume of a part"
+msgstr "Bir bölümün efektleri ve ses yüksekliği"
+
+msgid "Click or drag"
+msgstr "Tıklama veya sürükleme"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "Bir bölüm veya aralık seç, ⇧ ile birden çok"
+
+msgid "Ruler"
+msgstr "Cetvel"
+
+msgid "Move the playhead"
+msgstr "Oynatma çizgisini taşı"
+
+msgid "Space"
+msgstr "Boşluk"
+
+msgid "Play or pause"
+msgstr "Oynat veya duraklat"
+
+msgid "Mute"
+msgstr "Sesi Kapat"
+
+msgid "One frame, with ⇧ one second"
+msgstr "Bir kare, ⇧ ile bir saniye"
+
+msgid "⌃ and scroll"
+msgstr "⌃ ve kaydırma"
+
+msgid "Zoom"
+msgstr "Büyüt/Küçült"
+
+msgid "⇧ and scroll"
+msgstr "⇧ ve kaydırma"
+
+msgid "Move the time line"
+msgstr "Zaman çizgisini kaydır"
+
+msgid "Select All"
+msgstr "Tümünü Seç"
+
+msgid "Length of the Result"
+msgstr "Sonucun Süresi"
+
+msgid "Join Sound"
+msgstr "Sesi Birleştir"
+
+msgid "Separate Sound"
+msgstr "Sesi Ayır"
+
+msgid "Show the sound together with the picture again"
+msgstr "Sesi yine görüntüyle birlikte göster"
+
+msgid "Edit each sound in a row of its own"
+msgstr "Her sesi kendi satırında düzenle"
+
+msgid "Picture"
+msgstr "Görüntü"
+
+msgid "Picture and Sound"
+msgstr "Görüntü ve Ses"
+
+msgid "System Sound"
+msgstr "Sistem Sesi"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Sound"
+msgstr "Ses"
+
+msgid "Select the Whole Row"
+msgstr "Tüm Satırı Seç"
+
+msgid "Unmute"
+msgstr "Sesi Aç"
+
+msgid "A gap: black and silent"
+msgstr "Boşluk: siyah ve sessiz"
+
+msgid "Not part of the result"
+msgstr "Sonuçta yer almaz"
+
+msgid "Fade"
+msgstr "Geçiş"
+
+msgid "Muted"
+msgstr "Sessiz"
+
+msgid "Put Back"
+msgstr "Geri Koy"
+
+msgid "Close Gap"
+msgstr "Boşluğu Kapat"
+
+msgid "Effects"
+msgstr "Efektler"
+
+msgid "Volume"
+msgstr "Ses Yüksekliği"
+
+msgid "Fade in from black"
+msgstr "Siyahtan açılarak başla"
+
+msgid "Fade out to black"
+msgstr "Siyaha kararak bit"
+
+msgid "Level"
+msgstr "Düzey"
+
+msgid "Fade in"
+msgstr "Yavaşça aç"
+
+msgid "Fade out"
+msgstr "Yavaşça kıs"
+
+msgid "Picture saved"
+msgstr "Resim kaydedildi"
+
+msgid "Show in Files"
+msgstr "Dosyalar’da Göster"
+
+msgid "The picture could not be saved."
+msgstr "Resim kaydedilemedi."
+
+msgid "Save as"
+msgstr "Kaydetme şekli"
+
+msgid "A Copy"
+msgstr "Kopya"
+
+msgid "Replace the Original"
+msgstr "Özgün Dosyayı Değiştir"
+
+msgid "Format"
+msgstr "Biçim"
+
+msgid "Codec"
+msgstr "Kodlayıcı"
+
+msgid "Quality"
+msgstr "Kalite"
+
+msgid "Like the Original"
+msgstr "Özgün Dosya Gibi"
+
+msgid "High"
+msgstr "Yüksek"
+
+msgid "Fair"
+msgstr "Orta"
+
+msgid "Low"
+msgstr "Düşük"
+
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+msgid "Frame Rate"
+msgstr "Kare Hızı"
+
+msgid "Keep Separate Sounds"
+msgstr "Sesleri Ayrı Tut"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "Sistem sesi ve mikrofon sonradan yine düzenlenebilir."
+
+msgid "Reduce Microphone Noise"
+msgstr "Mikrofon Gürültüsünü Azalt"
+
+msgid "Length %s, about %s"
+msgstr "Süre %s, yaklaşık %s"
+
+msgid "The original goes to the Trash."
+msgstr "Özgün dosya Çöp Sepeti’ne gider."
+
+msgid "Save the changes?"
+msgstr "Değişiklikler kaydedilsin mi?"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "Kaydetmezseniz değişiklikleriniz kaybolur."
+
+msgid "Cancel"
+msgstr "Vazgeç"
+
+msgid "Don’t Save"
+msgstr "Kaydetme"
+
+msgid "Video Editor"
+msgstr "Video Düzenleyici"
+
+msgid "The video could not be opened."
+msgstr "Video açılamadı."
+
+msgid "Videos"
+msgstr "Videolar"
+
+msgid "Open a Video"
+msgstr "Video Aç"
+
+msgid "Cut and edit clips"
+msgstr "Klipleri kesin ve düzenleyin"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "video;düzenle;kes;kırp;klip;replay;"

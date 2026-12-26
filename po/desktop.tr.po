@@ -1196,3 +1196,276 @@ msgstr "Parola olmadan bu bilgisayarı herkes kullanabilir ve uygulamalar sormad
 
 msgid "Remove Password…"
 msgstr "Parolayı Kaldır…"
+
+msgid "Save Clip"
+msgstr "Klibi Kaydet"
+
+msgid "Screen Privacy"
+msgstr "Ekran Gizliliği"
+
+msgid "%d sec"
+msgstr "%d sn"
+
+msgid "%d min"
+msgstr "%d dk"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer Duraklatıldı"
+
+msgid "Not enough free space on the disk"
+msgstr "Diskte yeterli boş alan yok"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "Ekran şu anda kaydedilemiyor"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer Kapalı"
+
+msgid "Turn On"
+msgstr "Aç"
+
+msgid "Recent Clips"
+msgstr "Son Klipler"
+
+msgid "Open Folder"
+msgstr "Klasörü Aç"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Replay Buffer’ı Kapat"
+
+msgid "Replay Buffer Settings…"
+msgstr "Replay Buffer Ayarları…"
+
+msgid "Shortening…"
+msgstr "Kısaltılıyor…"
+
+msgid "Saving…"
+msgstr "Kaydediliyor…"
+
+msgid "Clip Shortened"
+msgstr "Klip Kısaltıldı"
+
+msgid "Clip Ready"
+msgstr "Klip Hazır"
+
+msgid "The previous version is in the Trash."
+msgstr "Önceki sürüm Çöp Sepeti’nde."
+
+msgid "Nothing to Save Yet"
+msgstr "Henüz Kaydedilecek Bir Şey Yok"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "Klip Kaydedilemedi"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Edit Clip"
+msgstr "Klibi Düzenle"
+
+msgid "Opens when it is ready"
+msgstr "Hazır olunca açılır"
+
+msgid "Last %d min"
+msgstr "Son %d dk"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "Kayıt durduruldu, çünkü Ekran Gizliliği için PharOS’un güncellenmesi gerekiyor."
+
+msgid "%d hr"
+msgstr "%d sa"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Ekranınızın son dakikalarını hep hazır tutar; bir kısayol onları klip olarak kaydeder."
+
+msgid "Recording"
+msgstr "Kaydediyor"
+
+msgid "Waits while the screen is locked"
+msgstr "Ekran kilitliyken bekler"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Seçili: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Seçili klipler Çöp Sepeti’ne taşınsın mı? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "Onları Çöp Sepeti’nden geri alabilirsiniz."
+
+msgid "Show All (%d)"
+msgstr "Tümünü Göster (%d)"
+
+msgid "Show Less"
+msgstr "Daha Az Göster"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Bir değiştirme tuşu (⌘ ⌥ ⌃ ⇧) ekleyin veya bir F tuşu kullanın."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Bu tuşlar zaten kullanılıyor. Başka tuşlar seçin."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Yeni tuşlara basın. Geri silme tuşu kısayolu kaldırır, Esc vazgeçer."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "En fazla %1$s, dakikada %2$s. Ekranda az şey hareket ederken çok daha az. Her klip de yaklaşık bu kadar yer kaplar."
+
+msgid "Codec"
+msgstr "Kodlayıcı"
+
+msgid "Ready to Save"
+msgstr "Kaydedilmeye Hazır"
+
+msgid "Clips"
+msgstr "Klipler"
+
+msgid "Select"
+msgstr "Seç"
+
+msgid "Clips you save appear here."
+msgstr "Kaydettiğiniz klipler burada görünür."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Replay Buffer’ı aç veya kapat"
+
+msgid "Length and Quality"
+msgstr "Süre ve Kalite"
+
+msgid "Length"
+msgstr "Süre"
+
+msgid "Space on the disk"
+msgstr "Diskte kapladığı yer"
+
+msgid "Main display"
+msgstr "Ana ekran"
+
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+msgid "As on the display"
+msgstr "Ekrandaki gibi"
+
+msgid "Frame Rate"
+msgstr "Kare Hızı"
+
+msgid "Quality"
+msgstr "Kalite"
+
+msgid "Low"
+msgstr "Düşük"
+
+msgid "Fair"
+msgstr "Orta"
+
+msgid "High"
+msgstr "Yüksek"
+
+msgid "Highest"
+msgstr "En yüksek"
+
+msgid "File Format"
+msgstr "Dosya Biçimi"
+
+msgid "Show the mouse pointer"
+msgstr "Fare imlecini göster"
+
+msgid "Record"
+msgstr "Kaydedilen"
+
+msgid "Whole screen"
+msgstr "Tüm ekran"
+
+msgid "Selected apps"
+msgstr "Seçili uygulamalar"
+
+msgid "Record without Screen Privacy"
+msgstr "Ekran Gizliliği olmadan kaydet"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Klipler bu durumda her şeyi sesiyle birlikte sansürsüz içerir. Diğer uygulamalar ekranı yine sansürlü görür."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Yalnızca bu uygulamaların pencereleri ve sesi kaydedilir."
+
+msgid "System Sound"
+msgstr "Sistem Sesi"
+
+msgid "Volume"
+msgstr "Ses Yüksekliği"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "Ayrı bir ses izinde durur, böylece sonradan değiştirilebilir."
+
+msgid "Microphone Volume"
+msgstr "Mikrofon Ses Yüksekliği"
+
+msgid "Noise Suppression"
+msgstr "Gürültü Engelleme"
+
+msgid "Strength"
+msgstr "Güç"
+
+msgid "Silence below"
+msgstr "Şunun altında sessiz"
+
+msgid "Cut low rumble"
+msgstr "Derin uğultuyu kes"
+
+msgid "Microphone Priority"
+msgstr "Mikrofon Önceliği"
+
+msgid "Saving"
+msgstr "Kaydetme"
+
+msgid "Show a notice after saving"
+msgstr "Kaydettikten sonra bildirim göster"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "Klibi hemen düzenlemek veya kısaltmak için düğmelerle."
+
+msgid "Play a sound"
+msgstr "Ses çal"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Diskte boş bırak (GB)"
+
+msgid "Recording stops when there is less."
+msgstr "Daha az yer kalınca kayıt durur."
+
+msgid "Folder"
+msgstr "Klasör"
+
+msgid "Default"
+msgstr "Saptanmış"
+
+msgid "Choose…"
+msgstr "Seç…"
+
+msgid "Blurred"
+msgstr "Bulanık"
+
+msgid "Pixelated"
+msgstr "Pikselli"
+
+msgid "Black"
+msgstr "Siyah"
+
+msgid "Hidden"
+msgstr "Gizli"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "Ekran resimlerinde, kayıtlarda ve paylaşılan ekranlarda burada seçilen uygulamalar sansürlenir, sesleri de gitmez. Kendi ekranınızda her şey olduğu gibi kalır."
+
+msgid "Censor Notifications"
+msgstr "Bildirimleri Sansürle"
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgid "Save a clip of the last minutes"
+msgstr "Son dakikaların klibini kaydet"

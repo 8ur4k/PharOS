@@ -18,6 +18,7 @@ import {Flyout} from './flyout.js';
 import {Signals, findApp, kindOf, openUri, run, typeKeys, visibleWindows} from './util.js';
 import {LiveMenu} from './livemenu.js';
 import {NotificationCentre} from './notifications.js';
+import {Replay} from './replay.js';
 import {Status} from './status.js';
 import {FILES} from './windows.js';
 
@@ -90,7 +91,9 @@ export class MenuBar {
         panel.addToStatusArea('pharosSearch', find, panel._rightBox.get_children().indexOf(panel.statusArea.quickSettings.container), 'right');
         this._buttons = [...left.map(l => l[1]), find];
 
-        this._status = new Status(icon, (...what) => new BarButton(...what), settings);
+        const button = (...what) => new BarButton(...what);
+        this._status = new Status(icon, button, settings, () => this._replay.save());
+        this._replay = new Replay(button, settings, shortcuts);
         this._notes = new NotificationCentre();
 
         const sync = () => this.sync();
@@ -369,6 +372,7 @@ export class MenuBar {
         this._ticket = null;
         this._signals.clear();
         this._notes.destroy();
+        this._replay.destroy();
         this._status.destroy();
         for (const b of this._buttons)
             b.destroy();

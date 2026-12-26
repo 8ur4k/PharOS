@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Video Editor
+Comment=Cut and edit clips
+Exec=gjs -m /usr/share/pharos/replay/editor.js %F
+Icon=org.pharos.VideoEditor
+Categories=AudioVideo;Video;AudioVideoEditing;
+Keywords=video;edit;cut;trim;clip;replay;
+MimeType=video/mp4;video/quicktime;

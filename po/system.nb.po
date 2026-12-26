@@ -97,3 +97,294 @@ msgstr "PharOS %s er klar til å installeres"
 
 msgid "Updates are ready to install"
 msgstr "Oppdateringer er klare til å installeres"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Blurred"
+msgstr "Uskarp"
+
+msgid "Pixelated"
+msgstr "Pikselert"
+
+msgid "Black"
+msgstr "Svart"
+
+msgid "%s (edited)"
+msgstr "%s (redigert)"
+
+msgid "This video can’t be played."
+msgstr "Denne videoen kan ikke spilles av."
+
+msgid "Undo"
+msgstr "Angre"
+
+msgid "Redo"
+msgstr "Utfør likevel"
+
+msgid "Remove all edits"
+msgstr "Fjern alle endringer"
+
+msgid "Save with Other Settings…"
+msgstr "Lagre med andre innstillinger…"
+
+msgid "Save Settings…"
+msgstr "Lagringsinnstillinger…"
+
+msgid "Save"
+msgstr "Lagre"
+
+msgid "Shortcuts"
+msgstr "Snarveier"
+
+msgid "Play"
+msgstr "Spill av"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Go to Start"
+msgstr "Gå til start"
+
+msgid "Back 5 Seconds"
+msgstr "5 sekunder tilbake"
+
+msgid "Forward 5 Seconds"
+msgstr "5 sekunder fremover"
+
+msgid "Go to End"
+msgstr "Gå til slutt"
+
+msgid "Save This Frame as a Picture"
+msgstr "Lagre dette bildet som en bildefil"
+
+msgid "Split"
+msgstr "Del"
+
+msgid "Split at the playhead"
+msgstr "Del ved spillehodet"
+
+msgid "Delete"
+msgstr "Slett"
+
+msgid "Delete the selected part"
+msgstr "Slett den markerte delen"
+
+msgid "Zoom Out"
+msgstr "Zoom ut"
+
+msgid "Zoom In"
+msgstr "Zoom inn"
+
+msgid "Show the Whole Video"
+msgstr "Vis hele videoen"
+
+msgid "Right click"
+msgstr "Høyreklikk"
+
+msgid "Effects and volume of a part"
+msgstr "Effekter og volum for en del"
+
+msgid "Click or drag"
+msgstr "Klikk eller dra"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "Marker en del eller et område, flere med ⇧"
+
+msgid "Ruler"
+msgstr "Linjal"
+
+msgid "Move the playhead"
+msgstr "Flytt spillehodet"
+
+msgid "Space"
+msgstr "Mellomrom"
+
+msgid "Play or pause"
+msgstr "Spill av eller sett på pause"
+
+msgid "Mute"
+msgstr "Lyd av"
+
+msgid "One frame, with ⇧ one second"
+msgstr "Ett bilde, ett sekund med ⇧"
+
+msgid "⌃ and scroll"
+msgstr "⌃ og rull"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "⇧ and scroll"
+msgstr "⇧ og rull"
+
+msgid "Move the time line"
+msgstr "Flytt tidslinjen"
+
+msgid "Select All"
+msgstr "Marker alt"
+
+msgid "Length of the Result"
+msgstr "Lengden på resultatet"
+
+msgid "Join Sound"
+msgstr "Slå sammen lyd"
+
+msgid "Separate Sound"
+msgstr "Skill ut lyd"
+
+msgid "Show the sound together with the picture again"
+msgstr "Vis lyden sammen med bildet igjen"
+
+msgid "Edit each sound in a row of its own"
+msgstr "Rediger hver lyd på en egen rad"
+
+msgid "Picture"
+msgstr "Bilde"
+
+msgid "Picture and Sound"
+msgstr "Bilde og lyd"
+
+msgid "System Sound"
+msgstr "Systemlyd"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Sound"
+msgstr "Lyd"
+
+msgid "Select the Whole Row"
+msgstr "Marker hele raden"
+
+msgid "Unmute"
+msgstr "Lyd på"
+
+msgid "A gap: black and silent"
+msgstr "Et tomrom: svart og stille"
+
+msgid "Not part of the result"
+msgstr "Ikke en del av resultatet"
+
+msgid "Fade"
+msgstr "Toning"
+
+msgid "Muted"
+msgstr "Lyd av"
+
+msgid "Put Back"
+msgstr "Legg tilbake"
+
+msgid "Close Gap"
+msgstr "Lukk tomrom"
+
+msgid "Effects"
+msgstr "Effekter"
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Fade in from black"
+msgstr "Ton inn fra svart"
+
+msgid "Fade out to black"
+msgstr "Ton ut til svart"
+
+msgid "Level"
+msgstr "Nivå"
+
+msgid "Fade in"
+msgstr "Ton inn"
+
+msgid "Fade out"
+msgstr "Ton ut"
+
+msgid "Picture saved"
+msgstr "Bildet er lagret"
+
+msgid "Show in Files"
+msgstr "Vis i Filer"
+
+msgid "The picture could not be saved."
+msgstr "Bildet kunne ikke lagres."
+
+msgid "Save as"
+msgstr "Lagre som"
+
+msgid "A Copy"
+msgstr "Kopi"
+
+msgid "Replace the Original"
+msgstr "Erstatt originalen"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Quality"
+msgstr "Kvalitet"
+
+msgid "Like the Original"
+msgstr "Som originalen"
+
+msgid "High"
+msgstr "Høy"
+
+msgid "Fair"
+msgstr "Middels"
+
+msgid "Low"
+msgstr "Lav"
+
+msgid "Resolution"
+msgstr "Oppløsning"
+
+msgid "Frame Rate"
+msgstr "Bildefrekvens"
+
+msgid "Keep Separate Sounds"
+msgstr "Behold separate lyder"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "Systemlyd og mikrofon kan redigeres på nytt senere."
+
+msgid "Reduce Microphone Noise"
+msgstr "Reduser mikrofonstøy"
+
+msgid "Length %s, about %s"
+msgstr "Lengde %s, omtrent %s"
+
+msgid "The original goes to the Trash."
+msgstr "Originalen legges i papirkurven."
+
+msgid "Save the changes?"
+msgstr "Lagre endringene?"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "Hvis du ikke lagrer, går endringene tapt."
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Don’t Save"
+msgstr "Ikke lagre"
+
+msgid "Video Editor"
+msgstr "Videoredigering"
+
+msgid "The video could not be opened."
+msgstr "Videoen kunne ikke åpnes."
+
+msgid "Videos"
+msgstr "Videoer"
+
+msgid "Open a Video"
+msgstr "Åpne en video"
+
+msgid "Cut and edit clips"
+msgstr "Klipp og rediger klipp"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "video;redigere;klippe;forkorte;klipp;replay;"

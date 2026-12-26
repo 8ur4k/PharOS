@@ -97,3 +97,294 @@ msgstr "PharOS %s on valmis asennettavaksi"
 
 msgid "Updates are ready to install"
 msgstr "Päivitykset ovat valmiita asennettaviksi"
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Blurred"
+msgstr "Sumennettu"
+
+msgid "Pixelated"
+msgstr "Pikselöity"
+
+msgid "Black"
+msgstr "Musta"
+
+msgid "%s (edited)"
+msgstr "%s (muokattu)"
+
+msgid "This video can’t be played."
+msgstr "Tätä videota ei voi toistaa."
+
+msgid "Undo"
+msgstr "Kumoa"
+
+msgid "Redo"
+msgstr "Tee sittenkin"
+
+msgid "Remove all edits"
+msgstr "Poista kaikki muutokset"
+
+msgid "Save with Other Settings…"
+msgstr "Tallenna muilla asetuksilla…"
+
+msgid "Save Settings…"
+msgstr "Tallennusasetukset…"
+
+msgid "Save"
+msgstr "Tallenna"
+
+msgid "Shortcuts"
+msgstr "Oikotiet"
+
+msgid "Play"
+msgstr "Toista"
+
+msgid "Pause"
+msgstr "Keskeytä"
+
+msgid "Go to Start"
+msgstr "Siirry alkuun"
+
+msgid "Back 5 Seconds"
+msgstr "5 sekuntia taaksepäin"
+
+msgid "Forward 5 Seconds"
+msgstr "5 sekuntia eteenpäin"
+
+msgid "Go to End"
+msgstr "Siirry loppuun"
+
+msgid "Save This Frame as a Picture"
+msgstr "Tallenna tämä ruutu kuvana"
+
+msgid "Split"
+msgstr "Jaa osiin"
+
+msgid "Split at the playhead"
+msgstr "Jaa toistopään kohdalta"
+
+msgid "Delete"
+msgstr "Poista"
+
+msgid "Delete the selected part"
+msgstr "Poista valittu osa"
+
+msgid "Zoom Out"
+msgstr "Loitonna"
+
+msgid "Zoom In"
+msgstr "Lähennä"
+
+msgid "Show the Whole Video"
+msgstr "Näytä koko video"
+
+msgid "Right click"
+msgstr "Oikea klikkaus"
+
+msgid "Effects and volume of a part"
+msgstr "Osan tehosteet ja äänenvoimakkuus"
+
+msgid "Click or drag"
+msgstr "Klikkaus tai veto"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "Valitse osa tai alue, ⇧ valitsee useita"
+
+msgid "Ruler"
+msgstr "Viivain"
+
+msgid "Move the playhead"
+msgstr "Siirrä toistopäätä"
+
+msgid "Space"
+msgstr "Välilyönti"
+
+msgid "Play or pause"
+msgstr "Toista tai keskeytä"
+
+msgid "Mute"
+msgstr "Mykistä"
+
+msgid "One frame, with ⇧ one second"
+msgstr "Yksi ruutu, ⇧ yksi sekunti"
+
+msgid "⌃ and scroll"
+msgstr "⌃ ja vieritys"
+
+msgid "Zoom"
+msgstr "Zoomaa"
+
+msgid "⇧ and scroll"
+msgstr "⇧ ja vieritys"
+
+msgid "Move the time line"
+msgstr "Siirrä aikajanaa"
+
+msgid "Select All"
+msgstr "Valitse kaikki"
+
+msgid "Length of the Result"
+msgstr "Tuloksen pituus"
+
+msgid "Join Sound"
+msgstr "Yhdistä ääni"
+
+msgid "Separate Sound"
+msgstr "Erota ääni"
+
+msgid "Show the sound together with the picture again"
+msgstr "Näytä ääni taas yhdessä kuvan kanssa"
+
+msgid "Edit each sound in a row of its own"
+msgstr "Muokkaa jokaista ääntä omalla rivillään"
+
+msgid "Picture"
+msgstr "Kuva"
+
+msgid "Picture and Sound"
+msgstr "Kuva ja ääni"
+
+msgid "System Sound"
+msgstr "Järjestelmän ääni"
+
+msgid "Microphone"
+msgstr "Mikrofoni"
+
+msgid "Sound"
+msgstr "Ääni"
+
+msgid "Select the Whole Row"
+msgstr "Valitse koko rivi"
+
+msgid "Unmute"
+msgstr "Poista mykistys"
+
+msgid "A gap: black and silent"
+msgstr "Aukko: musta ja äänetön"
+
+msgid "Not part of the result"
+msgstr "Ei kuulu tulokseen"
+
+msgid "Fade"
+msgstr "Häivytys"
+
+msgid "Muted"
+msgstr "Mykistetty"
+
+msgid "Put Back"
+msgstr "Palauta"
+
+msgid "Close Gap"
+msgstr "Sulje aukko"
+
+msgid "Effects"
+msgstr "Tehosteet"
+
+msgid "Volume"
+msgstr "Äänenvoimakkuus"
+
+msgid "Fade in from black"
+msgstr "Häivytä mustasta"
+
+msgid "Fade out to black"
+msgstr "Häivytä mustaan"
+
+msgid "Level"
+msgstr "Taso"
+
+msgid "Fade in"
+msgstr "Häivytä sisään"
+
+msgid "Fade out"
+msgstr "Häivytä ulos"
+
+msgid "Picture saved"
+msgstr "Kuva tallennettu"
+
+msgid "Show in Files"
+msgstr "Näytä Tiedostoissa"
+
+msgid "The picture could not be saved."
+msgstr "Kuvaa ei voitu tallentaa."
+
+msgid "Save as"
+msgstr "Tallenna nimellä"
+
+msgid "A Copy"
+msgstr "Kopio"
+
+msgid "Replace the Original"
+msgstr "Korvaa alkuperäinen"
+
+msgid "Format"
+msgstr "Muoto"
+
+msgid "Codec"
+msgstr "Koodekki"
+
+msgid "Quality"
+msgstr "Laatu"
+
+msgid "Like the Original"
+msgstr "Kuten alkuperäinen"
+
+msgid "High"
+msgstr "Korkea"
+
+msgid "Fair"
+msgstr "Keskitaso"
+
+msgid "Low"
+msgstr "Matala"
+
+msgid "Resolution"
+msgstr "Tarkkuus"
+
+msgid "Frame Rate"
+msgstr "Kuvataajuus"
+
+msgid "Keep Separate Sounds"
+msgstr "Pidä äänet erillään"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "Järjestelmän ääntä ja mikrofonia voi muokata myöhemmin uudelleen."
+
+msgid "Reduce Microphone Noise"
+msgstr "Vähennä mikrofonin kohinaa"
+
+msgid "Length %s, about %s"
+msgstr "Pituus %s, noin %s"
+
+msgid "The original goes to the Trash."
+msgstr "Alkuperäinen siirretään roskakoriin."
+
+msgid "Save the changes?"
+msgstr "Tallennetaanko muutokset?"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "Jos et tallenna, muutokset menetetään."
+
+msgid "Cancel"
+msgstr "Kumoa"
+
+msgid "Don’t Save"
+msgstr "Älä tallenna"
+
+msgid "Video Editor"
+msgstr "Videoeditori"
+
+msgid "The video could not be opened."
+msgstr "Videota ei voitu avata."
+
+msgid "Videos"
+msgstr "Videot"
+
+msgid "Open a Video"
+msgstr "Avaa video"
+
+msgid "Cut and edit clips"
+msgstr "Leikkaa ja muokkaa leikkeitä"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "video;muokkaa;leikkaa;lyhennä;leike;replay;"

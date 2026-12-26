@@ -1,0 +1,13 @@
+[Unit]
+Description=Replay Buffer
+PartOf=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.pharos.Replay
+ExecStart=/usr/bin/gjs -m /usr/share/pharos/replay/replay.js
+# whatever happened, no recording stays behind
+ExecStopPost=/usr/bin/rm -rf %C/pharos/replay
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=5

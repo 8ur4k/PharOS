@@ -1197,3 +1197,276 @@ msgstr "Bez hasła każdy może korzystać z tego komputera, a aplikacje mogą b
 
 msgid "Remove Password…"
 msgstr "Usuń hasło…"
+
+msgid "Save Clip"
+msgstr "Zachowaj klip"
+
+msgid "Screen Privacy"
+msgstr "Prywatność ekranu"
+
+msgid "%d sec"
+msgstr "%d s"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer jest wstrzymany"
+
+msgid "Not enough free space on the disk"
+msgstr "Za mało wolnego miejsca na dysku"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "Nie można teraz nagrywać ekranu"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer jest wyłączony"
+
+msgid "Turn On"
+msgstr "Włącz"
+
+msgid "Recent Clips"
+msgstr "Ostatnie klipy"
+
+msgid "Open Folder"
+msgstr "Otwórz folder"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Wyłącz Replay Buffer"
+
+msgid "Replay Buffer Settings…"
+msgstr "Ustawienia Replay Buffer…"
+
+msgid "Shortening…"
+msgstr "Skracanie…"
+
+msgid "Saving…"
+msgstr "Zachowywanie…"
+
+msgid "Clip Shortened"
+msgstr "Klip skrócony"
+
+msgid "Clip Ready"
+msgstr "Klip gotowy"
+
+msgid "The previous version is in the Trash."
+msgstr "Poprzednia wersja jest w Koszu."
+
+msgid "Nothing to Save Yet"
+msgstr "Nie ma jeszcze nic do zachowania"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "Nie udało się zachować klipu"
+
+msgid "Close"
+msgstr "Zamknij"
+
+msgid "Edit Clip"
+msgstr "Edytuj klip"
+
+msgid "Opens when it is ready"
+msgstr "Otworzy się, gdy będzie gotowy"
+
+msgid "Last %d min"
+msgstr "Ostatnie %d min"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "Nagrywanie zostało zatrzymane, ponieważ Prywatność ekranu wymaga uaktualnienia PharOS."
+
+msgid "%d hr"
+msgstr "%d godz."
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Stale przechowuje ostatnie minuty Twojego ekranu; skrót zachowuje je jako klip."
+
+msgid "Recording"
+msgstr "Nagrywanie"
+
+msgid "Waits while the screen is locked"
+msgstr "Czeka, dopóki ekran jest zablokowany"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Zaznaczone: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Przenieść zaznaczone klipy do Kosza? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "Możesz je odzyskać z Kosza."
+
+msgid "Show All (%d)"
+msgstr "Pokaż wszystkie (%d)"
+
+msgid "Show Less"
+msgstr "Pokaż mniej"
+
+msgid "None"
+msgstr "Brak"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Dodaj klawisz modyfikujący (⌘ ⌥ ⌃ ⇧) lub użyj klawisza F."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Te klawisze są już używane. Wybierz inne."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Naciśnij nowe klawisze. Backspace usuwa skrót, Esc anuluje."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "Najwyżej %1$s, %2$s na minutę. Znacznie mniej, gdy na ekranie niewiele się porusza. Każdy klip zajmuje jeszcze mniej więcej tyle samo."
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Ready to Save"
+msgstr "Gotowe do zachowania"
+
+msgid "Clips"
+msgstr "Klipy"
+
+msgid "Select"
+msgstr "Zaznacz"
+
+msgid "Clips you save appear here."
+msgstr "Tutaj pojawią się zachowane klipy."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Włącz lub wyłącz Replay Buffer"
+
+msgid "Length and Quality"
+msgstr "Długość i jakość"
+
+msgid "Length"
+msgstr "Długość"
+
+msgid "Space on the disk"
+msgstr "Miejsce na dysku"
+
+msgid "Main display"
+msgstr "Główny monitor"
+
+msgid "Resolution"
+msgstr "Rozdzielczość"
+
+msgid "As on the display"
+msgstr "Jak na monitorze"
+
+msgid "Frame Rate"
+msgstr "Liczba klatek na sekundę"
+
+msgid "Quality"
+msgstr "Jakość"
+
+msgid "Low"
+msgstr "Niska"
+
+msgid "Fair"
+msgstr "Średnia"
+
+msgid "High"
+msgstr "Wysoka"
+
+msgid "Highest"
+msgstr "Najwyższa"
+
+msgid "File Format"
+msgstr "Format pliku"
+
+msgid "Show the mouse pointer"
+msgstr "Pokazuj wskaźnik myszy"
+
+msgid "Record"
+msgstr "Nagrywaj"
+
+msgid "Whole screen"
+msgstr "Cały ekran"
+
+msgid "Selected apps"
+msgstr "Wybrane aplikacje"
+
+msgid "Record without Screen Privacy"
+msgstr "Nagrywaj bez Prywatności ekranu"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Klipy zawierają wtedy wszystko bez cenzury, wraz z dźwiękiem. Inne aplikacje nadal widzą ocenzurowany ekran."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Nagrywane są tylko okna i dźwięk tych aplikacji."
+
+msgid "System Sound"
+msgstr "Dźwięk systemowy"
+
+msgid "Volume"
+msgstr "Głośność"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "Na osobnej ścieżce, aby można było go później zmienić."
+
+msgid "Microphone Volume"
+msgstr "Głośność mikrofonu"
+
+msgid "Noise Suppression"
+msgstr "Tłumienie szumów"
+
+msgid "Strength"
+msgstr "Siła"
+
+msgid "Silence below"
+msgstr "Cisza poniżej"
+
+msgid "Cut low rumble"
+msgstr "Usuwaj niskie dudnienie"
+
+msgid "Microphone Priority"
+msgstr "Priorytet mikrofonów"
+
+msgid "Saving"
+msgstr "Zachowywanie"
+
+msgid "Show a notice after saving"
+msgstr "Pokazuj powiadomienie po zachowaniu"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "Z przyciskami do natychmiastowej edycji lub skrócenia klipu."
+
+msgid "Play a sound"
+msgstr "Odtwarzaj dźwięk"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Pozostaw wolne na dysku (GB)"
+
+msgid "Recording stops when there is less."
+msgstr "Nagrywanie zatrzymuje się, gdy jest mniej."
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Default"
+msgstr "Domyślny"
+
+msgid "Choose…"
+msgstr "Wybierz…"
+
+msgid "Blurred"
+msgstr "Rozmycie"
+
+msgid "Pixelated"
+msgstr "Piksele"
+
+msgid "Black"
+msgstr "Czerń"
+
+msgid "Hidden"
+msgstr "Ukrycie"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "Na zrzutach ekranu, nagraniach i udostępnianych ekranach wybrane tutaj aplikacje są cenzurowane, a ich dźwięk pomijany. Na Twoim ekranie wszystko pozostaje bez zmian."
+
+msgid "Censor Notifications"
+msgstr "Cenzuruj powiadomienia"
+
+msgid "Appearance"
+msgstr "Wygląd"
+
+msgid "Save a clip of the last minutes"
+msgstr "Zachowaj klip z ostatnich minut"

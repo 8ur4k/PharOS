@@ -46,24 +46,7 @@ static void say_number(Page *p, int key, int value) {
 }
 
 /* ---- the pieces of the page */
-static W group(W page, const char *title, const char *about) {
-    W g = adw_preferences_group_new();
-    g_object_set(g, "title", title, "description", about, NULL);
-    adw_preferences_page_add(page, g);
-    return g;
-}
 static W only_on(Page *p, W g) { return p->only_on[p->n_only_on++] = g; }
-static W line(W g, const char *title, const char *about) {
-    W row = g_object_new(adw_action_row_get_type(), "title", title, "subtitle", about, "use-markup", 0, NULL);
-    adw_preferences_group_add(g, row);
-    return row;
-}
-static W dim(W row) {
-    W label = gtk_label_new("");
-    gtk_widget_add_css_class(label, "dim-label"); gtk_widget_add_css_class(label, "numeric");
-    adw_action_row_add_suffix(row, label);
-    return label;
-}
 static W button(W row, const char *text, void (*f)(W, Page *), Page *p) {
     W b = gtk_button_new_with_label(text);
     gtk_widget_set_valign(b, 3);
@@ -81,13 +64,6 @@ static W toggle(Page *p, W g, int key, const char *title, const char *about) {
     W row = p->row[key] = g_object_new(adw_switch_row_get_type(), "title", title, "subtitle", about, "use-markup", 0, NULL);
     g_object_set_data(row, "pharos-key", (void *)(long)key);
     ON(row, "notify::active", turned, p);
-    adw_preferences_group_add(g, row);
-    return row;
-}
-static W choice(Page *p, W g, const char *title, const char *const *names, void (*f)(W, void *, Page *)) {
-    W names_ = gtk_string_list_new(names), row = g_object_new(adw_combo_row_get_type(), "title", title, "model", names_, NULL);
-    g_object_unref(names_);
-    ON(row, "notify::selected", f, p);
     adw_preferences_group_add(g, row);
     return row;
 }
@@ -118,72 +94,24 @@ static void removable(Page *p, W row, const char *key, const char *value) {
     ON(b, "clicked", removed, p);
     adw_action_row_add_suffix(row, b);
 }
-/* an app is known by the name of its desktop file */
-static W app_of(const char *id) {
-    char file[260];
-    snprintf(file, sizeof file, "%s.desktop", id);
-    return g_desktop_app_info_new(file);
-}
 static W app_line(Lines *l, const char *id, const char *title) {
-    W app = app_of(id), icon = app ? g_app_info_get_icon(app) : NULL, image = icon ? gtk_image_new_from_gicon(icon) : gtk_image_new_from_icon_name("application-x-executable-symbolic");
+    W app = app_of(id);
     const char *name = app ? g_app_info_get_display_name(app) : !strcmp(id, "pharos-dpi") ? "PharOS" : id;
     W row = add(l, title ? title : name, title ? name : "");
-    if (row) { gtk_image_set_pixel_size(image, 24); adw_action_row_add_prefix(row, image); }
+    if (row) app_picture(row, app);
     if (app) g_object_unref(app);
     return row;
 }
 
 /* ---- "Add App…" */
-static void app_picked(W row, Page *p) {
-    say_set(p, "set", p->set[SELECTED] ? "included" : "excluded", g_object_get_data(row, "pharos-value"));
-    adw_navigation_view_pop(above(row, "AdwNavigationView"));
-}
-static int listed(Page *p, const char *id) {
+static void app_picked(void *data, const char *id) { Page *p = data; say_set(p, "set", p->set[SELECTED] ? "included" : "excluded", id); }
+static int listed(void *data, const char *id) {
+    Page *p = data;
     char line_[300];
     snprintf(line_, sizeof line_, "%s\n", id);
     return strstr(p->apps.text, line_) != NULL;
 }
-static int offer(Page *p, W g, W app) {
-    const char *file = g_app_info_get_id(app), *end = file ? strstr(file, ".desktop") : NULL;
-    W icon = g_app_info_get_icon(app), row, image;
-    char id[256];
-    if (!end) return 0;
-    snprintf(id, sizeof id, "%.*s", (int)(end - file), file);
-    if (listed(p, id)) return 0;
-    row = line(g, g_app_info_get_display_name(app), "");
-    image = icon ? gtk_image_new_from_gicon(icon) : gtk_image_new_from_icon_name("application-x-executable-symbolic");
-    gtk_image_set_pixel_size(image, 24); adw_action_row_add_prefix(row, image);
-    g_object_set(row, "activatable", 1, NULL);
-    g_object_set_data_full(row, "pharos-value", strdup(id), free);
-    ON(row, "activated", app_picked, p);
-    return 1;
-}
-static int by_name(W a, W b) { return g_utf8_collate(g_app_info_get_display_name(a), g_app_info_get_display_name(b)); }
-static void push(W from, W page, const char *title) {
-    W view = adw_toolbar_view_new();
-    adw_toolbar_view_add_top_bar(view, adw_header_bar_new()); adw_toolbar_view_set_content(view, page);
-    adw_navigation_view_push(above(from, "AdwNavigationView"), adw_navigation_page_new(view, title));
-}
-static void choose_app(W b, Page *p) {
-    W page = adw_preferences_page_new(), seen = group(page, T("Seen Recently"), NULL), all = group(page, T("Applications"), NULL);
-    char text[sizeof p->by_app.text], *rest = text, *one;
-    int any = 0;
-    strcpy(text, p->by_app.text);
-    while ((one = strsep(&rest, "\n"))) {
-        W app;
-        one[strcspn(one, " ")] = 0;
-        if (!*one || !(app = app_of(one))) continue;
-        any |= offer(p, seen, app);
-        g_object_unref(app);
-    }
-    gtk_widget_set_visible(seen, any);
-    struct list *apps = g_list_sort(g_app_info_get_all(), by_name);
-    for (struct list *a = apps; a; a = a->next) {
-        if (g_app_info_should_show(a->data)) offer(p, all, a->data);
-    }
-    g_list_free_full(apps, g_object_unref);
-    push(b, page, T("Add App"));
-}
+static void add_app(W b, Page *p) { choose_app(b, p->by_app.text, listed, app_picked, p); }
 
 /* ---- what the person does */
 static void try_again(W b, Page *p) { (void)b; say_number(p, ENABLED, 1); }
@@ -475,11 +403,11 @@ void open_dpi(W from) {
     p->relayed = dim(line(g, T("Relayed connections"), "")); p->treated = dim(line(g, T("With a method"), "")); p->moved = dim(line(g, T("Data relayed"), ""));
 
     g = p->apps.group = only_on(p, group(page, T("Apps"), ""));
-    p->row[SELECTED] = choice(p, g, T("Applies to"), (const char *[]){T("Whole computer"), T("Chosen apps"), NULL}, scope_picked);
-    row = line(g, T("Add App…"), ""); g_object_set(row, "activatable", 1, NULL); ON(row, "activated", choose_app, p);
+    p->row[SELECTED] = choice(g, T("Applies to"), (const char *const[]){T("Whole computer"), T("Chosen apps"), NULL}, scope_picked, p);
+    row = line(g, T("Add App…"), ""); g_object_set(row, "activatable", 1, NULL); ON(row, "activated", add_app, p);
 
     g = only_on(p, group(page, T("Methods"), NULL));
-    p->level = choice(p, g, T("Level"), (const char *[]){T("Standard"), T("Strong"), T("Strongest"), T("Custom"), NULL}, level_picked);
+    p->level = choice(g, T("Level"), (const char *const[]){T("Standard"), T("Strong"), T("Strongest"), T("Custom"), NULL}, level_picked, p);
     toggle(p, g, FALLBACK, T("Try another method when a connection does not open"), T("If a site cuts the connection before it answers, the next method follows by itself. What worked is remembered for an hour."));
 
     g = only_on(p, group(page, "HTTPS", T("Splitting and the measured fake packet apply to every site, the other methods only to sites added by hand.")));
@@ -490,7 +418,7 @@ void open_dpi(W from) {
     toggle(p, g, FAKE, T("Send a fake first message"), T("One with another site name goes ahead and does not reach the server. Experimental."));
     p->fake_host = entry(g, T("Fake site name"), fake_host_typed, p);
     toggle(p, g, AUTOTTL, T("Find the lifetime automatically"), T("In every network the way to the provider is measured, so that the packet passes the filter but does not reach the server."));
-    p->row[TTL] = adw_spin_row_new_with_range(1, 32, 1);
+    p->row[TTL] = adw_spin_row_new_with_range(1, 32, 1); calm(p->row[TTL]);
     g_object_set(p->row[TTL], "title", T("Lifetime (TTL)"), NULL);
     ON(p->row[TTL], "notify::value", ttl_picked, p); adw_preferences_group_add(g, p->row[TTL]);
     toggle(p, g, BADSEQ, T("Wrong sequence number"), T("Not recommended: filters that follow the numbers ignore such a packet."));
@@ -506,7 +434,7 @@ void open_dpi(W from) {
 
     g = only_on(p, group(page, T("Secure DNS"), T("Gets past blocks made with false DNS answers.")));
     toggle(p, g, DNS, T("Encrypt DNS lookups"), T("Names in the local network and lookups inside a VPN go as they are."));
-    p->row[PROVIDER] = choice(p, g, T("Provider"), (const char *[]){"Cloudflare", "Google", "Quad9", "AdGuard", "Yandex", NULL}, provider_picked);
+    p->row[PROVIDER] = choice(g, T("Provider"), (const char *const[]){"Cloudflare", "Google", "Quad9", "AdGuard", "Yandex", NULL}, provider_picked, p);
     p->lookups = line(g, T("Lookups"), "");
     button(p->lookups, T("Flush DNS Cache"), flush, p);
 
@@ -531,6 +459,6 @@ void open_dpi(W from) {
     for (int i = 0; i < p->n_only_on; i++) gtk_widget_set_visible(p->only_on[i], 0);
     gtk_widget_set_visible(p->by_app.group, 0); gtk_widget_set_visible(p->row[BOOT], 0); gtk_widget_set_visible(p->check, 0); gtk_widget_set_visible(p->notice, 0);
     g_object_set_data_full(page, "pharos-dpi", p, gone);
-    push(from, page, "DPI Bypass");
+    push_page(from, page, "DPI Bypass");
     reach(p);
 }

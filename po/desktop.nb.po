@@ -1196,3 +1196,276 @@ msgstr "Uten passord kan hvem som helst bruke denne datamaskinen, og apper kan f
 
 msgid "Remove Password…"
 msgstr "Fjern passord…"
+
+msgid "Save Clip"
+msgstr "Lagre klipp"
+
+msgid "Screen Privacy"
+msgstr "Skjermpersonvern"
+
+msgid "%d sec"
+msgstr "%d s"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer er satt på pause"
+
+msgid "Not enough free space on the disk"
+msgstr "Ikke nok ledig plass på disken"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "Skjermen kan ikke tas opp akkurat nå"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer er av"
+
+msgid "Turn On"
+msgstr "Slå på"
+
+msgid "Recent Clips"
+msgstr "Nylige klipp"
+
+msgid "Open Folder"
+msgstr "Åpne mappe"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Slå av Replay Buffer"
+
+msgid "Replay Buffer Settings…"
+msgstr "Innstillinger for Replay Buffer…"
+
+msgid "Shortening…"
+msgstr "Forkorter…"
+
+msgid "Saving…"
+msgstr "Lagrer…"
+
+msgid "Clip Shortened"
+msgstr "Klippet er forkortet"
+
+msgid "Clip Ready"
+msgstr "Klippet er klart"
+
+msgid "The previous version is in the Trash."
+msgstr "Den forrige versjonen ligger i papirkurven."
+
+msgid "Nothing to Save Yet"
+msgstr "Ingenting å lagre ennå"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "Klippet kunne ikke lagres"
+
+msgid "Close"
+msgstr "Lukk"
+
+msgid "Edit Clip"
+msgstr "Rediger klipp"
+
+msgid "Opens when it is ready"
+msgstr "Åpnes når det er klart"
+
+msgid "Last %d min"
+msgstr "Siste %d min"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "Opptaket ble stoppet fordi Skjermpersonvern trenger en oppdatering av PharOS."
+
+msgid "%d hr"
+msgstr "%d t"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Holder alltid de siste minuttene av skjermen klare; en snarvei lagrer dem som et klipp."
+
+msgid "Recording"
+msgstr "Tar opp"
+
+msgid "Waits while the screen is locked"
+msgstr "Venter mens skjermen er låst"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Markert: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Flytte de markerte klippene til papirkurven? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "Du kan hente dem tilbake fra papirkurven."
+
+msgid "Show All (%d)"
+msgstr "Vis alle (%d)"
+
+msgid "Show Less"
+msgstr "Vis færre"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Legg til en spesialtast (⌘ ⌥ ⌃ ⇧) eller bruk en F-tast."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Disse tastene er allerede i bruk. Velg andre."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Trykk på de nye tastene. Slettetasten fjerner snarveien, Esc avbryter."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "Høyst %1$s, %2$s per minutt. Mye mindre når lite beveger seg på skjermen. Hvert klipp tar omtrent like mye til."
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Ready to Save"
+msgstr "Klart til å lagres"
+
+msgid "Clips"
+msgstr "Klipp"
+
+msgid "Select"
+msgstr "Marker"
+
+msgid "Clips you save appear here."
+msgstr "Klipp du lagrer, vises her."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Slå Replay Buffer på eller av"
+
+msgid "Length and Quality"
+msgstr "Lengde og kvalitet"
+
+msgid "Length"
+msgstr "Lengde"
+
+msgid "Space on the disk"
+msgstr "Plass på disken"
+
+msgid "Main display"
+msgstr "Hovedskjerm"
+
+msgid "Resolution"
+msgstr "Oppløsning"
+
+msgid "As on the display"
+msgstr "Som på skjermen"
+
+msgid "Frame Rate"
+msgstr "Bildefrekvens"
+
+msgid "Quality"
+msgstr "Kvalitet"
+
+msgid "Low"
+msgstr "Lav"
+
+msgid "Fair"
+msgstr "Middels"
+
+msgid "High"
+msgstr "Høy"
+
+msgid "Highest"
+msgstr "Høyest"
+
+msgid "File Format"
+msgstr "Filformat"
+
+msgid "Show the mouse pointer"
+msgstr "Vis musepekeren"
+
+msgid "Record"
+msgstr "Ta opp"
+
+msgid "Whole screen"
+msgstr "Hele skjermen"
+
+msgid "Selected apps"
+msgstr "Valgte apper"
+
+msgid "Record without Screen Privacy"
+msgstr "Ta opp uten Skjermpersonvern"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Klippene inneholder da alt usensurert, med lyd. Andre apper ser fortsatt den sensurerte skjermen."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Bare vinduene og lyden til disse appene tas opp."
+
+msgid "System Sound"
+msgstr "Systemlyd"
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "På et eget spor, slik at den kan endres senere."
+
+msgid "Microphone Volume"
+msgstr "Mikrofonvolum"
+
+msgid "Noise Suppression"
+msgstr "Støyreduksjon"
+
+msgid "Strength"
+msgstr "Styrke"
+
+msgid "Silence below"
+msgstr "Stillhet under"
+
+msgid "Cut low rumble"
+msgstr "Fjern dyp rumling"
+
+msgid "Microphone Priority"
+msgstr "Mikrofonprioritet"
+
+msgid "Saving"
+msgstr "Lagring"
+
+msgid "Show a notice after saving"
+msgstr "Vis en melding etter lagring"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "Med knapper for å redigere eller forkorte klippet med en gang."
+
+msgid "Play a sound"
+msgstr "Spill en lyd"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Hold ledig på disken (GB)"
+
+msgid "Recording stops when there is less."
+msgstr "Opptaket stopper når det er mindre."
+
+msgid "Folder"
+msgstr "Mappe"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Choose…"
+msgstr "Velg…"
+
+msgid "Blurred"
+msgstr "Uskarp"
+
+msgid "Pixelated"
+msgstr "Pikselert"
+
+msgid "Black"
+msgstr "Svart"
+
+msgid "Hidden"
+msgstr "Skjult"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "I skjermbilder, opptak og delte skjermer blir appene som velges her, sensurert, og lyden deres utelates. På din egen skjerm forblir alt som det er."
+
+msgid "Censor Notifications"
+msgstr "Sensurer varslinger"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "Save a clip of the last minutes"
+msgstr "Lagre et klipp av de siste minuttene"

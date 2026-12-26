@@ -37,3 +37,20 @@ label.pharos-section { font-size: 0.82em; font-weight: 700; opacity: 0.55; paddi
 .pharos-files placessidebar row image:first-child { color: var(--accent-color); }
 .pharos-files placessidebar row { min-height: 28px; border-radius: 8px; }
 label.pharos-folder { font-weight: 800; font-size: 1.08em; padding: 0 8px; }
+
+/* the clips of Replay Buffer */
+.pharos-clip { border-radius: 10px; background-color: alpha(currentColor, .08); }
+.pharos-clip-length { margin: 6px; padding: 1px 6px; border-radius: 6px; color: white; background-color: rgba(0, 0, 0, .6); font-size: .8em; }
+.pharos-clip-tools { margin: 6px; opacity: 0; transition: opacity .15s; }
+.pharos-clip-tools button { min-width: 26px; min-height: 26px; padding: 0; border-radius: 13px; color: white; background-color: rgba(0, 0, 0, .6); }
+flowboxchild:hover .pharos-clip-tools, flowboxchild:focus-within .pharos-clip-tools { opacity: 1; }
+flowboxchild.chosen { background-color: alpha(@accent_bg_color, .35); }
+
+/* Video Editor (system/replay/editor.js), dark on light glass, too */
+window.pharos-editor { background-color: alpha(#170d2c, 0.85); }
+.pharos-editor-view { border-radius: 14px; background: #07040f; }
+.pharos-editor-sign { padding: 5px 14px; border-radius: 99px; color: #ffffff; background: alpha(#1a1030, 0.85); font-weight: 600; }
+button.pharos-editor-play { min-width: 44px; min-height: 44px; }
+.pharos-editor-lines { border-radius: 14px; background: #120b24; color: #ffffff; }
+.pharos-editor-lanes { padding: 0 2px 0 6px; }
+.pharos-editor-danger { color: var(--destructive-color); }

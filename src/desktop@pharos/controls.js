@@ -20,7 +20,7 @@ import {findApp} from './util.js';
 
 const {CENTER} = Clutter.ActorAlign;
 const {VERTICAL} = Clutter.Orientation;
-const DPI = '/run/pharos-dpi.sock';
+const DPI = '/run/pharos-dpi.sock', OURS = 'org.gnome.shell.extensions.pharos';
 
 const text = (words, style) => new St.Label({text: words, style_class: style, y_align: CENTER});
 
@@ -116,6 +116,9 @@ export function controls(quick, pages, leave, show) {
         screenshot: action(display, _('Screenshot'), 'camera-photo-symbolic', showScreenshotUI),
         recording: action(display, _('Screen Recording'), 'camera-video-symbolic', showScreenRecordingUI,
             () => Main.screenshotUI._screencastSupported, Main.screenshotUI._castButton),
+        replay: key(display, `${OURS}.replay`, 'enabled', 'Replay Buffer', 'pharos-replay-symbolic'),
+        clip: action(display, _('Save Clip'), 'edit-cut-symbolic', pages.save),
+        privacy: key(display, `${OURS}.privacy`, 'enabled', _('Screen Privacy'), 'view-conceal-symbolic'),
 
         sound: level(sound, _('Sound'), 'audio-volume-high-symbolic', ['audio-volume-low-symbolic', 'audio-volume-high-symbolic'], pages.volume, quick._volumeOutput,
             () => round('audio-speakers-symbolic', _('Output'), () => show(pages.sound))),
@@ -153,7 +156,7 @@ export function controls(quick, pages, leave, show) {
         }),
         lock: action(system, _('Lock Screen'), 'system-lock-screen-symbolic', () => actions.activateLockScreen(), () => actions.canLockScreen, actions),
         sleep: action(system, _('Sleep'), 'weather-clear-night-symbolic', () => actions.activateSuspend(), () => actions.canSuspend, actions),
-        dock: key(system, 'org.gnome.shell.extensions.pharos', 'dock-autohide', _('Hide the Dock'), 'user-desktop-symbolic'),
+        dock: key(system, OURS, 'dock-autohide', _('Hide the Dock'), 'user-desktop-symbolic'),
         location: key(system, 'org.gnome.system.location', 'enabled', _('Location Services'), 'find-location-symbolic'),
         settings: action(system, _('System Settings'), 'org.gnome.Settings-symbolic', () => findApp('org.gnome.Settings.desktop').activate()),
         update: action(system, _('Software Update'), 'software-update-available-symbolic', () => findApp('org.pharos.Update.desktop').activate()),

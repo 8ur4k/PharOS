@@ -97,3 +97,294 @@ msgstr "Το PharOS %s είναι έτοιμο για εγκατάσταση"
 
 msgid "Updates are ready to install"
 msgstr "Οι ενημερώσεις είναι έτοιμες για εγκατάσταση"
+
+msgid "None"
+msgstr "Κανένα"
+
+msgid "Blurred"
+msgstr "Θόλωμα"
+
+msgid "Pixelated"
+msgstr "Pixel"
+
+msgid "Black"
+msgstr "Μαύρο"
+
+msgid "%s (edited)"
+msgstr "%s (επεξεργασμένο)"
+
+msgid "This video can’t be played."
+msgstr "Δεν είναι δυνατή η αναπαραγωγή αυτού του βίντεο."
+
+msgid "Undo"
+msgstr "Αναίρεση"
+
+msgid "Redo"
+msgstr "Επανάληψη"
+
+msgid "Remove all edits"
+msgstr "Αφαίρεση όλων των αλλαγών"
+
+msgid "Save with Other Settings…"
+msgstr "Αποθήκευση με άλλες ρυθμίσεις…"
+
+msgid "Save Settings…"
+msgstr "Ρυθμίσεις αποθήκευσης…"
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Shortcuts"
+msgstr "Συντομεύσεις"
+
+msgid "Play"
+msgstr "Αναπαραγωγή"
+
+msgid "Pause"
+msgstr "Παύση"
+
+msgid "Go to Start"
+msgstr "Μετάβαση στην αρχή"
+
+msgid "Back 5 Seconds"
+msgstr "Πίσω 5 δευτερόλεπτα"
+
+msgid "Forward 5 Seconds"
+msgstr "Εμπρός 5 δευτερόλεπτα"
+
+msgid "Go to End"
+msgstr "Μετάβαση στο τέλος"
+
+msgid "Save This Frame as a Picture"
+msgstr "Αποθήκευση αυτού του καρέ ως εικόνας"
+
+msgid "Split"
+msgstr "Διαχωρισμός"
+
+msgid "Split at the playhead"
+msgstr "Διαχωρισμός στην κεφαλή αναπαραγωγής"
+
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgid "Delete the selected part"
+msgstr "Διαγραφή του επιλεγμένου τμήματος"
+
+msgid "Zoom Out"
+msgstr "Σμίκρυνση"
+
+msgid "Zoom In"
+msgstr "Μεγέθυνση"
+
+msgid "Show the Whole Video"
+msgstr "Εμφάνιση ολόκληρου του βίντεο"
+
+msgid "Right click"
+msgstr "Δεξί κλικ"
+
+msgid "Effects and volume of a part"
+msgstr "Εφέ και ένταση ήχου ενός τμήματος"
+
+msgid "Click or drag"
+msgstr "Κλικ ή μεταφορά"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "Επιλογή τμήματος ή εύρους, με ⇧ περισσότερων"
+
+msgid "Ruler"
+msgstr "Χάρακας"
+
+msgid "Move the playhead"
+msgstr "Μετακίνηση της κεφαλής αναπαραγωγής"
+
+msgid "Space"
+msgstr "Διάστημα"
+
+msgid "Play or pause"
+msgstr "Αναπαραγωγή ή παύση"
+
+msgid "Mute"
+msgstr "Σίγαση"
+
+msgid "One frame, with ⇧ one second"
+msgstr "Ένα καρέ, με ⇧ ένα δευτερόλεπτο"
+
+msgid "⌃ and scroll"
+msgstr "⌃ και κύλιση"
+
+msgid "Zoom"
+msgstr "Ζουμ"
+
+msgid "⇧ and scroll"
+msgstr "⇧ και κύλιση"
+
+msgid "Move the time line"
+msgstr "Μετακίνηση της γραμμής χρόνου"
+
+msgid "Select All"
+msgstr "Επιλογή όλων"
+
+msgid "Length of the Result"
+msgstr "Διάρκεια αποτελέσματος"
+
+msgid "Join Sound"
+msgstr "Ένωση ήχου"
+
+msgid "Separate Sound"
+msgstr "Διαχωρισμός ήχου"
+
+msgid "Show the sound together with the picture again"
+msgstr "Εμφάνιση του ήχου ξανά μαζί με την εικόνα"
+
+msgid "Edit each sound in a row of its own"
+msgstr "Επεξεργασία κάθε ήχου σε δική του γραμμή"
+
+msgid "Picture"
+msgstr "Εικόνα"
+
+msgid "Picture and Sound"
+msgstr "Εικόνα και ήχος"
+
+msgid "System Sound"
+msgstr "Ήχος συστήματος"
+
+msgid "Microphone"
+msgstr "Μικρόφωνο"
+
+msgid "Sound"
+msgstr "Ήχος"
+
+msgid "Select the Whole Row"
+msgstr "Επιλογή ολόκληρης της γραμμής"
+
+msgid "Unmute"
+msgstr "Αναίρεση σίγασης"
+
+msgid "A gap: black and silent"
+msgstr "Κενό: μαύρο και χωρίς ήχο"
+
+msgid "Not part of the result"
+msgstr "Δεν ανήκει στο αποτέλεσμα"
+
+msgid "Fade"
+msgstr "Ομαλή μετάβαση"
+
+msgid "Muted"
+msgstr "Σε σίγαση"
+
+msgid "Put Back"
+msgstr "Επαναφορά"
+
+msgid "Close Gap"
+msgstr "Κλείσιμο κενού"
+
+msgid "Effects"
+msgstr "Εφέ"
+
+msgid "Volume"
+msgstr "Ένταση ήχου"
+
+msgid "Fade in from black"
+msgstr "Σταδιακή εμφάνιση από μαύρο"
+
+msgid "Fade out to black"
+msgstr "Σταδιακό σβήσιμο σε μαύρο"
+
+msgid "Level"
+msgstr "Επίπεδο"
+
+msgid "Fade in"
+msgstr "Σταδιακή αύξηση"
+
+msgid "Fade out"
+msgstr "Σταδιακή μείωση"
+
+msgid "Picture saved"
+msgstr "Η εικόνα αποθηκεύτηκε"
+
+msgid "Show in Files"
+msgstr "Εμφάνιση στα Αρχεία"
+
+msgid "The picture could not be saved."
+msgstr "Δεν ήταν δυνατή η αποθήκευση της εικόνας."
+
+msgid "Save as"
+msgstr "Αποθήκευση ως"
+
+msgid "A Copy"
+msgstr "Αντίγραφο"
+
+msgid "Replace the Original"
+msgstr "Αντικατάσταση του πρωτοτύπου"
+
+msgid "Format"
+msgstr "Μορφή"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Quality"
+msgstr "Ποιότητα"
+
+msgid "Like the Original"
+msgstr "Όπως το πρωτότυπο"
+
+msgid "High"
+msgstr "Υψηλή"
+
+msgid "Fair"
+msgstr "Μέτρια"
+
+msgid "Low"
+msgstr "Χαμηλή"
+
+msgid "Resolution"
+msgstr "Ανάλυση"
+
+msgid "Frame Rate"
+msgstr "Ρυθμός καρέ"
+
+msgid "Keep Separate Sounds"
+msgstr "Διατήρηση ξεχωριστών ήχων"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "Ο ήχος συστήματος και το μικρόφωνο μπορούν να υποβληθούν ξανά σε επεξεργασία αργότερα."
+
+msgid "Reduce Microphone Noise"
+msgstr "Μείωση θορύβου μικροφώνου"
+
+msgid "Length %s, about %s"
+msgstr "Διάρκεια %s, περίπου %s"
+
+msgid "The original goes to the Trash."
+msgstr "Το πρωτότυπο μεταφέρεται στον Κάδο."
+
+msgid "Save the changes?"
+msgstr "Αποθήκευση των αλλαγών;"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "Αν δεν τις αποθηκεύσετε, οι αλλαγές σας θα χαθούν."
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Don’t Save"
+msgstr "Να μην αποθηκευτούν"
+
+msgid "Video Editor"
+msgstr "Επεξεργασία βίντεο"
+
+msgid "The video could not be opened."
+msgstr "Δεν ήταν δυνατό το άνοιγμα του βίντεο."
+
+msgid "Videos"
+msgstr "Βίντεο"
+
+msgid "Open a Video"
+msgstr "Άνοιγμα βίντεο"
+
+msgid "Cut and edit clips"
+msgstr "Κοπή και επεξεργασία κλιπ"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "βίντεο;επεξεργασία;κοπή;σύντμηση;κλιπ;replay;"

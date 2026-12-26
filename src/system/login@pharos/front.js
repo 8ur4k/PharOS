@@ -8,7 +8,7 @@ import St from 'gi://St';
 
 import {UserWidget} from 'resource:///org/gnome/shell/ui/userWidget.js';
 
-const _ = text => Gettext.dgettext('pharos-desktop', text);
+export const _ = text => Gettext.dgettext('pharos-desktop', text);
 
 const COLUMN = 0.225, TOP = 0.40, GAP = 0.035;
 

@@ -81,6 +81,13 @@
 		<package name="plymouth-plugin-script"/>
 		<!-- pw-metadata: the sound mixer and Settings speak through it -->
 		<package name="pipewire-utils"/>
+		<!-- Replay Buffer and the video editor, see src/update.sh -->
+		<package name="pipewire-gstreamer"/>
+		<package name="gstreamer1-plugins-good"/>
+		<package name="gstreamer1-plugins-bad-free"/>
+		<package name="gstreamer1-plugin-libav"/>
+		<package name="gstreamer1-plugin-gtk4"/>
+		<package name="gstreamer1-plugin-openh264"/>
 		<!-- logos and pictures without the name of Fedora -->
 		<package name="generic-logos"/>
 		<ignore name="fedora-logos*"/>

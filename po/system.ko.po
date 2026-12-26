@@ -97,3 +97,294 @@ msgstr "PharOS %s을(를) 설치할 준비가 됨"
 
 msgid "Updates are ready to install"
 msgstr "업데이트를 설치할 준비가 됨"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Blurred"
+msgstr "흐리게"
+
+msgid "Pixelated"
+msgstr "픽셀화"
+
+msgid "Black"
+msgstr "검은색"
+
+msgid "%s (edited)"
+msgstr "%s(편집됨)"
+
+msgid "This video can’t be played."
+msgstr "이 비디오를 재생할 수 없습니다."
+
+msgid "Undo"
+msgstr "실행 취소"
+
+msgid "Redo"
+msgstr "실행 복귀"
+
+msgid "Remove all edits"
+msgstr "모든 편집 제거"
+
+msgid "Save with Other Settings…"
+msgstr "다른 설정으로 저장…"
+
+msgid "Save Settings…"
+msgstr "저장 설정…"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Shortcuts"
+msgstr "단축키"
+
+msgid "Play"
+msgstr "재생"
+
+msgid "Pause"
+msgstr "일시 정지"
+
+msgid "Go to Start"
+msgstr "처음으로 이동"
+
+msgid "Back 5 Seconds"
+msgstr "5초 뒤로"
+
+msgid "Forward 5 Seconds"
+msgstr "5초 앞으로"
+
+msgid "Go to End"
+msgstr "끝으로 이동"
+
+msgid "Save This Frame as a Picture"
+msgstr "이 프레임을 그림으로 저장"
+
+msgid "Split"
+msgstr "분할"
+
+msgid "Split at the playhead"
+msgstr "재생헤드에서 분할"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Delete the selected part"
+msgstr "선택한 부분 삭제"
+
+msgid "Zoom Out"
+msgstr "축소"
+
+msgid "Zoom In"
+msgstr "확대"
+
+msgid "Show the Whole Video"
+msgstr "전체 비디오 보기"
+
+msgid "Right click"
+msgstr "오른쪽 클릭"
+
+msgid "Effects and volume of a part"
+msgstr "부분의 효과 및 음량"
+
+msgid "Click or drag"
+msgstr "클릭 또는 드래그"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "부분 또는 범위 선택, ⇧로 여러 개 선택"
+
+msgid "Ruler"
+msgstr "눈금자"
+
+msgid "Move the playhead"
+msgstr "재생헤드 이동"
+
+msgid "Space"
+msgstr "스페이스"
+
+msgid "Play or pause"
+msgstr "재생 또는 일시 정지"
+
+msgid "Mute"
+msgstr "소리 끔"
+
+msgid "One frame, with ⇧ one second"
+msgstr "한 프레임, ⇧로 1초"
+
+msgid "⌃ and scroll"
+msgstr "⌃ 및 스크롤"
+
+msgid "Zoom"
+msgstr "확대/축소"
+
+msgid "⇧ and scroll"
+msgstr "⇧ 및 스크롤"
+
+msgid "Move the time line"
+msgstr "타임라인 이동"
+
+msgid "Select All"
+msgstr "전체 선택"
+
+msgid "Length of the Result"
+msgstr "결과물 길이"
+
+msgid "Join Sound"
+msgstr "사운드 결합"
+
+msgid "Separate Sound"
+msgstr "사운드 분리"
+
+msgid "Show the sound together with the picture again"
+msgstr "사운드를 다시 화면과 함께 표시"
+
+msgid "Edit each sound in a row of its own"
+msgstr "각 사운드를 별도의 행에서 편집"
+
+msgid "Picture"
+msgstr "화면"
+
+msgid "Picture and Sound"
+msgstr "화면 및 사운드"
+
+msgid "System Sound"
+msgstr "시스템 사운드"
+
+msgid "Microphone"
+msgstr "마이크"
+
+msgid "Sound"
+msgstr "사운드"
+
+msgid "Select the Whole Row"
+msgstr "전체 행 선택"
+
+msgid "Unmute"
+msgstr "음소거 해제"
+
+msgid "A gap: black and silent"
+msgstr "빈 부분: 검은색 화면, 무음"
+
+msgid "Not part of the result"
+msgstr "결과물에 포함되지 않음"
+
+msgid "Fade"
+msgstr "페이드"
+
+msgid "Muted"
+msgstr "음소거됨"
+
+msgid "Put Back"
+msgstr "되돌려 놓기"
+
+msgid "Close Gap"
+msgstr "빈 부분 닫기"
+
+msgid "Effects"
+msgstr "효과"
+
+msgid "Volume"
+msgstr "음량"
+
+msgid "Fade in from black"
+msgstr "검은색에서 페이드 인"
+
+msgid "Fade out to black"
+msgstr "검은색으로 페이드 아웃"
+
+msgid "Level"
+msgstr "단계"
+
+msgid "Fade in"
+msgstr "페이드 인"
+
+msgid "Fade out"
+msgstr "페이드 아웃"
+
+msgid "Picture saved"
+msgstr "그림이 저장됨"
+
+msgid "Show in Files"
+msgstr "파일에서 보기"
+
+msgid "The picture could not be saved."
+msgstr "그림을 저장할 수 없습니다."
+
+msgid "Save as"
+msgstr "저장 방식"
+
+msgid "A Copy"
+msgstr "복사본"
+
+msgid "Replace the Original"
+msgstr "원본 대치"
+
+msgid "Format"
+msgstr "포맷"
+
+msgid "Codec"
+msgstr "코덱"
+
+msgid "Quality"
+msgstr "품질"
+
+msgid "Like the Original"
+msgstr "원본과 동일"
+
+msgid "High"
+msgstr "높음"
+
+msgid "Fair"
+msgstr "중간"
+
+msgid "Low"
+msgstr "낮음"
+
+msgid "Resolution"
+msgstr "해상도"
+
+msgid "Frame Rate"
+msgstr "프레임률"
+
+msgid "Keep Separate Sounds"
+msgstr "사운드를 분리된 상태로 유지"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "시스템 사운드와 마이크를 나중에 다시 편집할 수 있습니다."
+
+msgid "Reduce Microphone Noise"
+msgstr "마이크 소음 줄이기"
+
+msgid "Length %s, about %s"
+msgstr "길이 %s, 약 %s"
+
+msgid "The original goes to the Trash."
+msgstr "원본은 휴지통으로 이동합니다."
+
+msgid "Save the changes?"
+msgstr "변경사항을 저장하겠습니까?"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "저장하지 않으면 변경사항이 유실됩니다."
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Don’t Save"
+msgstr "저장 안 함"
+
+msgid "Video Editor"
+msgstr "비디오 편집기"
+
+msgid "The video could not be opened."
+msgstr "비디오를 열 수 없습니다."
+
+msgid "Videos"
+msgstr "비디오"
+
+msgid "Open a Video"
+msgstr "비디오 열기"
+
+msgid "Cut and edit clips"
+msgstr "클립 자르기 및 편집"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "비디오;편집;자르기;다듬기;클립;replay;"

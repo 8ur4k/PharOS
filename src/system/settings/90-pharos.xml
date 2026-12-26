@@ -6,5 +6,7 @@
   <KeyListEntry name="quit-app" description="Quit the app in front"/>
   <KeyListEntry name="close-window" description="Close the window"/>
   <KeyListEntry name="force-quit" description="Force quit apps"/>
+  <KeyListEntry name="replay-save" description="Save a clip of the last minutes"/>
+  <KeyListEntry name="replay-toggle" description="Turn Replay Buffer on or off"/>
   <KeyListEntry name="dock-hiding" description="Turn Dock hiding on or off"/>
 </KeyListEntries>

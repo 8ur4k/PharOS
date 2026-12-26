@@ -97,3 +97,294 @@ msgstr "PharOS %s está listo para instalarse"
 
 msgid "Updates are ready to install"
 msgstr "Las actualizaciones están listas para instalarse"
+
+msgid "None"
+msgstr "Ninguna"
+
+msgid "Blurred"
+msgstr "Desenfocada"
+
+msgid "Pixelated"
+msgstr "Pixelada"
+
+msgid "Black"
+msgstr "Negra"
+
+msgid "%s (edited)"
+msgstr "%s (editado)"
+
+msgid "This video can’t be played."
+msgstr "No se puede reproducir este vídeo."
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Redo"
+msgstr "Rehacer"
+
+msgid "Remove all edits"
+msgstr "Eliminar todos los cambios"
+
+msgid "Save with Other Settings…"
+msgstr "Guardar con otros ajustes…"
+
+msgid "Save Settings…"
+msgstr "Ajustes para guardar…"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Shortcuts"
+msgstr "Funciones rápidas"
+
+msgid "Play"
+msgstr "Reproducir"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Go to Start"
+msgstr "Ir al principio"
+
+msgid "Back 5 Seconds"
+msgstr "Retroceder 5 segundos"
+
+msgid "Forward 5 Seconds"
+msgstr "Avanzar 5 segundos"
+
+msgid "Go to End"
+msgstr "Ir al final"
+
+msgid "Save This Frame as a Picture"
+msgstr "Guardar este fotograma como imagen"
+
+msgid "Split"
+msgstr "Dividir"
+
+msgid "Split at the playhead"
+msgstr "Dividir en el cursor de reproducción"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete the selected part"
+msgstr "Eliminar la parte seleccionada"
+
+msgid "Zoom Out"
+msgstr "Reducir"
+
+msgid "Zoom In"
+msgstr "Ampliar"
+
+msgid "Show the Whole Video"
+msgstr "Mostrar todo el vídeo"
+
+msgid "Right click"
+msgstr "Clic derecho"
+
+msgid "Effects and volume of a part"
+msgstr "Efectos y volumen de una parte"
+
+msgid "Click or drag"
+msgstr "Hacer clic o arrastrar"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "Seleccionar una parte o un intervalo, con ⇧ varios"
+
+msgid "Ruler"
+msgstr "Regla"
+
+msgid "Move the playhead"
+msgstr "Mover el cursor de reproducción"
+
+msgid "Space"
+msgstr "Espacio"
+
+msgid "Play or pause"
+msgstr "Reproducir o poner en pausa"
+
+msgid "Mute"
+msgstr "Silenciar"
+
+msgid "One frame, with ⇧ one second"
+msgstr "Un fotograma, con ⇧ un segundo"
+
+msgid "⌃ and scroll"
+msgstr "⌃ y desplazar"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "⇧ and scroll"
+msgstr "⇧ y desplazar"
+
+msgid "Move the time line"
+msgstr "Mover la línea de tiempo"
+
+msgid "Select All"
+msgstr "Seleccionar todo"
+
+msgid "Length of the Result"
+msgstr "Duración del resultado"
+
+msgid "Join Sound"
+msgstr "Unir sonido"
+
+msgid "Separate Sound"
+msgstr "Separar sonido"
+
+msgid "Show the sound together with the picture again"
+msgstr "Volver a mostrar el sonido junto con la imagen"
+
+msgid "Edit each sound in a row of its own"
+msgstr "Editar cada sonido en su propia fila"
+
+msgid "Picture"
+msgstr "Imagen"
+
+msgid "Picture and Sound"
+msgstr "Imagen y sonido"
+
+msgid "System Sound"
+msgstr "Sonido del sistema"
+
+msgid "Microphone"
+msgstr "Micrófono"
+
+msgid "Sound"
+msgstr "Sonido"
+
+msgid "Select the Whole Row"
+msgstr "Seleccionar toda la fila"
+
+msgid "Unmute"
+msgstr "Activar sonido"
+
+msgid "A gap: black and silent"
+msgstr "Un hueco: negro y en silencio"
+
+msgid "Not part of the result"
+msgstr "No forma parte del resultado"
+
+msgid "Fade"
+msgstr "Fundido"
+
+msgid "Muted"
+msgstr "Silenciado"
+
+msgid "Put Back"
+msgstr "Restaurar"
+
+msgid "Close Gap"
+msgstr "Cerrar hueco"
+
+msgid "Effects"
+msgstr "Efectos"
+
+msgid "Volume"
+msgstr "Volumen"
+
+msgid "Fade in from black"
+msgstr "Fundido de entrada desde negro"
+
+msgid "Fade out to black"
+msgstr "Fundido de salida a negro"
+
+msgid "Level"
+msgstr "Nivel"
+
+msgid "Fade in"
+msgstr "Fundido de entrada"
+
+msgid "Fade out"
+msgstr "Fundido de salida"
+
+msgid "Picture saved"
+msgstr "Imagen guardada"
+
+msgid "Show in Files"
+msgstr "Mostrar en Archivos"
+
+msgid "The picture could not be saved."
+msgstr "No se ha podido guardar la imagen."
+
+msgid "Save as"
+msgstr "Guardar como"
+
+msgid "A Copy"
+msgstr "Copia"
+
+msgid "Replace the Original"
+msgstr "Reemplazar el original"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "Codec"
+msgstr "Códec"
+
+msgid "Quality"
+msgstr "Calidad"
+
+msgid "Like the Original"
+msgstr "Como el original"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Fair"
+msgstr "Media"
+
+msgid "Low"
+msgstr "Baja"
+
+msgid "Resolution"
+msgstr "Resolución"
+
+msgid "Frame Rate"
+msgstr "Fotogramas por segundo"
+
+msgid "Keep Separate Sounds"
+msgstr "Mantener los sonidos separados"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "El sonido del sistema y el micrófono se podrán volver a editar más adelante."
+
+msgid "Reduce Microphone Noise"
+msgstr "Reducir el ruido del micrófono"
+
+msgid "Length %s, about %s"
+msgstr "Duración %s, unos %s"
+
+msgid "The original goes to the Trash."
+msgstr "El original se traslada a la papelera."
+
+msgid "Save the changes?"
+msgstr "¿Guardar los cambios?"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "Si no guardas, se perderán los cambios."
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Don’t Save"
+msgstr "No guardar"
+
+msgid "Video Editor"
+msgstr "Editor de vídeo"
+
+msgid "The video could not be opened."
+msgstr "No se ha podido abrir el vídeo."
+
+msgid "Videos"
+msgstr "Vídeos"
+
+msgid "Open a Video"
+msgstr "Abrir un vídeo"
+
+msgid "Cut and edit clips"
+msgstr "Corta y edita clips"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "vídeo;editar;cortar;recortar;clip;replay;"

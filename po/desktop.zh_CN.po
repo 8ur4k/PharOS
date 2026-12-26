@@ -1195,3 +1195,276 @@ msgstr "没有密码时，任何人都可以使用这台电脑，App 也可以�
 
 msgid "Remove Password…"
 msgstr "移除密码…"
+
+msgid "Save Clip"
+msgstr "存储片段"
+
+msgid "Screen Privacy"
+msgstr "屏幕隐私"
+
+msgid "%d sec"
+msgstr "%d 秒"
+
+msgid "%d min"
+msgstr "%d 分钟"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer 已暂停"
+
+msgid "Not enough free space on the disk"
+msgstr "磁盘可用空间不足"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "目前无法录制屏幕"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer 已关闭"
+
+msgid "Turn On"
+msgstr "打开"
+
+msgid "Recent Clips"
+msgstr "最近的片段"
+
+msgid "Open Folder"
+msgstr "打开文件夹"
+
+msgid "Turn Off Replay Buffer"
+msgstr "关闭 Replay Buffer"
+
+msgid "Replay Buffer Settings…"
+msgstr "Replay Buffer 设置…"
+
+msgid "Shortening…"
+msgstr "正在缩短…"
+
+msgid "Saving…"
+msgstr "正在存储…"
+
+msgid "Clip Shortened"
+msgstr "片段已缩短"
+
+msgid "Clip Ready"
+msgstr "片段已就绪"
+
+msgid "The previous version is in the Trash."
+msgstr "之前的版本在废纸篓中。"
+
+msgid "Nothing to Save Yet"
+msgstr "还没有可存储的内容"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "未能存储片段"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Edit Clip"
+msgstr "编辑片段"
+
+msgid "Opens when it is ready"
+msgstr "就绪后打开"
+
+msgid "Last %d min"
+msgstr "最近 %d 分钟"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "录制已停止，因为“屏幕隐私”需要更新 PharOS。"
+
+msgid "%d hr"
+msgstr "%d 小时"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "始终保留屏幕最近几分钟的内容；按下快捷键即可将其存储为片段。"
+
+msgid "Recording"
+msgstr "正在录制"
+
+msgid "Waits while the screen is locked"
+msgstr "屏幕锁定时等待"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "已选择：%1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "要将所选片段移到废纸篓吗？（%d）"
+
+msgid "You can get them back from the Trash."
+msgstr "你可以从废纸篓中恢复它们。"
+
+msgid "Show All (%d)"
+msgstr "显示全部（%d）"
+
+msgid "Show Less"
+msgstr "显示更少"
+
+msgid "None"
+msgstr "无"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "请添加修饰键（⌘ ⌥ ⌃ ⇧）或使用 F 键。"
+
+msgid "These keys are in use already. Choose others."
+msgstr "这些按键已被使用。请选取其他按键。"
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "请按下新的按键。Backspace 键移除快捷键，Esc 键取消。"
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "最多 %1$s，每分钟 %2$s。屏幕上变化较少时会少很多。每个片段还会占用大约同样多的空间。"
+
+msgid "Codec"
+msgstr "编解码器"
+
+msgid "Ready to Save"
+msgstr "可存储"
+
+msgid "Clips"
+msgstr "片段"
+
+msgid "Select"
+msgstr "选择"
+
+msgid "Clips you save appear here."
+msgstr "你存储的片段会显示在此处。"
+
+msgid "Turn Replay Buffer on or off"
+msgstr "打开或关闭 Replay Buffer"
+
+msgid "Length and Quality"
+msgstr "时长与质量"
+
+msgid "Length"
+msgstr "时长"
+
+msgid "Space on the disk"
+msgstr "磁盘空间"
+
+msgid "Main display"
+msgstr "主显示器"
+
+msgid "Resolution"
+msgstr "分辨率"
+
+msgid "As on the display"
+msgstr "与显示器相同"
+
+msgid "Frame Rate"
+msgstr "帧速率"
+
+msgid "Quality"
+msgstr "质量"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Fair"
+msgstr "中"
+
+msgid "High"
+msgstr "高"
+
+msgid "Highest"
+msgstr "最高"
+
+msgid "File Format"
+msgstr "文件格式"
+
+msgid "Show the mouse pointer"
+msgstr "显示鼠标指针"
+
+msgid "Record"
+msgstr "录制"
+
+msgid "Whole screen"
+msgstr "整个屏幕"
+
+msgid "Selected apps"
+msgstr "所选 App"
+
+msgid "Record without Screen Privacy"
+msgstr "不使用“屏幕隐私”录制"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "片段会包含所有未遮盖的内容及其声音。其他 App 看到的仍是遮盖后的屏幕。"
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "仅录制这些 App 的窗口和声音。"
+
+msgid "System Sound"
+msgstr "系统声音"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "位于单独的音轨上，以便稍后更改。"
+
+msgid "Microphone Volume"
+msgstr "麦克风音量"
+
+msgid "Noise Suppression"
+msgstr "噪声抑制"
+
+msgid "Strength"
+msgstr "强度"
+
+msgid "Silence below"
+msgstr "低于此值时静音"
+
+msgid "Cut low rumble"
+msgstr "消除低频隆隆声"
+
+msgid "Microphone Priority"
+msgstr "麦克风优先级"
+
+msgid "Saving"
+msgstr "存储"
+
+msgid "Show a notice after saving"
+msgstr "存储后显示提示"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "带有可立即编辑或缩短片段的按钮。"
+
+msgid "Play a sound"
+msgstr "播放声音"
+
+msgid "Keep free on the disk (GB)"
+msgstr "磁盘保留空间（GB）"
+
+msgid "Recording stops when there is less."
+msgstr "可用空间更少时停止录制。"
+
+msgid "Folder"
+msgstr "文件夹"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Choose…"
+msgstr "选取…"
+
+msgid "Blurred"
+msgstr "模糊"
+
+msgid "Pixelated"
+msgstr "像素化"
+
+msgid "Black"
+msgstr "黑色"
+
+msgid "Hidden"
+msgstr "隐藏"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "在截屏、录屏和共享屏幕中，此处选取的 App 会被遮盖，声音也会被排除。你自己的屏幕上一切保持不变。"
+
+msgid "Censor Notifications"
+msgstr "遮盖通知"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Save a clip of the last minutes"
+msgstr "将最近几分钟存储为片段"

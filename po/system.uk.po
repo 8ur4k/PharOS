@@ -97,3 +97,294 @@ msgstr "PharOS %s готова до інсталяції"
 
 msgid "Updates are ready to install"
 msgstr "Оновлення готові до інсталяції"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Blurred"
+msgstr "Розмиття"
+
+msgid "Pixelated"
+msgstr "Пікселізація"
+
+msgid "Black"
+msgstr "Чорний колір"
+
+msgid "%s (edited)"
+msgstr "%s (змінено)"
+
+msgid "This video can’t be played."
+msgstr "Неможливо відтворити це відео."
+
+msgid "Undo"
+msgstr "Скасувати"
+
+msgid "Redo"
+msgstr "Повторити"
+
+msgid "Remove all edits"
+msgstr "Вилучити всі зміни"
+
+msgid "Save with Other Settings…"
+msgstr "Зберегти з іншими параметрами…"
+
+msgid "Save Settings…"
+msgstr "Параметри збереження…"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Shortcuts"
+msgstr "Скорочення"
+
+msgid "Play"
+msgstr "Відтворити"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Go to Start"
+msgstr "На початок"
+
+msgid "Back 5 Seconds"
+msgstr "Назад на 5 секунд"
+
+msgid "Forward 5 Seconds"
+msgstr "Уперед на 5 секунд"
+
+msgid "Go to End"
+msgstr "У кінець"
+
+msgid "Save This Frame as a Picture"
+msgstr "Зберегти цей кадр як зображення"
+
+msgid "Split"
+msgstr "Розділити"
+
+msgid "Split at the playhead"
+msgstr "Розділити біля курсора відтворення"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Delete the selected part"
+msgstr "Видалити вибрану частину"
+
+msgid "Zoom Out"
+msgstr "Зменшити"
+
+msgid "Zoom In"
+msgstr "Збільшити"
+
+msgid "Show the Whole Video"
+msgstr "Показати все відео"
+
+msgid "Right click"
+msgstr "Клацання правою кнопкою"
+
+msgid "Effects and volume of a part"
+msgstr "Ефекти та гучність частини"
+
+msgid "Click or drag"
+msgstr "Клацання або перетягування"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "Вибрати частину або діапазон, з ⇧ кілька"
+
+msgid "Ruler"
+msgstr "Лінійка"
+
+msgid "Move the playhead"
+msgstr "Перемістити курсор відтворення"
+
+msgid "Space"
+msgstr "Пробіл"
+
+msgid "Play or pause"
+msgstr "Відтворити або призупинити"
+
+msgid "Mute"
+msgstr "Вимкнути звук"
+
+msgid "One frame, with ⇧ one second"
+msgstr "Один кадр, з ⇧ одна секунда"
+
+msgid "⌃ and scroll"
+msgstr "⌃ і прокручування"
+
+msgid "Zoom"
+msgstr "Масштабувати"
+
+msgid "⇧ and scroll"
+msgstr "⇧ і прокручування"
+
+msgid "Move the time line"
+msgstr "Перемістити часову шкалу"
+
+msgid "Select All"
+msgstr "Вибрати все"
+
+msgid "Length of the Result"
+msgstr "Тривалість результату"
+
+msgid "Join Sound"
+msgstr "Об’єднати звук"
+
+msgid "Separate Sound"
+msgstr "Відокремити звук"
+
+msgid "Show the sound together with the picture again"
+msgstr "Знову показати звук разом із зображенням"
+
+msgid "Edit each sound in a row of its own"
+msgstr "Редагувати кожен звук в окремому рядку"
+
+msgid "Picture"
+msgstr "Зображення"
+
+msgid "Picture and Sound"
+msgstr "Зображення і звук"
+
+msgid "System Sound"
+msgstr "Звук системи"
+
+msgid "Microphone"
+msgstr "Мікрофон"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Select the Whole Row"
+msgstr "Вибрати весь рядок"
+
+msgid "Unmute"
+msgstr "Увімкнути звук"
+
+msgid "A gap: black and silent"
+msgstr "Проміжок: чорний і без звуку"
+
+msgid "Not part of the result"
+msgstr "Не входить до результату"
+
+msgid "Fade"
+msgstr "Перехід"
+
+msgid "Muted"
+msgstr "Без звуку"
+
+msgid "Put Back"
+msgstr "Повернути"
+
+msgid "Close Gap"
+msgstr "Закрити проміжок"
+
+msgid "Effects"
+msgstr "Ефекти"
+
+msgid "Volume"
+msgstr "Гучність"
+
+msgid "Fade in from black"
+msgstr "Поява з чорного"
+
+msgid "Fade out to black"
+msgstr "Перехід у чорний"
+
+msgid "Level"
+msgstr "Рівень"
+
+msgid "Fade in"
+msgstr "Наростання"
+
+msgid "Fade out"
+msgstr "Згасання"
+
+msgid "Picture saved"
+msgstr "Зображення збережено"
+
+msgid "Show in Files"
+msgstr "Показати у Файлах"
+
+msgid "The picture could not be saved."
+msgstr "Не вдалося зберегти зображення."
+
+msgid "Save as"
+msgstr "Зберегти як"
+
+msgid "A Copy"
+msgstr "Копія"
+
+msgid "Replace the Original"
+msgstr "Замінити оригінал"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Codec"
+msgstr "Кодек"
+
+msgid "Quality"
+msgstr "Якість"
+
+msgid "Like the Original"
+msgstr "Як в оригіналу"
+
+msgid "High"
+msgstr "Висока"
+
+msgid "Fair"
+msgstr "Середня"
+
+msgid "Low"
+msgstr "Низька"
+
+msgid "Resolution"
+msgstr "Роздільна здатність"
+
+msgid "Frame Rate"
+msgstr "Частота кадрів"
+
+msgid "Keep Separate Sounds"
+msgstr "Залишити окремі звуки"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "Звук системи та мікрофон можна буде знову редагувати пізніше."
+
+msgid "Reduce Microphone Noise"
+msgstr "Зменшити шум мікрофона"
+
+msgid "Length %s, about %s"
+msgstr "Тривалість %s, близько %s"
+
+msgid "The original goes to the Trash."
+msgstr "Оригінал буде переміщено в Смітник."
+
+msgid "Save the changes?"
+msgstr "Зберегти зміни?"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "Якщо не зберегти, зміни буде втрачено."
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Don’t Save"
+msgstr "Не зберігати"
+
+msgid "Video Editor"
+msgstr "Відеоредактор"
+
+msgid "The video could not be opened."
+msgstr "Не вдалося відкрити відео."
+
+msgid "Videos"
+msgstr "Відео"
+
+msgid "Open a Video"
+msgstr "Відкрити відео"
+
+msgid "Cut and edit clips"
+msgstr "Обрізайте та редагуйте кліпи"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "відео;редагування;обрізання;скорочення;кліп;replay;"

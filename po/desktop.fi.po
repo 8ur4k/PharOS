@@ -1196,3 +1196,276 @@ msgstr "Ilman salasanaa kuka tahansa voi käyttää tätä tietokonetta, ja apit
 
 msgid "Remove Password…"
 msgstr "Poista salasana…"
+
+msgid "Save Clip"
+msgstr "Tallenna leike"
+
+msgid "Screen Privacy"
+msgstr "Näytön yksityisyys"
+
+msgid "%d sec"
+msgstr "%d s"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer on keskeytetty"
+
+msgid "Not enough free space on the disk"
+msgstr "Levyllä ei ole tarpeeksi vapaata tilaa"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "Näyttöä ei voi tallentaa juuri nyt"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer on pois päältä"
+
+msgid "Turn On"
+msgstr "Laita päälle"
+
+msgid "Recent Clips"
+msgstr "Viimeisimmät leikkeet"
+
+msgid "Open Folder"
+msgstr "Avaa kansio"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Laita Replay Buffer pois päältä"
+
+msgid "Replay Buffer Settings…"
+msgstr "Replay Bufferin asetukset…"
+
+msgid "Shortening…"
+msgstr "Lyhennetään…"
+
+msgid "Saving…"
+msgstr "Tallennetaan…"
+
+msgid "Clip Shortened"
+msgstr "Leike lyhennetty"
+
+msgid "Clip Ready"
+msgstr "Leike valmis"
+
+msgid "The previous version is in the Trash."
+msgstr "Edellinen versio on roskakorissa."
+
+msgid "Nothing to Save Yet"
+msgstr "Ei vielä mitään tallennettavaa"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "Leikettä ei voitu tallentaa"
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "Edit Clip"
+msgstr "Muokkaa leikettä"
+
+msgid "Opens when it is ready"
+msgstr "Avautuu, kun se on valmis"
+
+msgid "Last %d min"
+msgstr "Viimeiset %d min"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "Näytön tallennus lopetettiin, koska Näytön yksityisyys tarvitsee PharOS-päivityksen."
+
+msgid "%d hr"
+msgstr "%d t"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Pitää näytön viimeiset minuutit aina valmiina; oikotie tallentaa ne leikkeeksi."
+
+msgid "Recording"
+msgstr "Tallentaa näyttöä"
+
+msgid "Waits while the screen is locked"
+msgstr "Odottaa, kun näyttö on lukittu"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Valittu: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Siirretäänkö valitut leikkeet roskakoriin? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "Voit palauttaa ne roskakorista."
+
+msgid "Show All (%d)"
+msgstr "Näytä kaikki (%d)"
+
+msgid "Show Less"
+msgstr "Näytä vähemmän"
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Lisää muuntonäppäin (⌘ ⌥ ⌃ ⇧) tai käytä F-näppäintä."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Nämä näppäimet ovat jo käytössä. Valitse muut."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Paina uusia näppäimiä. Askelpalautin poistaa oikotien, Esc kumoaa."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "Enintään %1$s, %2$s minuutissa. Paljon vähemmän, kun näytöllä liikkuu vähän. Jokainen leike vie suunnilleen saman verran lisää."
+
+msgid "Codec"
+msgstr "Koodekki"
+
+msgid "Ready to Save"
+msgstr "Valmiina tallennettavaksi"
+
+msgid "Clips"
+msgstr "Leikkeet"
+
+msgid "Select"
+msgstr "Valitse"
+
+msgid "Clips you save appear here."
+msgstr "Tallentamasi leikkeet näkyvät täällä."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Laita Replay Buffer päälle tai pois"
+
+msgid "Length and Quality"
+msgstr "Pituus ja laatu"
+
+msgid "Length"
+msgstr "Pituus"
+
+msgid "Space on the disk"
+msgstr "Tila levyllä"
+
+msgid "Main display"
+msgstr "Päänäyttö"
+
+msgid "Resolution"
+msgstr "Tarkkuus"
+
+msgid "As on the display"
+msgstr "Kuten näytöllä"
+
+msgid "Frame Rate"
+msgstr "Kuvataajuus"
+
+msgid "Quality"
+msgstr "Laatu"
+
+msgid "Low"
+msgstr "Matala"
+
+msgid "Fair"
+msgstr "Keskitaso"
+
+msgid "High"
+msgstr "Korkea"
+
+msgid "Highest"
+msgstr "Korkein"
+
+msgid "File Format"
+msgstr "Tiedostomuoto"
+
+msgid "Show the mouse pointer"
+msgstr "Näytä hiiren osoitin"
+
+msgid "Record"
+msgstr "Tallenna"
+
+msgid "Whole screen"
+msgstr "Koko näyttö"
+
+msgid "Selected apps"
+msgstr "Valitut apit"
+
+msgid "Record without Screen Privacy"
+msgstr "Tallenna ilman Näytön yksityisyyttä"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Leikkeet sisältävät silloin kaiken sensuroimattomana äänineen. Muut apit näkevät edelleen sensuroidun näytön."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Vain näiden appien ikkunat ja ääni tallennetaan."
+
+msgid "System Sound"
+msgstr "Järjestelmän ääni"
+
+msgid "Volume"
+msgstr "Äänenvoimakkuus"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "Omalla raidallaan, joten sitä voi muuttaa myöhemmin."
+
+msgid "Microphone Volume"
+msgstr "Mikrofonin voimakkuus"
+
+msgid "Noise Suppression"
+msgstr "Kohinanvaimennus"
+
+msgid "Strength"
+msgstr "Voimakkuus"
+
+msgid "Silence below"
+msgstr "Hiljaisuus alle"
+
+msgid "Cut low rumble"
+msgstr "Poista matala jyrinä"
+
+msgid "Microphone Priority"
+msgstr "Mikrofonien tärkeysjärjestys"
+
+msgid "Saving"
+msgstr "Tallentaminen"
+
+msgid "Show a notice after saving"
+msgstr "Näytä ilmoitus tallentamisen jälkeen"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "Painikkeilla voit heti muokata leikettä tai lyhentää sitä."
+
+msgid "Play a sound"
+msgstr "Toista ääni"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Pidä vapaana levyllä (Gt)"
+
+msgid "Recording stops when there is less."
+msgstr "Näytön tallennus loppuu, kun tilaa on vähemmän."
+
+msgid "Folder"
+msgstr "Kansio"
+
+msgid "Default"
+msgstr "Oletus"
+
+msgid "Choose…"
+msgstr "Valitse…"
+
+msgid "Blurred"
+msgstr "Sumennettu"
+
+msgid "Pixelated"
+msgstr "Pikselöity"
+
+msgid "Black"
+msgstr "Musta"
+
+msgid "Hidden"
+msgstr "Piilotettu"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "Näyttökuvissa, tallenteissa ja jaetuilla näytöillä tässä valitut apit sensuroidaan ja niiden ääni jätetään pois. Omalla näytölläsi kaikki pysyy ennallaan."
+
+msgid "Censor Notifications"
+msgstr "Sensuroi ilmoitukset"
+
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+msgid "Save a clip of the last minutes"
+msgstr "Tallenna leike viime minuuteista"

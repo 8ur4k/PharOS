@@ -97,3 +97,294 @@ msgstr "PharOS %s готова к установке"
 
 msgid "Updates are ready to install"
 msgstr "Обновления готовы к установке"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Blurred"
+msgstr "Размытие"
+
+msgid "Pixelated"
+msgstr "Пикселизация"
+
+msgid "Black"
+msgstr "Чёрный цвет"
+
+msgid "%s (edited)"
+msgstr "%s (изменено)"
+
+msgid "This video can’t be played."
+msgstr "Не удаётся воспроизвести это видео."
+
+msgid "Undo"
+msgstr "Отменить"
+
+msgid "Redo"
+msgstr "Повторить"
+
+msgid "Remove all edits"
+msgstr "Удалить все изменения"
+
+msgid "Save with Other Settings…"
+msgstr "Сохранить с другими настройками…"
+
+msgid "Save Settings…"
+msgstr "Настройки сохранения…"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Shortcuts"
+msgstr "Сочетания клавиш"
+
+msgid "Play"
+msgstr "Воспроизвести"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Go to Start"
+msgstr "В начало"
+
+msgid "Back 5 Seconds"
+msgstr "Назад на 5 секунд"
+
+msgid "Forward 5 Seconds"
+msgstr "Вперёд на 5 секунд"
+
+msgid "Go to End"
+msgstr "В конец"
+
+msgid "Save This Frame as a Picture"
+msgstr "Сохранить этот кадр как изображение"
+
+msgid "Split"
+msgstr "Разделить"
+
+msgid "Split at the playhead"
+msgstr "Разделить у указателя воспроизведения"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delete the selected part"
+msgstr "Удалить выбранную часть"
+
+msgid "Zoom Out"
+msgstr "Уменьшить"
+
+msgid "Zoom In"
+msgstr "Увеличить"
+
+msgid "Show the Whole Video"
+msgstr "Показать всё видео"
+
+msgid "Right click"
+msgstr "Правый щелчок"
+
+msgid "Effects and volume of a part"
+msgstr "Эффекты и громкость части"
+
+msgid "Click or drag"
+msgstr "Щелчок или перетаскивание"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "Выбрать часть или диапазон, с ⇧ несколько"
+
+msgid "Ruler"
+msgstr "Линейка"
+
+msgid "Move the playhead"
+msgstr "Переместить указатель воспроизведения"
+
+msgid "Space"
+msgstr "Пробел"
+
+msgid "Play or pause"
+msgstr "Воспроизвести или приостановить"
+
+msgid "Mute"
+msgstr "Выключить звук"
+
+msgid "One frame, with ⇧ one second"
+msgstr "Один кадр, с ⇧ одна секунда"
+
+msgid "⌃ and scroll"
+msgstr "⌃ и прокрутка"
+
+msgid "Zoom"
+msgstr "Изменить масштаб"
+
+msgid "⇧ and scroll"
+msgstr "⇧ и прокрутка"
+
+msgid "Move the time line"
+msgstr "Переместить временную шкалу"
+
+msgid "Select All"
+msgstr "Выбрать все"
+
+msgid "Length of the Result"
+msgstr "Длительность результата"
+
+msgid "Join Sound"
+msgstr "Объединить звук"
+
+msgid "Separate Sound"
+msgstr "Отделить звук"
+
+msgid "Show the sound together with the picture again"
+msgstr "Снова показать звук вместе с изображением"
+
+msgid "Edit each sound in a row of its own"
+msgstr "Править каждый звук в отдельной строке"
+
+msgid "Picture"
+msgstr "Изображение"
+
+msgid "Picture and Sound"
+msgstr "Изображение и звук"
+
+msgid "System Sound"
+msgstr "Звук системы"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Select the Whole Row"
+msgstr "Выбрать всю строку"
+
+msgid "Unmute"
+msgstr "Включить звук"
+
+msgid "A gap: black and silent"
+msgstr "Пробел: чёрный и без звука"
+
+msgid "Not part of the result"
+msgstr "Не входит в результат"
+
+msgid "Fade"
+msgstr "Переход"
+
+msgid "Muted"
+msgstr "Без звука"
+
+msgid "Put Back"
+msgstr "Вернуть"
+
+msgid "Close Gap"
+msgstr "Убрать пробел"
+
+msgid "Effects"
+msgstr "Эффекты"
+
+msgid "Volume"
+msgstr "Громкость"
+
+msgid "Fade in from black"
+msgstr "Появление из чёрного"
+
+msgid "Fade out to black"
+msgstr "Уход в чёрный"
+
+msgid "Level"
+msgstr "Уровень"
+
+msgid "Fade in"
+msgstr "Нарастание"
+
+msgid "Fade out"
+msgstr "Затухание"
+
+msgid "Picture saved"
+msgstr "Изображение сохранено"
+
+msgid "Show in Files"
+msgstr "Показать в Файлах"
+
+msgid "The picture could not be saved."
+msgstr "Не удалось сохранить изображение."
+
+msgid "Save as"
+msgstr "Сохранить как"
+
+msgid "A Copy"
+msgstr "Копия"
+
+msgid "Replace the Original"
+msgstr "Заменить оригинал"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Codec"
+msgstr "Кодек"
+
+msgid "Quality"
+msgstr "Качество"
+
+msgid "Like the Original"
+msgstr "Как у оригинала"
+
+msgid "High"
+msgstr "Высокое"
+
+msgid "Fair"
+msgstr "Среднее"
+
+msgid "Low"
+msgstr "Низкое"
+
+msgid "Resolution"
+msgstr "Разрешение"
+
+msgid "Frame Rate"
+msgstr "Частота кадров"
+
+msgid "Keep Separate Sounds"
+msgstr "Сохранить отдельные звуки"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "Звук системы и микрофон можно будет снова править позже."
+
+msgid "Reduce Microphone Noise"
+msgstr "Уменьшить шум микрофона"
+
+msgid "Length %s, about %s"
+msgstr "Длительность %s, около %s"
+
+msgid "The original goes to the Trash."
+msgstr "Оригинал будет перемещён в Корзину."
+
+msgid "Save the changes?"
+msgstr "Сохранить изменения?"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "Если не сохранить, изменения будут потеряны."
+
+msgid "Cancel"
+msgstr "Отменить"
+
+msgid "Don’t Save"
+msgstr "Не сохранять"
+
+msgid "Video Editor"
+msgstr "Видеоредактор"
+
+msgid "The video could not be opened."
+msgstr "Не удалось открыть видео."
+
+msgid "Videos"
+msgstr "Видео"
+
+msgid "Open a Video"
+msgstr "Открыть видео"
+
+msgid "Cut and edit clips"
+msgstr "Обрезка и правка клипов"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "видео;правка;обрезка;сокращение;клип;replay;"

@@ -5284,6 +5284,50 @@ stage {
   text-align: center;
 }
 
+.pharos-clip-notice {
+  width: 350px;
+  padding: 14px;
+  spacing: 12px;
+  border-radius: 24px;
+  color: #f7f0ff;
+}
+
+.pharos-clip-top {
+  spacing: 12px;
+}
+
+.pharos-clip-sign {
+  icon-size: 22px;
+  padding: 9px;
+  border-radius: 999px;
+  color: #fff;
+  background-color: #ec3a33;
+}
+
+.pharos-clip-keys {
+  spacing: 6px;
+}
+
+.pharos-clip-main {
+  background-color: #a62bf0;
+  color: #fff;
+}
+.pharos-clip-main:hover, .pharos-clip-main:focus {
+  background-color: #a62bf0;
+}
+
+.pharos-clip-progress {
+  height: 4px;
+  border-radius: 2px;
+  background-color: rgba(232, 208, 255, 0.16);
+}
+
+.pharos-clip-done {
+  height: 4px;
+  border-radius: 2px;
+  background-color: #a62bf0;
+}
+
 .pharos-held {
   background-color: #1c0d2f;
   border-radius: 29px;
@@ -5449,6 +5493,16 @@ stage {
 
 .message:second-in-stack, .message:lower-in-stack {
   background-color: #251239;
+}
+.message:second-in-stack *, .message:lower-in-stack * {
+  color: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  icon-shadow: none !important;
+}
+.message:second-in-stack .message-icon, .message:lower-in-stack .message-icon {
+  icon-size: 0 !important;
 }
 
 .datemenu-today-button, .calendar {

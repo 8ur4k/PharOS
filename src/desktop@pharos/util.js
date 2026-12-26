@@ -24,6 +24,15 @@ export class Signals {
     }
 }
 
+// Screen Privacy lives in the extension of the login and lock screen
+export const privacy = () => Main.extensionManager.lookup('login@pharos')?.stateObj?.privacy;
+
+// a picture the shell takes for the screen itself, not for a recording
+export function ownPicture(take) {
+    const guard = privacy();
+    return guard?.trusted ? guard.trusted(take) : take();
+}
+
 const launchContext = () => global.create_app_launch_context(0, -1);
 
 export function openUri(uri) {

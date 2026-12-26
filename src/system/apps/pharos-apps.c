@@ -3,7 +3,8 @@
  * Loaded into these two programs only (see the start scripts next to this file). It changes no file of
  * theirs: once a window has been built, its parts are found by name and moved, hidden or
  * renamed. Whatever is not found, because a newer version calls it something else, is left as it is.
- * Colours and spacing are in gtk-4.0/pharos-apps.css. The page of DPI Bypass is in dpi.c.
+ * Colours and spacing are in gtk-4.0/pharos-apps.css. The pages of PharOS itself are in dpi.c, sound.c, privacy.c and
+ * replay.c, made of the parts in pieces.c.
  */
 #define _GNU_SOURCE
 #include <dlfcn.h>
@@ -102,6 +103,8 @@ static void rename_title(W w, const char *said) { g_object_set(w, "title", said,
 #define LOCK "system-lock-screen-symbolic"
 #define SHIELD "security-high-symbolic"
 #define UPDATE "system-update-symbolic"
+#define CENSOR "view-conceal-symbolic"
+#define REPLAY "pharos-replay-symbolic"
 static const struct { const char *icon, *tile; int group; const char *under; } PANELS[] = {
     {USERS, "blue", 7, NULL},
     {UPDATE, "grey", 7, NULL},
@@ -132,6 +135,8 @@ static const struct { const char *icon, *tile; int group; const char *under; } P
     {"org.gnome.Settings-wellbeing-symbolic", "indigo", 2, NULL},
     {LOCK, "black", 3, NULL},
     {PRIVACY, "blue", 3, NULL},
+    {CENSOR, "indigo", 3, NULL},
+    {REPLAY, "red", 3, NULL},
     {"org.gnome.Settings-online-accounts-symbolic", "blue", 4, NULL},
     {"org.gnome.Settings-keyboard-symbolic", "grey", 5, NULL},
     {"org.gnome.Settings-mouse-symbolic", "grey", 5, NULL},
@@ -178,7 +183,8 @@ static int in_list(W row, void *data) {
 }
 
 static W panels, chosen;        /* the list; the row that was activated last */
-static int clicked, wallpaper;
+static int clicked;
+static const char *wanted;     /* the line a program asked for by the name of its page */
 static void (*inner)(W);       /* a page inside the panel, to be opened with it */
 static void pressed(void) { clicked = 1; }
 
@@ -192,7 +198,7 @@ static const char *name_of(const char *icon) {
     return label ? gtk_label_get_text(label) : NULL;
 }
 
-/* Three entries of the Mac are parts of a panel here. Their line shares what the program keeps with the line of
+/* Some entries are parts of a panel here, or pages of ours. Their line shares what the program keeps with the line of
    that panel, so it opens the panel; settle() then shows the right part. */
 static void own_line(W box, W beside, const char *icon, const char *name) {
     W row = gtk_list_box_row_new(), line = gtk_box_new(0, 12), label = gtk_label_new(name);
@@ -302,10 +308,11 @@ static int to_top(void *info) {
 static int settle(void *data) {
     W row = chosen, window = above(panels, "CcWindow"), nav = find(window, "AdwNavigationView", "navigation");
     W stack, first, seen, page, panel = NULL;
-    const int asked = clicked, wall = wallpaper;
+    const int asked = clicked;
+    const char *const by_name = wanted;
     void (*const page_inside)(W) = inner;
     (void)data;
-    clicked = wallpaper = 0; chosen = NULL; inner = NULL;
+    clicked = 0; wanted = NULL; chosen = NULL; inner = NULL;
     if (row && nav) g_object_get(window, "active-panel", &panel, NULL);
     if (!panel) return 0;
     stack = adw_navigation_view_get_navigation_stack(nav);
@@ -317,7 +324,7 @@ static int settle(void *data) {
         if (g_list_model_get_n_items(stack) == 1) { g_signal_emit_by_name(home, "activate"); open_under(PANELS[p].icon, 0); }
         gtk_list_box_select_row(panels, home);
     } else {
-        if (wall && shows(row, APPEARANCE)) row = panel_row(WALLPAPER);
+        if (by_name) row = panel_row(by_name);
         if (!asked && seen != first) {
             if (is(seen, "CcUsersPage")) row = panel_row(USERS);
             if (is(seen, "CcScreenPage")) row = panel_row(LOCK);
@@ -330,6 +337,11 @@ static int settle(void *data) {
                 if (!is(seen, "CcUsersPage")) gtk_widget_activate_action(window, "navigation.push", "s", "users");
                 page = adw_navigation_view_get_visible_page(nav);
             }
+        }
+        if (shows(row, CENSOR) || shows(row, REPLAY)) {
+            /* made anew each time it is opened, and gone with it */
+            W inside = shows(row, CENSOR) ? privacy_page() : replay_page();
+            if (inside) page = framed(inside, "");
         }
         if (page && page != first) adw_navigation_view_replace(nav, &page, 1);
         else if (page && asked) adw_navigation_view_pop_to_page(nav, page);
@@ -351,11 +363,11 @@ static int settle(void *data) {
 static void settle_soon(W row) { if (!chosen) g_idle_add_full(-100, settle, NULL, NULL); chosen = row; }
 static void activated(W box, W row) { (void)box; settle_soon(row); }
 
-/* "gnome-control-center background wallpaper" is the menu of the desktop */
+/* "gnome-control-center background wallpaper" is the menu of the desktop, "privacy replay-buffer" that of Replay Buffer */
 W adw_navigation_view_find_page(W nav, const char *tag) {
     static W (*real)(W, const char *);
     if (!real) real = (W (*)(W, const char *))dlsym(RTLD_NEXT, "adw_navigation_view_find_page");
-    if (app == SETTINGS && tag && !strcmp(tag, "wallpaper")) { wallpaper = 1; settle_soon(panel_row(APPEARANCE)); }
+    if (app == SETTINGS && tag && (!strcmp(tag, "wallpaper") || !strcmp(tag, "replay-buffer"))) settle_soon(panel_row(wanted = *tag == 'w' ? WALLPAPER : REPLAY));
     return real(nav, tag);
 }
 
@@ -700,7 +712,7 @@ static W toggle(const char *title, const char *key) {
 static W slider(const char *title, const char *key, double from, double to) {
     W row = g_object_new(adw_action_row_get_type(), "title", title, NULL), scale = gtk_scale_new_with_range(0, from, to, 2);
     g_object_set(scale, "draw-value", 0, "hexpand", 1, NULL);
-    gtk_widget_set_size_request(scale, 220, -1); gtk_widget_set_valign(scale, 3);
+    gtk_widget_set_size_request(scale, 220, -1); gtk_widget_set_valign(scale, 3); calm(scale);
     g_settings_bind(pharos, key, gtk_range_get_adjustment(scale), "value", 0);
     adw_action_row_add_suffix(row, scale);
     return row;
@@ -915,7 +927,11 @@ void gtk_list_box_append(W box, W row) {
     if (box == panels && shows(row, USERS)) update_line(box);
     if (shows(row, APPEARANCE)) own_line(box, row, WALLPAPER, T("Wallpaper"));
     if (shows(row, NETWORK)) own_line(box, row, VPN, T("VPN"));
-    if (shows(row, PRIVACY)) own_line(box, row, LOCK, P("Lock Screen"));
+    if (shows(row, PRIVACY)) {
+        own_line(box, row, LOCK, P("Lock Screen"));
+        own_line(box, row, CENSOR, T("Screen Privacy"));
+        own_line(box, row, REPLAY, "Replay Buffer");
+    }
     if (shows(row, SYSTEM) && box != panels) own_line(box, row, DISK, T("Storage"));
     if (shows(row, NETWORK) && box != panels) own_line(box, row, SHIELD, "DPI Bypass");
 }

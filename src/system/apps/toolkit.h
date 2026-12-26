@@ -35,7 +35,7 @@ extern const char *g_app_info_get_id(W); extern W g_desktop_app_info_new(const c
 extern int g_app_info_launch(W, void *, W, void *); extern W gtk_widget_get_display(W), gdk_display_get_app_launch_context(W);
 extern W g_list_model_get_item(W, unsigned); extern unsigned g_list_model_get_n_items(W);
 extern const char *gtk_buildable_get_buildable_id(W);
-extern W gtk_widget_get_first_child(W), gtk_widget_get_next_sibling(W), gtk_widget_get_parent(W);
+extern W gtk_widget_observe_controllers(W), gtk_widget_get_first_child(W), gtk_widget_get_next_sibling(W), gtk_widget_get_parent(W);
 extern void gtk_widget_set_visible(W, int), gtk_widget_add_css_class(W, const char *), gtk_widget_set_size_request(W, int, int);
 extern int gtk_widget_has_css_class(W, const char *);
 extern void gtk_widget_set_margin_top(W, int), gtk_widget_set_margin_bottom(W, int), gtk_widget_set_valign(W, int);
@@ -96,7 +96,7 @@ extern int g_app_info_should_show(W), g_utf8_collate(const char *, const char *)
 extern unsigned g_unix_fd_add(int, int, int (*)(int, int, void *), void *); extern int g_source_remove(unsigned);
 
 /* Sound */
-extern W g_subprocess_new(int, void **, const char *, ...), g_subprocess_newv(const char *const *, int, void **), g_subprocess_get_stdout_pipe(W);
+extern W g_subprocess_new(int, void **, const char *, ...), g_subprocess_get_stdout_pipe(W);
 extern void g_subprocess_force_exit(W), g_subprocess_wait_async(W, W, void (*)(W, W, void *), void *); extern int g_subprocess_wait_finish(W, W, void **);
 extern int g_unix_input_stream_get_fd(W), g_source_remove_by_user_data(void *); extern const char *g_app_info_get_executable(W);
 extern GType adw_expander_row_get_type(void); extern void adw_expander_row_add_row(W, W), adw_expander_row_add_prefix(W, W);
@@ -111,6 +111,42 @@ extern void json_object_set_double_member(W, const char *, double), json_object_
 extern W json_array_new(void), json_array_get_object_element(W, unsigned); extern unsigned json_array_get_length(W);
 extern const char *json_array_get_string_element(W, unsigned); extern void json_array_add_object_element(W, W);
 
+/* Screen Privacy and Replay Buffer */
+extern void *g_settings_get_value(W, const char *); extern int g_settings_set_value(W, const char *, void *), g_settings_get_boolean(W, const char *);
+extern unsigned g_settings_get_uint(W, const char *); extern char **g_settings_get_strv(W, const char *); extern int g_settings_set_strv(W, const char *, const char *const *);
+extern int g_settings_set_boolean(W, const char *, int), g_settings_set_uint(W, const char *, unsigned);
+extern void g_settings_reset(W, const char *), g_strfreev(char **);
+extern unsigned long g_variant_iter_init(void *, void *); extern int g_variant_iter_next(void *, const char *, ...); extern void g_variant_unref(void *);
+extern void *g_variant_builder_new(const char *), *g_variant_builder_end(void *); extern void g_variant_builder_add(void *, const char *, ...), g_variant_builder_unref(void *);
+extern W g_dbus_proxy_new_for_bus_sync(int, int, void *, const char *, const char *, const char *, W, void **), g_dbus_proxy_get_cached_property(W, const char *);
+extern void g_dbus_proxy_call(W, const char *, void *, int, int, W, void *, void *);
+extern const char *g_variant_get_string(void *, void *); extern unsigned g_variant_get_uint32(void *); extern double g_variant_get_double(void *);
+extern void g_variant_get_child(void *, unsigned long, const char *, ...); extern int g_variant_is_of_type(void *, const char *);
+extern char **g_settings_schema_list_keys(W); extern int g_subprocess_get_successful(W);
+extern char *g_file_get_uri(W), *g_file_get_path(W); extern int g_file_trash(W, W, void **), g_app_info_launch_default_for_uri(const char *, W, void **);
+extern W g_file_monitor_directory(W, int, W, void **); extern int g_file_monitor_cancel(W);
+extern void *g_date_time_new_from_unix_local(long long); extern char *g_date_time_format(void *, const char *); extern void g_date_time_unref(void *);
+extern W gnome_desktop_thumbnail_factory_new(int), gnome_desktop_thumbnail_factory_generate_thumbnail_finish(W, W, void **);
+extern char *gnome_desktop_thumbnail_factory_lookup(W, const char *, long);
+extern void gnome_desktop_thumbnail_factory_generate_thumbnail_async(W, const char *, const char *, W, void (*)(W, W, void *), void *);
+extern void gnome_desktop_thumbnail_factory_save_thumbnail_async(W, W, const char *, long, W, void (*)(W, W, void *), void *);
+extern int gnome_desktop_thumbnail_factory_save_thumbnail_finish(W, W, void **);
+extern W gdk_display_get_default(void), gdk_display_get_monitors(W); extern void gdk_monitor_get_geometry(W, void *);
+extern const char *gdk_monitor_get_connector(W), *gdk_monitor_get_description(W); extern double gdk_monitor_get_scale(W);
+extern W gtk_flow_box_new(void), gtk_flow_box_child_new(void); extern void gtk_flow_box_append(W, W), gtk_flow_box_remove_all(W), gtk_flow_box_child_set_child(W, W);
+extern W gtk_overlay_new(void); extern void gtk_overlay_set_child(W, W), gtk_overlay_add_overlay(W, W);
+extern W gtk_picture_new(void); extern void gtk_picture_set_filename(W, const char *), gtk_picture_set_content_fit(W, int);
+extern W gtk_progress_bar_new(void); extern void gtk_progress_bar_set_fraction(W, double);
+extern W gtk_toggle_button_new(void); extern int gtk_toggle_button_get_active(W), gtk_widget_is_ancestor(W, W);
+extern void gtk_widget_set_sensitive(W, int), gtk_widget_set_halign(W, int), gtk_widget_remove_css_class(W, const char *);
+extern W gtk_file_dialog_new(void), gtk_file_dialog_select_folder_finish(W, W, void **), gtk_widget_get_root(W), gtk_widget_get_native(W), gtk_native_get_surface(W);
+extern void gtk_file_dialog_select_folder(W, W, W, void (*)(W, W, void *), void *);
+extern void adw_preferences_group_set_header_suffix(W, W), adw_alert_dialog_set_body(W, const char *); extern int adw_dialog_close(W);
+extern W gtk_event_controller_key_new(void); extern unsigned gtk_accelerator_get_default_mod_mask(void), gdk_keyval_to_lower(unsigned);
+extern int gtk_accelerator_parse(const char *, unsigned *, unsigned *), gtk_accelerator_valid(unsigned, unsigned);
+extern char *gtk_accelerator_name(unsigned, unsigned), *gtk_accelerator_get_label(unsigned, unsigned);
+extern void gdk_toplevel_inhibit_system_shortcuts(W, W), gdk_toplevel_restore_system_shortcuts(W);      /* they pass by pharos-apps.c */
+
 #define ON(object, signal, f, data) g_signal_connect_data(object, signal, (void (*)(void))(f), data, NULL, 0)
 #define AFTER(object, signal, f, data) g_signal_connect_data(object, signal, (void (*)(void))(f), data, NULL, 1)
 
@@ -122,4 +158,25 @@ extern const char *json_array_get_string_element(W, unsigned); extern void json_
 OURS W row_like(const char *title, const char *icon);
 OURS W above(W, const char *type);
 OURS void open_dpi(W from);
+OURS W replay_page(void), privacy_page(void);
 OURS void sound_page(W panel, W page);
+/* pieces.c */
+OURS W group(W page, const char *title, const char *about), line(W group, const char *title, const char *about), dim(W row);
+OURS W icon_button(const char *icon, const char *name, void *f, void *data), choice(W group, const char *title, const char *const *names, void *f, void *data);
+OURS W app_of(const char *id);
+OURS W framed(W page, const char *title);
+OURS void app_picture(W row, W app), push_page(W from, W page, const char *title);
+OURS void choose_app(W from, const char *recent, int (*listed)(void *, const char *), void (*picked)(void *, const char *), void *data);
+/* our settings: none if this computer does not know them */
+OURS W settings_of(const char *schema);
+OURS void calm(W widget);
+OURS W toggle_for(W settings, const char *key, W group, const char *title, const char *about), level_for(W settings, const char *key, W group, const char *title, double from, double to, double step, const char *unit);
+OURS W choice_for(W settings, const char *key, W group, const char *title, const char *const *values, const char *const *names);
+OURS void when_changed(W settings, const char *key, void *f, W page);
+/* a list of apps in a setting: with styles (a{ss}) or without (as) */
+OURS void apps_for(W settings, const char *key, W group, int styles);
+OURS extern const char *const STYLE[]; OURS const char *const *style_names(void);
+/* what sound.lua keeps (sound.c) */
+typedef struct Ear Ear;
+OURS Ear *ear_open(void (*said)(void *, const char *key, const char *value), void *data);
+OURS void ear_close(Ear *);

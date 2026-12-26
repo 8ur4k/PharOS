@@ -97,3 +97,294 @@ msgstr "PharOS %s 已可安装"
 
 msgid "Updates are ready to install"
 msgstr "更新已可安装"
+
+msgid "None"
+msgstr "无"
+
+msgid "Blurred"
+msgstr "模糊"
+
+msgid "Pixelated"
+msgstr "像素化"
+
+msgid "Black"
+msgstr "黑色"
+
+msgid "%s (edited)"
+msgstr "%s（已编辑）"
+
+msgid "This video can’t be played."
+msgstr "无法播放此视频。"
+
+msgid "Undo"
+msgstr "撤销"
+
+msgid "Redo"
+msgstr "重做"
+
+msgid "Remove all edits"
+msgstr "移除所有编辑"
+
+msgid "Save with Other Settings…"
+msgstr "以其他设置存储…"
+
+msgid "Save Settings…"
+msgstr "存储设置…"
+
+msgid "Save"
+msgstr "存储"
+
+msgid "Shortcuts"
+msgstr "快捷键"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Go to Start"
+msgstr "前往开头"
+
+msgid "Back 5 Seconds"
+msgstr "后退 5 秒"
+
+msgid "Forward 5 Seconds"
+msgstr "前进 5 秒"
+
+msgid "Go to End"
+msgstr "前往结尾"
+
+msgid "Save This Frame as a Picture"
+msgstr "将此帧存储为图片"
+
+msgid "Split"
+msgstr "拆分"
+
+msgid "Split at the playhead"
+msgstr "在播放头处拆分"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete the selected part"
+msgstr "删除所选部分"
+
+msgid "Zoom Out"
+msgstr "缩小"
+
+msgid "Zoom In"
+msgstr "放大"
+
+msgid "Show the Whole Video"
+msgstr "显示整个视频"
+
+msgid "Right click"
+msgstr "右键点按"
+
+msgid "Effects and volume of a part"
+msgstr "部分的效果和音量"
+
+msgid "Click or drag"
+msgstr "点按或拖移"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "选择一个部分或范围，按住 ⇧ 可选择多个"
+
+msgid "Ruler"
+msgstr "标尺"
+
+msgid "Move the playhead"
+msgstr "移动播放头"
+
+msgid "Space"
+msgstr "空格键"
+
+msgid "Play or pause"
+msgstr "播放或暂停"
+
+msgid "Mute"
+msgstr "静音"
+
+msgid "One frame, with ⇧ one second"
+msgstr "一帧，按住 ⇧ 为一秒"
+
+msgid "⌃ and scroll"
+msgstr "⌃ 并滚动"
+
+msgid "Zoom"
+msgstr "缩放"
+
+msgid "⇧ and scroll"
+msgstr "⇧ 并滚动"
+
+msgid "Move the time line"
+msgstr "移动时间线"
+
+msgid "Select All"
+msgstr "全选"
+
+msgid "Length of the Result"
+msgstr "成品时长"
+
+msgid "Join Sound"
+msgstr "合并声音"
+
+msgid "Separate Sound"
+msgstr "分离声音"
+
+msgid "Show the sound together with the picture again"
+msgstr "重新将声音与画面一起显示"
+
+msgid "Edit each sound in a row of its own"
+msgstr "在单独的行中编辑每个声音"
+
+msgid "Picture"
+msgstr "画面"
+
+msgid "Picture and Sound"
+msgstr "画面和声音"
+
+msgid "System Sound"
+msgstr "系统声音"
+
+msgid "Microphone"
+msgstr "麦克风"
+
+msgid "Sound"
+msgstr "声音"
+
+msgid "Select the Whole Row"
+msgstr "选择整行"
+
+msgid "Unmute"
+msgstr "取消静音"
+
+msgid "A gap: black and silent"
+msgstr "空隙：黑色且无声"
+
+msgid "Not part of the result"
+msgstr "不包含在成品中"
+
+msgid "Fade"
+msgstr "淡化"
+
+msgid "Muted"
+msgstr "已静音"
+
+msgid "Put Back"
+msgstr "放回"
+
+msgid "Close Gap"
+msgstr "关闭空隙"
+
+msgid "Effects"
+msgstr "效果"
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Fade in from black"
+msgstr "从黑色淡入"
+
+msgid "Fade out to black"
+msgstr "淡出至黑色"
+
+msgid "Level"
+msgstr "级别"
+
+msgid "Fade in"
+msgstr "淡入"
+
+msgid "Fade out"
+msgstr "淡出"
+
+msgid "Picture saved"
+msgstr "图片已存储"
+
+msgid "Show in Files"
+msgstr "在“文件”中显示"
+
+msgid "The picture could not be saved."
+msgstr "未能存储图片。"
+
+msgid "Save as"
+msgstr "存储为"
+
+msgid "A Copy"
+msgstr "副本"
+
+msgid "Replace the Original"
+msgstr "替换原件"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Codec"
+msgstr "编解码器"
+
+msgid "Quality"
+msgstr "质量"
+
+msgid "Like the Original"
+msgstr "与原件相同"
+
+msgid "High"
+msgstr "高"
+
+msgid "Fair"
+msgstr "中"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Resolution"
+msgstr "分辨率"
+
+msgid "Frame Rate"
+msgstr "帧速率"
+
+msgid "Keep Separate Sounds"
+msgstr "保留单独的声音"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "稍后可以再次编辑系统声音和麦克风。"
+
+msgid "Reduce Microphone Noise"
+msgstr "降低麦克风噪声"
+
+msgid "Length %s, about %s"
+msgstr "时长 %s，约 %s"
+
+msgid "The original goes to the Trash."
+msgstr "原件会移到废纸篓。"
+
+msgid "Save the changes?"
+msgstr "要存储更改吗？"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "如果不存储，更改将会丢失。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Don’t Save"
+msgstr "不存储"
+
+msgid "Video Editor"
+msgstr "视频编辑器"
+
+msgid "The video could not be opened."
+msgstr "未能打开视频。"
+
+msgid "Videos"
+msgstr "视频"
+
+msgid "Open a Video"
+msgstr "打开视频"
+
+msgid "Cut and edit clips"
+msgstr "剪切和编辑片段"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "视频;编辑;剪切;修剪;片段;replay;"

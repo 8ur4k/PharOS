@@ -97,3 +97,294 @@ msgstr "PharOS %s is klaar om te installeren"
 
 msgid "Updates are ready to install"
 msgstr "Updates zijn klaar om te installeren"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Blurred"
+msgstr "Vervaagd"
+
+msgid "Pixelated"
+msgstr "Gepixeld"
+
+msgid "Black"
+msgstr "Zwart"
+
+msgid "%s (edited)"
+msgstr "%s (bewerkt)"
+
+msgid "This video can’t be played."
+msgstr "Deze video kan niet worden afgespeeld."
+
+msgid "Undo"
+msgstr "Herstel"
+
+msgid "Redo"
+msgstr "Opnieuw"
+
+msgid "Remove all edits"
+msgstr "Verwijder alle bewerkingen"
+
+msgid "Save with Other Settings…"
+msgstr "Bewaar met andere instellingen…"
+
+msgid "Save Settings…"
+msgstr "Bewaarinstellingen…"
+
+msgid "Save"
+msgstr "Bewaar"
+
+msgid "Shortcuts"
+msgstr "Toetscombinaties"
+
+msgid "Play"
+msgstr "Speel af"
+
+msgid "Pause"
+msgstr "Pauzeer"
+
+msgid "Go to Start"
+msgstr "Ga naar begin"
+
+msgid "Back 5 Seconds"
+msgstr "5 seconden terug"
+
+msgid "Forward 5 Seconds"
+msgstr "5 seconden vooruit"
+
+msgid "Go to End"
+msgstr "Ga naar einde"
+
+msgid "Save This Frame as a Picture"
+msgstr "Bewaar dit beeld als afbeelding"
+
+msgid "Split"
+msgstr "Splits"
+
+msgid "Split at the playhead"
+msgstr "Splits bij de afspeelkop"
+
+msgid "Delete"
+msgstr "Verwijder"
+
+msgid "Delete the selected part"
+msgstr "Verwijder het geselecteerde deel"
+
+msgid "Zoom Out"
+msgstr "Zoom uit"
+
+msgid "Zoom In"
+msgstr "Zoom in"
+
+msgid "Show the Whole Video"
+msgstr "Toon de hele video"
+
+msgid "Right click"
+msgstr "Klik met rechts"
+
+msgid "Effects and volume of a part"
+msgstr "Effecten en volume van een deel"
+
+msgid "Click or drag"
+msgstr "Klik of sleep"
+
+msgid "Select a part or a range, with ⇧ several"
+msgstr "Selecteer een deel of een bereik, met ⇧ meerdere"
+
+msgid "Ruler"
+msgstr "Liniaal"
+
+msgid "Move the playhead"
+msgstr "Verplaats de afspeelkop"
+
+msgid "Space"
+msgstr "Spatiebalk"
+
+msgid "Play or pause"
+msgstr "Speel af of pauzeer"
+
+msgid "Mute"
+msgstr "Zet geluid uit"
+
+msgid "One frame, with ⇧ one second"
+msgstr "Eén beeld, met ⇧ één seconde"
+
+msgid "⌃ and scroll"
+msgstr "⌃ en scrollen"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "⇧ and scroll"
+msgstr "⇧ en scrollen"
+
+msgid "Move the time line"
+msgstr "Verplaats de tijdbalk"
+
+msgid "Select All"
+msgstr "Selecteer alles"
+
+msgid "Length of the Result"
+msgstr "Duur van het resultaat"
+
+msgid "Join Sound"
+msgstr "Voeg geluid samen"
+
+msgid "Separate Sound"
+msgstr "Splits geluid af"
+
+msgid "Show the sound together with the picture again"
+msgstr "Toon het geluid weer samen met het beeld"
+
+msgid "Edit each sound in a row of its own"
+msgstr "Bewerk elk geluid in een eigen rij"
+
+msgid "Picture"
+msgstr "Beeld"
+
+msgid "Picture and Sound"
+msgstr "Beeld en geluid"
+
+msgid "System Sound"
+msgstr "Systeemgeluid"
+
+msgid "Microphone"
+msgstr "Microfoon"
+
+msgid "Sound"
+msgstr "Geluid"
+
+msgid "Select the Whole Row"
+msgstr "Selecteer de hele rij"
+
+msgid "Unmute"
+msgstr "Schakel geluid in"
+
+msgid "A gap: black and silent"
+msgstr "Een leeg stuk: zwart en stil"
+
+msgid "Not part of the result"
+msgstr "Geen deel van het resultaat"
+
+msgid "Fade"
+msgstr "Overgang"
+
+msgid "Muted"
+msgstr "Geluid uit"
+
+msgid "Put Back"
+msgstr "Zet terug"
+
+msgid "Close Gap"
+msgstr "Sluit leeg stuk"
+
+msgid "Effects"
+msgstr "Effecten"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Fade in from black"
+msgstr "Infaden vanuit zwart"
+
+msgid "Fade out to black"
+msgstr "Uitfaden naar zwart"
+
+msgid "Level"
+msgstr "Niveau"
+
+msgid "Fade in"
+msgstr "Infaden"
+
+msgid "Fade out"
+msgstr "Uitfaden"
+
+msgid "Picture saved"
+msgstr "Afbeelding bewaard"
+
+msgid "Show in Files"
+msgstr "Toon in Bestanden"
+
+msgid "The picture could not be saved."
+msgstr "De afbeelding kon niet worden bewaard."
+
+msgid "Save as"
+msgstr "Bewaar als"
+
+msgid "A Copy"
+msgstr "Kopie"
+
+msgid "Replace the Original"
+msgstr "Vervang het origineel"
+
+msgid "Format"
+msgstr "Structuur"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Quality"
+msgstr "Kwaliteit"
+
+msgid "Like the Original"
+msgstr "Zoals het origineel"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Fair"
+msgstr "Redelijk"
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "Resolution"
+msgstr "Resolutie"
+
+msgid "Frame Rate"
+msgstr "Beeldsnelheid"
+
+msgid "Keep Separate Sounds"
+msgstr "Houd geluiden gescheiden"
+
+msgid "System sound and microphone can be edited again later."
+msgstr "Systeemgeluid en microfoon kunnen later opnieuw worden bewerkt."
+
+msgid "Reduce Microphone Noise"
+msgstr "Verminder microfoonruis"
+
+msgid "Length %s, about %s"
+msgstr "Duur %s, ongeveer %s"
+
+msgid "The original goes to the Trash."
+msgstr "Het origineel gaat naar de prullenmand."
+
+msgid "Save the changes?"
+msgstr "Wijzigingen bewaren?"
+
+msgid "If you don’t save, your changes will be lost."
+msgstr "Als je niet bewaart, gaan je wijzigingen verloren."
+
+msgid "Cancel"
+msgstr "Annuleer"
+
+msgid "Don’t Save"
+msgstr "Bewaar niet"
+
+msgid "Video Editor"
+msgstr "Video-editor"
+
+msgid "The video could not be opened."
+msgstr "De video kon niet worden geopend."
+
+msgid "Videos"
+msgstr "Video’s"
+
+msgid "Open a Video"
+msgstr "Open een video"
+
+msgid "Cut and edit clips"
+msgstr "Knip en bewerk clips"
+
+msgid "video;edit;cut;trim;clip;replay;"
+msgstr "video;bewerken;knippen;inkorten;clip;replay;"

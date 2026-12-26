@@ -1197,3 +1197,276 @@ msgstr "Bez hesla může tento počítač používat kdokoli a aplikace mohou be
 
 msgid "Remove Password…"
 msgstr "Odstranit heslo…"
+
+msgid "Save Clip"
+msgstr "Uložit klip"
+
+msgid "Screen Privacy"
+msgstr "Soukromí obrazovky"
+
+msgid "%d sec"
+msgstr "%d s"
+
+msgid "%d min"
+msgstr "%d min"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer je pozastaven"
+
+msgid "Not enough free space on the disk"
+msgstr "Na disku není dost volného místa"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "Obrazovku teď nelze nahrávat"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer je vypnutý"
+
+msgid "Turn On"
+msgstr "Zapnout"
+
+msgid "Recent Clips"
+msgstr "Poslední klipy"
+
+msgid "Open Folder"
+msgstr "Otevřít složku"
+
+msgid "Turn Off Replay Buffer"
+msgstr "Vypnout Replay Buffer"
+
+msgid "Replay Buffer Settings…"
+msgstr "Nastavení Replay Bufferu…"
+
+msgid "Shortening…"
+msgstr "Zkracování…"
+
+msgid "Saving…"
+msgstr "Ukládání…"
+
+msgid "Clip Shortened"
+msgstr "Klip zkrácen"
+
+msgid "Clip Ready"
+msgstr "Klip je připraven"
+
+msgid "The previous version is in the Trash."
+msgstr "Předchozí verze je v koši."
+
+msgid "Nothing to Save Yet"
+msgstr "Zatím není co uložit"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "Klip se nepodařilo uložit"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Edit Clip"
+msgstr "Upravit klip"
+
+msgid "Opens when it is ready"
+msgstr "Otevře se, až bude připraven"
+
+msgid "Last %d min"
+msgstr "Posledních %d min"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "Nahrávání bylo zastaveno, protože Soukromí obrazovky potřebuje aktualizaci systému PharOS."
+
+msgid "%d hr"
+msgstr "%d h"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "Uchovává stále připravené poslední minuty vaší obrazovky; zkratka je uloží jako klip."
+
+msgid "Recording"
+msgstr "Nahrává se"
+
+msgid "Waits while the screen is locked"
+msgstr "Čeká, dokud je obrazovka uzamčená"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "Vybráno: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "Přesunout vybrané klipy do koše? (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "Můžete je z koše vrátit."
+
+msgid "Show All (%d)"
+msgstr "Zobrazit vše (%d)"
+
+msgid "Show Less"
+msgstr "Zobrazit méně"
+
+msgid "None"
+msgstr "Žádná"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "Přidejte modifikační klávesu (⌘ ⌥ ⌃ ⇧) nebo použijte klávesu F."
+
+msgid "These keys are in use already. Choose others."
+msgstr "Tyto klávesy se už používají. Zvolte jiné."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "Stiskněte nové klávesy. Backspace zkratku odstraní, Esc akci zruší."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "Nejvýše %1$s, %2$s za minutu. Mnohem méně, když se na obrazovce hýbe málo věcí. Každý klip zabere přibližně stejně místa navíc."
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Ready to Save"
+msgstr "Připraveno k uložení"
+
+msgid "Clips"
+msgstr "Klipy"
+
+msgid "Select"
+msgstr "Vybrat"
+
+msgid "Clips you save appear here."
+msgstr "Zde se zobrazí klipy, které uložíte."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "Zapnout nebo vypnout Replay Buffer"
+
+msgid "Length and Quality"
+msgstr "Délka a kvalita"
+
+msgid "Length"
+msgstr "Délka"
+
+msgid "Space on the disk"
+msgstr "Místo na disku"
+
+msgid "Main display"
+msgstr "Hlavní monitor"
+
+msgid "Resolution"
+msgstr "Rozlišení"
+
+msgid "As on the display"
+msgstr "Jako na monitoru"
+
+msgid "Frame Rate"
+msgstr "Snímková frekvence"
+
+msgid "Quality"
+msgstr "Kvalita"
+
+msgid "Low"
+msgstr "Nízká"
+
+msgid "Fair"
+msgstr "Střední"
+
+msgid "High"
+msgstr "Vysoká"
+
+msgid "Highest"
+msgstr "Nejvyšší"
+
+msgid "File Format"
+msgstr "Formát souboru"
+
+msgid "Show the mouse pointer"
+msgstr "Zobrazovat ukazatel myši"
+
+msgid "Record"
+msgstr "Nahrávat"
+
+msgid "Whole screen"
+msgstr "Celá obrazovka"
+
+msgid "Selected apps"
+msgstr "Vybrané aplikace"
+
+msgid "Record without Screen Privacy"
+msgstr "Nahrávat bez Soukromí obrazovky"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "Klipy pak obsahují vše necenzurované i se zvukem. Ostatní aplikace dál vidí cenzurovanou obrazovku."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "Nahrávají se jen okna a zvuk těchto aplikací."
+
+msgid "System Sound"
+msgstr "Zvuk systému"
+
+msgid "Volume"
+msgstr "Hlasitost"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "Ve vlastní stopě, aby jej bylo možné později změnit."
+
+msgid "Microphone Volume"
+msgstr "Hlasitost mikrofonu"
+
+msgid "Noise Suppression"
+msgstr "Potlačení šumu"
+
+msgid "Strength"
+msgstr "Síla"
+
+msgid "Silence below"
+msgstr "Ticho pod"
+
+msgid "Cut low rumble"
+msgstr "Odstranit hluboké dunění"
+
+msgid "Microphone Priority"
+msgstr "Priorita mikrofonů"
+
+msgid "Saving"
+msgstr "Ukládání"
+
+msgid "Show a notice after saving"
+msgstr "Po uložení zobrazit oznámení"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "S tlačítky pro okamžitou úpravu nebo zkrácení klipu."
+
+msgid "Play a sound"
+msgstr "Přehrát zvuk"
+
+msgid "Keep free on the disk (GB)"
+msgstr "Ponechat volné na disku (GB)"
+
+msgid "Recording stops when there is less."
+msgstr "Když je místa méně, nahrávání se zastaví."
+
+msgid "Folder"
+msgstr "Složka"
+
+msgid "Default"
+msgstr "Výchozí"
+
+msgid "Choose…"
+msgstr "Vybrat…"
+
+msgid "Blurred"
+msgstr "Rozmazané"
+
+msgid "Pixelated"
+msgstr "Pixelované"
+
+msgid "Black"
+msgstr "Černé"
+
+msgid "Hidden"
+msgstr "Skryté"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "Na snímcích obrazovky, v nahrávkách a při sdílení obrazovky se zde vybrané aplikace cenzurují a jejich zvuk se vynechá. Na vaší vlastní obrazovce zůstane vše tak, jak je."
+
+msgid "Censor Notifications"
+msgstr "Cenzurovat oznámení"
+
+msgid "Appearance"
+msgstr "Vzhled"
+
+msgid "Save a clip of the last minutes"
+msgstr "Uložit klip posledních minut"

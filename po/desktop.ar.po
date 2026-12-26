@@ -1200,3 +1200,276 @@ msgstr "بدون كلمة سر، يمكن لأي شخص استخدام هذا ا
 
 msgid "Remove Password…"
 msgstr "إزالة كلمة السر…"
+
+msgid "Save Clip"
+msgstr "حفظ المقطع"
+
+msgid "Screen Privacy"
+msgstr "خصوصية الشاشة"
+
+msgid "%d sec"
+msgstr "%d ث"
+
+msgid "%d min"
+msgstr "%d د"
+
+msgid "Replay Buffer Is Paused"
+msgstr "Replay Buffer متوقف مؤقتًا"
+
+msgid "Not enough free space on the disk"
+msgstr "لا توجد مساحة خالية كافية على القرص"
+
+msgid "The screen can’t be recorded at the moment"
+msgstr "يتعذر تسجيل الشاشة في الوقت الحالي"
+
+msgid "Replay Buffer Is Off"
+msgstr "Replay Buffer متوقف"
+
+msgid "Turn On"
+msgstr "تشغيل"
+
+msgid "Recent Clips"
+msgstr "المقاطع الأخيرة"
+
+msgid "Open Folder"
+msgstr "فتح المجلد"
+
+msgid "Turn Off Replay Buffer"
+msgstr "إيقاف Replay Buffer"
+
+msgid "Replay Buffer Settings…"
+msgstr "إعدادات Replay Buffer…"
+
+msgid "Shortening…"
+msgstr "جارٍ التقصير…"
+
+msgid "Saving…"
+msgstr "جارٍ الحفظ…"
+
+msgid "Clip Shortened"
+msgstr "تم تقصير المقطع"
+
+msgid "Clip Ready"
+msgstr "المقطع جاهز"
+
+msgid "The previous version is in the Trash."
+msgstr "الإصدار السابق موجود في سلة المهملات."
+
+msgid "Nothing to Save Yet"
+msgstr "لا يوجد شيء لحفظه بعد"
+
+msgid "The Clip Could Not Be Saved"
+msgstr "تعذر حفظ المقطع"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "Edit Clip"
+msgstr "تحرير المقطع"
+
+msgid "Opens when it is ready"
+msgstr "يُفتح عندما يصبح جاهزًا"
+
+msgid "Last %d min"
+msgstr "آخر %d د"
+
+msgid "The recording was stopped, because Screen Privacy needs an update of PharOS."
+msgstr "تم إيقاف التسجيل لأن خصوصية الشاشة تحتاج إلى تحديث PharOS."
+
+msgid "%d hr"
+msgstr "%d س"
+
+msgid "Keeps the last minutes of your screen ready all the time; a shortcut saves them as a clip."
+msgstr "يُبقي الدقائق الأخيرة من شاشتك جاهزة دائمًا، ويحفظها اختصار كمقطع."
+
+msgid "Recording"
+msgstr "جارٍ التسجيل"
+
+msgid "Waits while the screen is locked"
+msgstr "في انتظار فتح قفل الشاشة"
+
+msgid "Selected: %1$d · %2$s"
+msgstr "المحدد: %1$d · %2$s"
+
+msgid "Move the selected clips to the Trash? (%d)"
+msgstr "هل تريد نقل المقاطع المحددة إلى سلة المهملات؟ (%d)"
+
+msgid "You can get them back from the Trash."
+msgstr "يمكنك استعادتها من سلة المهملات."
+
+msgid "Show All (%d)"
+msgstr "إظهار الكل (%d)"
+
+msgid "Show Less"
+msgstr "إظهار أقل"
+
+msgid "None"
+msgstr "لا يوجد"
+
+msgid "Add a modifier key (⌘ ⌥ ⌃ ⇧) or use an F key."
+msgstr "أضف مفتاح تعديل (⌘ ⌥ ⌃ ⇧) أو استخدم أحد مفاتيح F."
+
+msgid "These keys are in use already. Choose others."
+msgstr "هذه المفاتيح مستخدمة بالفعل. اختر غيرها."
+
+msgid "Press the new keys. Backspace removes the shortcut, Esc cancels."
+msgstr "اضغط على المفاتيح الجديدة. يزيل مفتاح Backspace الاختصار، ويلغي مفتاح Esc العملية."
+
+msgid "At most %1$s, %2$s per minute. Much less while little moves on the screen. Each clip takes about as much again."
+msgstr "%1$s كحد أقصى، %2$s في الدقيقة. أقل من ذلك بكثير عندما تكون الحركة على الشاشة قليلة. يشغل كل مقطع القدر نفسه تقريبًا مرة أخرى."
+
+msgid "Codec"
+msgstr "برنامج الترميز"
+
+msgid "Ready to Save"
+msgstr "جاهز للحفظ"
+
+msgid "Clips"
+msgstr "المقاطع"
+
+msgid "Select"
+msgstr "تحديد"
+
+msgid "Clips you save appear here."
+msgstr "تظهر هنا المقاطع التي تحفظها."
+
+msgid "Turn Replay Buffer on or off"
+msgstr "تشغيل Replay Buffer أو إيقافه"
+
+msgid "Length and Quality"
+msgstr "المدة والجودة"
+
+msgid "Length"
+msgstr "المدة"
+
+msgid "Space on the disk"
+msgstr "المساحة على القرص"
+
+msgid "Main display"
+msgstr "الشاشة الرئيسية"
+
+msgid "Resolution"
+msgstr "الدقة"
+
+msgid "As on the display"
+msgstr "كما على الشاشة"
+
+msgid "Frame Rate"
+msgstr "معدل الإطارات"
+
+msgid "Quality"
+msgstr "الجودة"
+
+msgid "Low"
+msgstr "منخفضة"
+
+msgid "Fair"
+msgstr "متوسطة"
+
+msgid "High"
+msgstr "عالية"
+
+msgid "Highest"
+msgstr "الأعلى"
+
+msgid "File Format"
+msgstr "تنسيق الملف"
+
+msgid "Show the mouse pointer"
+msgstr "إظهار مؤشر الماوس"
+
+msgid "Record"
+msgstr "تسجيل"
+
+msgid "Whole screen"
+msgstr "الشاشة بأكملها"
+
+msgid "Selected apps"
+msgstr "التطبيقات المحددة"
+
+msgid "Record without Screen Privacy"
+msgstr "التسجيل من دون خصوصية الشاشة"
+
+msgid "Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."
+msgstr "تحتوي المقاطع عندئذٍ على كل شيء من دون حجب ومع صوته. وتظل التطبيقات الأخرى ترى الشاشة المحجوبة."
+
+msgid "Only the windows and the sound of these apps are recorded."
+msgstr "يتم تسجيل نوافذ هذه التطبيقات وصوتها فقط."
+
+msgid "System Sound"
+msgstr "صوت النظام"
+
+msgid "Volume"
+msgstr "مستوى الصوت"
+
+msgid "On a track of its own, so it can be changed later on."
+msgstr "في مسار خاص به، حتى يمكن تغييره لاحقًا."
+
+msgid "Microphone Volume"
+msgstr "مستوى صوت الميكروفون"
+
+msgid "Noise Suppression"
+msgstr "كتم الضوضاء"
+
+msgid "Strength"
+msgstr "القوة"
+
+msgid "Silence below"
+msgstr "صمت تحت"
+
+msgid "Cut low rumble"
+msgstr "إزالة الدوي المنخفض"
+
+msgid "Microphone Priority"
+msgstr "أولوية الميكروفونات"
+
+msgid "Saving"
+msgstr "الحفظ"
+
+msgid "Show a notice after saving"
+msgstr "إظهار تنبيه بعد الحفظ"
+
+msgid "With buttons to edit the clip or to shorten it at once."
+msgstr "مع أزرار لتحرير المقطع أو تقصيره على الفور."
+
+msgid "Play a sound"
+msgstr "تشغيل صوت"
+
+msgid "Keep free on the disk (GB)"
+msgstr "المساحة المتروكة خالية على القرص (غ.ب)"
+
+msgid "Recording stops when there is less."
+msgstr "يتوقف التسجيل عندما تقل المساحة عن ذلك."
+
+msgid "Folder"
+msgstr "المجلد"
+
+msgid "Default"
+msgstr "افتراضي"
+
+msgid "Choose…"
+msgstr "اختيار…"
+
+msgid "Blurred"
+msgstr "ضبابي"
+
+msgid "Pixelated"
+msgstr "مربعات"
+
+msgid "Black"
+msgstr "أسود"
+
+msgid "Hidden"
+msgstr "مخفي"
+
+msgid "In screenshots, recordings and shared screens, the apps chosen here are censored and their sound is left out. On your own screen everything stays as it is."
+msgstr "في لقطات الشاشة والتسجيلات والشاشات المشتركة، تُحجب التطبيقات المختارة هنا ويُستبعد صوتها. أما على شاشتك فيبقى كل شيء كما هو."
+
+msgid "Censor Notifications"
+msgstr "حجب الإشعارات"
+
+msgid "Appearance"
+msgstr "المظهر"
+
+msgid "Save a clip of the last minutes"
+msgstr "حفظ مقطع من الدقائق الأخيرة"

@@ -1,4 +1,150 @@
 {
+ "0.2.0": {
+  "en": [
+   "Replay Buffer keeps the last minutes of your screen and sound; one shortcut turns them into a clip. You will find it in Settings.",
+   "The new Video Editor cuts, joins and shortens your clips, with the sound of the system and the microphone apart.",
+   "Screen Privacy: the apps you choose are censored in recordings, screenshots and shared screens, and their sound is never heard there.",
+   "Notifications can be censored there, too: all of them or only those of chosen apps."
+  ],
+  "ar": [
+   "يحتفظ Replay Buffer بآخر دقائق من الشاشة والصوت، ويحوّلها اختصار واحد إلى مقطع. تجده في الإعدادات.",
+   "يقص محرر الفيديو الجديد مقاطعك ويدمجها ويقصّرها، مع فصل صوت النظام عن الميكروفون.",
+   "خصوصية الشاشة: تُحجب التطبيقات التي تختارها في التسجيلات ولقطات الشاشة والشاشات المشتركة، ولا يُسمع صوتها هناك أبدًا.",
+   "يمكن حجب الإشعارات أيضًا: كلها أو إشعارات التطبيقات المختارة فقط."
+  ],
+  "cs": [
+   "Replay Buffer uchovává poslední minuty obrazovky a zvuku; jedna zkratka z nich udělá klip. Najdete ho v Nastavení.",
+   "Nový Editor videa stříhá, spojuje a zkracuje klipy, zvuk systému a mikrofon zvlášť.",
+   "Soukromí obrazovky: vybrané aplikace jsou v záznamech, snímcích a na sdílených obrazovkách cenzurovány a jejich zvuk tam nikdy není slyšet.",
+   "Cenzurovat lze i oznámení: všechna, nebo jen z vybraných aplikací."
+  ],
+  "da": [
+   "Replay Buffer gemmer de sidste minutter af din skærm og lyd; en genvej gør dem til et klip. Du finder det i Indstillinger.",
+   "Den nye Videoredigering klipper, samler og forkorter dine klip med systemlyd og mikrofon hver for sig.",
+   "Skærmbeskyttelse: De valgte apps censureres i optagelser, skærmbilleder og delte skærme, og deres lyd høres aldrig der.",
+   "Notifikationer kan også censureres: alle eller kun dem fra valgte apps."
+  ],
+  "de": [
+   "Replay Buffer behält die letzten Minuten von Bildschirm und Ton; ein Kurzbefehl macht daraus einen Clip. Sie finden ihn in den Einstellungen.",
+   "Der neue Video-Editor schneidet, verbindet und kürzt Ihre Clips, Systemton und Mikrofon getrennt.",
+   "Bildschirmprivatsphäre: Die gewählten Apps werden in Aufnahmen, Bildschirmfotos und geteilten Bildschirmen zensiert, ihr Ton ist dort nie zu hören.",
+   "Auch Mitteilungen lassen sich zensieren: alle oder nur die ausgewählter Apps."
+  ],
+  "el": [
+   "Το Replay Buffer κρατά τα τελευταία λεπτά της οθόνης και του ήχου· μια συντόμευση τα κάνει κλιπ. Θα το βρείτε στις Ρυθμίσεις.",
+   "Η νέα Επεξεργασία βίντεο κόβει, ενώνει και συντομεύει τα κλιπ σας, με χωριστό ήχο συστήματος και μικρόφωνο.",
+   "Απόρρητο οθόνης: οι επιλεγμένες εφαρμογές λογοκρίνονται σε εγγραφές, στιγμιότυπα και κοινόχρηστες οθόνες, και ο ήχος τους δεν ακούγεται ποτέ εκεί.",
+   "Μπορούν να λογοκριθούν και οι γνωστοποιήσεις: όλες ή μόνο των επιλεγμένων εφαρμογών."
+  ],
+  "es": [
+   "Replay Buffer guarda los últimos minutos de la pantalla y del sonido; una función rápida los convierte en un clip. Está en Ajustes.",
+   "El nuevo Editor de vídeo corta, une y acorta sus clips, con el sonido del sistema y el micrófono por separado.",
+   "Privacidad de la pantalla: las apps elegidas se censuran en grabaciones, capturas y pantallas compartidas, y su sonido nunca se oye allí.",
+   "También se pueden censurar las notificaciones: todas o solo las de las apps elegidas."
+  ],
+  "fi": [
+   "Replay Buffer säilyttää näytön ja äänen viimeiset minuutit; yksi oikotie tekee niistä leikkeen. Löydät sen Asetuksista.",
+   "Uusi Videoeditori leikkaa, yhdistää ja lyhentää leikkeitä, järjestelmän ääni ja mikrofoni erikseen.",
+   "Näytön yksityisyys: valitut apit sensuroidaan tallenteissa, näyttökuvissa ja jaetuissa näytöissä, eikä niiden ääni koskaan kuulu niissä.",
+   "Myös ilmoitukset voi sensuroida: kaikki tai vain valittujen appien."
+  ],
+  "fr": [
+   "Replay Buffer garde les dernières minutes de votre écran et du son ; un raccourci en fait un clip. Vous le trouverez dans Réglages.",
+   "Le nouvel Éditeur vidéo coupe, assemble et raccourcit vos clips, avec le son du système et le micro séparés.",
+   "Confidentialité de l’écran : les apps choisies sont censurées dans les enregistrements, les captures et les écrans partagés, et leur son n’y est jamais entendu.",
+   "Les notifications peuvent aussi être censurées : toutes ou seulement celles des apps choisies."
+  ],
+  "hu": [
+   "A Replay Buffer megőrzi a képernyő és a hang utolsó perceit; egyetlen billentyűparancs klipet készít belőlük. A Beállításokban találja.",
+   "Az új Videoszerkesztő vágja, összefűzi és rövidíti a klipeket, a rendszerhang és a mikrofon külön kezelhető.",
+   "Képernyővédelem: a kiválasztott appok cenzúrázva jelennek meg a felvételeken, képernyőfotókon és megosztott képernyőkön, a hangjuk pedig soha nem hallható ott.",
+   "Az értesítések is cenzúrázhatók: mind, vagy csak a kiválasztott appoké."
+  ],
+  "it": [
+   "Replay Buffer conserva gli ultimi minuti dello schermo e del suono; un’abbreviazione li trasforma in un clip. Si trova in Impostazioni.",
+   "Il nuovo Editor video taglia, unisce e accorcia i clip, con l’audio di sistema e il microfono separati.",
+   "Privacy dello schermo: le app scelte vengono censurate in registrazioni, istantanee e schermi condivisi, e il loro audio non si sente mai.",
+   "Anche le notifiche si possono censurare: tutte o solo quelle delle app scelte."
+  ],
+  "ja": [
+   "Replay Bufferは画面と音声の直前の数分間を保持し、ショートカット1つでクリップにします。“設定”にあります。",
+   "新しいビデオエディタでは、クリップの分割、結合、短縮ができ、システムの音声とマイクを別々に編集できます。",
+   "画面のプライバシー: 選択したアプリは録画、スクリーンショット、画面共有で隠され、その音声が流れることはありません。",
+   "通知も隠せます。すべての通知、または選択したアプリの通知だけを選べます。"
+  ],
+  "ko": [
+   "Replay Buffer는 화면과 사운드의 마지막 몇 분을 보관하며, 단축키 하나로 클립을 만듭니다. 설정에서 찾을 수 있습니다.",
+   "새로운 비디오 편집기로 클립을 자르고 합치고 줄일 수 있으며, 시스템 사운드와 마이크를 따로 편집할 수 있습니다.",
+   "화면 개인정보 보호: 선택한 앱은 녹화, 스크린샷, 공유 화면에서 가려지고 그 소리는 절대 들리지 않습니다.",
+   "알림도 가릴 수 있습니다. 모든 알림 또는 선택한 앱의 알림만 가릴 수 있습니다."
+  ],
+  "nb": [
+   "Replay Buffer tar vare på de siste minuttene av skjermen og lyden; en snarvei gjør dem til et klipp. Du finner den i Innstillinger.",
+   "Den nye Videoredigering klipper, setter sammen og forkorter klippene, med systemlyd og mikrofon hver for seg.",
+   "Skjermpersonvern: Valgte apper sensureres i opptak, skjermbilder og delte skjermer, og lyden deres høres aldri der.",
+   "Varslinger kan også sensureres: alle eller bare dem fra valgte apper."
+  ],
+  "nl": [
+   "Replay Buffer bewaart de laatste minuten van je scherm en geluid; met één toetscombinatie wordt dat een clip. Je vindt het in Instellingen.",
+   "De nieuwe Video-editor knipt, verbindt en verkort je clips, met systeemgeluid en microfoon apart.",
+   "Schermprivacy: gekozen apps worden gecensureerd in opnamen, schermafbeeldingen en gedeelde schermen, en hun geluid is daar nooit te horen.",
+   "Ook meldingen kunnen worden gecensureerd: allemaal of alleen die van gekozen apps."
+  ],
+  "pl": [
+   "Replay Buffer przechowuje ostatnie minuty obrazu i dźwięku; jeden skrót zamienia je w klip. Znajdziesz go w Ustawieniach.",
+   "Nowy Edytor wideo tnie, łączy i skraca klipy, z osobnym dźwiękiem systemu i mikrofonu.",
+   "Prywatność ekranu: wybrane aplikacje są cenzurowane w nagraniach, zrzutach i na udostępnianych ekranach, a ich dźwięku nigdy tam nie słychać.",
+   "Można też cenzurować powiadomienia: wszystkie albo tylko z wybranych aplikacji."
+  ],
+  "pt": [
+   "O Replay Buffer guarda os últimos minutos do ecrã e do som; um atalho transforma-os num clipe. Está nas Definições.",
+   "O novo Editor de vídeo corta, junta e encurta os seus clipes, com o som do sistema e o microfone separados.",
+   "Privacidade do ecrã: as apps escolhidas são censuradas em gravações, capturas e ecrãs partilhados, e o seu som nunca se ouve aí.",
+   "As notificações também podem ser censuradas: todas ou só as das apps escolhidas."
+  ],
+  "pt_BR": [
+   "O Replay Buffer guarda os últimos minutos da tela e do som; um atalho os transforma em um clipe. Ele está nos Ajustes.",
+   "O novo Editor de Vídeo corta, une e encurta seus clipes, com o som do sistema e o microfone separados.",
+   "Privacidade da Tela: os apps escolhidos são censurados em gravações, capturas e telas compartilhadas, e o som deles nunca é ouvido ali.",
+   "As notificações também podem ser censuradas: todas ou só as dos apps escolhidos."
+  ],
+  "ru": [
+   "Replay Buffer хранит последние минуты экрана и звука; одно сочетание клавиш превращает их в клип. Он находится в Настройках.",
+   "Новый Видеоредактор режет, соединяет и укорачивает клипы, звук системы и микрофон — отдельно.",
+   "Конфиденциальность экрана: выбранные приложения скрываются в записях, снимках и на общих экранах, а их звук туда никогда не попадает.",
+   "Можно скрывать и уведомления: все или только выбранных приложений."
+  ],
+  "sv": [
+   "Replay Buffer behåller de senaste minuterna av skärmen och ljudet; ett kortkommando gör dem till ett klipp. Du hittar den i Inställningar.",
+   "Den nya videoredigeraren klipper, fogar ihop och kortar dina klipp, med systemljud och mikrofon var för sig.",
+   "Skärmintegritet: Valda appar censureras i inspelningar, skärmavbilder och delade skärmar, och deras ljud hörs aldrig där.",
+   "Även notiser kan censureras: alla eller bara de från valda appar."
+  ],
+  "tr": [
+   "Replay Buffer ekranınızın ve sesin son dakikalarını tutar; tek bir kısayol onları klibe dönüştürür. Ayarlar’da bulabilirsiniz.",
+   "Yeni Video Düzenleyici kliplerinizi keser, birleştirir ve kısaltır; sistem sesi ve mikrofon ayrı ayrı düzenlenir.",
+   "Ekran Gizliliği: Seçtiğiniz uygulamalar kayıtlarda, ekran resimlerinde ve paylaşılan ekranlarda sansürlenir, sesleri oraya hiç gitmez.",
+   "Bildirimler de sansürlenebilir: tümü ya da yalnızca seçtiğiniz uygulamalarınki."
+  ],
+  "uk": [
+   "Replay Buffer зберігає останні хвилини екрана та звуку; одне сполучення клавіш перетворює їх на кліп. Він у Параметрах.",
+   "Новий Відеоредактор ріже, з’єднує та вкорочує кліпи, звук системи й мікрофон — окремо.",
+   "Приватність екрана: вибрані програми приховуються в записах, знімках і на спільних екранах, а їхній звук туди ніколи не потрапляє.",
+   "Можна приховувати й сповіщення: усі або лише вибраних програм."
+  ],
+  "zh_CN": [
+   "Replay Buffer 会保留屏幕和声音的最近几分钟，只需一个快捷键即可变成片段。您可以在“设置”中找到它。",
+   "全新的视频编辑器可剪切、合并和缩短片段，系统声音和麦克风可分别编辑。",
+   "屏幕隐私：所选 App 会在录制、截屏和共享屏幕中被遮盖，其声音绝不会传出。",
+   "通知也可以遮盖：全部通知，或仅所选 App 的通知。"
+  ],
+  "zh_TW": [
+   "Replay Buffer 會保留螢幕和聲音的最近幾分鐘，只要一個快速鍵就能變成片段。您可以在「設定」中找到它。",
+   "全新的影片編輯器可剪輯、合併和縮短片段，系統聲音和麥克風可分開編輯。",
+   "螢幕隱私權：所選的 App 會在錄影、截圖和共享螢幕中被遮蔽，其聲音絕不會傳出。",
+   "通知也可以遮蔽：所有通知，或僅所選 App 的通知。"
+  ]
+ },
  "0.1.2": {
   "en": [
    "Switching between light and dark always fades softly, even when you switch again quickly."

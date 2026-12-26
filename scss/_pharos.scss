@@ -156,6 +156,14 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
 .pharos-offer { width: 86px; padding: 8px 4px; border-radius: 16px; &:hover, &:focus { background-color: $tile_h; } }
 .pharos-offer-box { spacing: 6px; }
 .pharos-offer-name { font-size: 12px; color: $ink; text-align: center; }
+// a clip of Replay Buffer has been saved
+.pharos-clip-notice { width: 350px; padding: 14px; spacing: 12px; border-radius: 24px; color: $ink; }
+.pharos-clip-top { spacing: 12px; }
+.pharos-clip-sign { icon-size: 22px; padding: 9px; border-radius: 999px; color: #fff; background-color: #ec3a33; }
+.pharos-clip-keys { spacing: 6px; }
+.pharos-clip-main { background-color: $ph_accent; color: #fff; &:hover, &:focus { background-color: $ph_accent; } }
+.pharos-clip-progress { height: 4px; border-radius: 2px; background-color: w(.16); }
+.pharos-clip-done { height: 4px; border-radius: 2px; background-color: $ph_accent; }
 // what is held while the controls are edited, and the bar as a place for it
 .pharos-held { background-color: $solid; border-radius: 29px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
 .pharos-held-bar { padding: 6px 10px; border-radius: 999px; color: $ink; StIcon { icon-size: 15px; } }
@@ -183,7 +191,12 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
 .datemenu-popover { border-radius: 30px; padding: 14px; }
 .message-list { border-color: w(.14); .message-list-placeholder { color: $dim; } }
 .message, .events-button, .world-clocks-button, .weather-button { @include plate; border-radius: 20px; }
-.message:second-in-stack, .message:lower-in-stack { background-color: if($dark, #251239, #f3e8fd); }
+.message:second-in-stack, .message:lower-in-stack {
+  background-color: if($dark, #251239, #f3e8fd);
+  // the card on top is glass: nothing written may shine through it
+  * { color: transparent !important; background-color: transparent !important; border-color: transparent !important; box-shadow: none !important; icon-shadow: none !important; }
+  .message-icon { icon-size: 0 !important; }
+}
 .datemenu-today-button, .calendar { background-color: transparent; border: none; box-shadow: none; }
 .datemenu-today-button { border-radius: 18px; &:hover, &:focus { background-color: w(.10); } }
 .calendar .calendar-day { background-color: transparent; color: $ink; &:hover, &:focus { background-color: w(.14); }

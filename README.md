@@ -21,6 +21,9 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Genie effect** when windows are minimised into the dock and come back.
 - **Glass** drawn by a shader: live blur, refraction at the rim and a soft shadow, in dark and light.
 - **Mac keys**: a small daemon makes <kbd>Cmd</kbd>, <kbd>Option</kbd> and <kbd>Control</kbd> act the way Mac hands expect.
+- **Replay Buffer** in Settings, off until you turn it on: keeps the last minutes of the screen and the sound, and a shortcut makes a clip of them. A sign stands in the menu bar only while it records, and nothing is left behind when it stops.
+- **Video Editor** for the clips: split, delete, join, trim, effects, and the sound of the system and the microphone on rows of their own.
+- **Screen Privacy** in Settings: chosen apps are blurred, pixelated, black or missing in recordings, screenshots and shared screens, and their sound is left out; so are all notifications or those of chosen apps. Your own screen stays as it is. (Old X11 apps can still look at each other's windows.)
 - **DPI Bypass** in Settings > Network, off until you turn it on: opens sites that a provider blocks by looking into connections, for the whole computer or single apps, with encrypted DNS.
 - **Quiet fans** on Macs with a T2 chip: they follow the heat of processor, graphics card, heat sink, case and every other part with a sensor, in small steps. Each part can be kept colder than usual, never warmer. The speed can also be set by hand, with a red line that shows what the heat asks for.
 - **Heat map** of the inside of the computer, every part in its place from green to red, on models whose inside is known; elsewhere the temperatures as a list.
@@ -99,6 +102,8 @@ The version is in `src/version`. `release.sh` signs and publishes a release. A f
 | `src/desktop@pharos/` | GNOME Shell extension: dock, menu bar, search, desktop files, glass |
 | `src/system/` | Login and lock screen, boot screens, key daemon, logo |
 | `src/system/dpi/` | DPI Bypass, a system service |
+| `src/system/replay/` | Replay Buffer and the Video Editor |
+| `src/system/privacy/` | Screen Privacy, a library inside GNOME Shell |
 | `src/system/apps/` | Library that rearranges Settings and Files |
 | `src/firefox/`, `src/gtk-*`, `src/icons/` | Styles and icon theme |
 | `scss/` | Shell styles, on top of GNOME Shell's own Sass |
