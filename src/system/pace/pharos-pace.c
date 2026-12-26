@@ -21,7 +21,8 @@
 #define LASTING 15     // seconds it has to be hot: a short piece of work should be done quickly
 #define PATIENCE 20    // seconds it has to be calm
 #define CARD_LESS 3    // so many of its upper steps a card leaves out
-#define BUSY 80        // percent from which on a card is needed as a whole
+#define BUSY 80        // percent from which on what a card may do is too little
+#define BUSY_FOLLOW 6.0
 #define SIGN "/run/pharos-pace/strained"
 #define PREFERENCES "/sys/devices/system/cpu/cpufreq/policy*/energy_performance_preference"
 #define CARDS "/sys/class/drm/card*/device/power_dpm_force_performance_level"
@@ -95,10 +96,13 @@ static void ask_card(const char *level, int hold) {
   (void)hold;
   if (awake(level)) busiest = fmax(busiest, read_number(beside(level, "gpu_busy_percent")));
 }
-// held, a card leaves out the upper steps of its clock
+// FREE, SPARING: without the upper steps of its clock, LOWEST: its lowest step; both with the slow memory. The lowest
+// saves by far the most.
+enum { FREE, SPARING, LOWEST };
+static int held;
 static void hold_card(const char *level, int hold) {
   char text[64], steps[64] = "";
-  if (!read_text(level, text, sizeof text) || strcmp(text, hold ? "auto" : "manual")) return;   // somebody else decides
+  if (!read_text(level, text, sizeof text) || strcmp(text, held ? "manual" : "auto")) return;   // somebody else decides
   if (!hold) { write_text(level, "auto"); return; }
   FILE *f = awake(level) ? fopen(beside(level, "pp_dpm_sclk"), "re") : NULL;
   if (!f) return;
@@ -106,9 +110,11 @@ static void hold_card(const char *level, int hold) {
   while (fgets(text, sizeof text, f)) count++;
   fclose(f);
   if (count < 6) return;       // newer cards name only the ends of their range
-  for (int i = 0; i < count - CARD_LESS; i++) snprintf(steps + strlen(steps), sizeof steps - strlen(steps), "%d ", i);
+  const int most = hold == LOWEST ? 1 : count - CARD_LESS;
+  for (int i = 0; i < most; i++) snprintf(steps + strlen(steps), sizeof steps - strlen(steps), "%d ", i);
   write_text(level, "manual");
   write_text(beside(level, "pp_dpm_sclk"), steps);
+  write_text(beside(level, "pp_dpm_mclk"), "0");
 }
 
 static void each(const char *pattern, void (*what)(const char *, int), int hold) {
@@ -129,14 +135,16 @@ static void save(int hold) {
   char profile[64] = "";
   read_text("/etc/tuned/active_profile", profile, sizeof profile);
   if (hold || !strstr(profile, "battery")) each(PREFERENCES, hold_processor, hold);
-  if (!hold) each(CARDS, hold_card, 0);
-  if (!hold) unlink(SIGN);
+  if (hold) return;
+  each(CARDS, hold_card, FREE);
+  held = FREE;
+  unlink(SIGN);
 }
 
 int main(int argc, char **argv) {
   int strained = !access(SIGN, F_OK);
   if (argc > 1 && !strcmp(argv[1], "back")) {
-    if (strained) save(0);
+    if (strained) { held = SPARING; save(0); }
     return 0;
   }
   // while the computer starts, the drivers can come later than this program
@@ -145,7 +153,7 @@ int main(int argc, char **argv) {
 
   double heat = read_number(heat_now) / 1000, slowed = read_number(slowed_time);
   double busy = 0;
-  int hot = 0, calm = 0, held = 0, pause = LOOK;
+  int hot = 0, calm = 0, enough = LOWEST, pause = LOOK;
   for (;;) {
     sleep(pause);
     const double now = read_number(heat_now) / 1000, longer = read_number(slowed_time);
@@ -164,15 +172,16 @@ int main(int argc, char **argv) {
     // the firmware of a Mac does not let go for minutes, so that comes first
     hot = brake ? LASTING : near ? hot + pause : 0;
     calm = far ? calm + pause : 0;
-    if (!strained && hot >= LASTING) { strained = 1; calm = 0; save(1); }
-    else if (strained && calm >= PATIENCE) { strained = held = 0; save(0); }
+    if (!strained && hot >= LASTING) { strained = 1; calm = 0; enough = LOWEST; busy = -1; save(1); }
+    else if (strained && calm >= PATIENCE) { strained = 0; save(0); }
     if (strained) {
-      // a game needs the whole card, also when it is hot
+      // a game needs the whole card, also when it is hot; what was too little once is not tried again until all is calm
       busiest = 0;
       each(CARDS, ask_card, 0);
-      busy += (busiest - busy) * fmin(1, pause / FOLLOW);
-      const int hold = busy < (held ? BUSY : BUSY / 2);
-      if (hold != held) each(CARDS, hold_card, held = hold);
+      busy = busy < 0 ? busiest : busy + (busiest - busy) * fmin(1, pause / BUSY_FOLLOW);
+      if (held == LOWEST && busy > BUSY) enough = SPARING;
+      const int hold = busy > (held ? BUSY : BUSY / 2) && held < LOWEST ? FREE : enough;
+      if (hold != held) { each(CARDS, hold_card, hold); held = hold; busy = BUSY / 2; }
     }
     pause = strained || !far ? LOOK : 2 * LOOK;
   }

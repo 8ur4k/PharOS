@@ -1,4 +1,102 @@
 {
+ "0.3.1": {
+  "en": [
+   "Long calls no longer stay slow on Macs that get warm: the graphics card rests and the fans turn faster before the Mac slows itself down.",
+   "Replay Buffer no longer gets stuck when it starts before the microphone is ready."
+  ],
+  "ar": [
+   "لم تعد المكالمات الطويلة تبقى بطيئة على أجهزة Mac التي تسخن: ترتاح بطاقة الرسومات وتدور المراوح أسرع قبل أن يُبطئ Mac نفسه.",
+   "لم يعد Replay Buffer يتوقف عن الاستجابة عندما يبدأ قبل أن يكون الميكروفون جاهزًا."
+  ],
+  "cs": [
+   "Dlouhé hovory už na zahřátých Macích nezůstávají pomalé: grafická karta odpočívá a ventilátory zrychlí dřív, než se Mac sám zpomalí.",
+   "Replay Buffer se už nezasekne, když se spustí dřív, než je připravený mikrofon."
+  ],
+  "da": [
+   "Lange opkald forbliver ikke længere langsomme på Mac-computere, der bliver varme: Grafikkortet hviler, og blæserne kører hurtigere, før Mac sænker sin egen hastighed.",
+   "Replay Buffer sætter sig ikke længere fast, når den starter, før mikrofonen er klar."
+  ],
+  "de": [
+   "Lange Anrufe bleiben auf warm gewordenen Macs nicht mehr langsam: Die Grafikkarte ruht und die Lüfter drehen schneller, bevor der Mac sich selbst bremst.",
+   "Replay Buffer bleibt nicht mehr hängen, wenn er startet, bevor das Mikrofon bereit ist."
+  ],
+  "el": [
+   "Οι μεγάλες κλήσεις δεν μένουν πλέον αργές σε Mac που ζεσταίνονται: η κάρτα γραφικών ξεκουράζεται και οι ανεμιστήρες γυρίζουν ταχύτερα πριν το Mac επιβραδυνθεί μόνο του.",
+   "Το Replay Buffer δεν κολλάει πλέον όταν ξεκινά πριν είναι έτοιμο το μικρόφωνο."
+  ],
+  "es": [
+   "Las llamadas largas ya no se quedan lentas en los Mac que se calientan: la tarjeta gráfica descansa y los ventiladores giran más rápido antes de que el Mac se ralentice por sí mismo.",
+   "Replay Buffer ya no se queda bloqueado cuando se inicia antes de que el micrófono esté listo."
+  ],
+  "fi": [
+   "Pitkät puhelut eivät enää jää hitaiksi lämpenevissä Maceissa: näytönohjain lepää ja tuulettimet pyörivät nopeammin ennen kuin Mac hidastaa itseään.",
+   "Replay Buffer ei enää jumiudu, kun se käynnistyy ennen kuin mikrofoni on valmis."
+  ],
+  "fr": [
+   "Les longs appels ne restent plus lents sur les Mac qui chauffent : la carte graphique se repose et les ventilateurs tournent plus vite avant que le Mac ne ralentisse de lui-même.",
+   "Replay Buffer ne se bloque plus lorsqu’il démarre avant que le micro ne soit prêt."
+  ],
+  "hu": [
+   "A hosszú hívások már nem maradnak lassúak a felmelegedő Maceken: a grafikus kártya pihen, a ventilátorok pedig gyorsabban forognak, mielőtt a Mac lelassítaná magát.",
+   "A Replay Buffer már nem akad el, ha azelőtt indul el, hogy a mikrofon készen állna."
+  ],
+  "it": [
+   "Le chiamate lunghe non restano più lente sui Mac che si scaldano: la scheda grafica riposa e le ventole girano più veloci prima che il Mac rallenti da solo.",
+   "Replay Buffer non si blocca più quando si avvia prima che il microfono sia pronto."
+  ],
+  "ja": [
+   "熱くなったMacで長時間の通話が遅いままになることがなくなりました。Macが自ら速度を落とす前に、グラフィックカードを休ませ、ファンの回転を上げます。",
+   "マイクの準備ができる前に開始しても、Replay Bufferが固まらなくなりました。"
+  ],
+  "ko": [
+   "뜨거워진 Mac에서 긴 통화가 계속 느려지지 않습니다. Mac이 스스로 속도를 낮추기 전에 그래픽 카드가 쉬고 팬이 더 빠르게 회전합니다.",
+   "마이크가 준비되기 전에 시작해도 Replay Buffer가 더 이상 멈추지 않습니다."
+  ],
+  "nb": [
+   "Lange samtaler forblir ikke lenger trege på Macer som blir varme: Skjermkortet hviler, og viftene går raskere før Macen bremser seg selv.",
+   "Replay Buffer henger seg ikke lenger opp når den starter før mikrofonen er klar."
+  ],
+  "nl": [
+   "Lange gesprekken blijven niet meer traag op Macs die warm worden: de grafische kaart rust en de ventilatoren draaien sneller voordat de Mac zichzelf vertraagt.",
+   "Replay Buffer loopt niet meer vast wanneer het start voordat de microfoon klaar is."
+  ],
+  "pl": [
+   "Długie rozmowy nie pozostają już powolne na nagrzewających się Macach: karta graficzna odpoczywa, a wentylatory przyspieszają, zanim Mac sam zwolni.",
+   "Replay Buffer nie zawiesza się już, gdy uruchomi się, zanim mikrofon będzie gotowy."
+  ],
+  "pt": [
+   "As chamadas longas já não ficam lentas nos Mac que aquecem: a placa gráfica descansa e as ventoinhas rodam mais depressa antes de o Mac abrandar por si próprio.",
+   "O Replay Buffer já não bloqueia quando arranca antes de o microfone estar pronto."
+  ],
+  "pt_BR": [
+   "Chamadas longas não ficam mais lentas em Macs que esquentam: a placa de vídeo descansa e as ventoinhas giram mais rápido antes que o Mac reduza a própria velocidade.",
+   "O Replay Buffer não trava mais quando inicia antes de o microfone estar pronto."
+  ],
+  "ru": [
+   "Долгие звонки больше не остаются медленными на нагревающихся Mac: видеокарта отдыхает, а вентиляторы вращаются быстрее, прежде чем Mac сам себя замедлит.",
+   "Replay Buffer больше не зависает, если запускается до готовности микрофона."
+  ],
+  "sv": [
+   "Långa samtal förblir inte längre långsamma på Mac-datorer som blir varma: grafikkortet vilar och fläktarna går snabbare innan datorn saktar ner sig själv.",
+   "Replay Buffer hänger sig inte längre när det startar innan mikrofonen är redo."
+  ],
+  "tr": [
+   "Isınan Mac'lerde uzun görüşmeler artık yavaş kalmaz: Mac kendini yavaşlatmadan önce ekran kartı dinlenir, fanlar hızlanır.",
+   "Replay Buffer, mikrofon hazır olmadan başladığında artık takılı kalmaz."
+  ],
+  "uk": [
+   "Довгі дзвінки більше не залишаються повільними на Mac, що нагріваються: відеокарта відпочиває, а вентилятори обертаються швидше, перш ніж Mac сам себе сповільнить.",
+   "Replay Buffer більше не зависає, якщо запускається до готовності мікрофона."
+  ],
+  "zh_CN": [
+   "在发热的 Mac 上，长时间通话不会再一直卡慢：在 Mac 自行降速之前，显卡会休息，风扇会加快转动。",
+   "Replay Buffer 在麦克风就绪之前启动时不再卡住。"
+  ],
+  "zh_TW": [
+   "在發熱的 Mac 上，長時間通話不會再一直變慢：在 Mac 自行降速之前，顯示卡會休息，風扇會加快轉動。",
+   "Replay Buffer 在麥克風就緒之前啟動時不再卡住。"
+  ]
+ },
  "0.3.0": {
   "en": [
    "PharOS notices when the computer is about to get too hot and saves power before it is slowed down.",

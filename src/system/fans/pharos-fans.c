@@ -126,6 +126,36 @@ static int warmest(struct Part *part) {
   return most;
 }
 
+// A Mac allows each group of its parts so much power, less and less while its case is warm. Once a group uses more, the
+// Mac slows itself down hard and does not let go for minutes. So the fans turn faster the closer it comes: from half of
+// what is allowed on, and at full speed at nine tenths. The labels end with Apple's names: "Heatpipe Target (PZ0E)",
+// F is what is used and T how hard it brakes.
+static struct { char allowed[256], used[256], brake[256]; } groups[8];
+static void find_groups(const char *mac) {
+  for (int n = 1;; n++) {
+    char path[256], label[128] = "", *name;
+    snprintf(path, sizeof path, "%s/power%d_label", mac, n);
+    FILE *f = fopen(path, "re");
+    if (!f) return;
+    if (fgets(label, sizeof label, f) && (name = strstr(label, "(PZ")) && name[3] >= '0' && name[3] <= '7') {
+      const int i = name[3] - '0';
+      char *place = name[4] == 'E' ? groups[i].allowed : name[4] == 'F' ? groups[i].used : name[4] == 'T' ? groups[i].brake : NULL;
+      if (place) snprintf(place, sizeof groups->brake, "%s/power%d_input", mac, n);
+    }
+    fclose(f);
+  }
+}
+static double pressed(void) {
+  double most = 0;
+  for (int i = 0; i < 8; i++) {
+    long allowed, used, brake;
+    if (read_number(groups[i].brake, &brake) && brake > 0) return 1;
+    if (read_number(groups[i].allowed, &allowed) && allowed > 0 && read_number(groups[i].used, &used))
+      most = fmax(most, fmin(1, ((double)used / allowed - 0.5) / 0.4));
+  }
+  return most;
+}
+
 // 1: temperatures chosen by hand count; they stay remembered while they do not
 static int own;
 static void keep(void) {
@@ -192,6 +222,7 @@ int main(int argc, char **argv) {
   if (!count || !find_chip("coretemp", chip, sizeof chip)) { fprintf(stderr, "no fan or no processor sensor found\n"); return 1; }
   add_sensor(&parts[PROCESSOR], chip, "temp1_input", "");
   find_sensors(mac);
+  find_groups(mac);
   remember();
   if (!write_number("/sys/module/macsmc_hwmon/parameters/fan_control", 1)) return 1;
 
@@ -202,6 +233,7 @@ int main(int argc, char **argv) {
   double level = fmin(1, fmax(0, (double)(turning - fans[0].min) / (fans[0].max - fans[0].min)));
   double automatic = level, wanted = level, chosen = -1;
   double start = clock_now(), last = start, look = start, looked = start - 1;
+  double pressure = 0;
   double stale = 0;   // when the chosen temperatures have to be written down
   int card = 0, moving = 0;
 
@@ -230,7 +262,9 @@ int main(int argc, char **argv) {
         p->heat = p->heat && p->now ? p->heat + (p->now - p->heat) * fmin(1, since / (p->now > p->heat ? WARMING : COOLING)) : p->now;
         part = fmax(part, fmin(1, (p->heat - target(p)) / p->way));
       }
-      part *= part;
+      const double now_pressed = pressed();
+      pressure += (now_pressed - pressure) * fmin(1, since / (now_pressed > pressure ? WARMING : COOLING));
+      part = fmax(part * part, pressure);
       // differences below one percent cannot be heard
       if (fabs(part - wanted) >= 0.01 || part == 0 || part == 1) wanted = part;
     }

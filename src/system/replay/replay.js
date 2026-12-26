@@ -327,6 +327,8 @@ class Replay {
         if (!pipe)
             return;
         pipe.get_bus().remove_signal_watch();
+        // ended before its first film has begun, splitmuxsink would wait for itself, and we for it, for ever
+        pipe.get_by_name('mux').iterate_sink_pads().foreach(pad => pad.send_event(Gst.Event.new_flush_start()));
         pipe.set_state(Gst.State.NULL);
         // the film that was just being written has no end
         for (let n = this._first; n < this._next; n++) {
