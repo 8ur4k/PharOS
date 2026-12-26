@@ -4,11 +4,11 @@ set -e; cd "$(dirname "$0")"
 # Styles and the programs in C need tools that are not everywhere. They are built only when their source has changed.
 same() { grep -qxF "$1 $(cat $2 | sha256sum | cut -c1-64)" built.txt; }
 built() { { grep -v "^$1 " built.txt || true; echo "$1 $(cat $2 | sha256sum | cut -c1-64)"; } > built.new; mv built.new built.txt; }
-scss=$(find scss -name '*.scss' | LC_ALL=C sort); keys=src/system/keys/pharos-keys.c; dpi=src/system/dpi/pharos-dpi.c; fans=src/system/fans/pharos-fans.c; privacy=src/system/privacy/censor.c
+scss=$(find scss -name '*.scss' | LC_ALL=C sort); keys=src/system/keys/pharos-keys.c; dpi=src/system/dpi/pharos-dpi.c; fans=src/system/fans/pharos-fans.c; pace=src/system/pace/pharos-pace.c; privacy=src/system/privacy/censor.c
 apps="$(ls src/system/apps/*.c | tr '\n' ' ')src/system/apps/toolkit.h"
 if ! same scss "$scss"; then
   # Sass 2 no longer knows the colour functions of the GNOME styles
-  for v in dark light; do npx sass@1 --no-source-map -q --style=expanded scss/$v.scss $v.new.css; mv $v.new.css src/desktop@pharos/stylesheet-$v.css; done
+  for v in dark light; do npx sass@1 --no-source-map -q --style=expanded scss/$v.scss $v.new.css; mv $v.new.css src/theme/gnome-shell-$v.css; done
   built scss "$scss"
 fi
 if ! same keys "$keys"; then
@@ -22,6 +22,10 @@ fi
 if ! same fans "$fans"; then
   python3 -m ziglang cc -target x86_64-linux-musl -static -O2 -s -o src/system/fans/pharos-fans $fans   # these Macs are all Intel
   built fans "$fans"
+fi
+if ! same pace "$pace"; then
+  for t in aarch64 x86_64; do python3 -m ziglang cc -target $t-linux-musl -static -O2 -s -o src/system/pace/pharos-pace.$t $pace; done
+  built pace "$pace"
 fi
 if ! same privacy "$privacy"; then
   # the shell has all it calls; it looks at the library once and lets it go again, but it has to stay

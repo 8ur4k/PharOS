@@ -26,6 +26,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Screen Privacy** in Settings: chosen apps are blurred, pixelated, black or missing in recordings, screenshots and shared screens, and their sound is left out; so are all notifications or those of chosen apps. Your own screen stays as it is. (Old X11 apps can still look at each other's windows.)
 - **DPI Bypass** in Settings > Network, off until you turn it on: opens sites that a provider blocks by looking into connections, for the whole computer or single apps, with encrypted DNS.
 - **Quiet fans** on Macs with a T2 chip: they follow the heat of processor, graphics card, heat sink, case and every other part with a sensor, in small steps. Each part can be kept colder than usual, never warmer. The speed can also be set by hand, with a red line that shows what the heat asks for.
+- **Pace**: before a computer gets so hot that its processor or firmware slows it down, PharOS saves power where it is hardly noticed, and lets go again once it has cooled down.
 - **Heat map** of the inside of the computer, every part in its place from green to red, on models whose inside is known; elsewhere the temperatures as a list.
 - **Software Update** in Settings > General: new versions of PharOS and of the system underneath, checked and installed together.
 - **Boot, login and lock screens**: the name, standing still, until everything is loaded, then the lighthouse, whose beam opens the finished desktop.

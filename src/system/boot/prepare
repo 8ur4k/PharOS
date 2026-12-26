@@ -1,10 +1,13 @@
 #!/bin/bash
-# Runs right before the desktop shell: the opening curtain is used only if it was made for the installed version.
+# Runs right before the desktop shell and tells it which files of ours it takes in place of its own: the opening curtain,
+# only if it was made for the installed version, and with "prepare desktop" the style sheet. That one stands in the place
+# of GNOME's and not on top of it, because each part of the desktop is compared with every rule.
 lib=/usr/share/pharos/curtain
 [ -n "$XDG_RUNTIME_DIR" ] || exit 0
-env="$XDG_RUNTIME_DIR/pharos-curtain.env"; rm -f "$env"
+ours=; [ "$1" != desktop ] || ours=:/org/gnome/shell/theme=/usr/share/pharos/theme
 if [ -r $lib/layout.js ] && [ -r $lib/source ] && src=$(cat $lib/source) && [ -e "$src" ] &&
    [ ! "$src" -nt $lib/.stamp ] && [ ! "$src" -ot $lib/.stamp ]; then
-  echo "G_RESOURCE_OVERLAYS=/org/gnome/shell/ui/layout.js=$lib/layout.js" > "$env"
+  ours=:/org/gnome/shell/ui/layout.js=$lib/layout.js$ours
 fi
+echo "G_RESOURCE_OVERLAYS=${ours#:}" > "$XDG_RUNTIME_DIR/pharos-shell.env"
 exit 0

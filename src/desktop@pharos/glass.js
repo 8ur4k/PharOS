@@ -149,12 +149,11 @@ class PharOSSurface extends St.Widget {
         this._stage = null;    // fixed canvas [x, y, w, h], see onCanvas()
         this._last = '';
         this._backdrop = new St.Widget({clip_to_allocation: true});
-        this._clone = source instanceof Soft ? source.picture() : new Clutter.Clone({source});
-        this._backdrop.add_child(this._clone);
         if (look.blur) {
             this._blur = new Shell.BlurEffect({mode: Shell.BlurMode.ACTOR, radius: look.blur, brightness: 1});
             this._backdrop.add_effect(this._blur);
         }
+        this.setSource(source);
         this.add_child(this._backdrop);
         this._lens = new LensEffect();
         this.add_effect(this._lens);
@@ -163,6 +162,17 @@ class PharOSSurface extends St.Widget {
 
     // It is never what lies under the pointer: around a menu its shadow reaches over the bar and would hide the titles.
     vfunc_pick() {
+    }
+
+    setSource(source) {
+        const soft = source instanceof Soft, clone = soft ? source.picture() : new Clutter.Clone({source});
+        if (this._clone) {
+            clone.set_position(this._clone.x, this._clone.y);
+            this._clone.destroy();
+        }
+        this._clone = clone;
+        this._backdrop.add_child(clone);
+        this._blur?.set_enabled(!soft);
     }
 
     setLook(look) {

@@ -1,0 +1,21 @@
+[Unit]
+Description=PharOS pace: saves power where nobody notices it before the computer gets so hot that it is slowed down
+ConditionVirtualization=no
+
+[Service]
+Type=exec
+ExecStart=/usr/local/libexec/pharos/pharos-pace
+ExecStopPost=/usr/local/libexec/pharos/pharos-pace back
+RuntimeDirectory=pharos-pace
+Restart=on-failure
+RestartSec=5
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,4 +1,126 @@
 {
+ "0.3.0": {
+  "en": [
+   "PharOS notices when the computer is about to get too hot and saves power before it is slowed down.",
+   "Control Center and other menus open more smoothly.",
+   "Replay Buffer gives the processor even less work while it records."
+  ],
+  "ar": [
+   "يلاحظ PharOS متى يوشك الكمبيوتر على السخونة الزائدة ويوفّر الطاقة قبل أن يتباطأ.",
+   "يُفتح مركز التحكم والقوائم الأخرى بسلاسة أكبر.",
+   "أصبح Replay Buffer يُحمّل المعالج عبئًا أقل من ذي قبل أثناء التسجيل."
+  ],
+  "cs": [
+   "PharOS pozná, že se počítač brzy přehřeje, a začne šetřit energií dřív, než se zpomalí.",
+   "Ovládací centrum a další nabídky se otevírají plynuleji.",
+   "Replay Buffer při nahrávání zatěžuje procesor ještě méně."
+  ],
+  "da": [
+   "PharOS opdager, når computeren er ved at blive for varm, og sparer strøm, før den bliver langsommere.",
+   "Kontrolcenter og andre menuer åbnes mere jævnt.",
+   "Replay Buffer belaster processoren endnu mindre under optagelse."
+  ],
+  "de": [
+   "PharOS merkt, wenn der Computer bald zu heiß wird, und spart Strom, bevor er langsamer wird.",
+   "Das Kontrollzentrum und andere Menüs öffnen sich flüssiger.",
+   "Replay Buffer beansprucht den Prozessor beim Aufnehmen noch weniger."
+  ],
+  "el": [
+   "Το PharOS αντιλαμβάνεται πότε ο υπολογιστής κοντεύει να υπερθερμανθεί και εξοικονομεί ενέργεια πριν επιβραδυνθεί.",
+   "Το Κέντρο ελέγχου και τα άλλα μενού ανοίγουν πιο ομαλά.",
+   "Το Replay Buffer επιβαρύνει ακόμη λιγότερο τον επεξεργαστή κατά την εγγραφή."
+  ],
+  "es": [
+   "PharOS detecta cuándo el ordenador está a punto de calentarse demasiado y ahorra energía antes de que se ralentice.",
+   "El centro de control y otros menús se abren con más fluidez.",
+   "Replay Buffer exige aún menos al procesador mientras graba."
+  ],
+  "fi": [
+   "PharOS huomaa, kun tietokone on kuumenemassa liikaa, ja säästää virtaa ennen kuin se hidastuu.",
+   "Ohjauskeskus ja muut valikot avautuvat sulavammin.",
+   "Replay Buffer kuormittaa prosessoria tallennuksen aikana entistä vähemmän."
+  ],
+  "fr": [
+   "PharOS détecte quand l’ordinateur est sur le point de trop chauffer et économise l’énergie avant qu’il ne ralentisse.",
+   "Le centre de contrôle et les autres menus s’ouvrent de façon plus fluide.",
+   "Replay Buffer sollicite encore moins le processeur pendant l’enregistrement."
+  ],
+  "hu": [
+   "A PharOS észreveszi, ha a számítógép hamarosan túlmelegedne, és energiát takarít meg, mielőtt lelassulna.",
+   "A Vezérlőközpont és a többi menü gördülékenyebben nyílik meg.",
+   "A Replay Buffer felvétel közben még kevésbé terheli a processzort."
+  ],
+  "it": [
+   "PharOS si accorge quando il computer sta per surriscaldarsi e risparmia energia prima che rallenti.",
+   "Centro di Controllo e gli altri menu si aprono in modo più fluido.",
+   "Replay Buffer impegna ancora meno il processore durante la registrazione."
+  ],
+  "ja": [
+   "コンピュータが熱くなりすぎる前にPharOSが気づき、動作が遅くなる前に電力を節約します。",
+   "コントロールセンターやその他のメニューがよりなめらかに開きます。",
+   "Replay Bufferの記録中のプロセッサの負荷がさらに減りました。"
+  ],
+  "ko": [
+   "컴퓨터가 지나치게 뜨거워지려고 하면 PharOS가 이를 알아차리고 느려지기 전에 전력을 절약합니다.",
+   "제어 센터와 다른 메뉴가 더 부드럽게 열립니다.",
+   "Replay Buffer가 녹화하는 동안 프로세서를 더욱 적게 사용합니다."
+  ],
+  "nb": [
+   "PharOS merker når datamaskinen er i ferd med å bli for varm, og sparer strøm før den blir tregere.",
+   "Kontrollsenter og andre menyer åpnes jevnere.",
+   "Replay Buffer belaster prosessoren enda mindre under opptak."
+  ],
+  "nl": [
+   "PharOS merkt wanneer de computer bijna te warm wordt en bespaart energie voordat hij trager wordt.",
+   "Het bedieningspaneel en andere menu’s openen vloeiender.",
+   "Replay Buffer belast de processor tijdens het opnemen nog minder."
+  ],
+  "pl": [
+   "PharOS zauważa, że komputer zaraz się przegrzeje, i oszczędza energię, zanim zacznie on zwalniać.",
+   "Centrum sterowania i inne menu otwierają się płynniej.",
+   "Replay Buffer jeszcze mniej obciąża procesor podczas nagrywania."
+  ],
+  "pt": [
+   "O PharOS deteta quando o computador está prestes a aquecer demasiado e poupa energia antes de este ficar mais lento.",
+   "A Central de controlo e os outros menus abrem com mais fluidez.",
+   "O Replay Buffer exige ainda menos do processador durante a gravação."
+  ],
+  "pt_BR": [
+   "O PharOS percebe quando o computador está prestes a esquentar demais e economiza energia antes que ele fique lento.",
+   "A Central de Controle e os outros menus abrem com mais fluidez.",
+   "O Replay Buffer exige ainda menos do processador durante a gravação."
+  ],
+  "ru": [
+   "PharOS замечает, что компьютер вот-вот перегреется, и экономит энергию до того, как он начнёт замедляться.",
+   "Пункт управления и другие меню открываются плавнее.",
+   "Replay Buffer ещё меньше нагружает процессор во время записи."
+  ],
+  "sv": [
+   "PharOS märker när datorn är på väg att bli för varm och sparar ström innan den blir långsammare.",
+   "Kontrollcenter och andra menyer öppnas mjukare.",
+   "Replay Buffer belastar processorn ännu mindre under inspelning."
+  ],
+  "tr": [
+   "PharOS, bilgisayar aşırı ısınmak üzereyken bunu fark eder ve yavaşlamadan önce enerji tasarrufu yapar.",
+   "Denetim Merkezi ve diğer menüler daha akıcı açılır.",
+   "Replay Buffer kayıt sırasında işlemciyi daha da az yorar."
+  ],
+  "uk": [
+   "PharOS помічає, що комп’ютер от-от перегріється, і заощаджує енергію, перш ніж він сповільниться.",
+   "Центр керування та інші меню відкриваються плавніше.",
+   "Replay Buffer ще менше навантажує процесор під час запису."
+  ],
+  "zh_CN": [
+   "PharOS 会在电脑即将过热时察觉，并在变慢之前节省电能。",
+   "控制中心和其他菜单打开得更流畅。",
+   "Replay Buffer 录制时，处理器的负担进一步减轻。"
+  ],
+  "zh_TW": [
+   "PharOS 會在電腦即將過熱時察覺，並在變慢之前節省電力。",
+   "控制中心和其他選單打開得更流暢。",
+   "Replay Buffer 錄製時，處理器的負擔進一步減輕。"
+  ]
+ },
  "0.2.2": {
   "en": [
    "With Intel graphics, the graphics card can now record and play H.264 and HEVC videos in place of the processor.",

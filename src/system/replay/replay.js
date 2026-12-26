@@ -233,11 +233,13 @@ class Replay {
         // Time comes from the computer's own clock. With the one of the sound a screen that stands still was no longer
         // sent again after a while, and films with a single picture cannot be joined. The sound is stamped anew, or all
         // of it would be too late once its device has slept.
-        const pulse = 'pulsesrc client-name=PharOS buffer-time=200000 provide-clock=false slave-method=re-timestamp';
+        // The sound is handled in pieces of a tenth of a second: nobody hears it from here, and small ones would wake the
+        // processor some thousand times a second.
+        const pulse = 'pulsesrc client-name=PharOS buffer-time=400000 latency-time=100000 provide-clock=false slave-method=re-timestamp';
         // Below each sound lies silence, so no film has an empty track, also while a device wakes up or is gone.
         // The latency is how long it waits for a sound that comes late, because the computer is busy.
-        const track = (name, source, i) => `audiomixer name=${name}all ignore-inactive-pads=true latency=${0.3 * Gst.SECOND} ! audio/x-raw,rate=48000,channels=2 ! ${AAC} ! queue ! mux.audio_${i} ` +
-            `audiotestsrc is-live=true wave=silence ! audio/x-raw,format=S16LE,rate=48000,channels=2 ! ${name}all.` +
+        const track = (name, source, i) => `audiomixer name=${name}all ignore-inactive-pads=true output-buffer-duration=${0.1 * Gst.SECOND} latency=${0.3 * Gst.SECOND} ! audio/x-raw,rate=48000,channels=2 ! ${AAC} ! queue ! mux.audio_${i} ` +
+            `audiotestsrc is-live=true wave=silence samplesperbuffer=4800 ! audio/x-raw,format=S16LE,rate=48000,channels=2 ! ${name}all.` +
             (source ? ` ${source} ! volume name=${name} volume=${level(`${name}-level`)} ! queue ! audioconvert ! audioresample ! ${name}all.` : '');
         const sound = settings.get_boolean('sound'), mic = settings.get_boolean('mic');
         this._lanes = [sound && 'system', mic && 'mic'].filter(Boolean);

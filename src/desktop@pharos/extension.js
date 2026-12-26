@@ -99,6 +99,7 @@ export default class PharosDesktop extends Extension {
         this._tracked = new Map();   // target actor -> {glass, kind}
         this._windows = new Map();   // Meta.WindowActor -> glass
         this._known = new Map();     // child of the uiGroup -> forget()
+        this._edges = new Set();
         this._open = new Map();      // surface on the screen -> {top: child of the uiGroup, kind}
 
         // The shell normally stays dark in both styles; let it follow the user.
@@ -107,7 +108,8 @@ export default class PharosDesktop extends Extension {
 
         const settings = St.Settings.get();
         this._variant = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
-        this._signals.on(settings, 'notify::color-scheme', () => this._syncVariant());
+        for (const what of ['color-scheme', 'high-contrast'])
+            this._signals.on(settings, `notify::${what}`, () => this._syncVariant());
 
         // Our own copy of the wallpaper. The desktop's copy is culled wherever an
         // opaque window covers it, which would leave dark holes in the glass.
@@ -119,6 +121,17 @@ export default class PharosDesktop extends Extension {
         // Blurred once for all windows; each shows its part of it, also while it moves.
         this._soft = new Soft(bg, 70);
         Main.layoutManager.uiGroup.insert_child_above(this._soft, bg);
+
+        // While the computer is about to get too hot (pharos-pace), glass shows the wallpaper instead of what moves below
+        // it: nothing has to be blurred anew in every frame. Virtual computers have no such service.
+        this._ground = global.window_group;
+        const strained = Gio.File.new_for_path('/run/pharos-pace/strained');
+        if (strained.get_parent().query_exists(null)) {
+            this._pace = strained.monitor_file(Gio.FileMonitorFlags.NONE, null);
+            const ground = () => strained.query_exists(null) ? this._soft : global.window_group;
+            this._signals.on(this._pace, 'changed', () => this._setGround(ground()));
+            this._ground = ground();
+        }
 
         // Overview: the wallpaper itself, melted.
         this._melt = new Glass({
@@ -134,12 +147,12 @@ export default class PharosDesktop extends Extension {
         this._settings = this.getSettings();
         this._plates = new Plates(this.dir, this._settings);
         this._dock = new Dock(this._settings, () => run('gnome-control-center', 'multitasking'));
-        this._dockGlass = new Glass({source: global.window_group, look: this._look('dock'), pad: 34});
+        this._dockGlass = new Glass({source: this._ground, look: this._look('dock'), pad: 34});
         Main.layoutManager.uiGroup.insert_child_below(this._dockGlass, this._dock.actor);
 
         this._launcher = new Launcher(this._dock);
         this._launcherGlass = this._launcher.surfaces.map(target => {
-            const glass = new Glass({source: global.window_group, look: this._look('menu'), pad: 44});
+            const glass = new Glass({source: this._ground, look: this._look('menu'), pad: 44});
             Main.layoutManager.uiGroup.insert_child_below(glass, this._launcher.actor);
             return {target, glass};
         });
@@ -148,7 +161,7 @@ export default class PharosDesktop extends Extension {
         this._windowRules = this._dock.windows = new Windows(this._settings, this._genie);
         this._windowRules.onAttention = (app, win) => this._dock.attend(app, win);
         this._spotlight = new Spotlight(this._dock);
-        this._spotlightGlass = new Glass({source: global.window_group, look: this._look('menu'), pad: 44});
+        this._spotlightGlass = new Glass({source: this._ground, look: this._look('menu'), pad: 44});
         Main.layoutManager.uiGroup.insert_child_below(this._spotlightGlass, this._spotlight.actor);
         this._shortcuts = new Shortcuts(this._settings);
         this._menuBar = new MenuBar(this.dir, this._settings, this._windowRules, {spotlight: () => this._spotlight.toggle(), shortcuts: this._shortcuts});
@@ -195,6 +208,8 @@ export default class PharosDesktop extends Extension {
             this._addWindow(a);
 
         const {uiGroup} = Main.layoutManager;
+        const last = this._edge(uiGroup);
+        this._rise = () => uiGroup.get_last_child() === last || uiGroup.set_child_above_sibling(last, null);
         this._signals.on(uiGroup, 'child-added', (_g, top) => this._search(top));
         this._signals.on(uiGroup, 'child-removed', (_g, top) => this._known.get(top)?.());
         uiGroup.get_children().forEach(top => this._search(top));
@@ -221,6 +236,8 @@ export default class PharosDesktop extends Extension {
         this._tracked.clear();
         for (const forget of this._known.values())
             forget();
+        for (const edge of this._edges)
+            edge.destroy();
         for (const w of this._windows.values()) {
             for (const [o, id] of w.ids)
                 o.disconnect(id);
@@ -257,7 +274,7 @@ export default class PharosDesktop extends Extension {
             b.destroy();
         this._soft.destroy();
         this._bgGroup.destroy();
-        this._dock = this._dockGlass = this._melt = this._known = this._open = this._bgManagers = this._soft = this._bgGroup = null;
+        this._dock = this._dockGlass = this._melt = this._known = this._edges = this._rise = this._open = this._bgManagers = this._soft = this._ground = this._pace = this._bgGroup = null;
         Main.sessionMode.colorScheme = this._oldScheme;
         St.Settings.get().notify('color-scheme');
     }
@@ -326,6 +343,12 @@ export default class PharosDesktop extends Extension {
         if (Main.layoutManager.screenTransition.visible)
             this._fade();
         this._variant = Main.getStyleVariant() === 'light' ? 'light' : 'dark';
+        // GNOME has a single style sheet for high contrast, a dark one; the light one goes on top of it
+        const sheet = this._variant === 'light' && St.Settings.get().high_contrast ? '/usr/share/pharos/theme/gnome-shell-light.css' : null;
+        if ((Main.getThemeStylesheet()?.get_path() ?? null) !== sheet) {
+            Main.setThemeStylesheet(sheet);
+            Main.loadTheme();
+        }
         this._spotlightGlass.setLook(this._look('menu'));
         this._dockGlass.setLook(this._look('dock'));
         for (const {glass} of this._launcherGlass)
@@ -371,7 +394,7 @@ export default class PharosDesktop extends Extension {
         for (const [target, {top, kind}] of this._open) {
             let t = this._tracked.get(target);
             if (!t) {
-                const glass = new Glass({source: global.window_group, look: this._look(kind), pad: 44});
+                const glass = new Glass({source: this._ground, look: this._look(kind), pad: 44});
                 Main.layoutManager.uiGroup.insert_child_below(glass, top);
                 if (target.has_style_class_name('notification-banner'))
                     privacy()?.vanish?.(glass, target);
@@ -382,12 +405,31 @@ export default class PharosDesktop extends Extension {
         }
     }
 
+    // St marks the first and the last visible child of everything for the style sheet. A menu that opens would get both
+    // marks, and all its hundreds of parts would be styled anew. Two empty ones at the edges take them instead.
+    _edge(parent) {
+        const [first, last] = [0, 1].map(() => {
+            const edge = new St.Widget({name: 'pharosEdge'});
+            this._edges.add(edge);
+            edge.connect('destroy', () => this._edges?.delete(edge));
+            return edge;
+        });
+        parent.insert_child_at_index(first, 0);
+        parent.add_child(last);
+        return last;
+    }
+
     // Looks once for the surface in a child of the uiGroup, and from then on hears of it. GNOME puts one into something
     // that is already there in two places only: a notification into its box, the list of apps into the switcher.
     _search(top) {
         const {panelBox, overviewGroup} = Main.layoutManager;
+        if (top.name === 'pharosEdge')
+            return;
+        this._rise();
         if (top instanceof Glass || [global.window_group, panelBox, overviewGroup, this._bgGroup, this._soft, this._dock.actor, this._launcher.actor, this._spotlight.actor].includes(top))
             return;
+        if (top.get_first_child()?.has_style_class_name?.('popup-menu-boxpointer'))
+            this._edge(top);
         const boxes = new Set([top, ...top.get_children()]), [target, kind] = findSurface(top) ?? [], known = {};
         const forget = () => {
             for (const actor of [...boxes, target])
@@ -400,6 +442,7 @@ export default class PharosDesktop extends Extension {
             this._search(top);
         };
         this._known.set(top, forget);
+        top.connectObject('notify::visible', this._rise, known);      // a menu goes to the top when it opens
         for (const box of boxes)
             box.connectObject('child-added', again, 'destroy', () => boxes.delete(box), known);
         const look = () => {
@@ -426,6 +469,14 @@ export default class PharosDesktop extends Extension {
         glass.place(x, y, w, h, Math.min(radius ?? radiusOf(target), h / 2));
         if (glass.opacity !== alpha)
             glass.opacity = alpha;
+    }
+
+    _setGround(source) {
+        if (source === this._ground)
+            return;
+        this._ground = source;
+        for (const {glass} of [{glass: this._dockGlass}, {glass: this._spotlightGlass}, ...this._launcherGlass, ...this._tracked.values()])
+            glass.setSource(source);
     }
 
     // Glass inside GTK 4 windows, under the client's translucent surface.

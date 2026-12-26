@@ -14,6 +14,7 @@ $_gdm_dialog_width: 25em;
 
   .login-dialog-prompt-layout {
     width: $_gdm_dialog_width * 1.2;
+    max-height: 550px;
     margin-top: 80px;
 
     &.web-login-active {
@@ -24,6 +25,7 @@ $_gdm_dialog_width: 25em;
 
   .login-dialog-input-well {
     spacing: $base_padding * 1.5;
+    margin: $base_padding * 1.5 0;
   }
 
   .login-dialog-prompt-entry-area {
@@ -181,6 +183,7 @@ $_gdm_dialog_width: 25em;
 
 .login-dialog-message {
   text-align: center;
+  margin-top: 2em;
 }
 
 .login-dialog-message-hint, .login-dialog-message {
@@ -219,6 +222,7 @@ $_gdm_dialog_width: 25em;
 
 .login-dialog-auth-list {
   spacing: $base_padding * 1.5;
+  margin-top: 0.5em;
 }
 
 .login-dialog {

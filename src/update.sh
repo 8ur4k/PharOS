@@ -47,7 +47,7 @@ for n in wait watch progress left_ptr_watch; do ln -s ../../Adwaita/cursors/defa
 gtk-update-icon-cache -q -f /usr/share/icons/PharOS
 fresh "$src/backgrounds" /usr/share/backgrounds/pharos
 mkdir -p /usr/share/gnome-background-properties; mv /usr/share/backgrounds/pharos/pharos.xml /usr/share/gnome-background-properties/
-for d in gtk-3.0 gtk-4.0 firefox terminal apps locale; do fresh "$src/$d" $base/$d; done
+for d in gtk-3.0 gtk-4.0 firefox terminal apps theme locale; do fresh "$src/$d" $base/$d; done
 install -m755 "$src/account" $lib/account
 install -m755 "$src/apps/after-crash" $lib/after-crash; rm $base/apps/after-crash
 mv $base/apps/org.pharos.{Update,VideoEditor}.desktop /usr/share/applications/
@@ -135,8 +135,8 @@ printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/initial-setup/gis-
 # its session never ends by itself, and a restart soon afterwards would wait 45 seconds for it
 mkdir -p $user/gnome-session-manager@gnome-initial-setup.service.d
 printf '[Service]\nTimeoutStopSec=5\n' > $user/gnome-session-manager@gnome-initial-setup.service.d/90-pharos.conf
-printf '[Service]\nExecStartPre=-%s/prepare\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib > $user/org.gnome.Shell@gdm.service.d/90-pharos.conf
-printf '[Service]\nExecStartPre=-%s/account\nExecStartPre=-%s/prepare\nEnvironmentFile=-%%t/pharos-curtain.env\n' $lib $lib > $user/org.gnome.Shell@user.service.d/90-pharos.conf
+printf '[Service]\nExecStartPre=-%s/prepare\nEnvironmentFile=-%%t/pharos-shell.env\n' $lib > $user/org.gnome.Shell@gdm.service.d/90-pharos.conf
+printf '[Service]\nExecStartPre=-%s/account\nExecStartPre=-%s/prepare desktop\nEnvironmentFile=-%%t/pharos-shell.env\n' $lib $lib > $user/org.gnome.Shell@user.service.d/90-pharos.conf
 # under two names, so that one of them is read after the file of the distribution
 for n in 00-pharos zz-pharos; do install -Dm644 "$src/firefox/pharos.js" /usr/lib64/firefox/browser/defaults/preferences/$n.js; done
 rm $base/firefox/pharos.js
@@ -165,6 +165,13 @@ if rpm -q --quiet t2linux-release; then
   rm -f /etc/t2fand.conf
   ! running || systemctl restart pharos-fans.service || echo "WARNING: the fans stay with the Mac"
 fi
+
+say "pace"
+if [ -e "$sys/pace/pharos-pace.$(uname -m)" ]; then
+  install -m755 "$sys/pace/pharos-pace.$(uname -m)" $lib/pharos-pace.new; mv -f $lib/pharos-pace.new $lib/pharos-pace
+  unit pace pace
+  ! running || systemctl restart pharos-pace.service || echo "WARNING: nothing holds the heat back"
+else echo "WARNING: no pace service for $(uname -m)"; fi
 
 say "sound"
 install -Dm644 "$sys/sound/90-pharos.conf" /usr/share/wireplumber/wireplumber.conf.d/90-pharos.conf
@@ -214,7 +221,7 @@ fi
 
 # what older versions left behind
 sed -i 's/^\(title PharOS .*\) 45 (Workstation Edition)$/\1/' /boot/loader/entries/*.conf 2>/dev/null
-rm -rf /usr/local/share/pharos $base/theme $units/gdm.service.d/90-pharos.conf
+rm -rf /usr/local/share/pharos $units/gdm.service.d/90-pharos.conf
 rm -f $base/{dark.png,backdrop.js} $lib/plymouth
 rm -f /usr/share/applications/org.pharos.Password.desktop   # 0.0.1; it is in Settings now
 # the login of enterprises leaves an account and folders behind

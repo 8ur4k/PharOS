@@ -987,6 +987,9 @@ StEntry StLabel.hint-text {
 }
 
 /* Entries */
+StEntry {
+  caret-size: 1px;
+}
 StEntry StIcon.capslock-warning {
   icon-size: 1.091em;
   warning-color: #cd9309;
@@ -3900,6 +3903,7 @@ StScrollBar > .vhandle:active, StScrollBar > .hhandle:active {
 .login-dialog .login-dialog-prompt-layout,
 .unlock-dialog .login-dialog-prompt-layout {
   width: 30em;
+  max-height: 550px;
   margin-top: 80px;
 }
 .login-dialog .login-dialog-prompt-layout.web-login-active,
@@ -3910,6 +3914,7 @@ StScrollBar > .vhandle:active, StScrollBar > .hhandle:active {
 .login-dialog .login-dialog-input-well,
 .unlock-dialog .login-dialog-input-well {
   spacing: 9px;
+  margin: 9px 0;
 }
 .login-dialog .login-dialog-prompt-entry-area,
 .unlock-dialog .login-dialog-prompt-entry-area {
@@ -4038,6 +4043,7 @@ StScrollBar > .vhandle:active, StScrollBar > .hhandle:active {
 
 .login-dialog-message {
   text-align: center;
+  margin-top: 2em;
 }
 
 .login-dialog-message-hint, .login-dialog-message {
@@ -4092,6 +4098,7 @@ StScrollBar > .vhandle:active, StScrollBar > .hhandle:active {
 
 .login-dialog-auth-list {
   spacing: 9px;
+  margin-top: 0.5em;
 }
 
 .login-dialog .login-dialog-auth-list-title,

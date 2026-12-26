@@ -2,6 +2,7 @@
 
 StEntry {
   @extend %entry;
+  caret-size: 1px;
 
   StIcon.capslock-warning {
     icon-size: $scalable_icon_size;
