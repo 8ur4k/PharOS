@@ -2,9 +2,12 @@
 // dispersion, tint, specular edge, soft shadow).
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
+import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
+
+const SMALLER = 4;
 
 const DECL = `
 uniform vec2  ph_size;
@@ -73,7 +76,66 @@ class PharOSLens extends Clutter.ShaderEffect {
     }
 });
 
-// look: {tint:[r,g,b,a], saturation, lift, rim, rimColor:[r,g,b], bevel, shadow, blur}
+// Keeps what its actor looks like as a picture instead of drawing it: shown(texture) after each change, never on the screen.
+const KeepEffect = GObject.registerClass(
+class PharOSKeep extends Clutter.OffscreenEffect {
+    vfunc_paint(node, context, flags) {
+        super.vfunc_paint(node, context, flags);
+        if (flags & Clutter.EffectPaintFlags.ACTOR_DIRTY)
+            this.changed();
+    }
+
+    vfunc_paint_target() {
+    }
+});
+
+// The wallpaper, blurred once for all who show it, and anew only when it changes. So soft a picture needs a quarter of
+// the size.
+export const Soft = GObject.registerClass(
+class PharOSSoft extends St.Widget {
+    _init(source, radius) {
+        super._init({reactive: false});
+        this._shown = new Clutter.Actor();
+        const clone = new Clutter.Clone({source}), blurred = new St.Widget();
+        clone.set_scale(1.04 / SMALLER, 1.04 / SMALLER);
+        blurred.add_child(clone);
+        blurred.add_effect(new Shell.BlurEffect({mode: Shell.BlurMode.ACTOR, radius: radius / SMALLER, brightness: 1}));
+        this.add_child(blurred);
+        const resize = () => {
+            const {width, height} = global.stage;
+            for (const actor of [this, blurred])
+                actor.set_size(width / SMALLER, height / SMALLER);
+            clone.set_position(-0.02 * width / SMALLER, -0.02 * height / SMALLER);
+        };
+        global.stage.connectObject('notify::width', resize, 'notify::height', resize, this);
+        resize();
+        const keep = new KeepEffect();
+        let waiting = 0;
+        keep.changed = () => {
+            waiting ||= GLib.idle_add_once(GLib.PRIORITY_HIGH_IDLE, () => {
+                waiting = 0;
+                const texture = keep.get_texture();
+                if (texture !== this._texture) {
+                    this._texture = texture;
+                    this._shown.content = Clutter.TextureContent.new_from_texture(texture, null);
+                }
+                this._shown.content.invalidate();
+            });
+        };
+        this.add_effect(keep);
+        this.connect('destroy', () => waiting && GLib.source_remove(waiting));
+    }
+
+    // an actor of the size of the stage that always shows it
+    picture() {
+        const picture = new Clutter.Actor();
+        picture.add_constraint(new Clutter.BindConstraint({source: global.stage, coordinate: Clutter.BindCoordinate.SIZE}));
+        this._shown.bind_property('content', picture, 'content', GObject.BindingFlags.SYNC_CREATE);
+        return picture;
+    }
+});
+
+// look: {tint:[r,g,b,a], saturation, lift, rim, rimColor:[r,g,b], bevel, shadow, blur}; without blur where the source is blurred already
 export const Glass = GObject.registerClass(
 class PharOSSurface extends St.Widget {
     _init({source, look, pad = 0}) {
@@ -82,10 +144,12 @@ class PharOSSurface extends St.Widget {
         this._stage = null;    // fixed canvas [x, y, w, h], see onCanvas()
         this._last = '';
         this._backdrop = new St.Widget({clip_to_allocation: true});
-        this._clone = new Clutter.Clone({source});
+        this._clone = source instanceof Soft ? source.picture() : new Clutter.Clone({source});
         this._backdrop.add_child(this._clone);
-        this._blur = new Shell.BlurEffect({mode: Shell.BlurMode.ACTOR, radius: 40, brightness: 1});
-        this._backdrop.add_effect(this._blur);
+        if (look.blur) {
+            this._blur = new Shell.BlurEffect({mode: Shell.BlurMode.ACTOR, radius: look.blur, brightness: 1});
+            this._backdrop.add_effect(this._blur);
+        }
         this.add_child(this._backdrop);
         this._lens = new LensEffect();
         this.add_effect(this._lens);
@@ -98,7 +162,8 @@ class PharOSSurface extends St.Widget {
 
     setLook(look) {
         this._look = look;
-        this._blur.radius = look.blur;
+        if (this._blur)
+            this._blur.radius = look.blur;
         this._last = '';
         if (this._rect)
             this.place(...this._rect);

@@ -18,7 +18,7 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {Flyout} from './flyout.js';
 import {emptyTrash} from './menubar.js';
-import {EASE, Signals, findApp, openUri, openWith, rtl, visibleWindows} from './util.js';
+import {EASE, Signals, findApp, meets, openUri, openWith, rtl, visibleWindows} from './util.js';
 import {FILES} from './windows.js';
 
 const EDGE_GAP = 7;
@@ -37,8 +37,11 @@ class PharosDockItem extends St.Button {
             can_focus: true,
             reactive: true,
             accessible_name: label,
+            track_hover: true,
         });
         this.dock = dock;
+        // a dock that is always there is reached without touching the edge
+        this.connect('notify::hover', () => this.hover && dock._watch());
         this.tipText = label;
         // St.Button insists on centring its child, so free placement happens one level down
         this.face = new St.Widget({layout_manager: new Clutter.FixedLayout(), x_expand: true, y_expand: true});
@@ -633,13 +636,19 @@ export class Dock {
         return this.thickness * 0.34;
     }
 
-    // room for the dock at any size, plus its shadow
-    get canvas() {
-        const m = this._m, d = (Math.max(112 * this.sf, this._magnified) * 1.26 + 60) | 0;
+    // Room for the dock as long as it can get now, plus its shadow. It changes in steps and not with every frame of an
+    // animation; while the dock is being resized there is room for any size.
+    _canvas(longest, most) {
+        const m = this._m, along = this.vertical ? m.height : m.width;
+        const d = ((this.resizing ? Math.max(112 * this.sf, most) : most) * 1.26 + 60) | 0;
+        const wide = this.resizing ? along : longest + 2 * (most - this._S) * 2.8 + 128;
+        // a place that is a whole pixel at every scale of the screen
+        const whole = v => Math.floor(v / 12) * 12, o = Math.max(0, whole((along - wide) / 2 / 5) * 5), length = along - 2 * o;
+        const x = whole(m.width - d), y = whole(m.height - d);
         return {
-            bottom: [m.x, m.y + m.height - d, m.width, d + 34],
-            left: [m.x - 34, m.y, d + 34, m.height],
-            right: [m.x + m.width - d, m.y, d + 34, m.height],
+            bottom: [m.x + o, m.y + y, length, m.height - y + 36],
+            left: [m.x - 36, m.y + o, d + 36, length],
+            right: [m.x + x, m.y + o, m.width - x + 36, length],
         }[this.position];
     }
 
@@ -815,7 +824,7 @@ export class Dock {
         if (units * S * 1.045 > room)
             S = room / (units * 1.045);
         this._S = S;
-        const M = Math.max(S, this._magnified), k = this.mag.value, reach = S * 2.6;
+        const most = this._magnified, M = Math.max(S, most), k = this.mag.value, reach = S * 2.6;
         const nat = items.map(i => (S + gap(1)) * (i.fraction ?? 1) * i.space.value);
         const total = nat.reduce((a, b) => a + b, 0), x0 = (along - total) / 2;
         const p = this._pointer ?? along / 2;
@@ -851,6 +860,10 @@ export class Dock {
             this.bar.set_position(R(start - pad), near);
             this.bar.set_size(R(length + 2 * pad), th);
         }
+        this.canvas = this._canvas(items.reduce((t, i) => t + (i.fraction ?? 1), 0) * (S + gap(1)) + 2 * pad, most);
+        // what can be seen through it: also the blur around, and the shadow of a window
+        const around = 40 * this.sf, bx = m.x + this.bar.x - around, by = m.y + this.bar.y - around;
+        this.room = [bx, by, bx + this.bar.width + 2 * around, by + this.bar.height + 2 * around];
         x = start;
         for (const c of cells) {
             const {it, s, w} = c, a = x + (w - s) / 2 + it.slide.value;
@@ -912,7 +925,14 @@ export class Dock {
     }
 
     // ---- showing and hiding
+    // whether a window, or its shadow, comes close
+    get near() {
+        return global.get_window_actors().some(a => meets(a, this.room));
+    }
+
     _covered() {
+        if (!this.near)
+            return false;
         const m = this._m;
         const bx = m.x + this.bar.x, by = m.y + this.bar.y, bw = this.bar.width, bh = this.bar.height;
         const ws = global.workspace_manager.get_active_workspace();

@@ -97,6 +97,10 @@ export function kindOf(app) {
     return 'plain';
 }
 
+// whether an actor lies in a part of the screen: [left, top, right, bottom]
+export const meets = ({visible, x, y, width, height}, [left, top, right, bottom]) =>
+    visible && x < right && x + width > left && y < bottom && y + height > top;
+
 export const findApp = id => Shell.AppSystem.get_default().lookup_app(id);
 
 export const visibleWindows = app => app.get_windows().filter(w => !w.skip_taskbar);

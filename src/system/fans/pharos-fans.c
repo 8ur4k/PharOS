@@ -201,9 +201,9 @@ int main(int argc, char **argv) {
   read_number(path, &turning);
   double level = fmin(1, fmax(0, (double)(turning - fans[0].min) / (fans[0].max - fans[0].min)));
   double automatic = level, wanted = level, chosen = -1;
-  double start = clock_now(), last = start, look = start;
+  double start = clock_now(), last = start, look = start, looked = start - 1;
   double stale = 0;   // when the chosen temperatures have to be written down
-  int card = 0;
+  int card = 0, moving = 0;
 
   struct pollfd ears[1 + GUESTS];
   struct { char said[64]; size_t length; char told[PARTS + 2][96]; } guests[GUESTS];
@@ -213,7 +213,12 @@ int main(int argc, char **argv) {
   for (;;) {
     double now = clock_now();
     if (now >= look) {
-      look = now + 1;
+      // reading the sensors is what costs; while the fans stay as they are and nobody watches, seldom is enough
+      int watched = 0;
+      for (int i = 0; i < GUESTS; i++) watched |= ears[1 + i].fd >= 0;
+      look = now + (moving || watched || !card && now - start < 60 ? 1 : 3);
+      double since = now - looked;
+      looked = now;
       if (stale && now >= stale) { stale = 0; keep(); }
       // while the computer starts, the driver of the card can come later than this program
       if (!card && now - start < 60 && find_chip("amdgpu", chip, sizeof chip)) { card = 1; add_sensor(&parts[GRAPHICS], chip, "temp1_input", ""); }
@@ -222,7 +227,7 @@ int main(int argc, char **argv) {
         struct Part *p = &parts[i];
         p->now = warmest(p);
         if (i == PROCESSOR && !p->now) { fprintf(stderr, "the processor sensor does not answer\n"); return 1; }
-        p->heat = p->heat && p->now ? p->heat + (p->now - p->heat) / (p->now > p->heat ? WARMING : COOLING) : p->now;
+        p->heat = p->heat && p->now ? p->heat + (p->now - p->heat) * fmin(1, since / (p->now > p->heat ? WARMING : COOLING)) : p->now;
         part = fmax(part, fmin(1, (p->heat - target(p)) / p->way));
       }
       part *= part;
@@ -260,8 +265,9 @@ int main(int argc, char **argv) {
       }
     }
 
-    int moving = automatic != wanted || level != (chosen < 0 ? automatic : chosen);
-    double rest = fmin(look - clock_now(), moving ? STEP : 1);
+    moving = automatic != wanted || level != (chosen < 0 ? automatic : chosen);
+    double rest = look - clock_now();
+    if (moving) rest = fmin(rest, STEP);
     if (poll(ears, 1 + GUESTS, rest > 0 ? (int)ceil(rest * 1000) : 0) <= 0) continue;
     for (int i = 0; i < GUESTS; i++) {
       if (!ears[1 + i].revents) continue;
@@ -289,7 +295,7 @@ int main(int argc, char **argv) {
       int guest = accept4(ears[0].fd, NULL, NULL, SOCK_CLOEXEC | SOCK_NONBLOCK), i = 0;
       while (i < GUESTS && ears[1 + i].fd >= 0) i++;
       if (i == GUESTS) close(guest);
-      else if (guest >= 0) { ears[1 + i].fd = guest; guests[i].length = 0; memset(guests[i].told, 0, sizeof guests[i].told); }
+      else if (guest >= 0) { look = 0; ears[1 + i].fd = guest; guests[i].length = 0; memset(guests[i].told, 0, sizeof guests[i].told); }
     }
   }
 }

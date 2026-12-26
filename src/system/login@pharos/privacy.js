@@ -12,6 +12,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {MessageTray} from 'resource:///org/gnome/shell/ui/messageTray.js';
 import {WindowManager} from 'resource:///org/gnome/shell/ui/windowManager.js';
 
+import {_} from './front.js';
+
 const settingsOf = name => new Gio.Settings({schema_id: `org.gnome.shell.extensions.pharos.${name}`});
 const LIBRARY = '/usr/local/libexec/pharos/privacy';
 const FACE = '<node><interface name="org.pharos.Privacy"><method name="Replay"><arg type="u" direction="in"/></method></interface></node>';

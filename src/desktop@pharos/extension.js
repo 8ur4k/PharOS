@@ -15,7 +15,7 @@ import {WindowDimmer} from 'resource:///org/gnome/shell/ui/windowManager.js';
 import {Desktop} from './desktop.js';
 import {Dock} from './dock.js';
 import {Genie} from './genie.js';
-import {Glass} from './glass.js';
+import {Glass, Soft} from './glass.js';
 import {Language} from './language.js';
 import {Launcher} from './launcher.js';
 import {LOOKS} from './looks.js';
@@ -98,7 +98,8 @@ export default class PharosDesktop extends Extension {
         }
         this._tracked = new Map();   // target actor -> {glass, kind}
         this._windows = new Map();   // Meta.WindowActor -> glass
-        this._lookup = new WeakMap();
+        this._known = new Map();     // child of the uiGroup -> forget()
+        this._open = new Map();      // surface on the screen -> {top: child of the uiGroup, kind}
 
         // The shell normally stays dark in both styles; let it follow the user.
         this._oldScheme = Main.sessionMode.colorScheme;
@@ -115,13 +116,18 @@ export default class PharosDesktop extends Extension {
         this._syncBackgrounds();
         this._signals.on(Main.layoutManager, 'monitors-changed', () => this._syncBackgrounds());
         const bg = this._bgGroup;
+        // Blurred once for all windows; each shows its part of it, also while it moves.
+        this._soft = new Soft(bg, 70);
+        Main.layoutManager.uiGroup.insert_child_above(this._soft, bg);
 
         // Overview: the wallpaper itself, melted.
         this._melt = new Glass({
             source: bg, pad: 6,
             look: {...this._look('window'), blur: 90},
         });
-        this._oversize(this._melt);
+        // stretched a touch, so the wide blur never reaches past the screen edge, where there is nothing but grey
+        this._melt._clone.set_pivot_point(0.5, 0.5);
+        this._melt._clone.set_scale(1.04, 1.04);
         Main.layoutManager.overviewGroup.insert_child_at_index(this._melt, 0);
         this._melt.show();
 
@@ -188,6 +194,10 @@ export default class PharosDesktop extends Extension {
         for (const a of global.get_window_actors())
             this._addWindow(a);
 
+        const {uiGroup} = Main.layoutManager;
+        this._signals.on(uiGroup, 'child-added', (_g, top) => this._search(top));
+        this._signals.on(uiGroup, 'child-removed', (_g, top) => this._known.get(top)?.());
+        uiGroup.get_children().forEach(top => this._search(top));
         this._signals.on(global.stage, 'before-paint', () => this._tick());
         settings.notify('color-scheme');
         global.stage.queue_redraw();
@@ -209,6 +219,8 @@ export default class PharosDesktop extends Extension {
         for (const {glass} of this._tracked.values())
             glass.destroy();
         this._tracked.clear();
+        for (const forget of this._known.values())
+            forget();
         for (const w of this._windows.values()) {
             for (const [o, id] of w.ids)
                 o.disconnect(id);
@@ -243,8 +255,9 @@ export default class PharosDesktop extends Extension {
         this._melt.destroy();
         for (const b of this._bgManagers)
             b.destroy();
+        this._soft.destroy();
         this._bgGroup.destroy();
-        this._dock = this._dockGlass = this._melt = this._lookup = this._bgManagers = this._bgGroup = null;
+        this._dock = this._dockGlass = this._melt = this._known = this._open = this._bgManagers = this._soft = this._bgGroup = null;
         Main.sessionMode.colorScheme = this._oldScheme;
         St.Settings.get().notify('color-scheme');
     }
@@ -293,13 +306,6 @@ export default class PharosDesktop extends Extension {
             new Background.BackgroundManager({container: this._bgGroup, monitorIndex}));
     }
 
-    // Stretch the wallpaper copy a touch, so a wide blur never reaches past the
-    // screen edge, where there is nothing but grey.
-    _oversize(glass) {
-        glass._clone.set_pivot_point(0.5, 0.5);
-        glass._clone.set_scale(1.04, 1.04);
-    }
-
     _look(kind) {
         return LOOKS[this._variant][kind];
     }
@@ -333,16 +339,19 @@ export default class PharosDesktop extends Extension {
 
     // Runs only on frames the shell is already drawing.
     _tick() {
-        const {uiGroup, panelBox, overviewGroup} = Main.layoutManager;
-        this._melt.place(0, 0, global.stage.width, global.stage.height, 0);
+        if (Main.overview.visible)
+            this._melt.place(0, 0, global.stage.width, global.stage.height, 0);
 
         this._dock.sync();
-        const dashBg = this._dock.background;
-        const behind = Main.overview.visible ? this._bgGroup : global.window_group;
-        if (this._dockGlass._clone.source !== behind)
-            this._dockGlass._clone.source = behind;
         this._dockGlass.onCanvas(...this._dock.canvas);
-        this._follow(dashBg, this._dockGlass, this._dock.radius);
+        this._follow(this._dock.background, this._dockGlass, this._dock.radius);
+        if (this._dockGlass.visible) {
+            // a wallpaper that nothing moves in front of has to be blurred only once
+            const plain = Main.overview.visible || !this._dock.near && !this._desktop.reaches(this._dock.room);
+            const behind = plain ? this._bgGroup : global.window_group;
+            if (this._dockGlass._clone.source !== behind)
+                this._dockGlass._clone.source = behind;
+        }
         for (const {target, glass} of this._launcherGlass) {
             if (target.mapped)
                 glass.onCanvas(...this._launcher.canvasOf(target));
@@ -353,45 +362,55 @@ export default class PharosDesktop extends Extension {
             this._spotlightGlass.onCanvas(...this._spotlight.canvas);
         this._follow(this._spotlight.surface, this._spotlightGlass);
 
-        const seen = new Set();
-        for (const top of uiGroup.get_children()) {
-            if (!top.visible || top === global.window_group || top === panelBox ||
-                top === overviewGroup || top === this._bgGroup || top === this._dock.actor || top === this._launcher.actor || top === this._spotlight.actor || top instanceof Glass)
-                continue;
-            let hit = this._lookup.get(top);
-            if (!hit || !hit[0].get_stage()) {
-                hit = findSurface(top);
-                if (!hit)
-                    continue;
-                this._lookup.set(top, hit);
-                hit[0].connect('destroy', () => this._lookup?.delete(top));
+        for (const [target, {glass}] of this._tracked) {
+            if (!this._open.has(target)) {
+                glass.destroy();
+                this._tracked.delete(target);
             }
-            const [target, kind] = hit;
-            if (!target.mapped)
-                continue;
-            seen.add(target);
+        }
+        for (const [target, {top, kind}] of this._open) {
             let t = this._tracked.get(target);
             if (!t) {
                 const glass = new Glass({source: global.window_group, look: this._look(kind), pad: 44});
-                uiGroup.insert_child_below(glass, top);
+                Main.layoutManager.uiGroup.insert_child_below(glass, top);
                 if (target.has_style_class_name('notification-banner'))
                     privacy()?.vanish?.(glass, target);
                 t = {glass, kind};
                 this._tracked.set(target, t);
-                target.connect('destroy', () => {
-                    if (this._tracked.get(target) === t) {
-                        this._tracked.delete(target);
-                        glass.destroy();
-                    }
-                });
             }
             this._follow(target, t.glass);
         }
-        for (const [target, {glass}] of this._tracked) {
-            if (!seen.has(target)) {
-                glass.destroy();
-                this._tracked.delete(target);
-            }
+    }
+
+    // Looks once for the surface in a child of the uiGroup, and from then on hears of it. GNOME puts one into something
+    // that is already there in two places only: a notification into its box, the list of apps into the switcher.
+    _search(top) {
+        const {panelBox, overviewGroup} = Main.layoutManager;
+        if (top instanceof Glass || [global.window_group, panelBox, overviewGroup, this._bgGroup, this._soft, this._dock.actor, this._launcher.actor, this._spotlight.actor].includes(top))
+            return;
+        const boxes = new Set([top, ...top.get_children()]), [target, kind] = findSurface(top) ?? [], known = {};
+        const forget = () => {
+            for (const actor of [...boxes, target])
+                actor?.disconnectObject(known);
+            this._known.delete(top);
+            this._open.delete(target);
+        };
+        const again = () => {
+            forget();
+            this._search(top);
+        };
+        this._known.set(top, forget);
+        for (const box of boxes)
+            box.connectObject('child-added', again, 'destroy', () => boxes.delete(box), known);
+        const look = () => {
+            if (target.mapped)
+                this._open.set(target, {top, kind});
+            else
+                this._open.delete(target);
+        };
+        if (target) {
+            target.connectObject('notify::mapped', look, 'destroy', () => this._open.delete(target), known);
+            look();
         }
     }
 
@@ -418,10 +437,9 @@ export default class PharosDesktop extends Extension {
         if (!usesGtk4(win))
             return;
         const glass = new Glass({
-            source: this._bgGroup,
+            source: this._soft,
             look: this._look('window'), pad: 6,
         });
-        this._oversize(glass);
         actor.insert_child_at_index(glass, 0);
         const sync = () => {
             const f = win.get_frame_rect(), b = win.get_buffer_rect();

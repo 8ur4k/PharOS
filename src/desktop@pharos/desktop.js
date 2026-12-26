@@ -17,7 +17,7 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {WindowDrop} from './drop.js';
 import {Flyout} from './flyout.js';
-import {EASE, Signals, openUri, run} from './util.js';
+import {EASE, Signals, meets, openUri, run} from './util.js';
 
 const CELL_W = 118, CELL_H = 114, ICON = 60, EDGE = 14;
 const ATTRIBUTES = 'standard::name,standard::display-name,standard::icon,standard::content-type,standard::type,standard::size,standard::is-hidden,time::modified,thumbnail::path';
@@ -429,6 +429,12 @@ export class Desktop {
             }
             this._preview();
         });
+    }
+
+    // whether files, or the frame that chooses them, reach into a part of the screen
+    reaches([left, top, right, bottom]) {
+        const {visible, x, y} = this.actor;
+        return visible && this.actor.get_children().some(c => meets(c, [left - x, top - y, right - x, bottom - y]));
     }
 
     // ---- places

@@ -25,13 +25,15 @@ gone=()
 for app in gnome-tour mediawriter gnome-boxes gnome-user-docs yelp gnome-browser-connector fedora-bookmarks \
     gnome-classic-session gnome-shell-extension-{background-logo,apps-menu,launch-new-instance,places-menu,window-list,common} \
     fedora-workstation-backgrounds desktop-backgrounds-gnome f45-backgrounds-{gnome-time-of-day,gnome,base} gnome-backgrounds \
-    realmd sssd-{proxy,kcm,krb5-common,common,nfs-idmap,client}; do
+    rsyslog realmd sssd-{proxy,kcm,krb5-common,common,nfs-idmap,client}; do
   rpm -q --quiet $app || continue
   if rpm -e --test "${gone[@]}" $app; then gone+=($app); else echo "left alone, something needs it: $app"; fi
 done
 # the installer of Fedora, where PharOS was put onto one; a new disc still needs its own
 ! running || ! rpm -q --quiet anaconda-live || gone+=(anaconda{-live,-webui,-tui,-core,-install-env-deps} livesys-scripts)
 [ ${#gone[@]} = 0 ] || dnf remove -y "${gone[@]}" || echo "WARNING: could not be removed: ${gone[*]}"
+# what it wrote stands in the journal
+[[ " ${gone[*]} " != *" rsyslog "* ]] || rpm -q --quiet rsyslog || rm -f /var/log/{messages,secure,maillog,spooler,cron}{,-*}
 for folder in fedora-workstation gnome; do [ ! -d /usr/share/backgrounds/$folder ] || rmdir --ignore-fail-on-non-empty /usr/share/backgrounds/$folder; done
 # logos without the name of Fedora; the installation disc has them from the start
 for logos in logos logos-httpd; do ! rpm -q --quiet fedora-$logos || dnf swap -y fedora-$logos generic-$logos || echo "the $logos of Fedora stay for now"; done

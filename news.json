@@ -1,4 +1,102 @@
 {
+ "0.2.1": {
+  "en": [
+   "Windows and the Dock move more smoothly, with about half the work for the processor.",
+   "A Dock that is always shown names and magnifies its icons as soon as you point at them."
+  ],
+  "ar": [
+   "تتحرك النوافذ وDock بسلاسة أكبر، وبنحو نصف العبء على المعالج.",
+   "عندما يكون Dock ظاهرًا دائمًا، تظهر أسماء الأيقونات ويتم تكبيرها بمجرد الإشارة إليها."
+  ],
+  "cs": [
+   "Okna a Dock se pohybují plynuleji a procesor má přitom zhruba poloviční práci.",
+   "Trvale zobrazený Dock ukáže názvy ikon a zvětší je, jakmile na ně najedete."
+  ],
+  "da": [
+   "Vinduer og Dock bevæger sig mere jævnt med omkring det halve arbejde for processoren.",
+   "Når Dock altid vises, får symbolerne navn og forstørres, så snart du peger på dem."
+  ],
+  "de": [
+   "Fenster und Dock bewegen sich flüssiger, mit etwa halb so viel Arbeit für den Prozessor.",
+   "Ein immer eingeblendetes Dock zeigt Namen und vergrößert Symbole, sobald Sie darauf zeigen."
+  ],
+  "el": [
+   "Τα παράθυρα και το Dock κινούνται πιο ομαλά, με περίπου τη μισή δουλειά για τον επεξεργαστή.",
+   "Όταν το Dock εμφανίζεται πάντα, τα εικονίδια δείχνουν το όνομά τους και μεγεθύνονται μόλις τα δείξετε."
+  ],
+  "es": [
+   "Las ventanas y el Dock se mueven con más fluidez y con cerca de la mitad de trabajo para el procesador.",
+   "Cuando el Dock está siempre visible, los iconos muestran su nombre y se amplían en cuanto los señalas."
+  ],
+  "fi": [
+   "Ikkunat ja Dock liikkuvat sulavammin, ja suorittimella on noin puolet vähemmän työtä.",
+   "Kun Dock on aina näkyvissä, symbolien nimet näkyvät ja symbolit suurenevat heti, kun osoitat niitä."
+  ],
+  "fr": [
+   "Les fenêtres et le Dock bougent avec plus de fluidité, avec environ moitié moins de travail pour le processeur.",
+   "Quand le Dock est toujours affiché, les icônes montrent leur nom et s’agrandissent dès que vous les pointez."
+  ],
+  "hu": [
+   "Az ablakok és a Dock simábban mozognak, nagyjából feleannyi munkával a processzornak.",
+   "Ha a Dock mindig látható, az ikonok neve megjelenik, és az ikonok felnagyulnak, amint rájuk mutat."
+  ],
+  "it": [
+   "Le finestre e il Dock si muovono in modo più fluido, con circa metà del lavoro per il processore.",
+   "Quando il Dock è sempre visibile, le icone mostrano il nome e si ingrandiscono appena le indichi."
+  ],
+  "ja": [
+   "ウインドウとDockの動きがより滑らかになり、プロセッサの負荷は約半分になりました。",
+   "Dockを常に表示しているとき、アイコンにポインタを合わせるとすぐに名前が表示され、拡大されます。"
+  ],
+  "ko": [
+   "윈도우와 Dock이 더 부드럽게 움직이며, 프로세서가 하는 일은 약 절반으로 줄었습니다.",
+   "Dock이 항상 표시되어 있을 때 아이콘을 가리키면 바로 이름이 나타나고 확대됩니다."
+  ],
+  "nb": [
+   "Vinduer og Dock beveger seg jevnere, med omtrent halvparten så mye arbeid for prosessoren.",
+   "Når Dock alltid vises, får symbolene navn og forstørres så snart du peker på dem."
+  ],
+  "nl": [
+   "Vensters en het Dock bewegen vloeiender, met ongeveer half zoveel werk voor de processor.",
+   "Als het Dock altijd zichtbaar is, tonen symbolen hun naam en worden ze vergroot zodra je ze aanwijst."
+  ],
+  "pl": [
+   "Okna i Dock poruszają się płynniej, a procesor ma przy tym mniej więcej o połowę mniej pracy.",
+   "Gdy Dock jest zawsze widoczny, ikony pokazują nazwę i powiększają się, gdy tylko je wskażesz."
+  ],
+  "pt": [
+   "As janelas e o Dock movem-se com mais fluidez, com cerca de metade do trabalho para o processador.",
+   "Quando o Dock está sempre visível, os ícones mostram o nome e são ampliados assim que aponta para eles."
+  ],
+  "pt_BR": [
+   "As janelas e o Dock se movem com mais fluidez, com cerca de metade do trabalho para o processador.",
+   "Quando o Dock está sempre visível, os ícones mostram o nome e são ampliados assim que você aponta para eles."
+  ],
+  "ru": [
+   "Окна и Dock движутся плавнее, а нагрузка на процессор примерно вдвое меньше.",
+   "Если Dock всегда показан, значки сразу показывают название и увеличиваются при наведении."
+  ],
+  "sv": [
+   "Fönster och Dock rör sig mjukare, med ungefär hälften så mycket arbete för processorn.",
+   "När Dock alltid visas får symbolerna namn och förstoras så fort du pekar på dem."
+  ],
+  "tr": [
+   "Pencereler ve Dock daha akıcı hareket ediyor; işlemciye düşen iş yaklaşık yarıya indi.",
+   "Dock hep görünürken simgelerin adı, üzerlerine gelir gelmez çıkıyor ve simgeler büyüyor."
+  ],
+  "uk": [
+   "Вікна й Dock рухаються плавніше, а процесор має приблизно вдвічі менше роботи.",
+   "Якщо Dock завжди показано, значки відразу показують назву й збільшуються при наведенні."
+  ],
+  "zh_CN": [
+   "窗口和程序坞移动更流畅，处理器的工作量减少约一半。",
+   "程序坞始终显示时，只要指向图标，就会立即显示名称并放大。"
+  ],
+  "zh_TW": [
+   "視窗和 Dock 移動更順暢，處理器的工作量減少約一半。",
+   "Dock 一直顯示時，只要指向圖像，便會立即顯示名稱並放大。"
+  ]
+ },
  "0.2.0": {
   "en": [
    "Replay Buffer keeps the last minutes of your screen and sound; one shortcut turns them into a clip. You will find it in Settings.",
