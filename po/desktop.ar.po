@@ -1234,6 +1234,9 @@ msgstr "المقاطع الأخيرة"
 msgid "Open Folder"
 msgstr "فتح المجلد"
 
+msgid "Turn Off"
+msgstr "إيقاف"
+
 msgid "Turn Off Replay Buffer"
 msgstr "إيقاف Replay Buffer"
 

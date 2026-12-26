@@ -1231,6 +1231,9 @@ msgstr "Недавние клипы"
 msgid "Open Folder"
 msgstr "Открыть папку"
 
+msgid "Turn Off"
+msgstr "Выключить"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Выключить Replay Buffer"
 

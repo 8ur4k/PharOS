@@ -1,4 +1,102 @@
 {
+ "0.4.0": {
+  "en": [
+   "While an app uses the microphone or the camera, Control Center shows which one at the top. Click the line to quit it there.",
+   "Apps are recognized more reliably in the sound mixer."
+  ],
+  "ar": [
+   "عندما يستخدم تطبيق الميكروفون أو الكاميرا، يعرض مركز التحكم اسمه في الأعلى. انقر على السطر لإنهائه من هناك.",
+   "يتم التعرّف على التطبيقات بشكل أدق في خالط الصوت."
+  ],
+  "cs": [
+   "Když některá aplikace používá mikrofon nebo kameru, Ovládací centrum nahoře ukáže která. Kliknutím na řádek ji tam můžete ukončit.",
+   "Směšovač zvuku spolehlivěji rozpozná aplikace."
+  ],
+  "da": [
+   "Når en app bruger mikrofonen eller kameraet, viser Kontrolcenter øverst hvilken. Klik på linjen for at slutte appen der.",
+   "Apps genkendes mere pålideligt i lydmixeren."
+  ],
+  "de": [
+   "Wenn eine App das Mikrofon oder die Kamera verwendet, zeigt das Kontrollzentrum oben an, welche es ist. Klicke auf die Zeile, um sie dort zu beenden.",
+   "Apps werden im Tonmixer zuverlässiger erkannt."
+  ],
+  "el": [
+   "Όταν μια εφαρμογή χρησιμοποιεί το μικρόφωνο ή την κάμερα, το Κέντρο ελέγχου δείχνει στο επάνω μέρος ποια είναι. Κάντε κλικ στη γραμμή για να την τερματίσετε από εκεί.",
+   "Οι εφαρμογές αναγνωρίζονται πιο αξιόπιστα στον Μίκτη ήχου."
+  ],
+  "es": [
+   "Cuando una app usa el micrófono o la cámara, el centro de control muestra cuál es en la parte superior. Haz clic en la línea para salir de ella desde ahí.",
+   "El mezclador de sonido reconoce las apps con más fiabilidad."
+  ],
+  "fi": [
+   "Kun appi käyttää mikrofonia tai kameraa, Ohjauskeskus näyttää ylhäällä, mikä se on. Lopeta appi siellä klikkaamalla riviä.",
+   "Äänimikseri tunnistaa apit luotettavammin."
+  ],
+  "fr": [
+   "Lorsqu’une app utilise le micro ou la caméra, le centre de contrôle indique laquelle en haut. Cliquez sur la ligne pour la quitter depuis cet endroit.",
+   "Les apps sont reconnues de façon plus fiable dans le mélangeur de son."
+  ],
+  "hu": [
+   "Ha egy app a mikrofont vagy a kamerát használja, a Vezérlőközpont felül megmutatja, melyik az. Kattintson a sorra, ha ki szeretne lépni belőle.",
+   "A hangkeverő megbízhatóbban ismeri fel az appokat."
+  ],
+  "it": [
+   "Quando un’app usa il microfono o la fotocamera, Centro di Controllo mostra in alto qual è. Fai clic sulla riga per uscire dall’app da lì.",
+   "Le app vengono riconosciute in modo più affidabile in Mixer suono."
+  ],
+  "ja": [
+   "アプリがマイクやカメラを使用している間、コントロールセンターの一番上にそのアプリが表示されます。行をクリックすると、そこから終了できます。",
+   "サウンドミキサーでアプリがより正確に認識されます。"
+  ],
+  "ko": [
+   "앱이 마이크나 카메라를 사용하는 동안 제어 센터 상단에 어떤 앱인지 표시됩니다. 해당 줄을 클릭하면 그곳에서 종료할 수 있습니다.",
+   "사운드 믹서에서 앱을 더 정확하게 인식합니다."
+  ],
+  "nb": [
+   "Når en app bruker mikrofonen eller kameraet, viser Kontrollsenter øverst hvilken det er. Klikk på linjen for å avslutte appen der.",
+   "Apper gjenkjennes mer pålitelig i lydmikseren."
+  ],
+  "nl": [
+   "Als een app de microfoon of camera gebruikt, toont het bedieningspaneel bovenaan welke dat is. Klik op de regel om de app daar te stoppen.",
+   "Apps worden betrouwbaarder herkend in de geluidsmixer."
+  ],
+  "pl": [
+   "Gdy aplikacja używa mikrofonu lub kamery, Centrum sterowania pokazuje na górze, która to aplikacja. Kliknij wiersz, aby ją tam zakończyć.",
+   "Mikser dźwięku pewniej rozpoznaje aplikacje."
+  ],
+  "pt": [
+   "Quando uma app usa o microfone ou a câmara, a Central de controlo mostra no topo qual é. Clique na linha para sair da app a partir daí.",
+   "As apps são reconhecidas com mais fiabilidade no Misturador de som."
+  ],
+  "pt_BR": [
+   "Quando um app usa o microfone ou a câmera, a Central de Controle mostra no topo qual é. Clique na linha para encerrá-lo ali mesmo.",
+   "Os apps são reconhecidos com mais precisão no mixer de som."
+  ],
+  "ru": [
+   "Когда приложение использует микрофон или камеру, Пункт управления показывает его вверху. Нажмите строку, чтобы завершить приложение прямо там.",
+   "Микшер звука надёжнее распознаёт приложения."
+  ],
+  "sv": [
+   "När en app använder mikrofonen eller kameran visar Kontrollcenter högst upp vilken det är. Klicka på raden för att avsluta appen där.",
+   "Appar känns igen mer tillförlitligt i ljudmixern."
+  ],
+  "tr": [
+   "Bir uygulama mikrofonu veya kamerayı kullanırken Denetim Merkezi en üstte hangisi olduğunu gösterir. Satıra tıklayıp uygulamadan oradan çıkabilirsiniz.",
+   "Ses Mikseri uygulamaları daha güvenilir tanır."
+  ],
+  "uk": [
+   "Коли програма використовує мікрофон або камеру, Центр керування показує її вгорі. Клацніть рядок, щоб завершити програму просто там.",
+   "Мікшер звуку надійніше розпізнає програми."
+  ],
+  "zh_CN": [
+   "App 使用麦克风或摄像头时，控制中心会在顶部显示是哪个 App。点按该行即可在那里将其退出。",
+   "声音混合器能更可靠地识别 App。"
+  ],
+  "zh_TW": [
+   "App 使用麥克風或攝影機時，控制中心會在最上方顯示是哪個 App。按一下該行即可在那裡將其結束。",
+   "聲音混音器能更可靠地辨識 App。"
+  ]
+ },
  "0.3.1": {
   "en": [
    "Long calls no longer stay slow on Macs that get warm: the graphics card rests and the fans turn faster before the Mac slows itself down.",

@@ -12,6 +12,7 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {build, controls, picture, round, wrapped} from './controls.js';
 import {LivePage} from './livemenu.js';
+import {Recorders} from './recorders.js';
 import {EASE, rtl} from './util.js';
 
 const COLUMNS = 4, SHELF = 3;       // of the grid, of the controls that can be added
@@ -113,7 +114,11 @@ export class ControlCentre {
         this._body = new St.BoxLayout({style_class: 'pharos-control-body'});
         const side = new St.BoxLayout({style_class: 'pharos-control', orientation: VERTICAL}), foot = new St.BoxLayout({style_class: 'pharos-control-foot', x_align: CENTER});
         this._grid = new St.Widget({layout_manager: new Clutter.GridLayout({column_homogeneous: true, column_spacing: GAP, row_spacing: GAP}), x_expand: true, y_expand: false});
-        const view = this._scrolled(this._grid);
+        const column = new St.BoxLayout({orientation: VERTICAL, x_expand: true});
+        if (!editing)
+            column.add_child(new Recorders(this._quick).actor);
+        column.add_child(this._grid);
+        const view = this._scrolled(column);
         side.add_child(view);
         const button = (words, action) => {
             const key = new St.Button({label: words, style_class: 'pharos-control-key', can_focus: true});

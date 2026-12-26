@@ -1230,6 +1230,9 @@ msgstr "Son Klipler"
 msgid "Open Folder"
 msgstr "Klasörü Aç"
 
+msgid "Turn Off"
+msgstr "Kapat"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Replay Buffer’ı Kapat"
 

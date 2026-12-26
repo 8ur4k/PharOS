@@ -1230,6 +1230,9 @@ msgstr "Πρόσφατα κλιπ"
 msgid "Open Folder"
 msgstr "Άνοιγμα φακέλου"
 
+msgid "Turn Off"
+msgstr "Απενεργοποίηση"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Απενεργοποίηση του Replay Buffer"
 

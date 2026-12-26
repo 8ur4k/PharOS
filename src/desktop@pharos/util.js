@@ -103,6 +103,46 @@ export const meets = ({visible, x, y, width, height}, [left, top, right, bottom]
 
 export const findApp = id => Shell.AppSystem.get_default().lookup_app(id);
 
+// a program and those that started it, up to the first: [{pid, name}]
+export function family(pid) {
+    const line = [];
+    while (pid > 1) {
+        let words;
+        try {
+            words = /^\d+ \((.*)\) \S (\d+)/s.exec(new TextDecoder().decode(GLib.file_get_contents(`/proc/${pid}/stat`)[1]));
+        } catch {
+            break;       // it has ended
+        }
+        line.push({pid, name: words[1]});
+        pid = +words[2];
+    }
+    return line;
+}
+
+// The app a program belongs to. id: what sound.lua calls it, the name of its desktop file or of the program. Else by its
+// windows, by the unit GNOME started it in (app-gnome-discord-1234.scope), and last by the name it gives itself.
+export function appOf(id, name, pid) {
+    const known = findApp(`${id}.desktop`);
+    if (known)
+        return known;
+    const line = family(pid), tracker = Shell.WindowTracker.get_default();
+    for (const {pid: one} of line) {
+        const app = tracker.get_app_from_pid(one);
+        if (app)
+            return app;
+    }
+    if (line.length) {
+        const unit = /\/app-(?:[^-/]+-)?([^-/@]+)(?:-\d+\.scope|@[^/]*\.service)$/m.exec(new TextDecoder().decode(GLib.file_get_contents(`/proc/${pid}/cgroup`)[1]))?.[1];
+        const app = unit && findApp(`${unit.replace(/\\x(..)/g, (_all, hex) => String.fromCharCode(parseInt(hex, 16)))}.desktop`);
+        if (app)
+            return app;
+    }
+    const small = id.toLowerCase(), say = name.toLowerCase();
+    const info = Shell.AppSystem.get_default().get_installed().find(i =>
+        i.should_show() && (i.get_executable()?.split('/').pop().toLowerCase() === small || i.get_display_name().toLowerCase() === say));
+    return info ? findApp(info.get_id()) : null;
+}
+
 export const visibleWindows = app => app.get_windows().filter(w => !w.skip_taskbar);
 
 // Arabic runs from right to left, and so do rows of icons

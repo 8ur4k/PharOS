@@ -1230,6 +1230,9 @@ msgstr "Recente clips"
 msgid "Open Folder"
 msgstr "Open map"
 
+msgid "Turn Off"
+msgstr "Schakel uit"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Schakel Replay Buffer uit"
 

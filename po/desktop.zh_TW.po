@@ -1229,6 +1229,9 @@ msgstr "最近的片段"
 msgid "Open Folder"
 msgstr "打開檔案夾"
 
+msgid "Turn Off"
+msgstr "關閉"
+
 msgid "Turn Off Replay Buffer"
 msgstr "關閉 Replay Buffer"
 

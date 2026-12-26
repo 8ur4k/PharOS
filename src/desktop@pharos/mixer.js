@@ -4,14 +4,13 @@
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import Pango from 'gi://Pango';
-import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
-import {findApp} from './util.js';
+import {appOf} from './util.js';
 
 const TOOL = ['pw-metadata', '-n', 'pharos-sound'];
 const LINE = /^update: id:0 key:'(.+?)' value:'(.*)' type:'.*'$/;
@@ -22,17 +21,7 @@ const {CENTER} = Clutter.ActorAlign;
 Gio._promisify(Gio.DataInputStream.prototype, 'read_line_async');
 Gio._promisify(Gio.Subprocess.prototype, 'wait_async');
 
-// the app with this id in the mixer: the name of its desktop file, its program, or the name it gives itself
-function appOf(id, name) {
-    const small = id.toLowerCase(), say = name.toLowerCase();
-    const info = findApp(`${id}.desktop`) ? null : Shell.AppSystem.get_default().get_installed().find(i => {
-        const program = i.get_executable()?.split('/').pop().toLowerCase();
-        return i.should_show() && (program === small || i.get_display_name().toLowerCase() === say);
-    });
-    return findApp(info?.get_id() ?? `${id}.desktop`);
-}
-
-class Board {
+export class Board {
     constructor(changed) {
         this._changed = changed;
         this.apps = {};
@@ -140,8 +129,8 @@ export class Mixer {
         }
     }
 
-    _app({id, name, ...has}) {
-        const app = id === 'event' ? null : appOf(id, name), label = id === 'event' ? _('System Sounds') : app?.get_name() ?? name;
+    _app({id, name, pid, ...has}) {
+        const app = id === 'event' ? null : appOf(id, name, pid), label = id === 'event' ? _('System Sounds') : app?.get_name() ?? name;
         const picture = app?.create_icon_texture(28) ?? icon('audio-x-generic-symbolic', 'pharos-mixer-sign');
         const row = {id, label, sides: []}, sides = ['out', 'in'].filter(s => s in has);
         const head = new PopupMenu.PopupBaseMenuItem({activate: false, hover: false, can_focus: false, style_class: 'pharos-mixer-app'});

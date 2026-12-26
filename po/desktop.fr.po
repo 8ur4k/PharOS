@@ -1230,6 +1230,9 @@ msgstr "Clips récents"
 msgid "Open Folder"
 msgstr "Ouvrir le dossier"
 
+msgid "Turn Off"
+msgstr "Désactiver"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Désactiver Replay Buffer"
 

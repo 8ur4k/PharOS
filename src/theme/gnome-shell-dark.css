@@ -5210,6 +5210,60 @@ stage {
   box-shadow: none;
 }
 
+.pharos-recorders {
+  background-gradient-direction: none;
+  background-color: rgba(214, 178, 255, 0.085);
+  border: 1px solid rgba(226, 198, 255, 0.13);
+  box-shadow: none;
+  color: #f7f0ff;
+}
+.pharos-recorders:hover, .pharos-recorders:focus {
+  background-color: rgba(214, 178, 255, 0.15);
+}
+.pharos-recorders:active {
+  background-color: rgba(214, 178, 255, 0.21);
+}
+.pharos-recorders {
+  background-color: rgba(214, 178, 255, 0.085);
+  border-radius: 17px;
+  margin-bottom: 10px;
+}
+.pharos-recorders:hover {
+  background-color: rgba(214, 178, 255, 0.085);
+}
+
+.pharos-recorders-head {
+  padding: 7px 13px;
+  border-radius: 17px;
+}
+.pharos-recorders-head:hover, .pharos-recorders-head:focus {
+  background-color: rgba(214, 178, 255, 0.15);
+}
+
+.pharos-recorders-line {
+  spacing: 8px;
+}
+
+.pharos-recorders-sign {
+  icon-size: 14px;
+  color: #ff7800;
+}
+
+.pharos-recorders-arrow {
+  icon-size: 14px;
+  color: rgba(236, 220, 255, 0.66);
+}
+
+.pharos-recorders-rows {
+  spacing: 6px;
+  padding: 5px 9px 9px 13px;
+}
+
+.pharos-recorders-name {
+  font-size: 13px;
+  color: #f7f0ff;
+}
+
 .pharos-control-body {
   spacing: 18px;
 }

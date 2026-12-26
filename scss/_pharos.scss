@@ -145,6 +145,13 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
 .pharos-status-long StLabel { width: 284px; }
 .pharos-heat-page { width: 540px; .pharos-status-long StLabel { width: 500px; } }
 .pharos-bar-card { min-width: 280px; padding: 4px !important; &:hover, &:focus { background-color: transparent !important; } .pharos-card { background-color: transparent; border: none; box-shadow: none; } }
+.pharos-recorders { @include plate; background-color: $tile; border-radius: 17px; margin-bottom: 10px; &:hover { background-color: $tile; } }
+.pharos-recorders-head { padding: 7px 13px; border-radius: 17px; &:hover, &:focus { background-color: $tile_h; } }
+.pharos-recorders-line { spacing: 8px; }
+.pharos-recorders-sign { icon-size: 14px; color: $privacy_indicator_color; }
+.pharos-recorders-arrow { icon-size: 14px; color: $dim; }
+.pharos-recorders-rows { spacing: 6px; padding: 5px 9px 9px 13px; }
+.pharos-recorders-name { font-size: 13px; color: $ink; }
 .pharos-control-body { spacing: 18px; }
 .pharos-control-foot { spacing: 8px; padding-top: 12px; }
 .pharos-control-key { padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: $ink; background-color: $tile; &:hover, &:focus { background-color: $tile_h; } }

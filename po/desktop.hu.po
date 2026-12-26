@@ -1230,6 +1230,9 @@ msgstr "Legutóbbi klipek"
 msgid "Open Folder"
 msgstr "Mappa megnyitása"
 
+msgid "Turn Off"
+msgstr "Kikapcsolás"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Replay Buffer kikapcsolása"
 

@@ -6,6 +6,7 @@
 --   audio.source  the same for microphones
 --   here          [name]                                                            devices that are connected
 --   streams       [{id, name, pid, out, in}]                                        apps that have sound open
+--   recorders     [{id, name, pid, mic, camera}]                                    apps that use them right now
 --   private       {apps: [{id, name, program}], bypass, only: [the same]}           what recordings may not hear, kept
 lutils = require ("linking-utils")
 cutils = require ("common-utils")
@@ -50,7 +51,17 @@ end
 function client_of (node)
   return cutils.get_object_manager ("client"):lookup { Constraint { "bound-id", "=", node.properties ["client.id"], type = "gobject" } }
 end
--- the app a stream belongs to: its id in the store, else its program; nil for what is no app
+-- the app a stream belongs to: its id in the store, else its program
+function who (node)
+  local p, client = node.properties, client_of (node)
+  local c = client and client.properties or p
+  local binary, name = c ["application.process.binary"], c ["application.name"]
+  return c ["pipewire.access.portal.app_id"] or not RUNNERS [binary] and binary or name or p ["node.name"], c
+end
+function pid_of (c)
+  return tonumber (c ["client.api"] ~= "pipewire-pulse" and c ["pipewire.sec.pid"] or c ["application.process.id"])
+end
+-- the same for sound, and its side; nil for what is no app
 function owner (node)
   local p = node.properties
   local side = SIDES [p ["media.class"]]
@@ -59,10 +70,8 @@ function owner (node)
     return nil
   end
   if p ["media.role"] == "event" or p ["media.role"] == "Notification" then return "event", side, p end
-  local client = client_of (node)
-  local c = client and client.properties or p
-  local binary, name = c ["application.process.binary"], c ["application.name"]
-  return c ["pipewire.access.portal.app_id"] or not RUNNERS [binary] and binary or name or p ["node.name"], side, c
+  local id, c = who (node)
+  return id, side, c
 end
 
 -- What makes an app louder than it is: gain, then x / (1 + x^8)^(1/8). Up to about 70% of full scale that changes
@@ -113,7 +122,7 @@ function tell_streams ()
     local id, side, c = owner (node)
     if id then
       if not found [id] then
-        found [id] = { id = id, name = c ["application.name"] or id, pid = tonumber (c ["application.process.id"]) or 0 }
+        found [id] = { id = id, name = c ["application.name"] or id, pid = pid_of (c) or 0 }
         table.insert (ids, id)
       end
       found [id][side] = found [id][side] or node.state == "running"
@@ -124,6 +133,39 @@ function tell_streams ()
   local list = {}
   for _, id in ipairs (ids) do table.insert (list, found [id]) end
   publish ("streams", list_of (list))
+end
+function sees_camera (node)
+  for link in cutils.get_object_manager ("link"):iterate { Constraint { "link.input.node", "=", node.properties ["object.id"] } } do
+    if cutils.get_object_manager ("node"):lookup {
+      Constraint { "bound-id", "=", link.properties ["link.output.node"], type = "gobject" }, Constraint { "media.class", "=", "Video/Source" },
+    } then return true end
+  end
+  return false
+end
+function tell_recorders ()
+  local found, list = {}, {}
+  local function add (id, c, what)
+    if not found [id] then
+      found [id] = { id = id, name = c ["application.name"] or id, pid = pid_of (c) or 0 }
+      table.insert (list, found [id])
+    end
+    found [id][what] = true
+  end
+  for node in cutils.get_object_manager ("node"):iterate { Constraint { "media.class", "matches", "Stream/Input/*" } } do
+    if node.state == "running" then
+      local id, _, c = owner (node)
+      if id then
+        add (id, c, "mic")
+      elseif node.properties ["pharos.order"] then
+        add ("pharos-replay", node.properties, "mic")
+      elseif node.properties ["media.class"] == "Stream/Input/Video" and sees_camera (node) then
+        id, c = who (node)
+        add (id, c, "camera")
+      end
+    end
+  end
+  table.sort (list, function (a, b) return a.id < b.id end)
+  publish ("recorders", list_of (list))
 end
 
 -- Screen Privacy. A recording of the sound hears everything the loudspeakers get; as long as an app is private, it
@@ -136,8 +178,7 @@ function is_feed (props) return (props ["node.name"] or ""):find ("^pharos%-") ~
 function known (node, list)
   local id, _, c = owner (node)
   if not id then return false end
-  local pid = tonumber (c ["pipewire.sec.pid"] or c ["application.process.id"])
-  if c ["client.api"] == "pipewire-pulse" then pid = tonumber (c ["application.process.id"]) end
+  local pid = pid_of (c)
   -- GNOME starts each app in a unit of its own that bears its name: app-gnome-org.gnome.Ptyxis-1234.scope
   local unit = pid and ProcUtils.get_proc_info (pid):get_cgroup () or ""
   unit = unit:gsub ("\\x(%x%x)", function (hex) return string.char (tonumber (hex, 16)) end):lower ()
@@ -345,6 +386,16 @@ SimpleEventHook {
   },
   execute = tell_streams
 }:register ()
+SimpleEventHook {
+  name = "pharos/recorders",
+  interests = {
+    EventInterest {
+      Constraint { "event.type", "c", "node-removed", "node-state-changed" },
+      Constraint { "media.class", "matches", "Stream/Input/*" },
+    },
+  },
+  execute = tell_recorders
+}:register ()
 
 -- the device chosen for the app, while it is connected; else the stream goes where all others go
 SimpleEventHook {
@@ -462,6 +513,7 @@ board:activate (Features.ALL, function (_, e)
   publish ("audio.source", list_of (order ["audio.source"]))
   tell_here ()
   tell_streams ()
+  tell_recorders ()
   board:connect ("changed", function (_, _, key, _, value)
     if not value or value == kept [key] or (key ~= "apps" and key ~= "private" and not order [key]) then return end
     if key == "apps" then

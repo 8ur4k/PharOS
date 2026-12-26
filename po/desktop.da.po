@@ -1230,6 +1230,9 @@ msgstr "Seneste klip"
 msgid "Open Folder"
 msgstr "Åbn mappe"
 
+msgid "Turn Off"
+msgstr "Slå fra"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Slå Replay Buffer fra"
 

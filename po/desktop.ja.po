@@ -1229,6 +1229,9 @@ msgstr "最近のクリップ"
 msgid "Open Folder"
 msgstr "フォルダを開く"
 
+msgid "Turn Off"
+msgstr "オフにする"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Replay Bufferをオフにする"
 

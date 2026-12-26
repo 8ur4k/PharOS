@@ -1229,6 +1229,9 @@ msgstr "최근 클립"
 msgid "Open Folder"
 msgstr "폴더 열기"
 
+msgid "Turn Off"
+msgstr "끄기"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Replay Buffer 끄기"
 

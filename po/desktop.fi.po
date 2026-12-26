@@ -1230,6 +1230,9 @@ msgstr "Viimeisimmät leikkeet"
 msgid "Open Folder"
 msgstr "Avaa kansio"
 
+msgid "Turn Off"
+msgstr "Laita pois päältä"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Laita Replay Buffer pois päältä"
 

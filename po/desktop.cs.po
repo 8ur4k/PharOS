@@ -1231,6 +1231,9 @@ msgstr "Poslední klipy"
 msgid "Open Folder"
 msgstr "Otevřít složku"
 
+msgid "Turn Off"
+msgstr "Vypnout"
+
 msgid "Turn Off Replay Buffer"
 msgstr "Vypnout Replay Buffer"
 
