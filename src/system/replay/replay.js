@@ -203,13 +203,14 @@ class Replay {
         const {card, text} = encoder(this._codec, bits, fps);
         // pictures come when something changes, but the encoder wants to know how many there may be
         const limit = fps < rate ? `,max-framerate=${fps}/1` : '';
+        const plain = card ? 'NV12' : 'I420';      // what the encoder takes
         const speed = memory => ` ! capssetter caps="video/x-raw${memory},framerate=${fps}/1"`;
         const ways = [
             ...card ? [`video/x-raw(memory:DMABuf),format=DMA_DRM${limit} ! vapostproc ! video/x-raw(memory:VAMemory),width=${width},height=${height}${speed('(memory:VAMemory)')}`] : [],
             // the graphics card makes the picture smaller, whoever encodes it
             `video/x-raw(memory:DMABuf)${limit} ! glupload ! glcolorconvert ! glcolorscale ! ` +
-                `video/x-raw(memory:GLMemory),format=RGBA,width=${width},height=${height} ! glcolorconvert ! video/x-raw(memory:GLMemory),format=I420 ! gldownload${speed('')}`,
-            `video/x-raw${limit} ! videoconvertscale n-threads=4 ! video/x-raw,format=I420,width=${width},height=${height}${speed('')}`,
+                `video/x-raw(memory:GLMemory),format=RGBA,width=${width},height=${height} ! glcolorconvert ! video/x-raw(memory:GLMemory),format=${plain} ! gldownload ! video/x-raw${speed('')}`,
+            `video/x-raw${limit} ! videoconvertscale n-threads=4 ! video/x-raw,format=${plain},width=${width},height=${height}${speed('')}`,
         ];
         for (const [i, way] of ways.entries()) {
             try {

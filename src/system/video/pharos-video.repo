@@ -1,0 +1,15 @@
+[pharos-video]
+name=RPM Fusion for Fedora $releasever - Video on Intel graphics
+metalink=https://mirrors.rpmfusion.org/metalink?repo=nonfree-fedora-$releasever&arch=$basearch
+gpgkey=file:///usr/share/pharos/rpmfusion.key
+gpgcheck=1
+includepkgs=intel-media-driver
+skip_if_unavailable=1
+
+[pharos-video-updates]
+name=RPM Fusion for Fedora $releasever - Video on Intel graphics - Updates
+metalink=https://mirrors.rpmfusion.org/metalink?repo=nonfree-fedora-updates-released-$releasever&arch=$basearch
+gpgkey=file:///usr/share/pharos/rpmfusion.key
+gpgcheck=1
+includepkgs=intel-media-driver
+skip_if_unavailable=1

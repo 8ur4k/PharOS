@@ -17,7 +17,7 @@ export const exists = name => !!Gst.ElementFactory.find(name);
 // time; the kind "camera" is by far the quickest and looks the same.
 // Whole pictures are at most two seconds apart, so a clip can be cut and searched quickly.
 export function encoder(codec, bitrate, fps) {
-    const kbit = Math.round(bitrate / 1000), names = codec === 'hevc' ? ['vah265lpenc', 'vah265enc'] : ['vah264lpenc', 'vah264enc'];
+    const kbit = Math.round(bitrate / 1000), names = codec === 'hevc' ? ['vah265enc', 'vah265lpenc'] : ['vah264enc', 'vah264lpenc'];
     const card = names.find(exists);
     const parse = codec === 'hevc' && card ? 'h265parse' : 'h264parse';
     if (card)
@@ -79,8 +79,8 @@ export class Cancelled extends Error {}
 
 // Runs a pipeline to its end. tell(part, seconds) hears how far it is; prepare(pipe) is called before it starts, and
 // ready(pipe) before anything moves. With `gates`, the names of the first elements behind the demuxer "s", nothing gets
-// past them until it has all its `pads` and begin(pipe) has been called.
-export function runPipeline(text, {tell = null, cancellable = null, prepare = null, ready = null, gates = [], pads = 0, begin = null} = {}) {
+// past them until it stands before them and begin(pipe) has been called.
+export function runPipeline(text, {tell = null, cancellable = null, prepare = null, ready = null, gates = [], begin = null} = {}) {
     return new Promise((done, fail) => {
         const pipe = Gst.parse_launch(text), bus = pipe.get_bus(), closed = gates.map(name => pipe.get_by_name(name));
         let timer = 0, opening = 0, cancelled = 0;
@@ -129,9 +129,10 @@ export function runPipeline(text, {tell = null, cancellable = null, prepare = nu
         }
         if (begin) {
             closed.forEach(gate => gate.set_locked_state(true));
-            const demux = pipe.get_by_name('s');
+            const input = pipe.get_by_name('s').get_static_pad('sink');
             opening = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 5, () => {
-                if (demux.numsrcpads < pads)
+                // it rests once it stands before the closed gates; before that it would not listen
+                if (input.get_task_state() !== Gst.TaskState.PAUSED)
                     return GLib.SOURCE_CONTINUE;
                 opening = 0;
                 closed.forEach(gate => {

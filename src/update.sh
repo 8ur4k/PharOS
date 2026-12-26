@@ -186,6 +186,17 @@ need=()
 for p in pipewire-gstreamer gstreamer1-plugins-{good,bad-free} gstreamer1-plugin-{libav,gtk4,openh264} openh264; do rpm -q --quiet $p || need+=($p); done
 ! running || [ ${#need[@]} = 0 ] || dnf install -y --allowerasing "${need[@]}" || echo "WARNING: Replay Buffer needs: ${need[*]}"
 
+say "video"
+# Fedora's driver for the graphics of Intel leaves out H.264 and HEVC, so the processor had to do that work. There is
+# none for AMD that fits the Mesa of Fedora 45.
+if [ "$(uname -m)" = x86_64 ]; then
+  install -m644 "$sys/video/rpmfusion.key" $base/rpmfusion.key
+  install -m644 "$sys/video/pharos-video.repo" /etc/yum.repos.d/
+  if running && grep -qsx 0x8086 /sys/class/drm/card*/device/vendor && ! rpm -q --quiet intel-media-driver; then
+    dnf install -y --allowerasing intel-media-driver || echo "WARNING: films stay with the processor"
+  fi
+fi
+
 say "updates"
 install -m755 "$sys/update/update" $lib/update; install -m644 "$sys/update/signers" $base/signers
 install -m644 "$sys/update/org.pharos.update.policy" /usr/share/polkit-1/actions/

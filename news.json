@@ -1,4 +1,150 @@
 {
+ "0.2.2": {
+  "en": [
+   "With Intel graphics, the graphics card can now record and play H.264 and HEVC videos in place of the processor.",
+   "Replay Buffer gives the processor clearly less work while it records.",
+   "Windows that fill the screen no longer have a grey strip at their edges.",
+   "Parts deleted in Video Editor no longer turn up again in the saved video."
+  ],
+  "ar": [
+   "مع رسومات Intel، يمكن لبطاقة الرسومات الآن تسجيل فيديوهات H.264 وHEVC وتشغيلها بدلًا من المعالج.",
+   "أصبح Replay Buffer يُحمّل المعالج عبئًا أقل بوضوح أثناء التسجيل.",
+   "لم يعد يظهر شريط رمادي عند حواف النوافذ التي تملأ الشاشة.",
+   "الأجزاء المحذوفة في محرر الفيديو لم تعد تظهر مجددًا في الفيديو المحفوظ."
+  ],
+  "cs": [
+   "S grafikou Intel teď může videa H.264 a HEVC místo procesoru nahrávat a přehrávat grafická karta.",
+   "Replay Buffer při nahrávání znatelně méně zatěžuje procesor.",
+   "Okna přes celou obrazovku už nemají na okrajích šedý pruh.",
+   "Části smazané v aplikaci Editor videa se už v uloženém videu znovu neobjeví."
+  ],
+  "da": [
+   "Med Intel-grafik kan grafikkortet nu optage og afspille H.264- og HEVC-videoer i stedet for processoren.",
+   "Replay Buffer belaster processoren tydeligt mindre under optagelse.",
+   "Vinduer, der fylder skærmen, har ikke længere en grå stribe langs kanterne.",
+   "Dele, der er slettet i Videoredigering, dukker ikke længere op igen i den gemte video."
+  ],
+  "de": [
+   "Mit Intel-Grafik kann jetzt die Grafikkarte statt des Prozessors Videos in H.264 und HEVC aufnehmen und abspielen.",
+   "Replay Buffer beansprucht den Prozessor beim Aufnehmen deutlich weniger.",
+   "Bildschirmfüllende Fenster haben keinen grauen Streifen mehr an den Rändern.",
+   "Im Video-Editor gelöschte Teile tauchen im gesicherten Video nicht mehr auf."
+  ],
+  "el": [
+   "Με γραφικά Intel, η κάρτα γραφικών μπορεί πλέον να εγγράφει και να αναπαράγει βίντεο H.264 και HEVC αντί για τον επεξεργαστή.",
+   "Το Replay Buffer επιβαρύνει αισθητά λιγότερο τον επεξεργαστή κατά την εγγραφή.",
+   "Τα παράθυρα που γεμίζουν την οθόνη δεν έχουν πλέον γκρι λωρίδα στις άκρες τους.",
+   "Τα τμήματα που διαγράφονται στην Επεξεργασία βίντεο δεν εμφανίζονται πλέον ξανά στο αποθηκευμένο βίντεο."
+  ],
+  "es": [
+   "Con gráficos Intel, la tarjeta gráfica ya puede grabar y reproducir vídeos H.264 y HEVC en lugar del procesador.",
+   "Replay Buffer exige bastante menos al procesador mientras graba.",
+   "Las ventanas que ocupan toda la pantalla ya no tienen una franja gris en los bordes.",
+   "Las partes eliminadas en Editor de vídeo ya no reaparecen en el vídeo guardado."
+  ],
+  "fi": [
+   "Intelin grafiikalla näytönohjain voi nyt tallentaa ja toistaa H.264- ja HEVC-videoita suorittimen sijasta.",
+   "Replay Buffer kuormittaa prosessoria tallennuksen aikana selvästi vähemmän.",
+   "Näytön täyttävien ikkunoiden reunoilla ei enää ole harmaata raitaa.",
+   "Videoeditorissa poistetut osat eivät enää ilmesty uudelleen tallennettuun videoon."
+  ],
+  "fr": [
+   "Avec une puce graphique Intel, la carte graphique peut désormais enregistrer et lire les vidéos H.264 et HEVC à la place du processeur.",
+   "Replay Buffer sollicite nettement moins le processeur pendant l’enregistrement.",
+   "Les fenêtres qui remplissent l’écran n’ont plus de bande grise sur les bords.",
+   "Les parties supprimées dans Éditeur vidéo ne réapparaissent plus dans la vidéo enregistrée."
+  ],
+  "hu": [
+   "Intel grafikával a H.264- és HEVC-videókat mostantól a processzor helyett a grafikus kártya is rögzítheti és lejátszhatja.",
+   "A Replay Buffer felvétel közben érezhetően kevésbé terheli a processzort.",
+   "A képernyőt kitöltő ablakok szélén többé nincs szürke csík.",
+   "A Videoszerkesztőben törölt részek többé nem jelennek meg újra a mentett videóban."
+  ],
+  "it": [
+   "Con la grafica Intel, ora la scheda grafica può registrare e riprodurre i video H.264 e HEVC al posto del processore.",
+   "Replay Buffer impegna molto meno il processore durante la registrazione.",
+   "Le finestre che riempiono lo schermo non hanno più una striscia grigia ai bordi.",
+   "Le parti eliminate in Editor video non ricompaiono più nel video salvato."
+  ],
+  "ja": [
+   "Intelグラフィックスでは、H.264とHEVCのビデオの収録と再生をプロセッサの代わりにグラフィックカードで行えるようになりました。",
+   "Replay Bufferの記録中のプロセッサの負荷が大幅に減りました。",
+   "画面いっぱいに広げたウインドウの端に灰色の帯が出なくなりました。",
+   "ビデオエディタで削除した部分が、保存したビデオに再び現れることがなくなりました。"
+  ],
+  "ko": [
+   "Intel 그래픽에서는 이제 프로세서 대신 그래픽 카드가 H.264 및 HEVC 비디오를 녹화하고 재생할 수 있습니다.",
+   "Replay Buffer가 녹화하는 동안 프로세서를 훨씬 적게 사용합니다.",
+   "화면을 가득 채운 윈도우의 가장자리에 회색 띠가 더 이상 나타나지 않습니다.",
+   "비디오 편집기에서 삭제한 부분이 저장된 비디오에 다시 나타나지 않습니다."
+  ],
+  "nb": [
+   "Med Intel-grafikk kan grafikkortet nå ta opp og spille av H.264- og HEVC-videoer i stedet for prosessoren.",
+   "Replay Buffer belaster prosessoren merkbart mindre under opptak.",
+   "Vinduer som fyller skjermen, har ikke lenger en grå stripe langs kantene.",
+   "Deler som er slettet i Videoredigering, dukker ikke lenger opp igjen i den arkiverte videoen."
+  ],
+  "nl": [
+   "Met Intel-graphics kan de grafische kaart nu H.264- en HEVC-video’s opnemen en afspelen in plaats van de processor.",
+   "Replay Buffer belast de processor tijdens het opnemen duidelijk minder.",
+   "Vensters die het scherm vullen, hebben geen grijze strook meer aan de randen.",
+   "Delen die je in Video-editor verwijdert, duiken niet meer op in de bewaarde video."
+  ],
+  "pl": [
+   "Z grafiką Intel karta graficzna może teraz nagrywać i odtwarzać wideo H.264 i HEVC zamiast procesora.",
+   "Replay Buffer wyraźnie mniej obciąża procesor podczas nagrywania.",
+   "Okna wypełniające ekran nie mają już szarego paska przy krawędziach.",
+   "Części usunięte w aplikacji Edytor wideo nie pojawiają się już ponownie w zachowanym wideo."
+  ],
+  "pt": [
+   "Com gráficos Intel, a placa gráfica já pode gravar e reproduzir vídeos H.264 e HEVC em vez do processador.",
+   "O Replay Buffer exige bastante menos do processador durante a gravação.",
+   "As janelas que ocupam todo o ecrã já não têm uma faixa cinzenta nas margens.",
+   "As partes apagadas no Editor de vídeo já não reaparecem no vídeo guardado."
+  ],
+  "pt_BR": [
+   "Com gráficos Intel, a placa de vídeo agora pode gravar e reproduzir vídeos H.264 e HEVC no lugar do processador.",
+   "O Replay Buffer exige bem menos do processador durante a gravação.",
+   "As janelas que ocupam a tela inteira não têm mais uma faixa cinza nas bordas.",
+   "As partes apagadas no Editor de Vídeo não reaparecem mais no vídeo salvo."
+  ],
+  "ru": [
+   "С графикой Intel видео H.264 и HEVC теперь может записывать и воспроизводить видеокарта вместо процессора.",
+   "Replay Buffer заметно меньше нагружает процессор во время записи.",
+   "У окон во весь экран больше нет серой полосы по краям.",
+   "Части, удаленные в приложении «Видеоредактор», больше не появляются в сохраненном видео."
+  ],
+  "sv": [
+   "Med Intel-grafik kan grafikkortet nu spela in och spela upp H.264- och HEVC-videor i stället för processorn.",
+   "Replay Buffer belastar processorn märkbart mindre under inspelning.",
+   "Fönster som fyller skärmen har inte längre en grå rand längs kanterna.",
+   "Delar som raderats i Videoredigerare dyker inte längre upp igen i den sparade videon."
+  ],
+  "tr": [
+   "Intel grafiklerde H.264 ve HEVC videoları artık işlemci yerine ekran kartı kaydedip oynatabiliyor.",
+   "Replay Buffer kayıt sırasında işlemciyi belirgin şekilde daha az yorar.",
+   "Ekranı kaplayan pencerelerin kenarlarında artık gri bir şerit görünmez.",
+   "Video Düzenleyici’de silinen bölümler artık kaydedilen videoda yeniden ortaya çıkmaz."
+  ],
+  "uk": [
+   "З графікою Intel відео H.264 і HEVC тепер може записувати й відтворювати відеокарта замість процесора.",
+   "Replay Buffer помітно менше навантажує процесор під час запису.",
+   "Вікна на весь екран більше не мають сірої смуги по краях.",
+   "Частини, видалені у програмі «Відеоредактор», більше не з’являються у збереженому відео."
+  ],
+  "zh_CN": [
+   "使用 Intel 显卡时，现在可由显卡代替处理器录制和播放 H.264 与 HEVC 视频。",
+   "Replay Buffer 录制时，处理器的负担明显减轻。",
+   "占满屏幕的窗口边缘不再出现灰色条纹。",
+   "在视频编辑器中删除的部分不会再出现在存储的视频中。"
+  ],
+  "zh_TW": [
+   "使用 Intel 顯示晶片時，現在可由顯示卡代替處理器錄製和播放 H.264 與 HEVC 影片。",
+   "Replay Buffer 錄製時，處理器的負擔明顯減輕。",
+   "佔滿螢幕的視窗邊緣不再出現灰色條紋。",
+   "在影片編輯器中刪除的部分不會再出現在儲存的影片中。"
+  ]
+ },
  "0.2.1": {
   "en": [
    "Windows and the Dock move more smoothly, with about half the work for the processor.",

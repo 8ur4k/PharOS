@@ -235,7 +235,7 @@ export async function write(path, clip, edit, to, how, {cancellable, tell, befor
                     tell((done + at - all[i][0]) / long);
             },
             // The file must not see a jump backwards. So nothing gets past the gates until the first part has been found.
-            gates: ['gate0', ...edit.sounds.map((_l, n) => `gate${n + 1}`)], pads: clip.tracks.length + 1,
+            gates: ['gate0', ...edit.sounds.map((_l, n) => `gate${n + 1}`)],
             begin: pipe => {
                 follow(pipe, edit);
                 pipe.get_by_name('look')?.set_property('fragment', shader(looks));
@@ -260,7 +260,7 @@ export async function write(path, clip, edit, to, how, {cancellable, tell, befor
 export async function still(path, clip, edit, at, to) {
     const {looks} = edit;
     await runPipeline(`${source(path)} s.video_0 ! queue name=gate0 ! ${decode(clip)}${picture(looks)}videoconvert ! pngenc snapshot=true ! filesink ${place(to)}`, {
-        gates: ['gate0'], pads: clip.tracks.length + 1,
+        gates: ['gate0'],
         begin(pipe) {
             pipe.get_by_name('look')?.set_property('fragment', shader(looks));
             pipe.get_by_name('s').send_event(visit([Math.min(at, clip.duration - 0.05), clip.duration], ACCURATE));

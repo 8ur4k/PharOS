@@ -7,7 +7,7 @@ import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
-const SMALLER = 4;
+const SMALLER = 4, BEYOND = 4;      // how much smaller the soft wallpaper is, and how far it goes on past the screen
 
 const DECL = `
 uniform vec2  ph_size;
@@ -76,7 +76,7 @@ class PharOSLens extends Clutter.ShaderEffect {
     }
 });
 
-// Keeps what its actor looks like as a picture instead of drawing it: shown(texture) after each change, never on the screen.
+// Keeps what its actor looks like as a picture instead of drawing it; changed() is called each time, never on the screen.
 const KeepEffect = GObject.registerClass(
 class PharOSKeep extends Clutter.OffscreenEffect {
     vfunc_paint(node, context, flags) {
@@ -94,9 +94,9 @@ class PharOSKeep extends Clutter.OffscreenEffect {
 export const Soft = GObject.registerClass(
 class PharOSSoft extends St.Widget {
     _init(source, radius) {
-        super._init({reactive: false});
+        super._init({reactive: false, clip_to_allocation: true});
         this._shown = new Clutter.Actor();
-        const clone = new Clutter.Clone({source}), blurred = new St.Widget();
+        const clone = new Clutter.Clone({source}), blurred = new St.Widget({clip_to_allocation: true});
         clone.set_scale(1.04 / SMALLER, 1.04 / SMALLER);
         blurred.add_child(clone);
         blurred.add_effect(new Shell.BlurEffect({mode: Shell.BlurMode.ACTOR, radius: radius / SMALLER, brightness: 1}));
@@ -104,8 +104,8 @@ class PharOSSoft extends St.Widget {
         const resize = () => {
             const {width, height} = global.stage;
             for (const actor of [this, blurred])
-                actor.set_size(width / SMALLER, height / SMALLER);
-            clone.set_position(-0.02 * width / SMALLER, -0.02 * height / SMALLER);
+                actor.set_size(width / SMALLER + 2 * BEYOND, height / SMALLER + 2 * BEYOND);
+            clone.set_position(BEYOND - 0.02 * width / SMALLER, BEYOND - 0.02 * height / SMALLER);
         };
         global.stage.connectObject('notify::width', resize, 'notify::height', resize, this);
         resize();
@@ -118,6 +118,10 @@ class PharOSSoft extends St.Widget {
                 if (texture !== this._texture) {
                     this._texture = texture;
                     this._shown.content = Clutter.TextureContent.new_from_texture(texture, null);
+                    // it lies around the screen, with the empty line that an effect leaves at its edge
+                    const k = SMALLER / Math.ceil(this.get_resource_scale()), {width, height} = global.stage;
+                    const [w, h] = [texture.get_width() * k, texture.get_height() * k];
+                    this._shown.set({x: (width - w) / 2, y: (height - h) / 2, width: w, height: h});
                 }
                 this._shown.content.invalidate();
             });
@@ -126,11 +130,12 @@ class PharOSSoft extends St.Widget {
         this.connect('destroy', () => waiting && GLib.source_remove(waiting));
     }
 
-    // an actor of the size of the stage that always shows it
+    // an actor that always shows it, as if it were the stage
     picture() {
-        const picture = new Clutter.Actor();
-        picture.add_constraint(new Clutter.BindConstraint({source: global.stage, coordinate: Clutter.BindCoordinate.SIZE}));
-        this._shown.bind_property('content', picture, 'content', GObject.BindingFlags.SYNC_CREATE);
+        const picture = new Clutter.Actor(), inside = new Clutter.Actor();
+        picture.add_child(inside);
+        for (const what of ['content', 'x', 'y', 'width', 'height'])
+            this._shown.bind_property(what, inside, what, GObject.BindingFlags.SYNC_CREATE);
         return picture;
     }
 });
