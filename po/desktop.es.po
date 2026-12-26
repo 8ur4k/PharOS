@@ -1472,3 +1472,15 @@ msgstr "Aspecto"
 
 msgid "Save a clip of the last minutes"
 msgstr "Guardar un clip de los últimos minutos"
+
+msgid "Entire Screen"
+msgstr "Toda la pantalla"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Hide Privacy Indicators"
+msgstr "Ocultar indicadores de privacidad"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "Replay Buffer no muestra entonces los iconos del micrófono y la pantalla en la barra de menús. Su propio icono permanece."

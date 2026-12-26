@@ -1472,3 +1472,15 @@ msgstr "Erscheinungsbild"
 
 msgid "Save a clip of the last minutes"
 msgstr "Clip der letzten Minuten sichern"
+
+msgid "Entire Screen"
+msgstr "Gesamter Bildschirm"
+
+msgid "Stop"
+msgstr "Stoppen"
+
+msgid "Hide Privacy Indicators"
+msgstr "Datenschutzanzeigen ausblenden"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "Replay Buffer zeigt dann die Symbole für Mikrofon und Bildschirm nicht in der Menüleiste an. Das eigene Symbol bleibt."

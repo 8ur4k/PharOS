@@ -1472,3 +1472,15 @@ msgstr "Megjelenés"
 
 msgid "Save a clip of the last minutes"
 msgstr "Klip mentése az utolsó percekről"
+
+msgid "Entire Screen"
+msgstr "Teljes képernyő"
+
+msgid "Stop"
+msgstr "Leállítás"
+
+msgid "Hide Privacy Indicators"
+msgstr "Adatvédelmi jelzések elrejtése"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "A Replay Buffer ekkor nem jeleníti meg a mikrofon és a képernyő ikonját a menüsorban. A saját ikonja megmarad."

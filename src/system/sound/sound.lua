@@ -6,7 +6,7 @@
 --   audio.source  the same for microphones
 --   here          [name]                                                            devices that are connected
 --   streams       [{id, name, pid, out, in}]                                        apps that have sound open
---   recorders     [{id, name, pid, mic, camera}]                                    apps that use them right now
+--   recorders     [{id, name, pid, mic, camera, screens: [serial]}]                 apps that use them right now
 --   private       {apps: [{id, name, program}], bypass, only: [the same]}           what recordings may not hear, kept
 lutils = require ("linking-utils")
 cutils = require ("common-utils")
@@ -55,10 +55,15 @@ end
 function who (node)
   local p, client = node.properties, client_of (node)
   local c = client and client.properties or p
-  local binary, name = c ["application.process.binary"], c ["application.name"]
-  return c ["pipewire.access.portal.app_id"] or not RUNNERS [binary] and binary or name or p ["node.name"], c
+  local binary, name, sandboxed = c ["application.process.binary"], c ["application.name"], c ["pipewire.access.portal.app_id"]
+  return sandboxed ~= "" and sandboxed or not RUNNERS [binary] and binary or name or p ["node.name"], c
 end
+-- What comes through the portal, as every shared screen does, bears the number of the portal; the app tells its own, but
+-- from inside a sandbox that means nothing out here.
 function pid_of (c)
+  if c ["pipewire.access"] == "portal" then
+    return c ["pipewire.access.portal.app_id"] == "" and tonumber (c ["application.process.id"]) or nil
+  end
   return tonumber (c ["client.api"] ~= "pipewire-pulse" and c ["pipewire.sec.pid"] or c ["application.process.id"])
 end
 -- the same for sound, and its side; nil for what is no app
@@ -134,22 +139,26 @@ function tell_streams ()
   for _, id in ipairs (ids) do table.insert (list, found [id]) end
   publish ("streams", list_of (list))
 end
-function sees_camera (node)
+function source_of (node)
   for link in cutils.get_object_manager ("link"):iterate { Constraint { "link.input.node", "=", node.properties ["object.id"] } } do
-    if cutils.get_object_manager ("node"):lookup {
-      Constraint { "bound-id", "=", link.properties ["link.output.node"], type = "gobject" }, Constraint { "media.class", "=", "Video/Source" },
-    } then return true end
+    local from = cutils.get_object_manager ("node"):lookup { Constraint { "bound-id", "=", link.properties ["link.output.node"], type = "gobject" } }
+    if from then return from.properties end
   end
-  return false
+  return {}
 end
 function tell_recorders ()
   local found, list = {}, {}
-  local function add (id, c, what)
+  local function add (id, c, what, serial)
     if not found [id] then
       found [id] = { id = id, name = c ["application.name"] or id, pid = pid_of (c) or 0 }
       table.insert (list, found [id])
     end
-    found [id][what] = true
+    if serial then
+      found [id][what] = found [id][what] or {}
+      table.insert (found [id][what], serial)
+    else
+      found [id][what] = true
+    end
   end
   for node in cutils.get_object_manager ("node"):iterate { Constraint { "media.class", "matches", "Stream/Input/*" } } do
     if node.state == "running" then
@@ -158,12 +167,19 @@ function tell_recorders ()
         add (id, c, "mic")
       elseif node.properties ["pharos.order"] then
         add ("pharos-replay", node.properties, "mic")
-      elseif node.properties ["media.class"] == "Stream/Input/Video" and sees_camera (node) then
+      elseif node.properties ["media.class"] == "Stream/Input/Video" then
+        local from = source_of (node)
         id, c = who (node)
-        add (id, c, "camera")
+        if node.properties ["pharos.replay"] == "true" then id = "pharos-replay" end
+        if from ["media.class"] == "Video/Source" then
+          add (id, c, "camera")
+        elseif from ["media.class"] == "Stream/Output/Video" and from ["node.name"] == "gnome-shell" then
+          add (id, c, "screens", tonumber (from ["object.serial"]))
+        end
       end
     end
   end
+  for _, one in ipairs (list) do one.screens = one.screens and Json.Array (one.screens) end
   table.sort (list, function (a, b) return a.id < b.id end)
   publish ("recorders", list_of (list))
 end
@@ -393,6 +409,8 @@ SimpleEventHook {
       Constraint { "event.type", "c", "node-removed", "node-state-changed" },
       Constraint { "media.class", "matches", "Stream/Input/*" },
     },
+    -- what a picture comes from is known only once it is linked, and that may be later
+    EventInterest { Constraint { "event.type", "=", "link-added" } },
   },
   execute = tell_recorders
 }:register ()

@@ -16,9 +16,10 @@ import * as SystemActions from 'resource:///org/gnome/shell/misc/systemActions.j
 
 import {Flyout} from './flyout.js';
 import {Signals, findApp, kindOf, openUri, run, typeKeys, visibleWindows} from './util.js';
-import {LiveMenu} from './livemenu.js';
+import {LiveMenu, openByClick} from './livemenu.js';
 import {NotificationCentre} from './notifications.js';
 import {Replay} from './replay.js';
+import {Sharing} from './sharing.js';
 import {Status} from './status.js';
 import {FILES} from './windows.js';
 
@@ -33,17 +34,17 @@ const BarButton = GObject.registerClass({GTypeName: 'PharosBarButton'}, class ex
             this.setMenu(new LiveMenu(this, fill));
             return;
         }
-        const act = () => {
+        this.press = () => {
             // the bar still thinks of its last menu as open when the focus came over from there
             this.menu.close();
             press();
         };
         const click = new Clutter.ClickGesture({recognize_on_press: true}), keys = new Clutter.KeyController();
-        click.connect('recognize', act);
+        click.connect('recognize', () => this.press());
         keys.connect('key-press', () => {
             if (![Clutter.KEY_Return, Clutter.KEY_KP_Enter, Clutter.KEY_space].includes(keys.get_key()[1]))
                 return Clutter.EVENT_PROPAGATE;
-            act();
+            this.press();
             return Clutter.EVENT_STOP;
         });
         this.add_action(keys);
@@ -78,12 +79,13 @@ export class MenuBar {
         this._arrange = () => {
             Main.sessionMode.panel = {
                 left: [], center: [],
-                right: ['screenRecording', 'screenSharing', 'dwellClick', 'a11y', 'keyboard', 'quickSettings', 'dateMenu'],
+                right: ['dwellClick', 'a11y', 'keyboard', 'quickSettings', 'dateMenu'],
             };
             panel._updatePanel();
         };
         this._stockPanel = Main.sessionMode.panel;
         this._arrange();
+        this._undo = openByClick();
         this._signals.on(Main.sessionMode, 'updated', () => this._arrange());
         left.forEach(([role, button], n) => panel.addToStatusArea(role, button, n, 'left'));
         this._go_ = left[5][1];
@@ -92,8 +94,9 @@ export class MenuBar {
         this._buttons = [...left.map(l => l[1]), find];
 
         const button = (...what) => new BarButton(...what);
-        this._status = new Status(icon, button, settings, () => this._replay.save());
-        this._replay = new Replay(button, settings, shortcuts);
+        this._sharing = new Sharing();
+        this._status = new Status(icon, button, settings, () => this._replay.save(), this._sharing);
+        this._replay = new Replay(button, settings, shortcuts, this._sharing);
         this._notes = new NotificationCentre();
 
         const sync = () => this.sync();
@@ -369,11 +372,13 @@ export class MenuBar {
     }
 
     destroy() {
+        this._undo();
         this._ticket = null;
         this._signals.clear();
         this._notes.destroy();
         this._replay.destroy();
         this._status.destroy();
+        this._sharing.destroy();
         for (const b of this._buttons)
             b.destroy();
         Main.panel.remove_style_class_name('pharos-bar');

@@ -1471,3 +1471,15 @@ msgstr "外觀"
 
 msgid "Save a clip of the last minutes"
 msgstr "將最近幾分鐘儲存為片段"
+
+msgid "Entire Screen"
+msgstr "整個螢幕"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Hide Privacy Indicators"
+msgstr "隱藏隱私權指示器"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "Replay Buffer 不會在選單列中顯示麥克風和螢幕圖像。其本身的圖像會保留。"

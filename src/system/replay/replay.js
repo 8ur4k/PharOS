@@ -19,9 +19,13 @@ const FACE = `<node><interface name="org.pharos.Replay">
   <signal name="Failed"><arg type="s"/></signal>
   <property name="State" type="s" access="read"/>
   <property name="Seconds" type="u" access="read"/>
+  <property name="Stream" type="u" access="read"/>
   <property name="Progress" type="d" access="read"/>
 </interface></node>`;
 const BUFFER = GLib.build_filenamev([GLib.get_user_cache_dir(), 'pharos', 'replay']);
+
+// what keeps the pictures apart, see even.c
+Gst.Plugin.load_file(Gio.File.new_for_uri(import.meta.url).get_parent().get_child('libgstpharoseven.so').get_path());
 
 const settings = new Gio.Settings({schema_id: SCHEMA});
 const loop = new GLib.MainLoop(null, false);
@@ -53,14 +57,15 @@ async function display() {
     if (!main)
         return null;
     const connector = main[5].some(([name]) => name === wanted) ? wanted : main[5][0][0];
-    const [, width, height, rate] = monitors.find(([[name]]) => name === connector)[1].find(mode => mode[6]['is-current']);
-    return {connector, rate, size: main[3] % 2 ? [height, width] : [width, height]};
+    const [, width, height] = monitors.find(([[name]]) => name === connector)[1].find(mode => mode[6]['is-current']);
+    return {connector, size: main[3] % 2 ? [height, width] : [width, height]};
 }
 
 class Replay {
     constructor() {
         this.State = 'starting';        // recording, locked, full: no room on the disk, failed, off: only finishing a clip
         this.Progress = 0;
+        this.Stream = 0;                // the picture it gets, as PipeWire calls it, so that the desktop knows it from others
         this._pieces = [];              // {path, at, seconds, lanes}, the oldest first; at: seconds since the recording began
         this._held = new Set();         // those that a clip is being made of
         this._late = [];                // forgotten in the meantime
@@ -86,7 +91,7 @@ class Replay {
 
     _tell(...names) {
         for (const name of names)
-            this._face.emit_property_changed(name, new GLib.Variant({State: 's', Seconds: 'u', Progress: 'd'}[name], this[name]));
+            this._face.emit_property_changed(name, new GLib.Variant({State: 's', Seconds: 'u', Stream: 'u', Progress: 'd'}[name], this[name]));
         this._face.flush();
     }
 
@@ -177,7 +182,7 @@ class Replay {
         this._state(state);
     }
 
-    async _record(run, {connector, rate}, [width, height], fps, bits) {
+    async _record(run, {connector}, [width, height], fps, bits) {
         const [session] = await cast('/org/gnome/Mutter/ScreenCast', '', 'CreateSession', new GLib.Variant('(a{sv})', [{}]));
         const ended = bus.signal_subscribe('org.gnome.Mutter.ScreenCast', 'org.gnome.Mutter.ScreenCast.Session', 'Closed', session, null,
             Gio.DBusSignalFlags.NONE, () => this._session === session && this._again(500));
@@ -195,26 +200,27 @@ class Replay {
                 });
             cast(session, '.Session', 'Start').catch(fail);
         });
+        this.Stream = node;
+        this._tell('Stream');
         // Screen Privacy has to know which picture is ours before the first one is drawn
         await call('org.gnome.Shell', '/org/pharos/Privacy', 'org.pharos.Privacy', 'Replay', new GLib.Variant('(u)', [node]));
         if (run !== this._run)
             return;
 
         const {card, text} = encoder(this._codec, bits, fps);
-        // pictures come when something changes, but the encoder wants to know how many there may be
-        const limit = fps < rate ? `,max-framerate=${fps}/1` : '';
         const plain = card ? 'NV12' : 'I420';      // what the encoder takes
+        // pictures come when something changes, but the encoder wants to know how many there may be
         const speed = memory => ` ! capssetter caps="video/x-raw${memory},framerate=${fps}/1"`;
         const ways = [
-            ...card ? [`video/x-raw(memory:DMABuf),format=DMA_DRM${limit} ! vapostproc ! video/x-raw(memory:VAMemory),width=${width},height=${height}${speed('(memory:VAMemory)')}`] : [],
+            ...card ? [`video/x-raw(memory:DMABuf),format=DMA_DRM ! vapostproc ! video/x-raw(memory:VAMemory),width=${width},height=${height}${speed('(memory:VAMemory)')}`] : [],
             // the graphics card makes the picture smaller, whoever encodes it
-            `video/x-raw(memory:DMABuf)${limit} ! glupload ! glcolorconvert ! glcolorscale ! ` +
+            `video/x-raw(memory:DMABuf) ! glupload ! glcolorconvert ! glcolorscale ! ` +
                 `video/x-raw(memory:GLMemory),format=RGBA,width=${width},height=${height} ! glcolorconvert ! video/x-raw(memory:GLMemory),format=${plain} ! gldownload ! video/x-raw${speed('')}`,
-            `video/x-raw${limit} ! videoconvertscale n-threads=4 ! video/x-raw,format=${plain},width=${width},height=${height}${speed('')}`,
+            `video/x-raw ! videoconvertscale n-threads=4 ! video/x-raw,format=${plain},width=${width},height=${height}${speed('')}`,
         ];
         for (const [i, way] of ways.entries()) {
             try {
-                await this._play(this._pipeline(node, way, text));
+                await this._play(this._pipeline(node, fps, way, text));
                 break;
             } catch (e) {
                 this._end();
@@ -228,7 +234,7 @@ class Replay {
             this._state('recording');
     }
 
-    _pipeline(node, way, encode) {
+    _pipeline(node, fps, way, encode) {
         const level = key => 10 ** (settings.get_double(key) / 20);
         // Time comes from the computer's own clock. With the one of the sound a screen that stands still was no longer
         // sent again after a while, and films with a single picture cannot be joined. The sound is stamped anew, or all
@@ -236,6 +242,7 @@ class Replay {
         // The sound is handled in pieces of a tenth of a second: nobody hears it from here, and small ones would wake the
         // processor some thousand times a second.
         const pulse = 'pulsesrc client-name=PharOS buffer-time=400000 latency-time=100000 provide-clock=false slave-method=re-timestamp';
+        const me = 'application.id=(string)org.pharos.Replay';
         // Below each sound lies silence, so no film has an empty track, also while a device wakes up or is gone.
         // The latency is how long it waits for a sound that comes late, because the computer is busy.
         const track = (name, source, i) => `audiomixer name=${name}all ignore-inactive-pads=true output-buffer-duration=${0.1 * Gst.SECOND} latency=${0.3 * Gst.SECOND} ! audio/x-raw,rate=48000,channels=2 ! ${AAC} ! queue ! mux.audio_${i} ` +
@@ -250,10 +257,10 @@ class Replay {
         return [
             `splitmuxsink name=mux location="${BUFFER}/%06d.mp4" start-index=${this._next} max-size-time=${PIECE * Gst.SECOND} send-keyframe-requests=true`,
             // a screen that stands still sends nothing: then the last picture again, four times a second
-            `pipewiresrc path=${node} do-timestamp=true keepalive-time=250 resend-last=true provide-clock=false ! ${way}`,
+            `pipewiresrc path=${node} do-timestamp=true keepalive-time=250 resend-last=true provide-clock=false stream-properties="props,pharos.replay=(string)true" ! pharoseven fps=${fps} ! ${way}`,
             `! queue leaky=downstream max-size-buffers=8 max-size-bytes=0 max-size-time=0 ! ${encode} ! queue ! mux.video`,
-            track('sound', sound && `${pulse} device=@DEFAULT_MONITOR@ stream-properties="props,pharos.replay=(string)true" ! audio/x-raw,rate=48000,channels=2`, 0),
-            track('mic', mic && `${pulse} stream-properties="props,pharos.order=(string)\\"${settings.get_strv('mics').join('\\,')}\\"" ! audioconvert ! audioresample ! ` +
+            track('sound', sound && `${pulse} device=@DEFAULT_MONITOR@ stream-properties="props,${me},pharos.replay=(string)true" ! audio/x-raw,rate=48000,channels=2`, 0),
+            track('mic', mic && `${pulse} stream-properties="props,${me},pharos.order=(string)\\"${settings.get_strv('mics').join('\\,')}\\"" ! audioconvert ! audioresample ! ` +
                 `audio/x-raw,format=S16LE,rate=48000,channels=1 ${this._noise()}`, 1),
         ].join(' ');
     }
@@ -274,13 +281,14 @@ class Replay {
             const pipe = this._pipe = Gst.parse_launch(text), watch = pipe.get_bus();
             watch.add_signal_watch();
             watch.connect('message::error', (_b, message) => {
-                const [error] = message.parse_error();
+                const [error, where] = message.parse_error();
                 if (this._pipe !== pipe)
                     return;
                 if (done) {
                     fail(error);
                     done = null;
                 } else {
+                    console.warn(where);
                     this._broken(error);
                 }
             });
@@ -348,6 +356,8 @@ class Replay {
             this._forgetSession();
             cast(this._session, '.Session', 'Stop').catch(() => {});       // it may have ended by itself
             this._session = null;
+            this.Stream = 0;
+            this._tell('Stream');
         }
     }
 

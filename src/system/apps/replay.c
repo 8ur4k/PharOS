@@ -588,6 +588,7 @@ W replay_page(void) {
     row = choice(g, T("Record"), (const char *[]){T("Whole screen"), T("Selected apps"), NULL}, NULL, NULL);
     g_object_set(row, "selected", (unsigned)g_settings_get_boolean(set, "chosen-only"), NULL); ON(row, "notify::selected", scope_picked, NULL);
     toggle_for(set, "uncensored", g, T("Record without Screen Privacy"), T("Clips then contain everything uncensored, with its sound. Other apps still see the censored screen."));
+    toggle_for(set, "hide-signs", g, T("Hide Privacy Indicators"), T("Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."));
     p->chosen_apps = g = group(page, "", T("Only the windows and the sound of these apps are recorded."));
     apps_for(set, "apps", g, 0);
 

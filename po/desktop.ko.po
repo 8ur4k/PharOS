@@ -1471,3 +1471,15 @@ msgstr "모양"
 
 msgid "Save a clip of the last minutes"
 msgstr "최근 몇 분을 클립으로 저장"
+
+msgid "Entire Screen"
+msgstr "전체 화면"
+
+msgid "Stop"
+msgstr "중단"
+
+msgid "Hide Privacy Indicators"
+msgstr "개인정보 보호 표시기 가리기"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "Replay Buffer가 메뉴 막대에 마이크 및 화면 아이콘을 표시하지 않습니다. Replay Buffer 자체 아이콘은 그대로 유지됩니다."

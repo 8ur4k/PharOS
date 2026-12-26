@@ -186,6 +186,7 @@ else echo "WARNING: no Screen Privacy for $(uname -m)"; fi
 
 say "replay buffer"
 fresh "$sys/replay" $base/replay
+mv $base/replay/even.$(uname -m).so $base/replay/libgstpharoseven.so; rm $base/replay/even.*
 mv $base/replay/org.pharos.Replay.service /usr/share/dbus-1/services/
 mv $base/replay/pharos-replay.service $user/
 # what it records and shows films with; the disc has all of it

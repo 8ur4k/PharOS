@@ -9,6 +9,7 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
+import {goTo} from './livemenu.js';
 import {rtl} from './util.js';
 
 const REST = 100;       // ms on the line until the menu opens
@@ -50,7 +51,16 @@ export class Flyout extends PopupMenu.PopupBaseMenuItem {
         const click = new Clutter.ClickGesture({recognize_on_press: true});
         const under = () => global.stage.get_event_actor(click.get_point_event(0));
         click.connect('may-recognize', () => !menu.actor.contains(under()) && !this.contains(under()));
-        click.connect('recognize', () => (this._top.actor.contains(under()) ? menu.close() : this._closeAll()));
+        click.connect('recognize', () => {
+            const at = under();
+            menu.close();
+            if (this._top.actor.contains(at))
+                return;
+            if (Main.panel.menuManager.activeMenu === this._top)
+                goTo(at);
+            else
+                this._top.close();
+        });
         menu.actor.add_action_full('pharos-flyout-click', CAPTURE, click);
 
         this.connect('notify::hover', () => {
@@ -139,7 +149,7 @@ export class Flyout extends PopupMenu.PopupBaseMenuItem {
     }
 
     _moved(sprite) {
-        const {menu} = this, {x, y} = sprite.get_coords(), {menuManager} = Main.panel;
+        const {menu} = this, {x, y} = sprite.get_coords();
         this._wait(0);
         let at = global.stage.get_actor_at_pos(Clutter.PickMode.REACTIVE, x, y);
         if (!at || menu.actor.contains(at))
@@ -148,13 +158,7 @@ export class Flyout extends PopupMenu.PopupBaseMenuItem {
             this._left = [x, y];
             return;
         }
-        // another title in the menu bar, or another line of the menu around it
-        if (Main.panel.contains(at)) {
-            menu.close();
-            if (menuManager.activeMenu === this._top)
-                menuManager._checkHoveredMenu(sprite);
-            return;
-        }
+        // another line of the menu around it
         if (!this._top.actor.contains(at))
             return;
         while (at !== this._top.actor && !(at instanceof PopupMenu.PopupBaseMenuItem))

@@ -63,6 +63,8 @@
     <key name="chosen-only" type="b"><default>false</default></key>
     <key name="apps" type="as"><default>[]</default></key>
     <key name="uncensored" type="b"><default>false</default></key>
+    <!-- its own microphone and screen recording bring out no sign in the menu bar -->
+    <key name="hide-signs" type="b"><default>true</default></key>
   </schema>
   <!-- how the video editor writes: height and fps 0: as they are; replace: in place of the original, which goes to the Trash -->
   <schema id="org.gnome.shell.extensions.pharos.editor" path="/org/gnome/shell/extensions/pharos/editor/">

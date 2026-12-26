@@ -26,8 +26,9 @@ const clock = s => s < 3600 ? `${Math.floor(s / 60)}:${two(s % 60)}` : `${Math.f
 const length = s => s < 60 ? _('%d sec').format(s) : _('%d min').format(Math.round(s / 60));
 
 export class Replay {
-    // button(name, child, fill): makes a button of the menu bar
-    constructor(button, keys, shortcuts) {
+    // button(name, child, fill): makes a button of the menu bar; sharing: the sign for all who see the screen
+    constructor(button, keys, shortcuts, sharing) {
+        this._sharing = sharing;
         this._settings = new Gio.Settings({schema_id: SCHEMA});
         this._keys = shortcuts;
         this._signals = new Signals();
@@ -68,14 +69,9 @@ export class Replay {
     }
 
     _sync() {
-        const state = this._is('State'), {_remoteAccess: sign} = Main.panel.statusArea.quickSettings;
+        const state = this._is('State');
         this._button.container.visible = state === 'recording';
-        // GNOME has a sign of its own for any recording; ours says it already
-        if (sign && !this._sign) {
-            this._sign = sign;
-            sign._isRecording = () => sign._handles.size > Main.screenshotUI.screencast_in_progress + ['starting', 'recording', 'locked'].includes(this._is('State'));
-        }
-        sign?._sync();
+        this._sharing.own = this._is('Stream') ?? 0;
         if (state !== this._state && this._state === 'recording') {
             if (state === 'full')
                 this._show({title: _('Replay Buffer Is Paused'), text: _('Not enough free space on the disk')});
@@ -302,10 +298,6 @@ export class Replay {
         this._signals = null;
         for (const key of ['replay-save', 'replay-toggle'])
             Main.wm.removeKeybinding(key);
-        if (this._sign) {
-            delete this._sign._isRecording;
-            this._sign._sync();
-        }
         this._button.destroy();
     }
 }

@@ -1,4 +1,150 @@
 {
+ "0.5.0": {
+  "en": [
+   "If the screen, a window or part of the screen is recorded or shared, one icon shows it beside those for the microphone and the camera. Control Center says who it is and what they see, and stops it there.",
+   "Replay Buffer no longer brings out the icons for the microphone and the screen. You can change that in its settings: “Hide Privacy Indicators”.",
+   "Replay Buffer no longer interrupts its recording for a moment, which made the microphone icon come and go. It also needs less power.",
+   "Menus in the menu bar open only with a click, no longer when the pointer merely passes over the next icon."
+  ],
+  "ar": [
+   "عند تسجيل الشاشة أو نافذة أو جزء من الشاشة أو مشاركتها، تظهر أيقونة واحدة بجانب أيقونتي الميكروفون والكاميرا. ويوضح مركز التحكم من يرى ماذا، ويمكنك إيقافه من هناك.",
+   "لم يعد Replay Buffer يُظهر أيقونتي الميكروفون والشاشة. يمكنك تغيير ذلك في إعداداته: «إخفاء مؤشرات الخصوصية».",
+   "لم يعد Replay Buffer يقطع التسجيل للحظات، وهو ما كان يجعل أيقونة الميكروفون تظهر وتختفي. كما أنه يستهلك طاقة أقل.",
+   "لا تُفتح قوائم شريط القائمة إلا بالنقر، وليس بمجرد مرور المؤشر فوق الأيقونة التالية."
+  ],
+  "cs": [
+   "Když se nahrává nebo sdílí obrazovka, okno nebo část obrazovky, ukáže to jedna ikona vedle ikon mikrofonu a kamery. Ovládací centrum řekne, kdo co vidí, a můžete to tam zastavit.",
+   "Replay Buffer už nezobrazuje ikony mikrofonu a obrazovky. Můžete to změnit v jeho nastavení: „Skrýt indikátory soukromí“.",
+   "Replay Buffer už na okamžik nepřerušuje nahrávání, kvůli čemuž se ikona mikrofonu objevovala a mizela. Také spotřebuje méně energie.",
+   "Nabídky v řádku nabídek se otevírají jen kliknutím, ne už pouhým přejetím ukazatele přes vedlejší ikonu."
+  ],
+  "da": [
+   "Når skærmen, et vindue eller en del af skærmen optages eller deles, viser ét symbol det ved siden af symbolerne for mikrofon og kamera. Kontrolcenter viser, hvem der ser hvad, og du kan stoppe det der.",
+   "Replay Buffer viser ikke længere symbolerne for mikrofon og skærm. Du kan ændre det i dens indstillinger: “Skjul indikatorer for anonymitet”.",
+   "Replay Buffer afbryder ikke længere optagelsen et øjeblik, hvilket fik mikrofonsymbolet til at komme og gå. Den bruger også mindre strøm.",
+   "Menuer i menulinjen åbnes kun med et klik og ikke længere, når markøren blot føres hen over det næste symbol."
+  ],
+  "de": [
+   "Wenn der Bildschirm, ein Fenster oder ein Teil des Bildschirms aufgenommen oder geteilt wird, zeigt das ein einziges Symbol neben denen für Mikrofon und Kamera. Das Kontrollzentrum sagt, wer was sieht, und beendet es dort.",
+   "Replay Buffer blendet die Symbole für Mikrofon und Bildschirm nicht mehr ein. Das lässt sich in seinen Einstellungen ändern: „Datenschutzanzeigen ausblenden“.",
+   "Replay Buffer unterbricht die Aufnahme nicht mehr für einen Moment; deshalb kam und ging das Mikrofonsymbol. Außerdem braucht er weniger Strom.",
+   "Menüs in der Menüleiste öffnen sich nur noch mit einem Klick und nicht mehr, wenn der Zeiger bloß über das nächste Symbol fährt."
+  ],
+  "el": [
+   "Όταν γίνεται εγγραφή ή κοινή χρήση της οθόνης, ενός παραθύρου ή μέρους της οθόνης, το δείχνει ένα εικονίδιο δίπλα σε αυτά του μικροφώνου και της κάμερας. Το Κέντρο ελέγχου λέει ποιος βλέπει τι και το διακόπτετε από εκεί.",
+   "Το Replay Buffer δεν εμφανίζει πλέον τα εικονίδια για το μικρόφωνο και την οθόνη. Μπορείτε να το αλλάξετε στις ρυθμίσεις του: «Απόκρυψη ενδείξεων απορρήτου».",
+   "Το Replay Buffer δεν διακόπτει πλέον στιγμιαία την εγγραφή, κάτι που έκανε το εικονίδιο του μικροφώνου να εμφανίζεται και να χάνεται. Επίσης καταναλώνει λιγότερη ενέργεια.",
+   "Τα μενού στη γραμμή μενού ανοίγουν μόνο με κλικ και όχι πλέον όταν ο δείκτης περνά απλώς πάνω από το διπλανό εικονίδιο."
+  ],
+  "es": [
+   "Cuando se graba o se comparte la pantalla, una ventana o parte de la pantalla, un único icono lo indica junto a los del micrófono y la cámara. El centro de control muestra quién ve qué y permite detenerlo desde ahí.",
+   "Replay Buffer ya no muestra los iconos del micrófono y la pantalla. Puedes cambiarlo en sus ajustes: “Ocultar indicadores de privacidad”.",
+   "Replay Buffer ya no interrumpe la grabación por un momento, lo que hacía aparecer y desaparecer el icono del micrófono. Además, consume menos energía.",
+   "Los menús de la barra de menús se abren solo al hacer clic, y ya no cuando el puntero pasa por encima del icono de al lado."
+  ],
+  "fi": [
+   "Kun näyttöä, ikkunaa tai näytön osaa tallennetaan tai jaetaan, sen näyttää yksi kuvake mikrofonin ja kameran kuvakkeiden vieressä. Ohjauskeskus kertoo, kuka näkee mitä, ja voit lopettaa sen siellä.",
+   "Replay Buffer ei enää tuo esiin mikrofonin ja näytön kuvakkeita. Voit muuttaa tätä sen asetuksissa: ”Kätke tietosuojan ilmaisimet”.",
+   "Replay Buffer ei enää keskeytä tallennusta hetkeksi, minkä vuoksi mikrofonin kuvake tuli ja meni. Se myös kuluttaa vähemmän virtaa.",
+   "Valikkorivin valikot avautuvat vain klikkaamalla, eivät enää silloin, kun osoitin vain kulkee viereisen kuvakkeen yli."
+  ],
+  "fr": [
+   "Lorsque l’écran, une fenêtre ou une partie de l’écran est enregistré ou partagé, une seule icône l’indique à côté de celles du micro et de la caméra. Le centre de contrôle indique qui voit quoi et permet de l’arrêter.",
+   "Replay Buffer n’affiche plus les icônes du micro et de l’écran. Vous pouvez modifier cela dans ses réglages : « Masquer les indicateurs de confidentialité ».",
+   "Replay Buffer n’interrompt plus un instant son enregistrement, ce qui faisait apparaître et disparaître l’icône du micro. Il consomme aussi moins d’énergie.",
+   "Les menus de la barre des menus ne s’ouvrent plus que d’un clic, et non lorsque le pointeur passe simplement sur l’icône voisine."
+  ],
+  "hu": [
+   "Amikor a képernyőt, egy ablakot vagy a képernyő egy részét rögzítik vagy megosztják, ezt egyetlen ikon jelzi a mikrofon és a kamera ikonja mellett. A Vezérlőközpont megmutatja, ki mit lát, és ott le is állíthatja.",
+   "A Replay Buffer többé nem jeleníti meg a mikrofon és a képernyő ikonját. Ezt a beállításaiban módosíthatja: „Adatvédelmi jelzések elrejtése”.",
+   "A Replay Buffer többé nem szakítja meg egy pillanatra a felvételt; emiatt tűnt fel és el a mikrofon ikonja. Kevesebb energiát is használ.",
+   "A menüsor menüi csak kattintásra nyílnak meg, már nem attól, hogy a mutató áthalad a szomszédos ikon fölött."
+  ],
+  "it": [
+   "Quando lo schermo, una finestra o una parte dello schermo viene registrata o condivisa, lo indica un’unica icona accanto a quelle del microfono e della fotocamera. Centro di Controllo mostra chi vede cosa e permette di interrompere.",
+   "Replay Buffer non mostra più le icone del microfono e dello schermo. Puoi cambiarlo nelle sue impostazioni: “Nascondi indicatori di privacy”.",
+   "Replay Buffer non interrompe più per un attimo la registrazione, cosa che faceva apparire e sparire l’icona del microfono. Inoltre consuma meno energia.",
+   "I menu nella barra dei menu si aprono solo con un clic, non più quando il puntatore passa semplicemente sull’icona accanto."
+  ],
+  "ja": [
+   "画面、ウインドウ、または画面の一部が収録または共有されているときは、マイクとカメラのアイコンの横に1つのアイコンで表示されます。コントロールセンターで、誰が何を見ているかを確認して停止できます。",
+   "Replay Bufferがマイクと画面のアイコンを表示しなくなりました。設定の“プライバシーインジケータを隠す”で変更できます。",
+   "Replay Bufferの収録が一瞬途切れることがなくなりました。マイクのアイコンが現れたり消えたりしていた原因です。消費電力も減りました。",
+   "メニューバーのメニューはクリックしたときだけ開きます。ポインタが隣のアイコンの上を通るだけでは開きません。"
+  ],
+  "ko": [
+   "화면, 윈도우 또는 화면의 일부가 기록되거나 공유되면 마이크 및 카메라 아이콘 옆에 하나의 아이콘으로 표시됩니다. 제어 센터에서 누가 무엇을 보는지 확인하고 중단할 수 있습니다.",
+   "Replay Buffer가 더 이상 마이크와 화면 아이콘을 표시하지 않습니다. 설정의 ‘개인정보 보호 표시기 가리기’에서 변경할 수 있습니다.",
+   "Replay Buffer의 기록이 더 이상 잠깐씩 끊기지 않습니다. 마이크 아이콘이 나타났다 사라졌던 원인입니다. 전력도 더 적게 사용합니다.",
+   "메뉴 막대의 메뉴는 클릭할 때만 열리며, 포인터가 옆 아이콘 위를 지나가기만 해서는 열리지 않습니다."
+  ],
+  "nb": [
+   "Når skjermen, et vindu eller en del av skjermen tas opp eller deles, viser ett symbol det ved siden av symbolene for mikrofon og kamera. Kontrollsenter viser hvem som ser hva, og du kan stoppe det der.",
+   "Replay Buffer viser ikke lenger symbolene for mikrofon og skjerm. Du kan endre dette i innstillingene: «Skjul personvernindikatorer».",
+   "Replay Buffer avbryter ikke lenger opptaket et øyeblikk, noe som fikk mikrofonsymbolet til å komme og gå. Den bruker også mindre strøm.",
+   "Menyer i menylinjen åpnes bare med et klikk, ikke lenger når pekeren bare beveger seg over symbolet ved siden av."
+  ],
+  "nl": [
+   "Als het scherm, een venster of een deel van het scherm wordt opgenomen of gedeeld, zie je dat aan één symbool naast die voor de microfoon en de camera. Het bedieningspaneel toont wie wat ziet en daar kun je het stoppen.",
+   "Replay Buffer toont de symbolen voor de microfoon en het scherm niet meer. Je kunt dit wijzigen in de instellingen: ‘Verberg privacy-indicatoren’.",
+   "Replay Buffer onderbreekt de opname niet meer heel even, waardoor het microfoonsymbool kwam en ging. Het gebruikt ook minder stroom.",
+   "Menu’s in de menubalk gaan alleen open als je klikt, niet meer als de aanwijzer alleen over het volgende symbool beweegt."
+  ],
+  "pl": [
+   "Gdy ekran, okno lub część ekranu jest nagrywana lub udostępniana, pokazuje to jedna ikona obok ikon mikrofonu i kamery. Centrum sterowania podaje, kto co widzi, i pozwala to tam zatrzymać.",
+   "Replay Buffer nie wyświetla już ikon mikrofonu i ekranu. Można to zmienić w jego ustawieniach: „Ukryj wskaźniki prywatności”.",
+   "Replay Buffer nie przerywa już na chwilę nagrywania, przez co ikona mikrofonu pojawiała się i znikała. Zużywa też mniej energii.",
+   "Menu na pasku menu otwierają się tylko po kliknięciu, a nie po samym przesunięciu wskaźnika nad sąsiednią ikoną."
+  ],
+  "pt": [
+   "Quando o ecrã, uma janela ou parte do ecrã é gravada ou partilhada, um único ícone indica-o ao lado dos ícones do microfone e da câmara. A Central de controlo mostra quem vê o quê e permite pará-lo aí.",
+   "O Replay Buffer já não mostra os ícones do microfone e do ecrã. Pode alterar isto nas respetivas definições: “Ocultar indicadores de privacidade”.",
+   "O Replay Buffer já não interrompe a gravação por um instante, o que fazia o ícone do microfone aparecer e desaparecer. Também consome menos energia.",
+   "Os menus da barra de menus só abrem com um clique, e já não quando o cursor apenas passa sobre o ícone ao lado."
+  ],
+  "pt_BR": [
+   "Quando a tela, uma janela ou parte da tela é gravada ou compartilhada, um único ícone mostra isso ao lado dos ícones do microfone e da câmera. A Central de Controle mostra quem vê o quê e permite parar ali mesmo.",
+   "O Replay Buffer não mostra mais os ícones do microfone e da tela. Você pode mudar isso nos ajustes dele: “Ocultar Indicadores de Privacidade”.",
+   "O Replay Buffer não interrompe mais a gravação por um instante, o que fazia o ícone do microfone aparecer e sumir. Ele também consome menos energia.",
+   "Os menus da barra de menus abrem apenas com um clique, e não mais quando o cursor só passa sobre o ícone ao lado."
+  ],
+  "ru": [
+   "Когда экран, окно или часть экрана записывается или демонстрируется, об этом сообщает один значок рядом со значками микрофона и камеры. Пункт управления показывает, кто что видит, и позволяет это остановить.",
+   "Replay Buffer больше не выводит значки микрофона и экрана. Это можно изменить в его настройках: «Скрыть индикаторы конфиденциальности».",
+   "Replay Buffer больше не прерывает запись на мгновение, из-за чего значок микрофона появлялся и исчезал. Он также потребляет меньше энергии.",
+   "Меню в строке меню открываются только по щелчку, а не когда указатель просто проходит над соседним значком."
+  ],
+  "sv": [
+   "När skärmen, ett fönster eller en del av skärmen spelas in eller delas visar en enda symbol det bredvid symbolerna för mikrofon och kamera. Kontrollcenter visar vem som ser vad och där kan du stoppa det.",
+   "Replay Buffer visar inte längre symbolerna för mikrofon och skärm. Du kan ändra det i dess inställningar: ”Göm integritetsindikatorer”.",
+   "Replay Buffer avbryter inte längre inspelningen ett ögonblick, vilket fick mikrofonsymbolen att komma och gå. Den drar också mindre ström.",
+   "Menyer i menyraden öppnas bara med ett klick, inte längre när pekaren bara passerar över symbolen bredvid."
+  ],
+  "tr": [
+   "Ekran, bir pencere veya ekranın bir bölümü kaydedildiğinde ya da paylaşıldığında bunu mikrofon ve kamera simgelerinin yanında tek bir simge gösterir. Denetim Merkezi kimin neyi gördüğünü yazar ve oradan durdurur.",
+   "Replay Buffer artık mikrofon ve ekran simgelerini çıkarmaz. Bunu ayarlarından değiştirebilirsiniz: “Gizlilik Göstergelerini Gizle”.",
+   "Replay Buffer kaydını artık bir anlığına kesmiyor; mikrofon simgesinin gelip gitmesinin nedeni buydu. Ayrıca daha az güç harcıyor.",
+   "Menü çubuğundaki menüler artık yalnızca tıklayınca açılır, imleç yandaki simgenin üzerinden geçince değil."
+  ],
+  "uk": [
+   "Коли екран, вікно або частина екрана записується чи демонструється, про це повідомляє одна іконка поруч з іконками мікрофона й камери. Центр керування показує, хто що бачить, і дозволяє це зупинити.",
+   "Replay Buffer більше не показує іконки мікрофона й екрана. Це можна змінити в його параметрах: «Сховати індикатори приватності».",
+   "Replay Buffer більше не перериває запис на мить, через що іконка мікрофона з’являлася і зникала. Він також споживає менше енергії.",
+   "Меню в рядку меню відкриваються лише клацанням, а не тоді, коли вказівник просто проходить над сусідньою іконкою."
+  ],
+  "zh_CN": [
+   "录制或共享屏幕、窗口或屏幕的一部分时，麦克风和摄像头图标旁会显示同一个图标。控制中心会说明谁能看到什么，并可在那里停止。",
+   "Replay Buffer 不再显示麦克风和屏幕图标。您可以在其设置中更改：“隐藏隐私指示器”。",
+   "Replay Buffer 的录制不再短暂中断，这正是麦克风图标时有时无的原因。它的耗电量也更低。",
+   "菜单栏中的菜单仅在点按时打开，指针只是经过旁边的图标时不再打开。"
+  ],
+  "zh_TW": [
+   "錄製或共享螢幕、視窗或螢幕的一部分時，麥克風和攝影機圖像旁會顯示同一個圖像。控制中心會說明誰能看到什麼，並可在那裡停止。",
+   "Replay Buffer 不再顯示麥克風和螢幕圖像。您可以在其設定中更改：「隱藏隱私權指示器」。",
+   "Replay Buffer 的錄製不再短暫中斷，這正是麥克風圖像時有時無的原因。它也更省電。",
+   "選單列中的選單只會在按一下時打開，指標只是經過旁邊的圖像時不再打開。"
+  ]
+ },
  "0.4.0": {
   "en": [
    "While an app uses the microphone or the camera, Control Center shows which one at the top. Click the line to quit it there.",

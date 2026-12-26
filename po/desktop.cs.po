@@ -1473,3 +1473,15 @@ msgstr "Vzhled"
 
 msgid "Save a clip of the last minutes"
 msgstr "Uložit klip posledních minut"
+
+msgid "Entire Screen"
+msgstr "Celá obrazovka"
+
+msgid "Stop"
+msgstr "Zastavit"
+
+msgid "Hide Privacy Indicators"
+msgstr "Skrýt indikátory soukromí"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "Replay Buffer pak v řádku nabídek nezobrazuje ikony mikrofonu a obrazovky. Jeho vlastní ikona zůstane."

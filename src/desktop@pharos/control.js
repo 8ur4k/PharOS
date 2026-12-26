@@ -116,7 +116,7 @@ export class ControlCentre {
         this._grid = new St.Widget({layout_manager: new Clutter.GridLayout({column_homogeneous: true, column_spacing: GAP, row_spacing: GAP}), x_expand: true, y_expand: false});
         const column = new St.BoxLayout({orientation: VERTICAL, x_expand: true});
         if (!editing)
-            column.add_child(new Recorders(this._quick).actor);
+            column.add_child(new Recorders(this._quick, this._pages.sharing).actor);
         column.add_child(this._grid);
         const view = this._scrolled(column);
         side.add_child(view);

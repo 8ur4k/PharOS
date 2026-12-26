@@ -1472,3 +1472,15 @@ msgstr "Εμφάνιση"
 
 msgid "Save a clip of the last minutes"
 msgstr "Αποθήκευση κλιπ των τελευταίων λεπτών"
+
+msgid "Entire Screen"
+msgstr "Ολόκληρη η οθόνη"
+
+msgid "Stop"
+msgstr "Διακοπή"
+
+msgid "Hide Privacy Indicators"
+msgstr "Απόκρυψη ενδείξεων απορρήτου"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "Το Replay Buffer δεν εμφανίζει τότε τα εικονίδια για το μικρόφωνο και την οθόνη στη γραμμή μενού. Το δικό του εικονίδιο παραμένει."

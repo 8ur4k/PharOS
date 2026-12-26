@@ -1472,3 +1472,15 @@ msgstr "Görünüm"
 
 msgid "Save a clip of the last minutes"
 msgstr "Son dakikaların klibini kaydet"
+
+msgid "Entire Screen"
+msgstr "Tüm Ekran"
+
+msgid "Stop"
+msgstr "Durdur"
+
+msgid "Hide Privacy Indicators"
+msgstr "Gizlilik Göstergelerini Gizle"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "Replay Buffer, menü çubuğunda mikrofon ve ekran simgelerini göstermez. Kendi simgesi kalır."

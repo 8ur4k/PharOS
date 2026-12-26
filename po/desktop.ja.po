@@ -1471,3 +1471,15 @@ msgstr "外観"
 
 msgid "Save a clip of the last minutes"
 msgstr "直近の数分間をクリップとして保存"
+
+msgid "Entire Screen"
+msgstr "画面全体"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Hide Privacy Indicators"
+msgstr "プライバシーインジケータを隠す"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "Replay Bufferによるマイクと画面のアイコンがメニューバーに表示されなくなります。Replay Buffer自体のアイコンは残ります。"

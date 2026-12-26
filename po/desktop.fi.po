@@ -1472,3 +1472,15 @@ msgstr "Ulkoasu"
 
 msgid "Save a clip of the last minutes"
 msgstr "Tallenna leike viime minuuteista"
+
+msgid "Entire Screen"
+msgstr "Koko näyttö"
+
+msgid "Stop"
+msgstr "Lopeta"
+
+msgid "Hide Privacy Indicators"
+msgstr "Kätke tietosuojan ilmaisimet"
+
+msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
+msgstr "Replay Buffer ei silloin näytä mikrofonin ja näytön kuvakkeita valikkorivillä. Sen oma kuvake jää näkyviin."
