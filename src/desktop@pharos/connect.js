@@ -44,6 +44,8 @@ Gio._promisify(Gio.Subprocess.prototype, 'wait_check_async');
 const holds = () => global.get_pointer()[2] & Clutter.ModifierType.BUTTON1_MASK;
 const upright = side => side === 'left' || side === 'right';
 const size = () => [global.stage.width, global.stage.height];
+// whether this computer's own mouse moved last, not that of another one
+const ours = () => global.backend.get_last_input_device()?.device_name !== 'PharOS Connect pointer';
 const encode = words => new TextEncoder().encode(words);
 const path = (...parts) => GLib.build_filenamev(parts);
 
@@ -342,12 +344,12 @@ export class Connect {
         this._names.text = linked.map(p => p.name).join(', ');
         this._button.container.visible = linked.length > 0;
         this._fence();
-        if (asks?.id !== this._question)
+        if (asks?.code !== this._question)
             this._ask(asks);
     }
 
     _ask(asks) {
-        this._question = asks?.id;
+        this._question = asks?.code;
         if (!asks) {
             this._notice.hide();
             return;
@@ -358,7 +360,7 @@ export class Connect {
         };
         this._notice.show({
             title: _('“%s” wants to connect').format(asks.name), stays: true, closed: () => this._say(`answer ${asks.id} no`),
-            text: _('It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s').format(asks.code.replace(/^.../, '$& ')),
+            text: _('It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s').format(asks.code.replace(/^.../, '$&\u00a0')),
             keys: [[_('Accept'), () => answer('yes'), true], [_('Decline'), () => answer('no')], [_('Block'), () => answer('block')]],
         });
     }
@@ -410,7 +412,7 @@ export class Connect {
 
     _hit(side, {x, y, dx, dy}) {
         const force = {left: -dx, right: dx, top: -dy, bottom: dy}[side], place = Math.round(upright(side) ? y : x);
-        if (force <= 0 || this._grab || this._looking)
+        if (force <= 0 || this._grab || this._looking || this._guest && !ours())
             return;
         const gate = this._linked.some(p => p.side === side && place >= p.offset && place < p.offset + (upright(side) ? p.h : p.w));
         const held = global.get_pointer()[2] & (Clutter.ModifierType.BUTTON1_MASK | Clutter.ModifierType.BUTTON2_MASK | Clutter.ModifierType.BUTTON3_MASK);
@@ -565,7 +567,7 @@ export class Connect {
         this._owed.delete(id);
         // when somebody moves the mouse of this computer meanwhile, the other one goes on from there
         global.backend.get_cursor_tracker().connectObject('position-invalidated', () => {
-            if (global.backend.get_last_input_device()?.device_name !== 'PharOS Connect pointer')
+            if (ours())
                 this._say(`at ${global.get_pointer().slice(0, 2).join(' ')}`);
         }, this);
     }

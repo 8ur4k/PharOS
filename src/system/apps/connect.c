@@ -202,11 +202,11 @@ static void show(Page *p, char *all) {
     if (fresh(&p->near_, all, NEAR)) for (const char *l = p->near_.text; *l; l += strcspn(l, "\n") + 1) {
         char name[72], about[128];
         if (sscanf(l, "%11s %64s %n", verb, id, &at) != 2) continue;
-        if (*verb == 'n') {
-            if (sscanf(l + at, "%*s %71[^\n]", name) == 1) button(p, add(&p->near_, name, ""), T("Connect"), "ask", id, "");
+        if (*verb == 'n') {     /* the one that asks or is asked has a line further down */
+            if (sscanf(l + at, "%*s %71[^\n]", name) == 1 && !strstr(l + at, id)) button(p, add(&p->near_, name, ""), T("Connect"), "ask", id, "");
         } else if (sscanf(l + at, "%7s %*s %71[^\n]", code, name) == 2) {
-            char parted[9];
-            snprintf(parted, sizeof parted, "%.3s %s", code, code + 3);
+            char parted[9];     /* a no-break space also keeps the halves in order from right to left */
+            snprintf(parted, sizeof parted, "%.3s\u00a0%s", code, code + 3);
             snprintf(about, sizeof about, T("It shows the same code: %s"), parted);
             W row = add(&p->near_, name, about);
             if (*verb == 'w') button(p, row, T("Cancel"), "answer", id, " no");

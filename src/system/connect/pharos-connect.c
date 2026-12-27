@@ -544,12 +544,13 @@ static void guest_comes(Peer *p, int side, int place) {
     guest_gone();
     if (host) { host = NULL; say("back %s %d\n", SIDE[side], place); }
     guest = p;
-    px = side == LEFT ? 0 : side == RIGHT ? width - 1 : clamp(place, width - 1);
-    py = side == TOP ? 0 : side == BOTTOM ? height - 1 : clamp(place, height - 1);
-    show_pointer();
     char id[65];
     hex(id, p->id, 32);
     say("in %s %s %d\n", id, SIDE[side], place);
+    /* a little inside: at the edge itself the desktop would take the jump for a push of its own mouse */
+    px = side == LEFT ? 1 : side == RIGHT ? width - 2 : clamp(place, width - 1);
+    py = side == TOP ? 1 : side == BOTTOM ? height - 2 : clamp(place, height - 1);
+    show_pointer();
 }
 static int long_side(const Peer *p) { return p->side < TOP ? p->h : p->w; }
 static int at_edge;             /* the guest pushes against the way home with a button held */
@@ -615,7 +616,6 @@ static void accept_peer(Line *l) {
 static Line *asked_by(const u8 id[32]) { for (Line *l = lines; l; l = l->next) if (!l->over && *l->code && !memcmp(l->noise.rs, id, 32)) return l; return NULL; }
 
 static Peer *pushed;            /* where somebody pushes to right now */
-static int closeness[COUNT(peer)];      /* how strong its Bluetooth is here, as the desktop measured it; 0: unknown */
 static void remove_peer(Peer *p) {
     unlink_peer(p);
     for (Line *l = lines; l; l = l->next) if (l->peer) { if (l->peer == p) { l->over = 1; l->peer = NULL; } else if (l->peer > p) l->peer--; }
@@ -623,7 +623,7 @@ static void remove_peer(Peer *p) {
     if (host > p) host--;
     pushed = NULL;
     const int i = p - peer;
-    memmove(p, p + 1, (--peers - i) * sizeof *p); memmove(closeness + i, closeness + i + 1, (peers - i) * sizeof *closeness);
+    memmove(p, p + 1, (--peers - i) * sizeof *p);
     save(); search(); tell_all();
 }
 
@@ -754,17 +754,12 @@ static Peer *beside(int side, int place) {
     for (int i = 0; i < peers; i++) if (peer[i].session && online(&peer[i]) && peer[i].side == side && place >= peer[i].offset && place < peer[i].offset + long_side(&peer[i])) return &peer[i];
     return NULL;
 }
-/* Which one is meant when somebody pushes against this edge: the one that stands there, else the nearest. Nothing in a
+/* Which one is meant when somebody pushes against this edge: the one that stands there, else any that is free. Nothing in a
  * computer can tell left from right; the edge does. */
 static Peer *meant(int side) {
-    Peer *best = NULL;
-    int most = 0;
-    for (int i = 0; i < peers; i++) {
-        if (!online(&peer[i]) || peer[i].session) continue;
-        const int points = 1000 * (peer[i].side == side) + (closeness[i] ? 200 + closeness[i] : 1);
-        if (points > most) { most = points; best = &peer[i]; }
-    }
-    return best;
+    Peer *any = NULL;
+    for (int i = peers - 1; i >= 0; i--) if (online(&peer[i]) && !peer[i].session && (!any || any->side != side || peer[i].side == side)) any = &peer[i];
+    return any;
 }
 /* the measure along the edge: half of the difference, so that both stand in the middle of each other */
 static int centred(const Peer *p, int side) { return side < TOP ? (height - p->h) / 2 : (width - p->w) / 2; }
@@ -852,8 +847,7 @@ static void word(Client *c, char *text) {
         stand(p, side_of(w[2]), b);
         if (online(p)) send_text(p->line, PLACE, "%s %d", SIDE[p->side ^ 1], -b);
         tell_all();
-    } else if (!strcmp(verb, "close")) closeness[p - peer] = a;     /* id strength */
-    else if (!strcmp(verb, "unlink")) { if (online(p)) send_raw(p->line, UNLINK, NULL, 0); unlink_peer(p); tell_all(); }
+    } else if (!strcmp(verb, "unlink")) { if (online(p)) send_raw(p->line, UNLINK, NULL, 0); unlink_peer(p); tell_all(); }
     else if (!strcmp(verb, "link") && online(p) && !p->session) {
         chance(&p->session, sizeof p->session);
         send_text(p->line, LINK, "%016llx %s %d", (unsigned long long)p->session, SIDE[p->side ^ 1], -p->offset);

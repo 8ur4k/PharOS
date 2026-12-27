@@ -1,4 +1,102 @@
 {
+ "0.6.0": {
+  "en": [
+   "PharOS Connect: one mouse, one keyboard and one clipboard for computers that stand side by side, with PharOS or with Lighthouse on a Mac. Push the pointer through the edge of the screen and it continues on the other one; files can be dragged across.",
+   "PharOS Connect is off at first. Turn it on in Settings and choose the other computer there. The first time, the other one has to accept."
+  ],
+  "ar": [
+   "PharOS Connect: ماوس واحد ولوحة مفاتيح واحدة وحافظة واحدة لأجهزة الكمبيوتر المتجاورة، مع PharOS أو مع Lighthouse على جهاز Mac. ادفع المؤشر عبر حافة الشاشة فيتابع على الشاشة الأخرى، ويمكن سحب الملفات بينهما أيضًا.",
+   "يكون PharOS Connect متوقفًا في البداية. قم بتشغيله في الإعدادات واختر الكمبيوتر الآخر هناك. في المرة الأولى يجب أن يقبل الكمبيوتر الآخر."
+  ],
+  "cs": [
+   "PharOS Connect: jedna myš, jedna klávesnice a jedna schránka pro počítače stojící vedle sebe, s PharOS nebo s Lighthouse na Macu. Protlačte ukazatel okrajem obrazovky a pokračuje na té druhé; přetahovat lze i soubory.",
+   "PharOS Connect je zpočátku vypnutý. Zapněte ho v Nastavení a vyberte tam druhý počítač. Poprvé to musí druhý počítač přijmout."
+  ],
+  "da": [
+   "PharOS Connect: én mus, ét tastatur og én udklipsholder til computere, der står ved siden af hinanden, med PharOS eller med Lighthouse på en Mac. Skub markøren gennem kanten af skærmen, og den fortsætter på den anden; arkiver kan også trækkes over.",
+   "PharOS Connect er slået fra til at begynde med. Slå det til i Indstillinger, og vælg den anden computer der. Første gang skal den anden acceptere."
+  ],
+  "de": [
+   "PharOS Connect: eine Maus, eine Tastatur und eine Zwischenablage für Computer, die nebeneinander stehen, mit PharOS oder mit Lighthouse auf einem Mac. Schieben Sie den Zeiger durch den Bildschirmrand, und er bewegt sich auf dem anderen weiter; auch Dateien lassen sich hinüberziehen.",
+   "PharOS Connect ist zunächst ausgeschaltet. Schalten Sie es in den Einstellungen ein und wählen Sie dort den anderen Computer. Beim ersten Mal muss dieser zustimmen."
+  ],
+  "el": [
+   "PharOS Connect: ένα ποντίκι, ένα πληκτρολόγιο και ένα πρόχειρο για υπολογιστές που βρίσκονται δίπλα δίπλα, με PharOS ή με Lighthouse σε Mac. Σπρώξτε τον δείκτη μέσα από την άκρη της οθόνης και συνεχίζει στην άλλη· μπορείτε να σύρετε και αρχεία.",
+   "Το PharOS Connect είναι αρχικά ανενεργό. Ενεργοποιήστε το στις Ρυθμίσεις και επιλέξτε εκεί τον άλλο υπολογιστή. Την πρώτη φορά πρέπει να το αποδεχτεί."
+  ],
+  "es": [
+   "PharOS Connect: un solo ratón, un solo teclado y un solo portapapeles para ordenadores que están uno junto al otro, con PharOS o con Lighthouse en un Mac. Empuja el puntero a través del borde de la pantalla y seguirá en la otra; también se pueden arrastrar archivos.",
+   "PharOS Connect está desactivado al principio. Actívalo en Ajustes y elige allí el otro ordenador. La primera vez, el otro tiene que aceptar."
+  ],
+  "fi": [
+   "PharOS Connect: yksi hiiri, yksi näppäimistö ja yksi leikepöytä vierekkäisille tietokoneille, joissa on PharOS tai Macissa Lighthouse. Työnnä osoitin näytön reunan läpi, niin se jatkaa toisella näytöllä; myös tiedostoja voi vetää näytöltä toiselle.",
+   "PharOS Connect on aluksi pois päältä. Laita se päälle Asetuksissa ja valitse siellä toinen tietokone. Ensimmäisellä kerralla sen on hyväksyttävä."
+  ],
+  "fr": [
+   "PharOS Connect : une souris, un clavier et un presse-papiers pour des ordinateurs placés côte à côte, avec PharOS ou avec Lighthouse sur un Mac. Poussez le pointeur à travers le bord de l’écran et il continue sur l’autre ; les fichiers peuvent aussi être glissés d’un écran à l’autre.",
+   "PharOS Connect est désactivé au départ. Activez-le dans Réglages et choisissez-y l’autre ordinateur. La première fois, celui-ci doit accepter."
+  ],
+  "hu": [
+   "PharOS Connect: egy egér, egy billentyűzet és egy vágólap az egymás mellett álló számítógépekhez, PharOS rendszerrel vagy Macen Lighthouse-szal. Tolja át a mutatót a képernyő szélén, és a másikon folytatja; fájlok is áthúzhatók.",
+   "A PharOS Connect kezdetben ki van kapcsolva. Kapcsolja be a Beállításokban, és ott válassza ki a másik számítógépet. Első alkalommal annak el kell fogadnia."
+  ],
+  "it": [
+   "PharOS Connect: un solo mouse, una sola tastiera e un solo blocco appunti per computer affiancati, con PharOS o con Lighthouse su un Mac. Spingi il puntatore oltre il bordo dello schermo e prosegue sull’altro; anche i file possono essere trascinati da uno all’altro.",
+   "PharOS Connect all’inizio è disattivato. Attivalo in Impostazioni e scegli lì l’altro computer. La prima volta l’altro deve accettare."
+  ],
+  "ja": [
+   "PharOS Connect：隣り合うコンピュータ（PharOS、またはMacのLighthouse）を1つのマウス、1つのキーボード、1つのクリップボードで使えます。ポインタを画面の端から押し出すと、もう一方の画面に続きます。ファイルもドラッグして渡せます。",
+   "PharOS Connectは最初はオフです。“設定”でオンにして、相手のコンピュータを選んでください。初回は相手側での承認が必要です。"
+  ],
+  "ko": [
+   "PharOS Connect: 나란히 있는 컴퓨터(PharOS 또는 Mac의 Lighthouse)를 하나의 마우스, 하나의 키보드, 하나의 클립보드로 사용합니다. 포인터를 화면 가장자리 너머로 밀면 다른 화면에서 이어지며, 파일도 드래그해서 옮길 수 있습니다.",
+   "PharOS Connect는 처음에는 꺼져 있습니다. 설정에서 켜고 다른 컴퓨터를 선택하십시오. 처음에는 상대 컴퓨터에서 수락해야 합니다."
+  ],
+  "nb": [
+   "PharOS Connect: én mus, ett tastatur og én utklippstavle for maskiner som står ved siden av hverandre, med PharOS eller med Lighthouse på en Mac. Skyv pekeren gjennom kanten av skjermen, så fortsetter den på den andre; filer kan også dras over.",
+   "PharOS Connect er av til å begynne med. Slå det på i Innstillinger, og velg den andre maskinen der. Første gang må den andre godta."
+  ],
+  "nl": [
+   "PharOS Connect: één muis, één toetsenbord en één klembord voor computers die naast elkaar staan, met PharOS of met Lighthouse op een Mac. Duw de aanwijzer door de rand van het scherm en hij gaat verder op het andere; ook bestanden kun je eroverheen slepen.",
+   "PharOS Connect staat eerst uit. Zet het aan in Instellingen en kies daar de andere computer. De eerste keer moet die akkoord gaan."
+  ],
+  "pl": [
+   "PharOS Connect: jedna mysz, jedna klawiatura i jeden schowek dla komputerów stojących obok siebie, z PharOS albo z Lighthouse na Macu. Przepchnij wskaźnik przez krawędź ekranu, a pojawi się na drugim; można też przeciągać pliki.",
+   "PharOS Connect jest na początku wyłączony. Włącz go w Ustawieniach i wybierz tam drugi komputer. Za pierwszym razem musi on wyrazić zgodę."
+  ],
+  "pt": [
+   "PharOS Connect: um rato, um teclado e uma área de transferência para computadores lado a lado, com PharOS ou com o Lighthouse num Mac. Empurre o cursor através da margem do ecrã e ele continua no outro; também é possível arrastar ficheiros.",
+   "O PharOS Connect está desligado no início. Ligue-o nas Definições e escolha aí o outro computador. Da primeira vez, o outro tem de aceitar."
+  ],
+  "pt_BR": [
+   "PharOS Connect: um mouse, um teclado e uma área de transferência para computadores lado a lado, com PharOS ou com o Lighthouse em um Mac. Empurre o cursor através da borda da tela e ele continua na outra; também é possível arrastar arquivos.",
+   "O PharOS Connect vem desativado. Ative-o nos Ajustes e escolha ali o outro computador. Na primeira vez, o outro precisa aceitar."
+  ],
+  "ru": [
+   "PharOS Connect: одна мышь, одна клавиатура и один буфер обмена для стоящих рядом компьютеров с PharOS или с Lighthouse на Mac. Протолкните указатель через край экрана, и он продолжит путь на другом; файлы тоже можно перетаскивать.",
+   "Сначала PharOS Connect выключен. Включите его в Настройках и выберите там другой компьютер. В первый раз тот должен дать согласие."
+  ],
+  "sv": [
+   "PharOS Connect: en mus, ett tangentbord och ett urklipp för datorer som står bredvid varandra, med PharOS eller med Lighthouse på en Mac. Tryck pekaren genom skärmens kant så fortsätter den på den andra; filer kan också dras över.",
+   "PharOS Connect är avstängt från början. Slå på det i Inställningar och välj den andra datorn där. Första gången måste den andra godkänna."
+  ],
+  "tr": [
+   "PharOS Connect: yan yana duran bilgisayarlar için tek mouse, tek klavye ve tek pano; diğerinde PharOS ya da Mac’te Lighthouse yeterli. İmleci ekranın kenarından itince diğer ekranda devam eder; dosyalar da sürüklenerek geçirilebilir.",
+   "PharOS Connect başta kapalıdır. Ayarlar’da açıp diğer bilgisayarı orada seçin. İlk seferde diğer bilgisayarın kabul etmesi gerekir."
+  ],
+  "uk": [
+   "PharOS Connect: одна миша, одна клавіатура й один буфер обміну для комп’ютерів, що стоять поруч, із PharOS або з Lighthouse на Mac. Проштовхніть курсор крізь край екрана, і він продовжить рух на іншому; файли теж можна перетягувати.",
+   "Спочатку PharOS Connect вимкнено. Увімкніть його в Параметрах і виберіть там інший комп’ютер. Першого разу той має погодитися."
+  ],
+  "zh_CN": [
+   "PharOS Connect：让并排摆放的电脑（装有 PharOS，或 Mac 上的 Lighthouse）共用一个鼠标、一个键盘和一个剪贴板。将指针推过屏幕边缘，它就会在另一块屏幕上继续；文件也可以拖过去。",
+   "PharOS Connect 起初是关闭的。请在“设置”中将其打开，并在那里选择另一台电脑。第一次需要对方接受。"
+  ],
+  "zh_TW": [
+   "PharOS Connect：讓並排擺放的電腦（裝有 PharOS，或 Mac 上的 Lighthouse）共用一個滑鼠、一個鍵盤和一個剪貼板。將指標推過螢幕邊緣，它就會在另一個螢幕上繼續；檔案也可以拖過去。",
+   "PharOS Connect 起初是關閉的。請在「設定」中將其打開，並在那裡選擇另一部電腦。第一次需要對方接受。"
+  ]
+ },
  "0.5.1": {
   "en": [
    "Discord can share the screen again on computers with both Intel and AMD graphics. The AMD graphics card now does the work for videos, not the processor.",
