@@ -312,7 +312,8 @@ export class Connect {
             return;
         this._home();
         this._free();
-        this._goOut();
+        this._guest = null;
+        this._appear();
         this._signals.clear();
         this._signals = null;
         this._peers = [];
@@ -562,19 +563,33 @@ export class Connect {
 
     // ---- the mouse of the other one is here
     _comeIn(id) {
-        this._goOut();
+        this._appear();
         this._guest = id;
         this._owed.delete(id);
         // when somebody moves the mouse of this computer meanwhile, the other one goes on from there
-        global.backend.get_cursor_tracker().connectObject('position-invalidated', () => {
-            if (ours())
-                this._say(`at ${global.get_pointer().slice(0, 2).join(' ')}`);
-        }, this);
+        this._whenOurs(() => this._say(`at ${global.get_pointer().slice(0, 2).join(' ')}`));
     }
 
+    // Its pointer goes home. Ours would be left at the edge, so it hides until somebody here moves it.
     _goOut() {
         this._guest = null;
         global.backend.get_cursor_tracker().disconnectObject(this);
+        if (this._grab)
+            return;
+        this._hidden = true;
+        global.backend.get_cursor_tracker().inhibit_cursor_visibility();
+        this._whenOurs(() => this._appear());
+    }
+
+    _appear() {
+        global.backend.get_cursor_tracker().disconnectObject(this);
+        if (this._hidden)
+            global.backend.get_cursor_tracker().uninhibit_cursor_visibility();
+        this._hidden = false;
+    }
+
+    _whenOurs(moved) {
+        global.backend.get_cursor_tracker().connectObject('position-invalidated', () => ours() && moved(), this);
     }
 
     // it pushes against the way home with the button held: are there files in its hand?

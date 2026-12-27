@@ -1,4 +1,78 @@
 {
+ "0.6.1": {
+  "en": [
+   "PharOS Connect: the pointer no longer stays at the edge of the screen it has just left."
+  ],
+  "ar": [
+   "PharOS Connect: لم يعد المؤشر يبقى عند حافة الشاشة التي غادرها للتو."
+  ],
+  "cs": [
+   "PharOS Connect: ukazatel už nezůstává u okraje obrazovky, kterou právě opustil."
+  ],
+  "da": [
+   "PharOS Connect: markøren bliver ikke længere stående ved kanten af den skærm, den lige har forladt."
+  ],
+  "de": [
+   "PharOS Connect: Der Zeiger bleibt nicht mehr am Rand des Bildschirms stehen, den er gerade verlassen hat."
+  ],
+  "el": [
+   "PharOS Connect: ο δείκτης δεν μένει πλέον στην άκρη της οθόνης από την οποία μόλις έφυγε."
+  ],
+  "es": [
+   "PharOS Connect: el puntero ya no se queda en el borde de la pantalla que acaba de abandonar."
+  ],
+  "fi": [
+   "PharOS Connect: osoitin ei enää jää sen näytön reunaan, jolta se juuri poistui."
+  ],
+  "fr": [
+   "PharOS Connect : le pointeur ne reste plus au bord de l’écran qu’il vient de quitter."
+  ],
+  "hu": [
+   "PharOS Connect: a mutató már nem marad ott annak a képernyőnek a szélén, amelyet éppen elhagyott."
+  ],
+  "it": [
+   "PharOS Connect: il puntatore non resta più sul bordo dello schermo che ha appena lasciato."
+  ],
+  "ja": [
+   "PharOS Connect：ポインタが、離れたばかりの画面の端に残らなくなりました。"
+  ],
+  "ko": [
+   "PharOS Connect: 포인터가 방금 떠난 화면의 가장자리에 더 이상 남지 않습니다."
+  ],
+  "nb": [
+   "PharOS Connect: pekeren blir ikke lenger stående ved kanten av skjermen den nettopp har forlatt."
+  ],
+  "nl": [
+   "PharOS Connect: de aanwijzer blijft niet meer staan aan de rand van het scherm dat hij net heeft verlaten."
+  ],
+  "pl": [
+   "PharOS Connect: wskaźnik nie zostaje już przy krawędzi ekranu, który właśnie opuścił."
+  ],
+  "pt": [
+   "PharOS Connect: o cursor já não fica na margem do ecrã que acabou de deixar."
+  ],
+  "pt_BR": [
+   "PharOS Connect: o cursor não fica mais na borda da tela que acabou de deixar."
+  ],
+  "ru": [
+   "PharOS Connect: указатель больше не остаётся у края экрана, который он только что покинул."
+  ],
+  "sv": [
+   "PharOS Connect: pekaren blir inte längre kvar vid kanten av skärmen den just har lämnat."
+  ],
+  "tr": [
+   "PharOS Connect: imleç artık az önce ayrıldığı ekranın kenarında kalmıyor."
+  ],
+  "uk": [
+   "PharOS Connect: курсор більше не залишається біля краю екрана, який він щойно покинув."
+  ],
+  "zh_CN": [
+   "PharOS Connect：指针不再停留在刚刚离开的屏幕边缘。"
+  ],
+  "zh_TW": [
+   "PharOS Connect：指標不再停留在剛剛離開的螢幕邊緣。"
+  ]
+ },
  "0.6.0": {
   "en": [
    "PharOS Connect: one mouse, one keyboard and one clipboard for computers that stand side by side, with PharOS or with Lighthouse on a Mac. Push the pointer through the edge of the screen and it continues on the other one; files can be dragged across.",
