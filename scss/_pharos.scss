@@ -80,6 +80,7 @@ stage { color: $ink; }
 .pharos-file { padding: 2px 4px; }
 .pharos-file-picture { border-radius: 10px; padding: 4px; }
 .pharos-file-thumb { border-radius: 4px; }
+.pharos-file-count { background-color: #ff3b30; color: #fff; font-size: 12px; font-weight: 700; border-radius: 10px; min-width: 12px; padding: 1px 4px; text-align: center; }
 .pharos-file-name { font-size: 12.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.85); text-align: center; padding: 1px 6px; border-radius: 6px; margin-top: 2px; }
 #pharosDesktop.pharos-on-light .pharos-file-name { color: #1c0d2f; text-shadow: 0 0 4px rgba(255,255,255,.75); }
 .pharos-file:selected .pharos-file-picture { background-color: rgba(120,120,130,.38); }

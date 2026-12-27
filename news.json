@@ -1,4 +1,102 @@
 {
+ "0.6.3": {
+  "en": [
+   "Files dragged with the other computer's mouse no longer fall at the edge of the screen; they go along.",
+   "Files in your hand look as they do where they come from, with their number, and you can bring them back before you let go."
+  ],
+  "ar": [
+   "لم تعد الملفات التي تسحبها بماوس الكمبيوتر الآخر تسقط عند حافة الشاشة، بل تنتقل معه.",
+   "تبدو الملفات أثناء سحبها كما تبدو في مكانها الأصلي مع عددها، ويمكنك إعادتها قبل إفلاتها."
+  ],
+  "cs": [
+   "Soubory přetahované myší druhého počítače už na okraji obrazovky nevypadnou, ale přejdou s ní.",
+   "Přetahované soubory vypadají stejně jako tam, odkud pocházejí, i s počtem, a než je pustíte, můžete je vrátit zpět."
+  ],
+  "da": [
+   "Arkiver, du trækker med den anden computers mus, falder ikke længere af ved skærmens kant, men følger med.",
+   "Arkiver, du trækker, ser ud som der, hvor de kommer fra, med antal, og du kan tage dem med tilbage, før du slipper."
+  ],
+  "de": [
+   "Dateien, die du mit der Maus des anderen Computers bewegst, fallen am Bildschirmrand nicht mehr herunter, sondern kommen mit.",
+   "Bewegte Dateien sehen so aus wie dort, wo sie herkommen, mit ihrer Anzahl, und du kannst sie vor dem Loslassen wieder zurückholen."
+  ],
+  "el": [
+   "Τα αρχεία που σύρετε με το ποντίκι του άλλου υπολογιστή δεν πέφτουν πια στην άκρη της οθόνης, αλλά περνούν μαζί του.",
+   "Τα αρχεία που σύρετε φαίνονται όπως εκεί από όπου προέρχονται, με το πλήθος τους, και μπορείτε να τα φέρετε πίσω πριν τα αφήσετε."
+  ],
+  "es": [
+   "Los archivos que arrastras con el ratón del otro ordenador ya no se caen en el borde de la pantalla, sino que pasan con él.",
+   "Los archivos que arrastras se ven igual que en su lugar de origen, con su número, y puedes traerlos de vuelta antes de soltarlos."
+  ],
+  "fi": [
+   "Toisen tietokoneen hiirellä vetämäsi tiedostot eivät enää putoa näytön reunalla, vaan siirtyvät mukana.",
+   "Vedettävät tiedostot näyttävät samalta kuin lähtöpaikassaan, määrä mukaan lukien, ja voit tuoda ne takaisin ennen kuin päästät irti."
+  ],
+  "fr": [
+   "Les fichiers glissés avec la souris de l’autre ordinateur ne tombent plus au bord de l’écran : ils passent avec elle.",
+   "Les fichiers glissés gardent l’aspect qu’ils ont à leur emplacement d’origine, avec leur nombre, et vous pouvez les ramener avant de les lâcher."
+  ],
+  "hu": [
+   "A másik számítógép egerével húzott fájlok már nem esnek le a képernyő szélén, hanem átmennek vele.",
+   "A húzott fájlok úgy néznek ki, mint az eredeti helyükön, a számukkal együtt, és elengedés előtt vissza is hozhatja őket."
+  ],
+  "it": [
+   "I file trascinati con il mouse dell'altro computer non cadono più al bordo dello schermo, ma passano insieme a lui.",
+   "I file trascinati hanno lo stesso aspetto che hanno nella posizione di origine, con il loro numero, e puoi riportarli indietro prima di rilasciarli."
+  ],
+  "ja": [
+   "もう一方のコンピュータのマウスでドラッグしたファイルが画面の端で落ちなくなり、そのまま移動します。",
+   "ドラッグ中のファイルは元の場所と同じ見た目で個数も表示され、放す前なら元の画面に戻せます。"
+  ],
+  "ko": [
+   "다른 컴퓨터의 마우스로 드래그한 파일이 더 이상 화면 가장자리에서 떨어지지 않고 함께 넘어갑니다.",
+   "드래그 중인 파일이 원래 위치에서와 같은 모양과 개수로 표시되며, 놓기 전에 다시 가져올 수 있습니다."
+  ],
+  "nb": [
+   "Filer du drar med den andre maskinens mus, faller ikke lenger av ved skjermkanten, men blir med over.",
+   "Filer du drar, ser ut som der de kommer fra, med antall, og du kan ta dem med tilbake før du slipper."
+  ],
+  "nl": [
+   "Bestanden die je met de muis van de andere computer sleept, vallen niet meer aan de schermrand, maar gaan mee.",
+   "Gesleepte bestanden zien eruit zoals op de plek waar ze vandaan komen, met hun aantal, en je kunt ze terughalen voordat je loslaat."
+  ],
+  "pl": [
+   "Pliki przeciągane myszą drugiego komputera nie spadają już przy krawędzi ekranu, lecz przechodzą razem z nią.",
+   "Przeciągane pliki wyglądają tak jak w miejscu, z którego pochodzą, wraz z ich liczbą, i można je przenieść z powrotem przed upuszczeniem."
+  ],
+  "pt": [
+   "Os ficheiros arrastados com o rato do outro computador já não caem na margem do ecrã; passam com ele.",
+   "Os ficheiros arrastados têm o mesmo aspeto que no local de origem, com o seu número, e pode trazê-los de volta antes de os largar."
+  ],
+  "pt_BR": [
+   "Os arquivos arrastados com o mouse do outro computador não caem mais na borda da tela; eles passam junto.",
+   "Os arquivos arrastados têm a mesma aparência do local de origem, com a quantidade, e você pode trazê-los de volta antes de soltar."
+  ],
+  "ru": [
+   "Файлы, которые вы перетаскиваете мышью другого компьютера, больше не падают у края экрана, а переходят вместе с ней.",
+   "Перетаскиваемые файлы выглядят так же, как там, откуда они взяты, с указанием количества, и их можно вернуть, пока вы их не отпустили."
+  ],
+  "sv": [
+   "Filer som du drar med den andra datorns mus faller inte längre av vid skärmkanten, utan följer med.",
+   "Filer som du drar ser ut som där de kommer ifrån, med antal, och du kan ta med dem tillbaka innan du släpper."
+  ],
+  "tr": [
+   "Diğer bilgisayarın faresiyle sürüklenen dosyalar artık ekranın kenarında düşmüyor, birlikte geçiyor.",
+   "Taşınan dosyalar geldikleri yerdeki gibi görünüyor, sayıları da yazıyor; bırakmadan önce geri getirebilirsiniz."
+  ],
+  "uk": [
+   "Файли, які ви перетягуєте мишею іншого комп’ютера, більше не падають біля краю екрана, а переходять разом із нею.",
+   "Файли під час перетягування мають такий самий вигляд, як там, звідки вони взяті, із зазначенням кількості, і їх можна повернути, доки ви їх не відпустили."
+  ],
+  "zh_CN": [
+   "用另一台电脑的鼠标拖移的文件不再掉落在屏幕边缘，而会一同穿过。",
+   "拖移中的文件保持在原位置时的外观并显示数量，松开之前可以把它们带回来。"
+  ],
+  "zh_TW": [
+   "用另一部電腦的滑鼠拖移的檔案不再掉落在螢幕邊緣，而會一同穿過。",
+   "拖移中的檔案保持在原位置時的外觀並顯示數量，放開之前可以把它們帶回來。"
+  ]
+ },
  "0.6.2": {
   "en": [
    "PharOS Connect lays the screens beside each other at their real size, so the pointer crosses exactly where you arrange them."

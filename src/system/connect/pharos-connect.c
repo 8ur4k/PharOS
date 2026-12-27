@@ -71,6 +71,7 @@ enum {                          /* the messages; text unless something else stan
     DROP,                       /* token: the files that came along with the pointer are let go here */
     FORGET,                     /* the sender does not know the receiver any more */
     SIZE,                       /* pixels of the sender's screen in a metre, 0: unknown; follows HELLO */
+    PICTURE,                    /* token png(base64): what the files look like that DATA tells of next */
     PING = 47,
 };
 enum { LEFT, RIGHT, TOP, BOTTOM };
@@ -719,6 +720,10 @@ static void message(Line *l, int what, char *text, size_t n) {
         break;
     case UNLINK: unlink_peer(p); tell_all(); break;
     case PLACE: if (sscanf(text, "%7s %d", side, &a) == 2 && side_of(side) >= 0) { p->side = side_of(side); p->offset = a; save(); tell_all(); } break;
+    case PICTURE:
+        if (!p->session || strpbrk(text, "\r\n")) break;
+        for (Client *c = clients; c; c = c->next) if (c->hears && !c->raw) { say_to(c, "picture "); say_to(c, text); say_to(c, "\n"); }
+        break;
     case DROP: if (guest == p) { tidy(token, sizeof token, text); say("drop %s\n", token); } break;
     case FORGET: remove_peer(p); break;
     case DATA:
@@ -790,6 +795,7 @@ static void stand(Peer *p, int side, int offset) { p->side = side; p->offset = o
 
 static char in_hand[33];        /* the files that went over with our pointer */
 static int let_go;              /* maybe before they were on their way */
+static char picture[32600];     /* what they look like, until they are on their way */
 static const Client *sender;    /* the desktop our pointer went over from */
 static void turn(void);
 /* How many pixels of this screen are a metre, as the screen itself tells it (EDID); 0 if it does not, or nonsense. */
@@ -835,6 +841,7 @@ static void word(Client *c, char *text) {
     else if (!strcmp(verb, "button") && host) send_raw(host->line, BUTTON, (u8[]){atoi(w[1]), a}, 2);
     else if (!strcmp(verb, "scroll") && host) { const int x = atoi(w[1]); send_raw(host->line, SCROLL, (u8[]){x >> 8, x, a >> 8, a}, 4); }
     else if (!strcmp(verb, "drop") && host) { let_go = 1; if (*in_hand) send_text(host->line, DROP, "%s", in_hand); }
+    else if (!strcmp(verb, "picture")) snprintf(picture, sizeof picture, "%s", text + 8);
     else if (!strcmp(verb, "leave") && guest) guest_leaves(guest->side < TOP ? py : px);
     else if (!strcmp(verb, "at") && guest) { px = clamp(atof(w[1]), width - 1); py = clamp(atof(w[2]), height - 1); }
     else if (!strcmp(verb, "listen")) { c->hears = 1; tell(c); }
@@ -925,6 +932,11 @@ static void word(Client *c, char *text) {
         chance(token, 16); hex(l->token, token, 16);
         l->bulk = 1; l->peer = p; l->client = c; c->line = l; c->raw = 1;
         setsockopt(l->fd, IPPROTO_IP, IP_TOS, &(int){0x20}, sizeof(int));     /* after everything else */
+        if (!strcmp(w[2], "drag") && *picture) {
+            char all[sizeof picture + 40];
+            send_raw(p->line, PICTURE, (u8 *)all, snprintf(all, sizeof all, "%s %s", l->token, picture));
+            *picture = 0;
+        }
         send_text(p->line, DATA, "%s %s %s", l->token, w[2], text + at);
         if (p == host && !strcmp(w[2], "drag")) { strcpy(in_hand, l->token); if (let_go) send_text(p->line, DROP, "%s", in_hand); }
     }
@@ -939,9 +951,9 @@ static void client_ready(Client *c, int events) {
     put(&c->in, part, n);
     while (!c->raw) {
         char *end = memchr(c->in.p, '\n', c->in.n);
-        if (!end) { if (c->in.n > 4096) c->over = 1; return; }
+        if (!end) { if (c->in.n > 65536) c->over = 1; return; }
         *end = 0;
-        char text[4096];
+        static char text[65536];
         const size_t size = end + 1 - (char *)c->in.p;
         if (size > sizeof text) { c->over = 1; return; }
         memcpy(text, c->in.p, size); cut(&c->in, size);

@@ -4789,6 +4789,17 @@ stage {
   border-radius: 4px;
 }
 
+.pharos-file-count {
+  background-color: #ff3b30;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 10px;
+  min-width: 12px;
+  padding: 1px 4px;
+  text-align: center;
+}
+
 .pharos-file-name {
   font-size: 12.5px;
   font-weight: 600;

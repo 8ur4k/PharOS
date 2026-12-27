@@ -4,6 +4,7 @@
 // and keys here, belong to the service in system/connect; without it, or while it is off, nothing of this is there.
 import Clutter from 'gi://Clutter';
 import Cairo from 'gi://cairo';
+import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
@@ -30,6 +31,7 @@ const STAGING = GLib.build_filenamev([GLib.get_user_cache_dir(), 'pharos', 'conn
 const TOUCH = 60;           // of 1000: below this it is a touch, not a push
 const REST = 180;           // ms without a push until the light sinks away
 const [DEPTH, LENGTH] = [44, 420];      // of the light
+const PICTURE = 64;         // the files in the hand
 // what is copied, by the names of the files it travels in
 const FORMS = {
     'text.txt': ['text/plain;charset=utf-8', 'UTF8_STRING', 'text/plain'], 'text.html': ['text/html'], 'text.rtf': ['text/rtf', 'application/rtf'], 'image.png': ['image/png'],
@@ -40,18 +42,35 @@ const BUTTONS = {[Clutter.BUTTON_PRIMARY]: 0, [Clutter.BUTTON_SECONDARY]: 1, [Cl
 
 Gio._promisify(Meta.Selection.prototype, 'transfer_async', 'transfer_finish');
 Gio._promisify(Gio.Subprocess.prototype, 'wait_check_async');
+Gio._promisify(Gio.File.prototype, 'query_info_async');
 
 const holds = () => global.get_pointer()[2] & Clutter.ModifierType.BUTTON1_MASK;
 const upright = side => side === 'left' || side === 'right';
 const size = () => [global.stage.width, global.stage.height];
 // whether this computer's own mouse moved last, not that of another one
-const ours = () => global.backend.get_last_input_device()?.device_name !== 'PharOS Connect pointer';
+const ours = () => global.backend.get_last_input_device()?.name !== 'PharOS Connect pointer';
 const encode = words => new TextEncoder().encode(words);
 const path = (...parts) => GLib.build_filenamev(parts);
 
 const decode = bytes => new TextDecoder().decode(bytes.get_data() ?? new Uint8Array());
 const folderOf = where => GLib.get_user_special_dir(where) ?? GLib.get_home_dir();
 const within = folder => [...Gio.File.new_for_path(folder).enumerate_children('standard::name', Gio.FileQueryInfoFlags.NONE, null)].map(info => Gio.File.new_for_path(path(folder, info.get_name())));
+
+// What a file looks like, as the picture that travels ahead of it: PNG in letters. The service carries 32 KB in one piece.
+async function portrait(file) {
+    try {
+        const info = await file.query_info_async('standard::icon,thumbnail::path', Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null);
+        const from = info.get_attribute_byte_string('thumbnail::path') ?? new St.IconTheme().lookup_by_gicon(info.get_icon(), PICTURE * 2, 0).get_filename();
+        for (const most of [PICTURE * 2, PICTURE * 1.5, PICTURE]) {
+            const [, bytes] = GdkPixbuf.Pixbuf.new_from_file_at_scale(from, most, most, true).save_to_bufferv('png', [], []);
+            if (bytes.length <= 24000)
+                return GLib.base64_encode(bytes);
+        }
+    } catch {
+        // the other one shows a plain file
+    }
+    return '';
+}
 
 let swept = false;          // what an earlier session has left is gone
 
@@ -151,17 +170,34 @@ class Hand {
     }
 
     // They are announced. A quick hand has let go already.
-    come(token, bytes, name) {
+    come(token, bytes, count, name, picture) {
         const place = this._place, notice = new Notice('computer-symbolic', 'pharos-notice-connect'), folder = path(STAGING, `drag-${token}`);
         this._put();
         this._kind = Gio.content_type_guess(name, null)[0];
         this._parcel = {folder, name, notice, here: fetch(token, folder, bytes, part => (notice.progress = part))};
         this._desktop.drop.look();
-        if (place) {
+        if (place)
             this._land(place);
-            return;
-        }
-        this._picture = new St.Bin({style_class: 'pharos-file-picture', child: new St.Icon({gicon: Gio.content_type_get_icon(this._kind), icon_size: 56})});
+        else
+            this._show(count, picture);
+    }
+
+    // Our own come home again with the pointer that took them along.
+    keep(files, picture) {
+        const name = files[0].get_basename();
+        this._put();
+        this._kind = Gio.content_type_guess(name, null)[0];
+        this._parcel = {files, name, here: true};
+        this._desktop.drop.look();
+        this._show(files.length, picture);
+    }
+
+    _show(count, picture) {
+        const gicon = picture ? new Gio.BytesIcon({bytes: new GLib.Bytes(GLib.base64_decode(picture))}) : Gio.content_type_get_icon(this._kind);
+        this._picture = new St.Widget({layout_manager: new Clutter.BinLayout(), style_class: 'pharos-file-picture'});
+        this._picture.add_child(new St.Icon({gicon, icon_size: PICTURE}));
+        if (count > 1)
+            this._picture.add_child(new St.Label({text: `${count}`, style_class: 'pharos-file-count', x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.START, x_expand: true, y_expand: true}));
         Main.uiGroup.add_child(this._picture);
         Shell.util_set_hidden_from_pick(this._picture, true);
         this._tracker.connectObject('position-invalidated', () => this._follow(), this);
@@ -191,9 +227,24 @@ class Hand {
             this._place = place;
     }
 
-    async _land(place) {
-        const {folder, name, notice, here} = this._parcel;
+    // The pointer has gone home and took them along again.
+    leave() {
+        if (!this._picture)
+            return;
+        const {folder, here} = this._parcel;
         this._put();
+        here.then(() => run('rm', '-rf', '--', folder));
+    }
+
+    async _land(place) {
+        const {files: own, folder, name, notice, here} = this._parcel;
+        this._put();
+        if (own) {
+            await this._desktop.drop.asked;
+            if (this._desktop.drop.under(place) || !own[0].get_parent().equal(this._desktop.dir))
+                this._plan(place, own)?.();
+            return;
+        }
         let late = GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, 700, () => {
             late = 0;
             notice.show({title: _('Copying…'), text: name, busy: true});
@@ -292,7 +343,8 @@ export class Connect {
             back: (side, place) => this._home(side, +place),
             edge: () => this._handBack(),
             pushed: (side, place, strength) => this._far.show(side, +place, +strength),
-            data: (_id, token, kind, bytes, _count, ...name) => this._take(token, kind, bytes, name.join(' ')),
+            data: (_id, token, kind, bytes, count, ...name) => this._take(token, kind, bytes, +count, name.join(' ')),
+            picture: (token, png) => (this._seen = {token, png}),
             drop: () => this._hand.drop(),
         }, () => this._stop(), 'listen');
         this._mouse = new Gio.Settings({schema_id: 'org.gnome.desktop.peripherals.mouse'});
@@ -415,7 +467,8 @@ export class Connect {
 
     _hit(side, {x, y, dx, dy}) {
         const force = {left: -dx, right: dx, top: -dy, bottom: dy}[side], place = Math.round(upright(side) ? y : x);
-        if (force <= 0 || this._grab || this._looking || this._guest && !ours())
+        // the last movements of a pointer that has just gone home may still come in
+        if (force <= 0 || this._grab || this._looking || !ours())
             return;
         const gate = this._linked.some(p => p.side === side && place >= p.offset && place < p.offset + (upright(side) ? p.h : p.w));
         const held = global.get_pointer()[2] & (Clutter.ModifierType.BUTTON1_MASK | Clutter.ModifierType.BUTTON2_MASK | Clutter.ModifierType.BUTTON3_MASK);
@@ -492,6 +545,7 @@ export class Connect {
     _go(side, place, files = []) {
         this._relax();
         this._carried = files;
+        this._portrait = files.length ? portrait(Gio.File.new_for_path(files[0])) : null;
         this._left = global.get_pointer();
         const [width, height] = size();
         this._cover = new St.Widget({reactive: true, width, height});
@@ -507,9 +561,14 @@ export class Connect {
 
     _gone(id) {
         if (this._carried.length)
-            run(PROGRAM, 'give', id, 'drag', ...this._carried);
+            this._send(id, this._carried, this._portrait);
         if (this._owed.delete(id))
             this._give([{id}], true);
+    }
+
+    async _send(id, files, picture) {
+        this._say(`picture ${await picture}`);
+        run(PROGRAM, 'give', id, 'drag', ...files);
     }
 
     _press(button, down) {
@@ -548,10 +607,16 @@ export class Connect {
         global.stage.context.get_backend().get_default_seat().warp_pointer(Math.round(x), Math.round(y));
         global.backend.get_cursor_tracker().uninhibit_cursor_visibility();
         // The button is still held: files have come along, and until it is let go the mouse belongs to them.
-        if (place >= 0 && this._down)
-            this._waits = true;
-        else
+        if (place < 0 || !this._down) {
             this._free();
+            return;
+        }
+        this._waits = true;
+        if (this._carried.length) {
+            const files = this._carried.map(f => Gio.File.new_for_path(f));
+            this._carried = [];
+            this._portrait.then(picture => this._waits && this._hand.keep(files, picture));
+        }
     }
 
     _free() {
@@ -575,6 +640,7 @@ export class Connect {
     // Its pointer goes home. Ours would be left at the edge, so it hides until somebody here moves it.
     _goOut() {
         this._guest = null;
+        this._hand.leave();
         global.backend.get_cursor_tracker().disconnectObject(this);
         if (this._grab)
             return;
@@ -599,8 +665,11 @@ export class Connect {
         const id = this._guest, files = this._looking ? [] : await this._files();
         if (!files.length || id !== this._guest)
             return;
+        const picture = await portrait(Gio.File.new_for_path(files[0]));
+        if (id !== this._guest)
+            return;
         this._say('leave');
-        run(PROGRAM, 'give', id, 'drag', ...files);
+        this._send(id, files, picture);
     }
 
     // ---- the clipboard, and all that arrives
@@ -655,9 +724,9 @@ export class Connect {
         this._sweep('out', folder);
     }
 
-    _take(token, kind, bytes, name) {
+    _take(token, kind, bytes, count, name) {
         if (kind === 'drag')
-            this._hand.come(token, bytes, name);
+            this._hand.come(token, bytes, count, name, this._seen?.token === token ? this._seen.png : null);
         else if (this._clip)
             this._copy(token, kind, bytes).catch(e => logError(e, 'PharOS'));
     }
