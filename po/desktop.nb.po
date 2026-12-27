@@ -1548,8 +1548,17 @@ msgstr "Én mus, ett tastatur og én utklippstavle for maskinene ved siden av de
 msgid "Arrangement"
 msgstr "Oppsett"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Flytt en maskin dit den faktisk står."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Flytt en maskin dit den faktisk står. Begge skjermene viser da linjene 1 til 3: Der de fortsetter rett fra den ene skjermen til den andre, gjør pekeren det også."
+
+msgid "Real Screen Size"
+msgstr "Virkelig skjermstørrelse"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Skjermene står ved siden av hverandre så store som de virkelig er. Når dette er av, er det bare pikslene som teller. Det gjelder begge maskinene."
+
+msgid "Move a Little"
+msgstr "Flytt litt"
 
 msgid "My Computers"
 msgstr "Mine maskiner"

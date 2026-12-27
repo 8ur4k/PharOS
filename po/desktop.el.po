@@ -1548,8 +1548,17 @@ msgstr "Ένα ποντίκι, ένα πληκτρολόγιο και ένα π�
 msgid "Arrangement"
 msgstr "Διευθέτηση"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Σύρετε έναν υπολογιστή εκεί όπου πραγματικά βρίσκεται."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Σύρετε έναν υπολογιστή εκεί όπου πραγματικά βρίσκεται. Οι δύο οθόνες δείχνουν τότε τις γραμμές 1 έως 3: όπου συνεχίζουν ευθεία από τη μία οθόνη στην άλλη, το ίδιο κάνει και ο δείκτης."
+
+msgid "Real Screen Size"
+msgstr "Πραγματικό μέγεθος οθόνης"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Οι οθόνες στέκονται δίπλα δίπλα όσο μεγάλες είναι στην πραγματικότητα. Όταν είναι ανενεργό, μετρούν μόνο τα pixel τους. Αυτό ισχύει και για τους δύο υπολογιστές."
+
+msgid "Move a Little"
+msgstr "Μικρή μετακίνηση"
 
 msgid "My Computers"
 msgstr "Οι υπολογιστές μου"

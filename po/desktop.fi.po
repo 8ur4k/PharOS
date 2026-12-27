@@ -1548,8 +1548,17 @@ msgstr "Yksi hiiri, yksi näppäimistö ja yksi leikepöytä vierekkäisille tie
 msgid "Arrangement"
 msgstr "Järjestely"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Vedä tietokone sinne, missä se todella on."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Vedä tietokone sinne, missä se todella on. Molemmat näytöt näyttävät silloin viivat 1–3: missä ne jatkuvat suorina näytöltä toiselle, jatkuu osoitinkin."
+
+msgid "Real Screen Size"
+msgstr "Näytön todellinen koko"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Näytöt ovat vierekkäin niin suurina kuin ne todella ovat. Kun tämä on pois päältä, vain niiden pikselit ratkaisevat. Tämä koskee molempia tietokoneita."
+
+msgid "Move a Little"
+msgstr "Siirrä hieman"
 
 msgid "My Computers"
 msgstr "Omat tietokoneet"

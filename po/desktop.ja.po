@@ -1547,8 +1547,17 @@ msgstr "隣り合うコンピュータを1つのマウス、1つのキーボー�
 msgid "Arrangement"
 msgstr "配置"
 
-msgid "Drag a computer to where it really stands."
-msgstr "コンピュータを実際に置いてある場所にドラッグしてください。"
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "コンピュータを実際に置いてある場所にドラッグしてください。その間、両方の画面に1から3の線が表示されます。線が一方の画面からもう一方へまっすぐ続いていれば、ポインタもまっすぐ移動します。"
+
+msgid "Real Screen Size"
+msgstr "実際の画面サイズ"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "画面は実際の大きさで隣り合います。オフのときはピクセル数だけで決まります。この設定は両方のコンピュータに適用されます。"
+
+msgid "Move a Little"
+msgstr "少し動かす"
 
 msgid "My Computers"
 msgstr "自分のコンピュータ"

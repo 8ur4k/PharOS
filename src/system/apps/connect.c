@@ -24,9 +24,10 @@ typedef struct {
     unsigned hearing, again;
     char *in, name[72];
     size_t size;
-    W on, notice, table, table_group, share, mine, clip, awake;
+    W on, notice, table, table_group, real_group, share, mine, clip, awake, real, nudge[2];
     Lines known, near_, blocked;
     Computer computer[16];
+    char last[65];              /* the one that was moved last; the buttons beside the title move it on */
     double scale, left, top, from_x, from_y;    /* on the table: how large a point is, and where the corner of this computer lies */
 } Page;
 
@@ -132,19 +133,24 @@ static void taken(W drag, double x, double y, Page *p) {
         if (x >= c->x && x < c->x + c->w && y >= c->y && y < c->y + c->h) { p->from_x = c->x; p->from_y = c->y; gtk_widget_add_css_class(c->box, "held"); return; }
     }
 }
-static void moved(W drag, double x, double y, Page *p) {
-    (void)drag;
-    if (p->held < 0) return;
-    Computer *c = &p->computer[p->held];
-    c->x = p->from_x + x / p->scale; c->y = p->from_y + y / p->scale;
-    put(p, c->box, c->x, c->y);
+/* "mark": the service shows on both screens where they would meet; "place": it stands there */
+static void tell(Page *p, const char *verb, const Computer *c) {
+    char text[128];
+    snprintf(text, sizeof text, "%s %s %s %d\n", verb, c->id, SIDE[c->side], c->offset);
+    say(p, text);
+}
+/* the buttons point along the edge at which the last one stands; the way is the same in every language */
+static void aim(Page *p) {
+    int upright = 1;
+    for (int i = 0; i < p->n; i++) if (!i || !strcmp(p->computer[i].id, p->last)) upright = p->computer[i].side < TOP;
+    for (int i = 0; i < 2; i++) {
+        W image = gtk_image_new_from_icon_name(((const char *[]){"go-previous-symbolic", "go-next-symbolic", "go-up-symbolic", "go-down-symbolic"})[upright * 2 + i]);
+        gtk_widget_set_direction(image, 1);
+        gtk_button_set_child(p->nudge[i], image);
+    }
 }
 /* It goes to the edge it is nearest to. At least a quarter of the smaller edge touches, and nobody stands on another one. */
-static void let_go(W drag, double x, double y, Page *p) {
-    char text[128];
-    (void)drag; (void)x; (void)y;
-    if (p->held < 0) return;
-    Computer *c = &p->computer[p->held];
+static void settle(Page *p, Computer *c) {
     const double away[] = {c->x + c->w, p->w - c->x, c->y + c->h, p->h - c->y};        /* how far it reaches over each edge */
     int side = LEFT;
     for (int i = 1; i < 4; i++) if (away[i] < away[side]) side = i;
@@ -157,27 +163,52 @@ static void let_go(W drag, double x, double y, Page *p) {
         if (o == c || o->side != side || at + its <= o->offset || at >= o->offset + length) continue;
         at = at + its / 2 < o->offset + length / 2 ? o->offset - its : o->offset + length;
     }
-    if (at + its / 2 > ours / 2 - ours / 30 && at + its / 2 < ours / 2 + ours / 30) at = (ours - its) / 2;       /* the middle holds a little */
-    at = max(touch - its, min(ours - touch, at));
-    c->side = side; c->offset = (int)at; p->held = -1;
+    c->side = side; c->offset = (int)max(touch - its, min(ours - touch, at));
+    beside(p, c);
+}
+/* what is held already stands where it would stay */
+static void moved(W drag, double x, double y, Page *p) {
+    (void)drag;
+    if (p->held < 0) return;
+    Computer *c = &p->computer[p->held];
+    const int side = c->side, offset = c->offset;
+    c->x = p->from_x + x / p->scale; c->y = p->from_y + y / p->scale;
+    settle(p, c);
+    if (c->side == side && c->offset == offset) return;     /* GTK also tells that the box has moved under the pointer */
+    put(p, c->box, c->x, c->y);
+    tell(p, "mark", c);
+}
+static void let_go(W drag, double x, double y, Page *p) {
+    (void)drag; (void)x; (void)y;
+    if (p->held < 0) return;
+    Computer *c = &p->computer[p->held];
     gtk_widget_remove_css_class(c->box, "held");
-    beside(p, c); lay(p);
-    snprintf(text, sizeof text, "place %s %s %d\n", c->id, SIDE[side], c->offset);
-    say(p, text);
+    p->held = -1; strcpy(p->last, c->id);
+    lay(p); aim(p);
+    tell(p, "place", c);
+}
+/* less than a millimetre */
+static void nudged(W b, Page *p) {
+    Computer *c = p->computer;
+    for (int i = 0; i < p->n; i++) if (!strcmp(p->computer[i].id, p->last)) c = &p->computer[i];
+    const int upright = c->side < TOP, step = max(1, (upright ? p->h : p->w) / (upright ? 500 : 800));
+    *(upright ? &c->y : &c->x) += b == p->nudge[0] ? -step : step;
+    settle(p, c); lay(p);
+    tell(p, "place", c); tell(p, "mark", c);
 }
 
 /* ---- what the service says */
 static void show(Page *p, char *all) {
     static const char *const KNOWN[] = {"peer", NULL}, *const NEAR[] = {"asks", "waits", "near", NULL}, *const BLOCKED[] = {"blocked", NULL};
-    int on = 0, clip = 0, awake = 0, at;
+    int on = 0, clip = 0, awake = 0, real = 0, at;
     char id[65], code[8], verb[12];
     for (char *l = all; *l; l += strcspn(l, "\n") + 1) {
-        sscanf(l, "on %d", &on); sscanf(l, "clip %d", &clip); sscanf(l, "awake %d", &awake);
+        sscanf(l, "on %d", &on); sscanf(l, "clip %d", &clip); sscanf(l, "awake %d", &awake); sscanf(l, "real %d", &real);
         sscanf(l, "screen %d %d", &p->w, &p->h); sscanf(l, "me %*s %71[^\n]", p->name);
     }
     p->loading = 1;
     gtk_widget_set_visible(p->notice, 0);
-    g_object_set(p->on, "active", on, "sensitive", 1, NULL); g_object_set(p->clip, "active", clip, NULL); g_object_set(p->awake, "active", awake, NULL);
+    g_object_set(p->on, "active", on, "sensitive", 1, NULL); g_object_set(p->clip, "active", clip, NULL); g_object_set(p->awake, "active", awake, NULL); g_object_set(p->real, "active", real, NULL);
     p->loading = 0;
     if (fresh(&p->known, all, KNOWN)) {
         if (p->mine) gtk_fixed_remove(p->table, p->mine);
@@ -197,7 +228,7 @@ static void show(Page *p, char *all) {
             sign(p, row, "action-unavailable-symbolic", T("Block"), "block", c->id);
             sign(p, row, "list-remove-symbolic", T("Forget This Computer"), "forget", c->id);
         }
-        lay(p);
+        lay(p); aim(p);
     }
     if (fresh(&p->near_, all, NEAR)) for (const char *l = p->near_.text; *l; l += strcspn(l, "\n") + 1) {
         char name[72], about[128];
@@ -220,7 +251,7 @@ static void show(Page *p, char *all) {
         char name[72];
         if (sscanf(l, "blocked %64s %*s %71[^\n]", id, name) == 2) button(p, add(&p->blocked, name, ""), T("Unblock"), "unblock", id, "");
     }
-    gtk_widget_set_visible(p->table_group, on && p->n); gtk_widget_set_visible(p->known.group, on && p->n);
+    gtk_widget_set_visible(p->table_group, on && p->n); gtk_widget_set_visible(p->real_group, on && p->n); gtk_widget_set_visible(p->known.group, on && p->n);
     gtk_widget_set_visible(p->near_.group, on); gtk_widget_set_visible(p->share, on); gtk_widget_set_visible(p->blocked.group, on && p->blocked.n);
 }
 static void heard(Page *p, const char *said) {
@@ -284,7 +315,7 @@ static void look(W b, Page *p) { (void)b; g_object_set(p->near_.group, "descript
 W connect_page(void) {
     Page *p = calloc(1, sizeof *p);
     if (!p) return NULL;
-    W page = adw_preferences_page_new(), g, drag;
+    W page = adw_preferences_page_new(), g, drag, nudge = gtk_box_new(0, 0);
     p->fd = p->held = -1; p->w = 1920; p->h = 1080; p->loading = 1;
     *p->known.text = 1;         /* so that this computer is drawn the first time */
 
@@ -292,12 +323,21 @@ W connect_page(void) {
     p->on = toggle(p, g, "on", "PharOS Connect", T("One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."));
     p->notice = line(g, "", "");
 
-    p->table_group = group(page, T("Arrangement"), T("Drag a computer to where it really stands."));
+    p->table_group = group(page, T("Arrangement"), T("Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."));
     p->table = gtk_fixed_new(); gtk_widget_set_size_request(p->table, WIDE, HIGH);
     gtk_widget_set_halign(p->table, 3); gtk_widget_add_css_class(p->table, "pharos-table");
     drag = gtk_gesture_drag_new(); gtk_widget_add_controller(p->table, drag);
     ON(drag, "drag-begin", taken, p); ON(drag, "drag-update", moved, p); ON(drag, "drag-end", let_go, p);
     adw_preferences_group_add(p->table_group, p->table);
+    gtk_widget_set_direction(nudge, 1);
+    for (int i = 0; i < 2; i++) {
+        p->nudge[i] = gtk_button_new(); gtk_widget_set_valign(p->nudge[i], 3); gtk_widget_add_css_class(p->nudge[i], "flat");
+        g_object_set(p->nudge[i], "tooltip-text", T("Move a Little"), NULL);
+        ON(p->nudge[i], "clicked", nudged, p); gtk_box_append(nudge, p->nudge[i]);
+    }
+    adw_preferences_group_set_header_suffix(p->table_group, nudge);
+    p->real_group = group(page, "", NULL);
+    p->real = toggle(p, p->real_group, "real", T("Real Screen Size"), T("The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."));
 
     p->known.group = group(page, T("My Computers"), NULL);
     p->near_.group = group(page, T("Computers Nearby"), NULL);
@@ -307,7 +347,7 @@ W connect_page(void) {
     p->awake = toggle(p, p->share, "awake", T("Stay awake while connected"), T("On mains power this computer does not sleep while one of my computers is on; only the screen turns off."));
     p->blocked.group = group(page, T("Blocked Computers"), T("They can no longer send requests."));
 
-    gtk_widget_set_visible(p->notice, 0); gtk_widget_set_visible(p->table_group, 0); gtk_widget_set_visible(p->known.group, 0);
+    gtk_widget_set_visible(p->notice, 0); gtk_widget_set_visible(p->table_group, 0); gtk_widget_set_visible(p->real_group, 0); gtk_widget_set_visible(p->known.group, 0);
     gtk_widget_set_visible(p->near_.group, 0); gtk_widget_set_visible(p->share, 0); gtk_widget_set_visible(p->blocked.group, 0);
     g_object_set_data_full(page, "pharos-connect", p, gone);
     reach(p);

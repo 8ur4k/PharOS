@@ -1548,8 +1548,17 @@ msgstr "Eine Maus, eine Tastatur und eine Zwischenablage für die Computer neben
 msgid "Arrangement"
 msgstr "Anordnung"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Bewege einen Computer dorthin, wo er wirklich steht."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Bewege einen Computer dorthin, wo er wirklich steht. Beide Bildschirme zeigen dann die Linien 1 bis 3: Wo sie gerade von einem Bildschirm zum anderen weiterlaufen, tut es auch der Zeiger."
+
+msgid "Real Screen Size"
+msgstr "Echte Bildschirmgröße"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Die Bildschirme stehen so groß nebeneinander, wie sie wirklich sind. Ist dies ausgeschaltet, zählen nur ihre Pixel. Das gilt für beide Computer."
+
+msgid "Move a Little"
+msgstr "Ein wenig bewegen"
 
 msgid "My Computers"
 msgstr "Meine Computer"

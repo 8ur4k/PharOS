@@ -1549,8 +1549,17 @@ msgstr "Jedna myš, jedna klávesnice a jedna schránka pro počítače vedle to
 msgid "Arrangement"
 msgstr "Uspořádání"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Přetáhněte počítač tam, kde opravdu stojí."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Přetáhněte počítač tam, kde opravdu stojí. Obě obrazovky pak ukazují čáry 1 až 3: kde rovně pokračují z jedné obrazovky na druhou, tam rovně přejde i ukazatel."
+
+msgid "Real Screen Size"
+msgstr "Skutečná velikost obrazovky"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Obrazovky stojí vedle sebe tak velké, jaké opravdu jsou. Když je volba vypnutá, počítají se jen jejich pixely. Platí to pro oba počítače."
+
+msgid "Move a Little"
+msgstr "Kousek posunout"
 
 msgid "My Computers"
 msgstr "Moje počítače"

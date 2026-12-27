@@ -32,6 +32,7 @@ const TOUCH = 60;           // of 1000: below this it is a touch, not a push
 const REST = 180;           // ms without a push until the light sinks away
 const [DEPTH, LENGTH] = [44, 420];      // of the light
 const PICTURE = 64;         // the files in the hand
+const [REACH, STAY] = [76, 8000];       // of the lines that show where two screens meet, and how long they are seen (ms)
 // what is copied, by the names of the files it travels in
 const FORMS = {
     'text.txt': ['text/plain;charset=utf-8', 'UTF8_STRING', 'text/plain'], 'text.html': ['text/html'], 'text.rtf': ['text/rtf', 'application/rtf'], 'image.png': ['image/png'],
@@ -45,6 +46,7 @@ Gio._promisify(Gio.Subprocess.prototype, 'wait_check_async');
 Gio._promisify(Gio.File.prototype, 'query_info_async');
 
 const holds = () => global.get_pointer()[2] & Clutter.ModifierType.BUTTON1_MASK;
+const warp = (x, y) => global.stage.context.get_backend().get_default_seat().warp_pointer(Math.round(x), Math.round(y));
 const upright = side => side === 'left' || side === 'right';
 const size = () => [global.stage.width, global.stage.height];
 // whether this computer's own mouse moved last, not that of another one
@@ -151,6 +153,63 @@ class Light {
     }
 }
 
+// The lines 1 to 3 at an edge while somebody arranges the screens. The other screen shows the same three, so where they
+// go on in a straight line the pointer does too.
+class Marks {
+    constructor() {
+        this.actor = new St.DrawingArea({visible: false, reactive: false});
+        this.actor.connect('repaint', () => this._draw());
+        global.stage.add_child(this.actor);
+    }
+
+    show(side, places) {
+        const {actor} = this, [w, h] = size(), deep = REACH * St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        this._side = side;
+        this._places = places;
+        actor.remove_all_transitions();
+        actor.set_size(...upright(side) ? [deep, h] : [w, deep]);
+        actor.set_position(side === 'right' ? w - deep : 0, side === 'bottom' ? h - deep : 0);
+        actor.opacity = 255;
+        actor.show();
+        global.stage.set_child_above_sibling(actor, null);
+        actor.queue_repaint();
+        actor.ease({opacity: 0, delay: STAY, duration: 400, mode: EASE, onComplete: () => actor.hide()});
+    }
+
+    _draw() {
+        const {actor, _side: side} = this, cr = actor.get_context(), k = St.ThemeContext.get_for_stage(global.stage).scale_factor;
+        cr.setLineCap(Cairo.LineCap.BUTT);
+        cr.selectFontFace('sans-serif', Cairo.FontSlant.NORMAL, Cairo.FontWeight.BOLD);
+        cr.setFontSize(15 * k);
+        this._places.forEach((place, n) => {
+            // off: how far from the edge
+            const at = off => ({left: [off, place + 0.5], right: [actor.width - off, place + 0.5], top: [place + 0.5, off], bottom: [place + 0.5, actor.height - off]}[side]);
+            const middle = at((REACH - 16) * k);
+            for (const [width, ...colour] of [[7, 0.42, 0.13, 0.85, 0.55], [2, 1, 1, 1, 1]]) {
+                cr.setLineWidth(width * k);
+                cr.setSourceRGBA(...colour);
+                cr.moveTo(...at(0));
+                cr.lineTo(...at((REACH - 16) * k));
+                cr.stroke();
+            }
+            cr.arc(...middle, 13 * k, 0, 2 * Math.PI);
+            cr.setSourceRGB(0.42, 0.13, 0.85);
+            cr.fillPreserve();
+            cr.setLineWidth(2 * k);
+            cr.setSourceRGB(1, 1, 1);
+            cr.stroke();
+            const text = `${n + 1}`, box = cr.textExtents(text);
+            cr.moveTo(middle[0] - box.width / 2 - box.xBearing, middle[1] - box.height / 2 - box.yBearing);
+            cr.showText(text);
+        });
+        cr.$dispose();
+    }
+
+    destroy() {
+        this.actor.destroy();
+    }
+}
+
 // Takes the files of one parcel into a folder; false if they did not get here.
 async function fetch(token, folder, bytes, progress = () => {}) {
     GLib.mkdir_with_parents(folder, 0o700);
@@ -179,7 +238,7 @@ class Hand {
         if (place)
             this._land(place);
         else
-            this._show(count, picture);
+            this._show(name, count, picture);
     }
 
     // Our own come home again with the pointer that took them along.
@@ -189,15 +248,23 @@ class Hand {
         this._kind = Gio.content_type_guess(name, null)[0];
         this._parcel = {files, name, here: true};
         this._desktop.drop.look();
-        this._show(files.length, picture);
+        this._show(name, files.length, picture);
     }
 
-    _show(count, picture) {
+    // whether somebody has let go of files that are still to come
+    get isAwaited() {
+        return !!this._place;
+    }
+
+    _show(name, count, picture) {
         const gicon = picture ? new Gio.BytesIcon({bytes: new GLib.Bytes(GLib.base64_decode(picture))}) : Gio.content_type_get_icon(this._kind);
-        this._picture = new St.Widget({layout_manager: new Clutter.BinLayout(), style_class: 'pharos-file-picture'});
-        this._picture.add_child(new St.Icon({gicon, icon_size: PICTURE}));
+        const look = this._look = new St.Widget({layout_manager: new Clutter.BinLayout(), style_class: 'pharos-file-picture', x_align: CENTER});
+        look.add_child(new St.Icon({gicon, icon_size: PICTURE}));
+        this._picture = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'pharos-hand'});
+        this._picture.add_child(look);
+        this._picture.add_child(new St.Label({text: name, style_class: 'pharos-file-name', x_align: CENTER}));
         if (count > 1)
-            this._picture.add_child(new St.Label({text: `${count}`, style_class: 'pharos-file-count', x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.START, x_expand: true, y_expand: true}));
+            look.add_child(new St.Label({text: `${count}`, style_class: 'pharos-file-count', x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.START, x_expand: true, y_expand: true}));
         Main.uiGroup.add_child(this._picture);
         Shell.util_set_hidden_from_pick(this._picture, true);
         this._tracker.connectObject('position-invalidated', () => this._follow(), this);
@@ -207,7 +274,7 @@ class Hand {
 
     _follow() {
         const place = global.get_pointer(), {_picture: picture} = this;
-        picture.set_position(place[0] - picture.width / 2, place[1] - picture.height / 2);
+        picture.set_position(place[0] - picture.width / 2, place[1] - this._look.height / 2);
         picture.opacity = this._plan(place, []) ? 200 : 90;
     }
 
@@ -271,7 +338,7 @@ class Hand {
     _put() {
         this._tracker.disconnectObject(this);
         this._picture?.destroy();
-        this._picture = this._parcel = this._place = null;
+        this._picture = this._look = this._parcel = this._place = null;
     }
 
     destroy() {
@@ -318,6 +385,7 @@ export class Connect {
         this._mice.connect('rolled', (_m, x, y) => this._say(`scroll ${Math.round(x * 120)} ${Math.round(-y * 120)}`));
         this._near = new Light(false);
         this._far = new Light(true);
+        this._marks = new Marks();
         this._hand = new Hand(this._desktop);
         this._notice = new Notice('computer-symbolic', 'pharos-notice-connect');
         this._signals = new Signals();
@@ -325,7 +393,7 @@ export class Connect {
         this._heard = [];
         this._barriers = [];
         this._owed = new Set();     // computers that have not got yet what was copied before they were linked
-        this._strength = this._number = 0;
+        this._strength = this._number = this._stirred = 0;
         if (!swept) {
             swept = true;
             this._sweep('');
@@ -342,6 +410,7 @@ export class Connect {
             over: id => this._gone(id),
             back: (side, place) => this._home(side, +place),
             edge: () => this._handBack(),
+            marks: (side, ...places) => this._marks.show(side, places.map(Number)),
             pushed: (side, place, strength) => this._far.show(side, +place, +strength),
             data: (_id, token, kind, bytes, count, ...name) => this._take(token, kind, bytes, +count, name.join(' ')),
             picture: (token, png) => (this._seen = {token, png}),
@@ -374,6 +443,7 @@ export class Connect {
         this._notice.hide(true);
         this._hand.destroy();
         this._far.destroy();
+        this._marks.destroy();
         this._near.destroy();       // the line to the service ends with it
         this._question = null;
     }
@@ -473,7 +543,7 @@ export class Connect {
         const gate = this._linked.some(p => p.side === side && place >= p.offset && place < p.offset + (upright(side) ? p.h : p.w));
         const held = global.get_pointer()[2] & (Clutter.ModifierType.BUTTON1_MASK | Clutter.ModifierType.BUTTON2_MASK | Clutter.ModifierType.BUTTON3_MASK);
         if (gate && holds()) {
-            this._files().then(files => files.length && this._go(side, place, files)).catch(e => logError(e, 'PharOS'));
+            this._files().then(files => files.length ? this._go(side, place, files) : this._stir(side, x, y)).catch(e => logError(e, 'PharOS'));
         } else if (gate && !held) {
             this._go(side, place);
         } else if (!held && this._peers.some(p => p.free)) {
@@ -490,6 +560,17 @@ export class Connect {
             }
             this._rest(REST);
         }
+    }
+
+    // An app begins its drag only when the pointer moves on. A quick hand is at the edge before that, where it cannot move
+    // any more, so it goes back by a pixel and the push moves it again.
+    _stir(side, x, y) {
+        const now = GLib.get_monotonic_time();
+        if (now < this._stirred + 60000 || global.display.is_grabbed() || global.display.get_selection().get_mimetypes(DRAG).length)
+            return;
+        this._stirred = now;
+        const [dx, dy] = {left: [1, 0], right: [-2, 0], top: [0, 1], bottom: [0, -2]}[side];
+        warp(x + dx, y + dy);
     }
 
     _rest(ms) {
@@ -524,6 +605,9 @@ export class Connect {
         this._looking = true;
         try {
             const files = this._paths(await this._read(DRAG, URIS));
+            // a quick hand may have let them go meanwhile
+            if (!selection.get_mimetypes(DRAG).includes(URIS))
+                return [];
             if (files.length) {
                 await new Promise(done => {
                     const id = selection.connect('owner-changed', (_s, what) => {
@@ -544,7 +628,7 @@ export class Connect {
     // ---- our mouse and keyboard are over there
     _go(side, place, files = []) {
         this._relax();
-        this._carried = files;
+        this._carried = this._load = files;
         this._portrait = files.length ? portrait(Gio.File.new_for_path(files[0])) : null;
         this._left = global.get_pointer();
         const [width, height] = size();
@@ -557,11 +641,21 @@ export class Connect {
         global.backend.get_cursor_tracker().inhibit_cursor_visibility();
         this._say(`cross ${side} ${place}`);
         this._windows.lend(true);
+        // let go while it went over
+        if (files.length && !this._down)
+            this._release();
+    }
+
+    // The files fall where the pointer is over there, as soon as they have come.
+    _release() {
+        this._carried = [];
+        this._say('drop');
     }
 
     _gone(id) {
-        if (this._carried.length)
-            this._send(id, this._carried, this._portrait);
+        if (this._load.length)
+            this._send(id, this._load, this._portrait);
+        this._load = [];
         if (this._owed.delete(id))
             this._give([{id}], true);
     }
@@ -581,8 +675,7 @@ export class Connect {
                 this._hand.drop();
             }
         } else if (number === 0 && !down && this._carried.length) {
-            this._carried = [];
-            this._say('drop');
+            this._release();
         } else if (number !== undefined) {
             this._say(`button ${number} ${down}`);
         }
@@ -604,7 +697,7 @@ export class Connect {
         this._windows.lend(false);
         const [w, h] = size();
         const [x, y] = place < 0 ? this._left : {left: [1, place], right: [w - 2, place], top: [place, 1], bottom: [place, h - 2]}[side];
-        global.stage.context.get_backend().get_default_seat().warp_pointer(Math.round(x), Math.round(y));
+        warp(x, y);
         global.backend.get_cursor_tracker().uninhibit_cursor_visibility();
         // The button is still held: files have come along, and until it is let go the mouse belongs to them.
         if (place < 0 || !this._down) {
@@ -665,11 +758,8 @@ export class Connect {
         const id = this._guest, files = this._looking ? [] : await this._files();
         if (!files.length || id !== this._guest)
             return;
-        const picture = await portrait(Gio.File.new_for_path(files[0]));
-        if (id !== this._guest)
-            return;
         this._say('leave');
-        this._send(id, files, picture);
+        this._send(id, files, portrait(Gio.File.new_for_path(files[0])));
     }
 
     // ---- the clipboard, and all that arrives
@@ -725,9 +815,11 @@ export class Connect {
     }
 
     _take(token, kind, bytes, count, name) {
-        if (kind === 'drag')
-            this._hand.come(token, bytes, count, name, this._seen?.token === token ? this._seen.png : null);
-        else if (this._clip)
+        if (kind === 'drag') {
+            // it may have gone home again before they were announced
+            if (this._guest || this._waits || this._hand.isAwaited)
+                this._hand.come(token, bytes, count, name, this._seen?.token === token ? this._seen.png : null);
+        } else if (this._clip)
             this._copy(token, kind, bytes).catch(e => logError(e, 'PharOS'));
     }
 

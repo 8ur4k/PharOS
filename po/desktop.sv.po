@@ -1548,8 +1548,17 @@ msgstr "En mus, ett tangentbord och ett urklipp för datorerna bredvid den här.
 msgid "Arrangement"
 msgstr "Placering"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Dra en dator till den plats där den verkligen står."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Dra en dator till den plats där den verkligen står. Båda skärmarna visar då linjerna 1 till 3: där de fortsätter rakt från den ena skärmen till den andra gör pekaren det också."
+
+msgid "Real Screen Size"
+msgstr "Verklig skärmstorlek"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Skärmarna står bredvid varandra så stora som de verkligen är. När det är avstängt räknas bara pixlarna. Det gäller båda datorerna."
+
+msgid "Move a Little"
+msgstr "Flytta lite"
 
 msgid "My Computers"
 msgstr "Mina datorer"

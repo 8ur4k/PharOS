@@ -1552,8 +1552,17 @@ msgstr "ماوس واحد ولوحة مفاتيح واحدة وحافظة واح
 msgid "Arrangement"
 msgstr "الترتيب"
 
-msgid "Drag a computer to where it really stands."
-msgstr "اسحب الكمبيوتر إلى مكانه الحقيقي."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "اسحب الكمبيوتر إلى مكانه الحقيقي. ستعرض الشاشتان عندئذٍ الخطوط من 1 إلى 3: حيث تمتد مستقيمةً من شاشة إلى أخرى، ينتقل المؤشر كذلك."
+
+msgid "Real Screen Size"
+msgstr "الحجم الحقيقي للشاشة"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "تظهر الشاشات متجاورة بحجمها الحقيقي. عند الإيقاف، يُحتسب عدد البكسلات فقط. ينطبق هذا على جهازي الكمبيوتر كليهما."
+
+msgid "Move a Little"
+msgstr "تحريك قليلاً"
 
 msgid "My Computers"
 msgstr "أجهزة الكمبيوتر الخاصة بي"

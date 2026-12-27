@@ -1548,8 +1548,17 @@ msgstr "Un solo mouse, una sola tastiera e un solo blocco appunti per i computer
 msgid "Arrangement"
 msgstr "Disposizione"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Trascina un computer dove si trova realmente."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Trascina un computer dove si trova realmente. Entrambi gli schermi mostrano allora le linee da 1 a 3: dove proseguono dritte da uno schermo all’altro, fa lo stesso anche il puntatore."
+
+msgid "Real Screen Size"
+msgstr "Dimensioni reali dello schermo"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Gli schermi sono affiancati con le dimensioni che hanno realmente. Se l’opzione è disattivata, contano solo i pixel. Vale per entrambi i computer."
+
+msgid "Move a Little"
+msgstr "Sposta di poco"
 
 msgid "My Computers"
 msgstr "I miei computer"

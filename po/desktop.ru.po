@@ -1549,8 +1549,17 @@ msgstr "Одна мышь, одна клавиатура и один буфер 
 msgid "Arrangement"
 msgstr "Размещение"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Перетяните компьютер туда, где он действительно стоит."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Перетяните компьютер туда, где он действительно стоит. На обоих экранах при этом видны линии 1–3: где они прямо продолжаются с одного экрана на другой, так же пройдёт и указатель."
+
+msgid "Real Screen Size"
+msgstr "Реальный размер экрана"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Экраны стоят рядом в том размере, какой они имеют на самом деле. Если выключено, учитываются только пиксели. Это действует для обоих компьютеров."
+
+msgid "Move a Little"
+msgstr "Немного сдвинуть"
 
 msgid "My Computers"
 msgstr "Мои компьютеры"

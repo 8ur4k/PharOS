@@ -1547,8 +1547,17 @@ msgstr "让并排摆放的电脑共用一个鼠标、一个键盘和一个剪贴
 msgid "Arrangement"
 msgstr "排列"
 
-msgid "Drag a computer to where it really stands."
-msgstr "将电脑拖到它实际所在的位置。"
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "将电脑拖到它实际所在的位置。此时两个屏幕都会显示线条 1 到 3：线条从一个屏幕笔直延伸到另一个屏幕时，指针也会笔直穿过。"
+
+msgid "Real Screen Size"
+msgstr "实际屏幕大小"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "屏幕按实际大小并排摆放。关闭时只按像素计算。此设置适用于两台电脑。"
+
+msgid "Move a Little"
+msgstr "稍微移动"
 
 msgid "My Computers"
 msgstr "我的电脑"

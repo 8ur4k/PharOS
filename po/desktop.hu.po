@@ -1548,8 +1548,17 @@ msgstr "Egy egér, egy billentyűzet és egy vágólap az egymás mellett álló
 msgid "Arrangement"
 msgstr "Elrendezés"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Húzza a számítógépet oda, ahol valójában áll."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Húzza a számítógépet oda, ahol valójában áll. Ekkor mindkét képernyőn megjelenik az 1–3. vonal: ahol egyenesen folytatódnak az egyik képernyőről a másikra, ott a mutató is így halad át."
+
+msgid "Real Screen Size"
+msgstr "Valódi képernyőméret"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "A képernyők akkorák egymás mellett, amekkorák valójában. Kikapcsolva csak a képpontjaik számítanak. Ez mindkét számítógépre érvényes."
+
+msgid "Move a Little"
+msgstr "Kis elmozdítás"
 
 msgid "My Computers"
 msgstr "Saját számítógépek"

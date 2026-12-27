@@ -1548,8 +1548,17 @@ msgstr "Une souris, un clavier et un presse-papiers pour les ordinateurs placés
 msgid "Arrangement"
 msgstr "Disposition"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Faites glisser un ordinateur là où il se trouve réellement."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Faites glisser un ordinateur là où il se trouve réellement. Les deux écrans affichent alors les lignes 1 à 3 : là où elles se prolongent tout droit d’un écran à l’autre, le pointeur fait de même."
+
+msgid "Real Screen Size"
+msgstr "Taille réelle de l’écran"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Les écrans sont côte à côte avec la taille qu’ils ont réellement. Si l’option est désactivée, seuls leurs pixels comptent. Cela s’applique aux deux ordinateurs."
+
+msgid "Move a Little"
+msgstr "Déplacer un peu"
 
 msgid "My Computers"
 msgstr "Mes ordinateurs"

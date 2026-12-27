@@ -1548,8 +1548,17 @@ msgstr "Yan yana duran bilgisayarlar için tek mouse, tek klavye ve tek pano. On
 msgid "Arrangement"
 msgstr "Düzen"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Bir bilgisayarı gerçekte durduğu yere sürükleyin."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Bir bilgisayarı gerçekte durduğu yere sürükleyin. Bu sırada iki ekranda da 1, 2 ve 3 çizgileri görünür: Çizgiler bir ekrandan ötekine dümdüz devam ediyorsa imleç de öyle geçer."
+
+msgid "Real Screen Size"
+msgstr "Gerçek Ekran Boyutu"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Ekranlar gerçekte ne kadar büyükse o büyüklükte yan yana durur. Kapalıyken yalnızca pikselleri sayılır. Bu, iki bilgisayar için de geçerlidir."
+
+msgid "Move a Little"
+msgstr "Biraz Kaydır"
 
 msgid "My Computers"
 msgstr "Bilgisayarlarım"

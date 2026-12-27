@@ -1549,8 +1549,17 @@ msgstr "Jedna mysz, jedna klawiatura i jeden schowek dla komputerów stojących 
 msgid "Arrangement"
 msgstr "Rozmieszczenie"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Przeciągnij komputer tam, gdzie naprawdę stoi."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Przeciągnij komputer tam, gdzie naprawdę stoi. Oba ekrany pokazują wtedy linie od 1 do 3: tam, gdzie biegną prosto z jednego ekranu na drugi, tak samo przechodzi wskaźnik."
+
+msgid "Real Screen Size"
+msgstr "Rzeczywisty rozmiar ekranu"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "Ekrany stoją obok siebie tak duże, jakie są naprawdę. Gdy opcja jest wyłączona, liczą się tylko piksele. Dotyczy to obu komputerów."
+
+msgid "Move a Little"
+msgstr "Przesuń trochę"
 
 msgid "My Computers"
 msgstr "Moje komputery"

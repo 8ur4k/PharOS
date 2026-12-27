@@ -1548,8 +1548,17 @@ msgstr "Eén muis, één toetsenbord en één klembord voor de computers naast d
 msgid "Arrangement"
 msgstr "Rangschikking"
 
-msgid "Drag a computer to where it really stands."
-msgstr "Sleep een computer naar de plek waar hij echt staat."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "Sleep een computer naar de plek waar hij echt staat. Beide schermen tonen dan de lijnen 1 tot en met 3: waar ze recht doorlopen van het ene scherm naar het andere, doet de aanwijzer dat ook."
+
+msgid "Real Screen Size"
+msgstr "Werkelijke schermgrootte"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "De schermen staan naast elkaar zo groot als ze werkelijk zijn. Als dit uitstaat, tellen alleen de pixels. Dit geldt voor beide computers."
+
+msgid "Move a Little"
+msgstr "Iets verplaatsen"
 
 msgid "My Computers"
 msgstr "Mijn computers"

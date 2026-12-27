@@ -1547,8 +1547,17 @@ msgstr "나란히 있는 컴퓨터를 하나의 마우스, 하나의 키보드, 
 msgid "Arrangement"
 msgstr "정렬"
 
-msgid "Drag a computer to where it really stands."
-msgstr "컴퓨터를 실제로 놓인 위치로 드래그하십시오."
+msgid "Drag a computer to where it really stands. Both screens then show the lines 1 to 3: where they go on straight from one screen to the other, the pointer does too."
+msgstr "컴퓨터를 실제로 놓인 위치로 드래그하십시오. 그동안 두 화면에 1부터 3까지의 선이 표시됩니다. 선이 한 화면에서 다른 화면으로 곧게 이어지면 포인터도 곧게 이동합니다."
+
+msgid "Real Screen Size"
+msgstr "실제 화면 크기"
+
+msgid "The screens stand beside each other as large as they really are. When off, only their pixels count. This applies to both computers."
+msgstr "화면이 실제 크기 그대로 나란히 놓입니다. 끄면 픽셀 수만 계산됩니다. 두 컴퓨터 모두에 적용됩니다."
+
+msgid "Move a Little"
+msgstr "조금 이동"
 
 msgid "My Computers"
 msgstr "나의 컴퓨터"

@@ -46,7 +46,7 @@ extern W gtk_label_new(const char *); extern const char *gtk_label_get_text(W); 
 extern void gtk_label_set_xalign(W, float), gtk_label_set_ellipsize(W, int);
 extern const char *gtk_image_get_icon_name(W); extern W gtk_image_new_from_icon_name(const char *);
 extern int gtk_widget_get_visible(W), gtk_widget_get_direction(W), gtk_widget_activate_action(W, const char *, const char *, ...);
-extern void gtk_widget_set_name(W, const char *);
+extern void gtk_widget_set_name(W, const char *), gtk_widget_set_direction(W, int);
 extern W gtk_css_provider_new(void); extern void gtk_css_provider_load_from_string(W, const char *), gtk_style_context_add_provider_for_display(W, W, unsigned);
 extern W gtk_separator_new(int); extern W gtk_scale_new_with_range(int, double, double, double); extern W gtk_range_get_adjustment(W), gtk_scrolled_window_get_vadjustment(W);
 extern W gtk_string_list_new(const char *const *);
