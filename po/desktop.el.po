@@ -416,6 +416,9 @@ msgstr "Ρυθμίσεις μπαταρίας…"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Other Networks"
+msgstr "Άλλα δίκτυα"
+
 msgid "No Networks Found"
 msgstr "Δεν βρέθηκαν δίκτυα"
 

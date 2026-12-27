@@ -416,6 +416,9 @@ msgstr "Настройки аккумулятора…"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Other Networks"
+msgstr "Другие сети"
+
 msgid "No Networks Found"
 msgstr "Сети не найдены"
 

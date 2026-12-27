@@ -1,4 +1,102 @@
 {
+ "0.8.1": {
+  "en": [
+   "Opening the Wi-Fi menu no longer makes the pointer of a linked computer, or sound and calls over Wi-Fi, stutter for some seconds. Nearby networks are now looked for when you choose “Other Networks”.",
+   "Settings > Wi-Fi looks for networks less often while it is open."
+  ],
+  "ar": [
+   "لم يعد فتح قائمة Wi-Fi يتسبب في تقطّع مؤشر الكمبيوتر المتصل أو الصوت والمكالمات عبر Wi-Fi لبضع ثوانٍ. يجري الآن البحث عن الشبكات القريبة عند اختيار «شبكات أخرى».",
+   "يبحث الإعدادات > Wi-Fi عن الشبكات بوتيرة أقل أثناء فتحه."
+  ],
+  "cs": [
+   "Otevření nabídky Wi-Fi už na několik sekund neseká ukazatel připojeného počítače ani zvuk a hovory přes Wi-Fi. Okolní sítě se nyní hledají, když vyberete „Ostatní sítě“.",
+   "Nastavení > Wi-Fi hledá při otevření sítě méně často."
+  ],
+  "da": [
+   "Når du åbner Wi-Fi-menuen, hakker markøren fra en forbundet computer samt lyd og opkald via Wi-Fi ikke længere i nogle sekunder. Der søges nu efter netværk i nærheden, når du vælger “Andre netværk”.",
+   "Indstillinger > Wi-Fi søger sjældnere efter netværk, mens siden er åben."
+  ],
+  "de": [
+   "Beim Öffnen des WLAN-Menüs stocken der Zeiger eines verbundenen Computers sowie Ton und Anrufe über WLAN nicht mehr für einige Sekunden. Nach Netzwerken in der Nähe wird jetzt gesucht, wenn du „Andere Netzwerke“ auswählst.",
+   "Einstellungen > WLAN sucht seltener nach Netzwerken, solange die Seite geöffnet ist."
+  ],
+  "el": [
+   "Το άνοιγμα του μενού Wi-Fi δεν κάνει πλέον τον δείκτη ενός συνδεδεμένου υπολογιστή, τον ήχο και τις κλήσεις μέσω Wi-Fi να κολλούν για μερικά δευτερόλεπτα. Η αναζήτηση κοντινών δικτύων γίνεται τώρα όταν επιλέγετε «Άλλα δίκτυα».",
+   "Οι Ρυθμίσεις > Wi-Fi αναζητούν δίκτυα λιγότερο συχνά όσο είναι ανοιχτές."
+  ],
+  "es": [
+   "Al abrir el menú Wi-Fi, el puntero de un ordenador conectado, el sonido y las llamadas por Wi-Fi ya no se entrecortan durante unos segundos. Ahora las redes cercanas se buscan al elegir “Otras redes”.",
+   "Ajustes > Wi-Fi busca redes con menos frecuencia mientras está abierto."
+  ],
+  "fi": [
+   "Wi-Fi-valikon avaaminen ei enää saa yhdistetyn tietokoneen osoitinta tai Wi-Fin kautta kulkevaa ääntä ja puheluita pätkimään muutamaksi sekunniksi. Lähellä olevia verkkoja etsitään nyt, kun valitset ”Muut verkot”.",
+   "Asetukset > Wi-Fi etsii verkkoja harvemmin ollessaan avoinna."
+  ],
+  "fr": [
+   "L’ouverture du menu Wi-Fi ne fait plus saccader pendant quelques secondes le pointeur d’un ordinateur connecté, ni le son et les appels en Wi-Fi. Les réseaux à proximité sont désormais recherchés lorsque vous choisissez « Autres réseaux ».",
+   "Réglages > Wi-Fi recherche les réseaux moins souvent tant que la page est ouverte."
+  ],
+  "hu": [
+   "A Wi-Fi menü megnyitásakor már nem akadozik néhány másodpercig az összekapcsolt számítógép mutatója, illetve a Wi-Fin át érkező hang és hívás. A közeli hálózatok keresése mostantól az „Egyéb hálózatok” kiválasztásakor indul.",
+   "A Beállítások > Wi-Fi ritkábban keres hálózatokat, amíg nyitva van."
+  ],
+  "it": [
+   "Aprendo il menu Wi-Fi, il puntatore di un computer collegato, l’audio e le chiamate via Wi-Fi non vanno più a scatti per alcuni secondi. Le reti vicine vengono ora cercate quando scegli “Altre reti”.",
+   "Impostazioni > Wi-Fi cerca le reti meno spesso mentre è aperta."
+  ],
+  "ja": [
+   "Wi-Fiメニューを開いても、接続中のコンピュータのポインタや、Wi-Fi経由の音声と通話が数秒間途切れることがなくなりました。近くのネットワークは「ほかのネットワーク」を選択したときに検索されます。",
+   "「設定」>「Wi-Fi」を開いている間にネットワークを検索する回数を減らしました。"
+  ],
+  "ko": [
+   "Wi-Fi 메뉴를 열어도 연결된 컴퓨터의 포인터나 Wi-Fi를 통한 사운드 및 통화가 몇 초 동안 끊기지 않습니다. 이제 ‘기타 네트워크’를 선택할 때 주변 네트워크를 검색합니다.",
+   "설정 > Wi-Fi가 열려 있는 동안 네트워크를 덜 자주 검색합니다."
+  ],
+  "nb": [
+   "Når du åpner Wi-Fi-menyen, hakker ikke lenger pekeren fra en tilkoblet datamaskin eller lyd og samtaler over Wi-Fi i noen sekunder. Det søkes nå etter nettverk i nærheten når du velger «Andre nettverk».",
+   "Innstillinger > Wi-Fi søker sjeldnere etter nettverk mens siden er åpen."
+  ],
+  "nl": [
+   "Als je het wifi-menu opent, haperen de aanwijzer van een verbonden computer en geluid en gesprekken via wifi niet meer een paar seconden. Er wordt nu naar netwerken in de buurt gezocht wanneer je ‘Andere netwerken’ kiest.",
+   "Instellingen > Wifi zoekt minder vaak naar netwerken zolang de pagina open is."
+  ],
+  "pl": [
+   "Otwarcie menu Wi-Fi nie powoduje już kilkusekundowego zacinania się wskaźnika połączonego komputera ani dźwięku i rozmów przez Wi-Fi. Sieci w pobliżu są teraz wyszukiwane po wybraniu opcji „Inne sieci”.",
+   "Ustawienia > Wi-Fi rzadziej wyszukują sieci, gdy są otwarte."
+  ],
+  "pt": [
+   "Abrir o menu Wi-Fi já não faz com que o cursor de um computador ligado, o som e as chamadas por Wi-Fi fiquem aos soluços durante alguns segundos. As redes próximas são agora procuradas quando escolhe “Outras redes”.",
+   "Definições > Wi-Fi procura redes com menos frequência enquanto está aberto."
+  ],
+  "pt_BR": [
+   "Abrir o menu Wi-Fi não faz mais o cursor de um computador conectado, o som e as chamadas por Wi-Fi travarem por alguns segundos. As redes próximas agora são buscadas quando você escolhe “Outras Redes”.",
+   "Ajustes > Wi-Fi busca redes com menos frequência enquanto está aberto."
+  ],
+  "ru": [
+   "При открытии меню Wi-Fi указатель подключённого компьютера, звук и звонки по Wi-Fi больше не подтормаживают несколько секунд. Поиск ближайших сетей теперь начинается, когда Вы выбираете «Другие сети».",
+   "«Настройки» > «Wi-Fi» реже ищут сети, пока открыты."
+  ],
+  "sv": [
+   "När du öppnar Wi-Fi-menyn hackar inte längre pekaren från en ansluten dator eller ljud och samtal via Wi-Fi i några sekunder. Nätverk i närheten söks nu när du väljer ”Andra nätverk”.",
+   "Inställningar > Wi-Fi söker efter nätverk mer sällan medan sidan är öppen."
+  ],
+  "tr": [
+   "Wi-Fi menüsünü açmak artık bağlı bir bilgisayarın imlecini ya da Wi-Fi üzerinden gelen sesi ve görüşmeleri birkaç saniye takılmaya uğratmıyor. Yakındaki ağlar artık “Diğer Ağlar” seçildiğinde aranıyor.",
+   "Ayarlar > Wi-Fi açıkken ağları daha seyrek arıyor."
+  ],
+  "uk": [
+   "Відкриття меню Wi-Fi більше не спричиняє кількасекундного пригальмовування курсора під’єднаного комп’ютера, звуку та дзвінків через Wi-Fi. Мережі поблизу тепер шукаються, коли ви вибираєте «Інші мережі».",
+   "Параметри > Wi-Fi рідше шукають мережі, поки відкриті."
+  ],
+  "zh_CN": [
+   "打开 Wi-Fi 菜单时，已连接电脑的指针以及通过 Wi-Fi 传输的声音和通话不再卡顿数秒。现在，选取“其他网络”时才会搜索附近的网络。",
+   "“设置”>“Wi-Fi”打开时，搜索网络的频率降低了。"
+  ],
+  "zh_TW": [
+   "打開 Wi-Fi 選單時，已連線電腦的指標以及透過 Wi-Fi 傳輸的聲音和通話不再停頓數秒。現在，選擇「其他網路」時才會搜尋附近的網路。",
+   "「設定」>「Wi-Fi」打開時，搜尋網路的頻率降低了。"
+  ]
+ },
  "0.8.0": {
   "en": [
    "PharOS Connect now also shares sound: while computers are connected, the speakers and microphones of each can be used on the others. When you connect to a computer, its sound comes to the one you sit at, and its apps hear your microphone.",

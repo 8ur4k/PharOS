@@ -1074,3 +1074,15 @@ void gdk_toplevel_restore_system_shortcuts(W top) {
     if (app == SETTINGS) raw_keys(0);
     real(top);
 }
+
+/* The Wi-Fi page scans every 15 s. A scan holds up all that goes over Wi-Fi for some seconds, above all the mouse of a
+ * linked computer, so once a minute has to do. Who waits for an answer gets it. */
+void nm_device_wifi_request_scan_async(W device, W cancel, void (*done)(W, W, void *), void *data) {
+    static void (*real)(W, W, void (*)(W, W, void *), void *);
+    static long long last;
+    const long long now = g_get_monotonic_time();
+    if (!real) real = (void (*)(W, W, void (*)(W, W, void *), void *))dlsym(RTLD_NEXT, "nm_device_wifi_request_scan_async");
+    if (app == SETTINGS && !done && last && now - last < 59000000) return;
+    last = now;
+    real(device, cancel, done, data);
+}

@@ -12,6 +12,7 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
 import {ControlCentre} from './control.js';
 import {controls, picture} from './controls.js';
+import {LivePage} from './livemenu.js';
 import {Mixer} from './mixer.js';
 
 // signs that only tell what an app is doing right now stay beside the control centre
@@ -153,29 +154,14 @@ export class Status {
 
     _network(menu) {
         const {_wirelessToggle: wifi, _wiredToggle: wired, _vpnToggle: vpn} = this._quick._network, client = wifi._client;
-        const devices = [...wifi._items.values()];
-        if (devices.length && client) {
+        if (wifi._items.size && client) {
             const on = client.wireless_enabled, sign = new PopupMenu.PopupSwitchMenuItem(_('Wi-Fi'), on);
             sign.add_style_class_name('pharos-status-title');
             sign.connect('toggled', () => wifi._toggleWirelessEnabled().catch(logError));
             menu.addMenuItem(sign);
             if (on) {
                 menu.rule();
-                const near = devices.flatMap(d => [...d._itemSorter]).map(i => i.network).filter(n => n.hasAccessPoints());
-                near.sort((a, b) => b.is_active - a.is_active);
-                for (const net of near.slice(0, MOST)) {
-                    const item = new PopupMenu.PopupImageMenuItem(net.name, net.icon_name);
-                    item.label.x_expand = true;
-                    item.label.clutter_text.ellipsize = Pango.EllipsizeMode.END;
-                    if (net.secure)
-                        item.add_child(new St.Icon({icon_name: 'network-wireless-encrypted-symbolic', style_class: 'popup-menu-icon'}));
-                    item.setOrnament(net.is_active ? PopupMenu.Ornament.CHECK : PopupMenu.Ornament.NONE);
-                    item.connect('activate', () => !net.is_active && net.activate());
-                    menu.addMenuItem(item);
-                }
-                if (!near.length)
-                    menu.note(_('No Networks Found'));
-                wifi._scanDevices().catch(logError);
+                this._near(menu, wifi._items);
             }
             menu.settings(_('Wi-Fi Settings…'), 'wifi');
             return;
@@ -189,6 +175,54 @@ export class Status {
             menu.addMenuItem(item);
         }
         menu.settings(_('Network Settings…'), 'network');
+    }
+
+    // The networks around. A scan takes the radio off its channel for some seconds and holds up all that goes over it, above
+    // all the mouse of a linked computer. So while there is a connection it takes a press on "Other Networks".
+    _near(menu, items) {
+        const list = new LivePage(), devices = [...items.keys()];
+        const write = all => {
+            list.removeAll();
+            const near = [...items.values()].flatMap(d => [...d._itemSorter]).map(i => i.network)
+                .filter(n => n.hasAccessPoints() && (all || n.is_active || n.hasConnections()));
+            near.sort((a, b) => b.is_active - a.is_active);
+            for (const net of near.slice(0, MOST)) {
+                const item = new PopupMenu.PopupImageMenuItem(net.name, net.icon_name);
+                item.label.x_expand = true;
+                item.label.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+                if (net.secure)
+                    item.add_child(new St.Icon({icon_name: 'network-wireless-encrypted-symbolic', style_class: 'popup-menu-icon'}));
+                item.setOrnament(net.is_active ? PopupMenu.Ornament.CHECK : PopupMenu.Ornament.NONE);
+                item.connect('activate', () => !net.is_active && net.activate());
+                list.addMenuItem(item);
+            }
+            if (all && !near.length)
+                list.note(_('No Networks Found'));
+        };
+        const scan = () => {
+            write(true);
+            for (const device of devices) {
+                device.connectObject('notify::last-scan', () => write(true), list.actor);
+                device.request_scan_async(null).catch(logError);
+            }
+        };
+        menu.addMenuItem(list);
+        if (!devices.some(d => d.active_access_point)) {
+            scan();
+            return;
+        }
+        write(false);
+        const more = new PopupMenu.PopupMenuItem(_('Other Networks'));
+        more.label.x_expand = true;
+        more.add_child(PopupMenu.arrowIcon(St.Side.BOTTOM));
+        more.setOrnament(PopupMenu.Ornament.HIDDEN);
+        // the menu stays open
+        more.activate = () => {
+            scan();
+            list.actor.navigate_focus(null, St.DirectionType.TAB_FORWARD, false);
+            more.hide();
+        };
+        menu.addMenuItem(more);
     }
 
     _bluetooth(menu) {

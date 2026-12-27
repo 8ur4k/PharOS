@@ -445,6 +445,9 @@ msgstr "Ethernet"
 msgid "Do Not Disturb"
 msgstr "Rahatsız Etmeyin"
 
+msgid "Other Networks"
+msgstr "Diğer Ağlar"
+
 msgid "No Networks Found"
 msgstr "Ağ Bulunamadı"
 

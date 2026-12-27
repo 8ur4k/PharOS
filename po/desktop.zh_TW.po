@@ -416,6 +416,9 @@ msgstr "電池設定…"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Other Networks"
+msgstr "其他網路"
+
 msgid "No Networks Found"
 msgstr "找不到網路"
 

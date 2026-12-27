@@ -416,6 +416,9 @@ msgstr "Akkumulátor-beállítások…"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Other Networks"
+msgstr "Egyéb hálózatok"
+
 msgid "No Networks Found"
 msgstr "Nem található hálózat"
 

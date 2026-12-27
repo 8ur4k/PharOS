@@ -416,6 +416,9 @@ msgstr "Nastavení baterie…"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Other Networks"
+msgstr "Ostatní sítě"
+
 msgid "No Networks Found"
 msgstr "Nenalezeny žádné sítě"
 

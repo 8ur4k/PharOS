@@ -416,6 +416,9 @@ msgstr "Ustawienia baterii…"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Other Networks"
+msgstr "Inne sieci"
+
 msgid "No Networks Found"
 msgstr "Nie znaleziono sieci"
 

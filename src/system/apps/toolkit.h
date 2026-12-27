@@ -21,7 +21,7 @@ extern void g_signal_emit_by_name(W, const char *, ...);
 extern unsigned g_idle_add(int (*)(void *), void *), g_timeout_add(unsigned, int (*)(void *), void *);
 extern unsigned g_idle_add_full(int, int (*)(void *), void *, Destroy);
 extern void g_object_set_data_full(W, const char *, void *, Destroy); extern void *g_variant_new_string(const char *);
-extern const char *g_get_home_dir(void), *g_get_user_data_dir(void), *g_get_user_special_dir(int);
+extern long long g_get_monotonic_time(void); extern const char *g_get_home_dir(void), *g_get_user_data_dir(void), *g_get_user_special_dir(int);
 extern W g_file_new_for_path(const char *); extern char *g_format_size(unsigned long long);
 extern void g_file_measure_disk_usage_async(W, int, int, W, void *, void *, void (*)(W, W, void *), void *);
 extern int g_file_measure_disk_usage_finish(W, W, unsigned long long *, unsigned long long *, unsigned long long *, void **);

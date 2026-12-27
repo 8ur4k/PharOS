@@ -416,6 +416,9 @@ msgstr "Batteriinställningar…"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Other Networks"
+msgstr "Andra nätverk"
+
 msgid "No Networks Found"
 msgstr "Inga nätverk hittades"
 

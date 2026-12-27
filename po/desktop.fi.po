@@ -416,6 +416,9 @@ msgstr "Akun asetukset…"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Other Networks"
+msgstr "Muut verkot"
+
 msgid "No Networks Found"
 msgstr "Verkkoja ei löytynyt"
 

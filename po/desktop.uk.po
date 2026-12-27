@@ -416,6 +416,9 @@ msgstr "Параметри акумулятора…"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
+msgid "Other Networks"
+msgstr "Інші мережі"
+
 msgid "No Networks Found"
 msgstr "Мереж не знайдено"
 
