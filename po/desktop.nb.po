@@ -1583,3 +1583,30 @@ msgstr "Blokkerte maskiner"
 
 msgid "They can no longer send requests."
 msgstr "De kan ikke lenger sende forespørsler."
+
+msgid "%s Speakers"
+msgstr "%s – høyttalere"
+
+msgid "%s Microphone"
+msgstr "%s – mikrofon"
+
+msgid "Main Computer’s Sound"
+msgstr "Lyd fra hovedmaskinen"
+
+msgid "Share Speakers"
+msgstr "Del høyttalere"
+
+msgid "Share Microphone"
+msgstr "Del mikrofon"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Så lenge de er tilkoblet, vises høyttalerne og mikrofonene til de andre datamaskinene i lydinnstillingene på denne."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Når en annen datamaskin kobler seg til denne, spilles lyden av på høyttalerne til den andre, og apper bruker mikrofonen dens. En annen enhet kan velges når som helst."
+
+msgid "The other computers can play their sound on this one."
+msgstr "De andre datamaskinene kan spille av lyden sin på denne."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Apper på de andre datamaskinene kan bruke mikrofonen på denne, unntatt når den er låst."

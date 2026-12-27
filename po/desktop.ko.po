@@ -1582,3 +1582,30 @@ msgstr "차단된 컴퓨터"
 
 msgid "They can no longer send requests."
 msgstr "더 이상 요청을 보낼 수 없습니다."
+
+msgid "%s Speakers"
+msgstr "%s 스피커"
+
+msgid "%s Microphone"
+msgstr "%s 마이크"
+
+msgid "Main Computer’s Sound"
+msgstr "기본 컴퓨터의 사운드"
+
+msgid "Share Speakers"
+msgstr "스피커 공유"
+
+msgid "Share Microphone"
+msgstr "마이크 공유"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "연결되어 있는 동안 다른 컴퓨터의 스피커와 마이크가 이 컴퓨터의 사운드 설정에 나타납니다."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "다른 컴퓨터가 이 컴퓨터에 연결하면 사운드가 그 컴퓨터의 스피커로 재생되고 앱은 그 마이크를 사용합니다. 언제든지 다른 기기를 선택할 수 있습니다."
+
+msgid "The other computers can play their sound on this one."
+msgstr "다른 컴퓨터가 이 컴퓨터에서 사운드를 재생할 수 있습니다."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "다른 컴퓨터의 앱이 이 컴퓨터의 마이크를 사용할 수 있습니다. 잠겨 있는 동안에는 사용할 수 없습니다."

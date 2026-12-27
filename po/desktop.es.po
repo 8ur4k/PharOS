@@ -1583,3 +1583,30 @@ msgstr "Ordenadores bloqueados"
 
 msgid "They can no longer send requests."
 msgstr "Ya no pueden enviar solicitudes."
+
+msgid "%s Speakers"
+msgstr "Altavoces de %s"
+
+msgid "%s Microphone"
+msgstr "Micrófono de %s"
+
+msgid "Main Computer’s Sound"
+msgstr "Sonido del ordenador principal"
+
+msgid "Share Speakers"
+msgstr "Compartir altavoces"
+
+msgid "Share Microphone"
+msgstr "Compartir micrófono"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Mientras están conectados, los altavoces y micrófonos de los otros ordenadores aparecen en los ajustes de sonido de este."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Cuando otro ordenador se conecta a este, el sonido sale por sus altavoces y las apps usan su micrófono. Se puede elegir otro dispositivo en cualquier momento."
+
+msgid "The other computers can play their sound on this one."
+msgstr "Los otros ordenadores pueden reproducir su sonido en este."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Las apps de los otros ordenadores pueden usar el micrófono de este, excepto mientras está bloqueado."

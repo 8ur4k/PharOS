@@ -1584,3 +1584,30 @@ msgstr "Blokované počítače"
 
 msgid "They can no longer send requests."
 msgstr "Už nemohou posílat žádosti."
+
+msgid "%s Speakers"
+msgstr "%s – reproduktory"
+
+msgid "%s Microphone"
+msgstr "%s – mikrofon"
+
+msgid "Main Computer’s Sound"
+msgstr "Zvuk hlavního počítače"
+
+msgid "Share Speakers"
+msgstr "Sdílet reproduktory"
+
+msgid "Share Microphone"
+msgstr "Sdílet mikrofon"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Dokud jsou připojené, zobrazují se reproduktory a mikrofony ostatních počítačů v nastavení zvuku tohoto počítače."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Když se k tomuto počítači připojí jiný, zvuk hraje z jeho reproduktorů a aplikace používají jeho mikrofon. Kdykoli lze vybrat jiné zařízení."
+
+msgid "The other computers can play their sound on this one."
+msgstr "Ostatní počítače mohou přehrávat svůj zvuk na tomto počítači."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Aplikace na ostatních počítačích mohou používat mikrofon tohoto počítače, pokud není uzamčený."

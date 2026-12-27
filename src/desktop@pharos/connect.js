@@ -1,6 +1,8 @@
 // PharOS Connect on the desktop: the edges of the screen that lead to the computer beside this one, the light that shows
 // how hard somebody pushes, our mouse and keyboard while they are over there, the clipboard, the files in the hand, the
-// sign in the menu bar and the question of a computer that wants to connect. The line to the others, and their pointer
+// sign in the menu bar and the question of a computer that wants to connect. It also starts the program that lends
+// loudspeakers and microphones to linked computers and brings theirs here; the service ends it. The line to the others,
+// and their pointer
 // and keys here, belong to the service in system/connect; without it, or while it is off, nothing of this is there.
 import Clutter from 'gi://Clutter';
 import Cairo from 'gi://cairo';
@@ -15,6 +17,7 @@ import St from 'gi://St';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {getMixerControl} from 'resource:///org/gnome/shell/ui/status/volume.js';
 
 import {Flyout} from './flyout.js';
 import {CONNECT, listen, whileConnecting} from './link.js';
@@ -28,6 +31,7 @@ const {SELECTION_CLIPBOARD: CLIPBOARD, SELECTION_DND: DRAG} = Meta.SelectionType
 const PROGRAM = '/usr/local/libexec/pharos/pharos-connect';
 const LIBRARY = '/usr/local/libexec/pharos/connect';      // system/connect/shell.c
 const STAGING = GLib.build_filenamev([GLib.get_user_cache_dir(), 'pharos', 'connect']);
+const PATIENCE = 10000;     // ms before a program that has ended is started again
 const TOUCH = 60;           // of 1000: below this it is a touch, not a push
 const REST = 180;           // ms without a push until the light sinks away
 const [DEPTH, LENGTH] = [44, 420];      // of the light
@@ -394,13 +398,23 @@ export class Connect {
         this._barriers = [];
         this._owed = new Set();     // computers that have not got yet what was copied before they were linked
         this._strength = this._number = this._stirred = 0;
+        this._has = null;           // until the service answers
+        this._begun = -PATIENCE;
         if (!swept) {
             swept = true;
             this._sweep('');
         }
         this._say = listen(CONNECT, this._near.actor, {
-            me: () => this._tell(),
+            me: () => {
+                this._tell();
+                if (this._has === null) {
+                    this._say('lock 0');
+                    this._has = 0;
+                }
+                this._count();
+            },
             clip: on => (this._clip = on === '1'),
+            lends: on => (this._shares = on === '1'),
             peer: (id, _kind, online, linked, side, offset, w, h, ...name) =>
                 this._heard.push({id, free: online === '1' && linked === '0', linked: online === '1' && linked === '1', side, offset: +offset, w: +w, h: +h, name: name.join(' ')}),
             asks: (id, code, _kind, ...name) => (this._asks = {id, code, name: name.join(' ')}),
@@ -416,6 +430,9 @@ export class Connect {
             picture: (token, png) => (this._seen = {token, png}),
             drop: () => this._hand.drop(),
         }, () => this._stop(), 'listen');
+        this._sound = getMixerControl();
+        for (const change of ['output-added', 'output-removed', 'input-added', 'input-removed', 'state-changed'])
+            this._signals.on(this._sound, change, () => this._count());
         this._mouse = new Gio.Settings({schema_id: 'org.gnome.desktop.peripherals.mouse'});
         this._signals.on(this._mouse, 'changed::natural-scroll', () => this._tell());
         this._signals.on(Main.layoutManager, 'monitors-changed', () => {
@@ -431,6 +448,9 @@ export class Connect {
     _stop() {
         if (!this._signals)
             return;
+        if (this._soon)
+            GLib.source_remove(this._soon);
+        this._soon = 0;
         this._home();
         this._free();
         this._guest = null;
@@ -454,6 +474,30 @@ export class Connect {
         this._say(`screen ${size().join(' ')} ${+this._mouse.get_boolean('natural-scroll')} ${screen ? `${screen} ${main.width} ${main.height}` : ''}`);
     }
 
+    // the program for the loudspeakers and microphones, as long as somebody is linked
+    _lend() {
+        if (this._soon || this._shares || !this._linked.length)
+            return;
+        const now = GLib.get_monotonic_time() / 1000, wait = this._begun + PATIENCE - now;
+        if (wait > 0) {
+            this._soon = GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, wait, () => {
+                this._soon = 0;
+                this._lend();
+            });
+            return;
+        }
+        this._begun = now;
+        run(PROGRAM, 'share', _('%s Speakers'), _('%s Microphone'));
+    }
+
+    // which devices of its own this computer can lend: 1 loudspeakers, 2 a microphone
+    _count() {
+        const real = streams => streams.some(s => !/^(connect\.|pharos-|auto_null)/.test(s.get_name()));
+        const has = real(this._sound.get_sinks()) + 2 * real(this._sound.get_sources());
+        if (this._has !== null && has !== this._has)
+            this._say(`has ${this._has = has}`);
+    }
+
     get _linked() {
         return this._peers.filter(p => p.linked);
     }
@@ -468,6 +512,9 @@ export class Connect {
         this._owed = new Set(linked.map(p => p.id).filter(id => !before.has(id) || this._owed.has(id)));
         this._names.text = linked.map(p => p.name).join(', ');
         this._button.container.visible = linked.length > 0;
+        if (!linked.length)
+            this._begun = -PATIENCE;
+        this._lend();
         this._fence();
         if (asks?.code !== this._question)
             this._ask(asks);
@@ -852,6 +899,9 @@ export class Connect {
 
     destroy() {
         this._monitor.cancel();
+        // also the lock screen lands here: nobody may hear through a locked computer
+        if (this._signals)
+            this._say('lock 1');
         this._stop();
         this._button.destroy();
     }

@@ -1584,3 +1584,30 @@ msgstr "Zablokowane komputery"
 
 msgid "They can no longer send requests."
 msgstr "Nie mogą już wysyłać próśb."
+
+msgid "%s Speakers"
+msgstr "%s – głośniki"
+
+msgid "%s Microphone"
+msgstr "%s – mikrofon"
+
+msgid "Main Computer’s Sound"
+msgstr "Dźwięk głównego komputera"
+
+msgid "Share Speakers"
+msgstr "Udostępniaj głośniki"
+
+msgid "Share Microphone"
+msgstr "Udostępniaj mikrofon"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Dopóki trwa połączenie, głośniki i mikrofony innych komputerów są widoczne w ustawieniach dźwięku tego komputera."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Gdy inny komputer połączy się z tym, dźwięk jest odtwarzany przez jego głośniki, a aplikacje używają jego mikrofonu. W każdej chwili można wybrać inne urządzenie."
+
+msgid "The other computers can play their sound on this one."
+msgstr "Inne komputery mogą odtwarzać swój dźwięk na tym komputerze."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Aplikacje na innych komputerach mogą używać mikrofonu tego komputera, chyba że jest zablokowany."

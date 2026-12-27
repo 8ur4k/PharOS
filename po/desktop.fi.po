@@ -1583,3 +1583,30 @@ msgstr "Estetyt tietokoneet"
 
 msgid "They can no longer send requests."
 msgstr "Ne eivät voi enää lähettää pyyntöjä."
+
+msgid "%s Speakers"
+msgstr "%s – kaiuttimet"
+
+msgid "%s Microphone"
+msgstr "%s – mikrofoni"
+
+msgid "Main Computer’s Sound"
+msgstr "Päätietokoneen ääni"
+
+msgid "Share Speakers"
+msgstr "Jaa kaiuttimet"
+
+msgid "Share Microphone"
+msgstr "Jaa mikrofoni"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Kun tietokoneet ovat yhteydessä, muiden kaiuttimet ja mikrofonit näkyvät tämän tietokoneen ääniasetuksissa."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Kun toinen tietokone yhdistää tähän, ääni kuuluu sen kaiuttimista ja apit käyttävät sen mikrofonia. Toisen laitteen voi valita milloin tahansa."
+
+msgid "The other computers can play their sound on this one."
+msgstr "Muut tietokoneet voivat toistaa äänensä tällä tietokoneella."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Muiden tietokoneiden apit voivat käyttää tämän tietokoneen mikrofonia paitsi silloin, kun tietokone on lukittu."

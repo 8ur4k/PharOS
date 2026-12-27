@@ -1583,3 +1583,30 @@ msgstr "Blokkolt számítógépek"
 
 msgid "They can no longer send requests."
 msgstr "Többé nem küldhetnek kérést."
+
+msgid "%s Speakers"
+msgstr "%s – hangszórók"
+
+msgid "%s Microphone"
+msgstr "%s – mikrofon"
+
+msgid "Main Computer’s Sound"
+msgstr "A fő számítógép hangja"
+
+msgid "Share Speakers"
+msgstr "Hangszórók megosztása"
+
+msgid "Share Microphone"
+msgstr "Mikrofon megosztása"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Amíg csatlakoztatva vannak, a többi számítógép hangszórói és mikrofonjai megjelennek ennek a számítógépnek a hangbeállításaiban."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Ha egy másik számítógép csatlakozik ehhez, a hang annak hangszóróin szól, és az appok annak mikrofonját használják. Bármikor választható másik eszköz."
+
+msgid "The other computers can play their sound on this one."
+msgstr "A többi számítógép lejátszhatja a hangját ezen a számítógépen."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "A többi számítógép appjai használhatják ennek a számítógépnek a mikrofonját, kivéve, ha zárolva van."

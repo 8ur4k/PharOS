@@ -1582,3 +1582,30 @@ msgstr "已封鎖的電腦"
 
 msgid "They can no longer send requests."
 msgstr "它們無法再傳送要求。"
+
+msgid "%s Speakers"
+msgstr "%s的喇叭"
+
+msgid "%s Microphone"
+msgstr "%s的麥克風"
+
+msgid "Main Computer’s Sound"
+msgstr "主要電腦的聲音"
+
+msgid "Share Speakers"
+msgstr "分享喇叭"
+
+msgid "Share Microphone"
+msgstr "分享麥克風"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "連線期間，其他電腦的喇叭和麥克風會顯示在這部電腦的聲音設定中。"
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "其他電腦連接這部電腦時，聲音會從該電腦的喇叭播放，App 會使用其麥克風。你可以隨時選擇其他裝置。"
+
+msgid "The other computers can play their sound on this one."
+msgstr "其他電腦可以在這部電腦上播放聲音。"
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "其他電腦上的 App 可以使用這部電腦的麥克風，鎖定時除外。"

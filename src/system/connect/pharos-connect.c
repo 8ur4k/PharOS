@@ -12,7 +12,8 @@
  *         Of two computers that know each other the one with the smaller id calls first. Files and the clipboard take a line
  *         of their own, so that the mouse never waits for them.
  *
- * "pharos-connect give|take ..." is run by the desktop as the user: it reads or writes the files.
+ * "pharos-connect give|take ..." is run by the desktop as the user: it reads or writes the files. So is "share", which
+ * lets apps use the loudspeakers and microphones of linked computers (share.c); it gets its keys from here.
  */
 #define _GNU_SOURCE
 #include <arpa/inet.h>
@@ -43,6 +44,8 @@
 #include <time.h>
 #include <unistd.h>
 
+#include "connect.h"
+
 #define SOCKET "/run/pharos-connect.sock"
 #define ON "/run/pharos-connect/on"
 #define HOME "/var/lib/pharos-connect"
@@ -50,11 +53,6 @@
 #define PROLOGUE "pharos-connect-1"
 #define FULL 262144             /* as much waits for the network before a file has to wait */
 #define COUNT(a) (sizeof(a) / sizeof *(a))
-
-typedef uint8_t u8;
-typedef uint16_t u16;
-typedef uint32_t u32;
-typedef uint64_t u64;
 
 enum {                          /* the messages; text unless something else stands there */
     HELLO = 1,                  /* kind width height session name: the first word of both */
@@ -76,21 +74,23 @@ enum {                          /* the messages; text unless something else stan
     PICTURE,                    /* token png(base64): what the files look like that DATA tells of next */
     MARK,                       /* side place place place: somebody arranges the screens, and here our lines 1 to 3 go on */
     PING = 47,
+    SHARE,                      /* port salt gives: where its program for sound listens (0: nobody is logged in there), what its
+                                 * keys are made with, and which of its devices others may use (connect.h) */
 };
 enum { LEFT, RIGHT, TOP, BOTTOM };
 static const char *const SIDE[] = {"left", "right", "top", "bottom"};
 static int side_of(const char *s) { for (int i = 0; i < 4; i++) if (!strcmp(s, SIDE[i])) return i; return -1; }
 
-static void die(const char *why) { fprintf(stderr, "%s: %s\n", why, strerror(errno)); exit(1); }
-static void *need(void *p) { if (!p) die("memory"); return p; }
-static u64 now(void) { struct timespec t; clock_gettime(CLOCK_BOOTTIME, &t); return t.tv_sec * 1000ull + t.tv_nsec / 1000000; }
-static void hex(char *to, const u8 *from, size_t n) { for (size_t i = 0; i < n; i++) sprintf(to + 2 * i, "%02x", from[i]); }
-static int unhex(u8 *to, const char *from, size_t n) {
+void die(const char *why) { fprintf(stderr, "%s: %s\n", why, strerror(errno)); exit(1); }
+void *need(void *p) { if (!p) die("memory"); return p; }
+u64 now(void) { struct timespec t; clock_gettime(CLOCK_BOOTTIME, &t); return t.tv_sec * 1000ull + t.tv_nsec / 1000000; }
+void hex(char *to, const u8 *from, size_t n) { for (size_t i = 0; i < n; i++) sprintf(to + 2 * i, "%02x", from[i]); }
+int unhex(u8 *to, const char *from, size_t n) {
     if (strlen(from) != 2 * n || strspn(from, "0123456789abcdef") != 2 * n) return 0;
     for (size_t i = 0; i < n; i++) sscanf(from + 2 * i, "%2hhx", to + i);
     return 1;
 }
-static void chance(void *to, size_t n) { if (getrandom(to, n, 0) != (ssize_t)n) die("random"); }
+void chance(void *to, size_t n) { if (getrandom(to, n, 0) != (ssize_t)n) die("random"); }
 /* a name from outside: one line, no more than fits, whole letters */
 static void tidy(char *to, size_t size, const char *from) {
     size_t n = 0;
@@ -121,7 +121,7 @@ static struct {
     const void *(*sha256)(void); int (*digest)(const void *, size_t, u8 *, unsigned *, const void *, void *);
     u8 *(*hmac)(const void *, const void *, int, const u8 *, size_t, u8 *, unsigned *);
 } ssl;
-static void load_ssl(void) {
+void load_ssl(void) {
     static const char *const NAME[] = {"EVP_PKEY_new_raw_private_key", "EVP_PKEY_new_raw_public_key", "EVP_PKEY_get_raw_public_key", "EVP_PKEY_free", "EVP_PKEY_CTX_new",
         "EVP_PKEY_CTX_free", "EVP_PKEY_derive_init", "EVP_PKEY_derive_set_peer", "EVP_PKEY_derive", "EVP_CIPHER_CTX_new", "EVP_CIPHER_CTX_free", "EVP_chacha20_poly1305",
         "EVP_CipherInit_ex", "EVP_CipherUpdate", "EVP_CipherFinal_ex", "EVP_CIPHER_CTX_ctrl", "EVP_sha256", "EVP_Digest", "HMAC"};
@@ -149,8 +149,8 @@ static int shared(const u8 secret[32], const u8 other[32], u8 out[32]) {
     return ok;
 }
 /* out has room for 16 bytes more than the text when it is sealed; opening gives 0 for a wrong seal */
-static int cipher(int seal, const u8 key[32], u64 count, const u8 *extra, size_t extra_n, const u8 *in, size_t n, u8 *out) {
-    static void *c;
+int cipher(int seal, const u8 key[32], u64 count, const u8 *extra, size_t extra_n, const u8 *in, size_t n, u8 *out) {
+    static _Thread_local void *c;
     u8 nonce[12] = {0};
     int k = 0, ok;
     if (!c) c = need(ssl.cipher_new());
@@ -264,6 +264,9 @@ typedef struct {
     int turns;                  /* how often somebody switched whether real sizes count, see SIZE */
     struct in_addr at;          /* where it was last */
     u64 session;                /* not 0: linked, the pointer goes over the edge without resistance */
+    int leads;                  /* it has linked us, so its loudspeaker and microphone are meant to be ours too */
+    int port, gives;            /* see SHARE */
+    u8 salt[16];
     Line *line;
 } Peer;
 typedef struct { u8 id[32]; char name[64], kind[12]; struct in_addr at; u64 seen; } Near;
@@ -289,14 +292,16 @@ struct Client {
     char token[33];
     u64 born;
     int hears;                  /* wants to be told */
+    int port;                   /* "share": where it listens, and what its keys are made with */
+    u8 salt[16];
     Client *next;
 };
 static Peer peer[16];
 static Near near_[16];
 static struct { u8 id[32]; char name[64], kind[12]; } blocked[32];
-static int peers, nears, blocks, on, clip = 1, awake = 1, width = 1920, height = 1080, density, natural, tcp = -1, udp = -1, net = -1, stop;
+static int peers, nears, blocks, on, clip = 1, awake = 1, gives = SPEAKER | MICROPHONE, follow = 1, has, locked, width = 1920, height = 1080, density, natural, tcp = -1, udp = -1, net = -1, stop;
 static Line *lines;
-static Client *clients;
+static Client *clients, *media;     /* media: "share" */
 static char my_name[64] = "PharOS";
 static u64 search_at;           /* when to look around next, 0: not at all */
 static int search_step;
@@ -309,7 +314,7 @@ static void save(void) {
     char id[65];
     FILE *f = fopen(HOME "/new", "w");
     if (!f) { perror("settings"); return; }
-    fprintf(f, "on %d\nclip %d\nawake %d\nscreen %d %d\ndensity %d\n", on, clip, awake, width, height, density);
+    fprintf(f, "on %d\nclip %d\nawake %d\ngives %d\nfollow %d\nscreen %d %d\ndensity %d\n", on, clip, awake, gives, follow, width, height, density);
     for (int i = 0; i < peers; i++) {
         hex(id, peer[i].id, 32);
         fprintf(f, "peer %s %s %s %d %d %d %s %s\n", id, peer[i].kind, SIDE[peer[i].side], peer[i].offset, peer[i].w, peer[i].h, inet_ntoa(peer[i].at), peer[i].name);
@@ -332,7 +337,7 @@ static void load(void) {
     while (fgets(text, sizeof text, f)) {
         int at = 0;
         text[strcspn(text, "\n")] = 0;
-        sscanf(text, "on %d", &on); sscanf(text, "clip %d", &clip); sscanf(text, "awake %d", &awake); sscanf(text, "screen %d %d", &width, &height); sscanf(text, "density %d", &density);
+        sscanf(text, "on %d", &on); sscanf(text, "clip %d", &clip); sscanf(text, "awake %d", &awake); sscanf(text, "gives %d", &gives); sscanf(text, "follow %d", &follow); sscanf(text, "screen %d %d", &width, &height); sscanf(text, "density %d", &density);
         if (peers) sscanf(text, "size %*s %d %d", &peer[peers - 1].density, &peer[peers - 1].turns);     /* of the one in the line above */
         Peer *p = &peer[peers];
         if (peers < (int)COUNT(peer) && sscanf(text, "peer %64s %11s %7s %d %d %d %15s %n", id, p->kind, side, &p->offset, &p->w, &p->h, ip, &at) == 7 && at && unhex(p->id, id, 32) && side_of(side) >= 0) {
@@ -376,7 +381,7 @@ static void tell(Client *c) {
     int real = 1;
     for (int i = 0; i < peers; i++) real &= ~peer[i].turns;
     hex(id, my_id, 32);
-    snprintf(text, sizeof text, "on %d\nclip %d\nawake %d\nreal %d\nscreen %d %d\nme %s %s\n", on, clip, awake, real, width, height, id, my_name); say_to(c, text);
+    snprintf(text, sizeof text, "on %d\nclip %d\nawake %d\nspeaker %d\nmicrophone %d\nfollow %d\nlends %d\nreal %d\nscreen %d %d\nme %s %s\n", on, clip, awake, !!(gives & SPEAKER), !!(gives & MICROPHONE), follow, !!media, real, width, height, id, my_name); say_to(c, text);
     for (int i = 0; i < peers; i++) {
         const Peer *p = &peer[i];
         hex(id, p->id, 32);
@@ -390,7 +395,36 @@ static void tell(Client *c) {
     }
     say_to(c, ".\n");
 }
-static void tell_all(void) { for (Client *c = clients; c; c = c->next) if (c->hears && !c->raw) tell(c); }
+/* A locked computer lends its loudspeakers, but nobody can hear or see through it. */
+static int given(void) { return gives & has & (locked ? SPEAKER : ~0); }
+/* the program for the sound: who is linked, where its own one listens, and the keys for there and back */
+static void share_key(u8 to[32], const u8 key[32], const u8 salt[16]) {
+    u8 text[21 + 16] = "pharos-connect-share ";
+    memcpy(text + 21, salt, 16);
+    ssl.hmac(ssl.sha256(), key, 32, text, sizeof text, to, NULL);
+}
+static void tell_media(void) {
+    int linked = 0;
+    if (!media) return;
+    for (int i = 0; i < peers; i++) {
+        const Peer *p = &peer[i];
+        char text[512], id[65], there[65], back[65];
+        u8 key[32];
+        if (!p->session || !online(p)) continue;
+        linked = 1;
+        if (!p->port) continue;
+        hex(id, p->id, 32);
+        share_key(key, p->line->noise.send, media->salt); hex(there, key, 32);
+        share_key(key, p->line->noise.recv, p->salt); hex(back, key, 32);
+        snprintf(text, sizeof text, "share %s %s %d %s %s %d %d %s\n", id, inet_ntoa(p->at), p->port, there, back, p->gives, p->leads && follow, p->name);
+        say_to(media, text);
+    }
+    char mine[16];
+    snprintf(mine, sizeof mine, ". %d\n", given());
+    say_to(media, mine);
+    if (!linked) media->over = 1;                       /* it ends then, and the desktop starts it anew for the next link */
+}
+static void tell_all(void) { tell_media(); for (Client *c = clients; c; c = c->next) if (c->hears && !c->raw) tell(c); }
 
 /* ---- the lines to the others */
 static void push_line(Line *l) {
@@ -608,9 +642,16 @@ static void make_code(Line *l) {
     snprintf(l->code, sizeof l->code, "%06u", ((u32)sum[0] << 24 | sum[1] << 16 | sum[2] << 8 | sum[3]) % 1000000);
 }
 static void send_size(const Peer *p) { if (online(p)) send_text(p->line, SIZE, "%d %d", metre(p), p->turns); }
+static void send_share(const Peer *p) {
+    char salt[33] = "0";
+    if (!online(p)) return;
+    if (media) hex(salt, media->salt, 16);
+    send_text(p->line, SHARE, "%d %s %d", media ? media->port : 0, salt, given());
+}
+static void share_all(void) { for (int i = 0; i < peers; i++) send_share(&peer[i]); tell_media(); }
 static void greet(const Peer *p) {
     send_text(p->line, HELLO, "pharos %d %d %016llx %s", width, height, (unsigned long long)p->session, my_name);
-    send_size(p);
+    send_size(p); send_share(p);
 }
 /* It takes more or less room than before, so it stays around the same middle. */
 static void refit(Peer *p, int before) { p->offset += (before - long_side(p, p->side)) / 2; }
@@ -628,7 +669,7 @@ static void measure(Peer *p, int its_density, int turns) {
 static void known(Line *l) {    /* this line is now the one to this peer */
     Peer *p = l->peer;
     if (p->line && p->line != l) p->line->over = 1;
-    p->line = l; p->at = far_end(l);
+    p->line = l; p->at = far_end(l); p->port = 0;
     setsockopt(l->fd, SOL_SOCKET, SO_KEEPALIVE, &(int){1}, sizeof(int));
     setsockopt(l->fd, IPPROTO_TCP, TCP_KEEPIDLE, &(int){20}, sizeof(int)); setsockopt(l->fd, IPPROTO_TCP, TCP_KEEPINTVL, &(int){5}, sizeof(int));
     setsockopt(l->fd, IPPROTO_TCP, TCP_KEEPCNT, &(int){4}, sizeof(int)); setsockopt(l->fd, IPPROTO_TCP, TCP_USER_TIMEOUT, &(int){20000}, sizeof(int));
@@ -735,7 +776,7 @@ static void message(Line *l, int what, char *text, size_t n) {
     case PUSH: if (sscanf(text, "%7s %d %d", side, &a, &b) == 3 && side_of(side) >= 0) say("pushed %s %d %d\n", side, a, b); break;
     case LINK:
         if (sscanf(text, "%16llx %7s %d", &session, side, &a) != 3 || !session || side_of(side) < 0) break;
-        p->session = session; p->side = side_of(side); p->offset = a;
+        p->session = session; p->side = side_of(side); p->offset = a; p->leads = 1;
         save(); tell_all();
         break;
     case UNLINK: unlink_peer(p); tell_all(); break;
@@ -747,6 +788,11 @@ static void message(Line *l, int what, char *text, size_t n) {
     case MARK: if (sscanf(text, "%7s %d %d %d", side, &a, &b, &third) == 4 && side_of(side) >= 0) say("marks %s %d %d %d\n", side, a, b, third); break;
     case DROP: if (guest == p) { tidy(token, sizeof token, text); say("drop %s\n", token); } break;
     case FORGET: remove_peer(p); break;
+    case SHARE:
+        if (sscanf(text, "%d %32s %d", &a, token, &b) != 3 || a < 0 || a > 65535 || (a && !unhex(p->salt, token, 16))) break;
+        p->port = a; p->gives = b;
+        tell_media();
+        break;
     case DATA:
         if (p->session && sscanf(text, "%32s %11s %llu %d %n", token, kind, &bytes, &a, &at) == 4 && at) {
             char name[128], id[65];
@@ -865,7 +911,13 @@ static void word(Client *c, char *text) {
     else if (!strcmp(verb, "picture")) snprintf(picture, sizeof picture, "%s", text + 8);
     else if (!strcmp(verb, "leave") && guest) guest_leaves(guest->side < TOP ? py : px);
     else if (!strcmp(verb, "at") && guest) { px = clamp(atof(w[1]), width - 1); py = clamp(atof(w[2]), height - 1); }
-    else if (!strcmp(verb, "listen")) { c->hears = 1; tell(c); }
+    else if (!strcmp(verb, "lock")) { locked = atoi(w[1]); share_all(); }
+    else if (!strcmp(verb, "has")) { has = atoi(w[1]); share_all(); }                                   /* which devices there are, see connect.h */
+    else if (!strcmp(verb, "media") && atoi(w[1]) > 0 && atoi(w[1]) < 65536 && unhex(c->salt, w[2], 16)) {       /* port salt */
+        if (media) media->over = 1;
+        media = c; c->port = atoi(w[1]);
+        share_all(); tell_all();
+    } else if (!strcmp(verb, "listen")) { c->hears = 1; tell(c); }
     else if (!strcmp(verb, "screen")) {
         const int x = atoi(w[1]), was = density;                /* width height natural-scrolling, the main screen: connector width height */
         char name[32] = "";
@@ -894,7 +946,7 @@ static void word(Client *c, char *text) {
     } else if (!strcmp(verb, "cross") && side >= 0) {       /* side place */
         Peer *to = beside(side, a);
         if (!to && (to = meant(side))) {
-            chance(&to->session, sizeof to->session);
+            chance(&to->session, sizeof to->session); to->leads = 0;
             stand(to, side, centred(to, side));
             send_text(to->line, LINK, "%016llx %s %d", (unsigned long long)to->session, SIDE[side ^ 1], theirs(to, -to->offset));
             tell_all();
@@ -913,7 +965,9 @@ static void word(Client *c, char *text) {
             save(); tell_all();
             return;
         }
-        int *key = !strcmp(w[1], "on") ? &on : !strcmp(w[1], "clip") ? &clip : !strcmp(w[1], "awake") ? &awake : NULL;
+        const int device = !strcmp(w[1], "speaker") ? SPEAKER : !strcmp(w[1], "microphone") ? MICROPHONE : 0;
+        if (device) { gives = a ? gives | device : gives & ~device; save(); share_all(); tell_all(); return; }
+        int *key = !strcmp(w[1], "on") ? &on : !strcmp(w[1], "clip") ? &clip : !strcmp(w[1], "awake") ? &awake : !strcmp(w[1], "follow") ? &follow : NULL;
         if (!key) return;
         *key = !!a; save();
         if (key == &on) turn();
@@ -950,7 +1004,7 @@ static void word(Client *c, char *text) {
         send_text(p->line, MARK, "%s %d %d %d", SIDE[s ^ 1], theirs(p, lie[0] - b), theirs(p, lie[1] - b), theirs(p, lie[2] - b));
     } else if (!strcmp(verb, "unlink")) { if (online(p)) send_raw(p->line, UNLINK, NULL, 0); unlink_peer(p); tell_all(); }
     else if (!strcmp(verb, "link") && online(p) && !p->session) {
-        chance(&p->session, sizeof p->session);
+        chance(&p->session, sizeof p->session); p->leads = 0;
         send_text(p->line, LINK, "%016llx %s %d", (unsigned long long)p->session, SIDE[p->side ^ 1], theirs(p, -p->offset));
         tell_all();
     } else if (!strcmp(verb, "forget") || !strcmp(verb, "block")) {
@@ -1005,7 +1059,7 @@ static int whole(int fd, void *data, size_t n, int out) {
     }
     return 1;
 }
-static int to_service(void) {
+int to_service(void) {
     const struct sockaddr_un a = {AF_UNIX, SOCKET};
     const int fd = socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
     if (connect(fd, (void *)&a, sizeof a)) die(SOCKET);
@@ -1139,14 +1193,17 @@ static void sweep(void) {       /* takes away what is over */
         } else if (*l->code) { *l->code = 0; tell_all(); }
         close(l->fd); wipe(&l->in); wipe(&l->out); free(l);
     }
+    int ended = 0;
     for (Client **at = &clients, *c; (c = *at);) {
         if (!c->over) { at = &c->next; continue; }
         *at = c->next;
         if (c->line) { c->line->client = NULL; if (c->line->out.n) c->line->born = now(); else c->line->over = 1; }
         /* the desktop has gone, so our mouse comes home */
         if (c == sender && host) { send_raw(host->line, BACK, NULL, 0); host = NULL; }
+        if (c == media) { media = NULL; ended = 1; }
         close(c->fd); wipe(&c->in); wipe(&c->out); free(c);
     }
+    if (ended) { share_all(); tell_all(); }
 }
 /* what the clock brings; returns how long there is nothing to do, -1: for ever */
 static int clock_work(void) {
@@ -1257,6 +1314,7 @@ int main(int n, char **arg) {
     signal(SIGPIPE, SIG_IGN);
     if (n >= 4 && !strcmp(arg[1], "give")) return give(n - 2, arg + 2);
     if (n == 5 && !strcmp(arg[1], "take")) return take(arg[2], arg[3], arg[4]);
+    if (n == 4 && !strcmp(arg[1], "share")) return share(arg + 2);
     sigaction(SIGTERM, &(struct sigaction){.sa_handler = quit}, NULL); sigaction(SIGINT, &(struct sigaction){.sa_handler = quit}, NULL);
     load_ssl();
     read_name();

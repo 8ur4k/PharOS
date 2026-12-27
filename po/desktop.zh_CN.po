@@ -1582,3 +1582,30 @@ msgstr "已阻止的电脑"
 
 msgid "They can no longer send requests."
 msgstr "它们无法再发送请求。"
+
+msgid "%s Speakers"
+msgstr "%s的扬声器"
+
+msgid "%s Microphone"
+msgstr "%s的麦克风"
+
+msgid "Main Computer’s Sound"
+msgstr "主电脑的声音"
+
+msgid "Share Speakers"
+msgstr "共享扬声器"
+
+msgid "Share Microphone"
+msgstr "共享麦克风"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "连接期间，其他电脑的扬声器和麦克风会显示在这台电脑的声音设置中。"
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "其他电脑连接到这台电脑时，声音会通过那台电脑的扬声器播放，App 会使用它的麦克风。你可以随时选取其他设备。"
+
+msgid "The other computers can play their sound on this one."
+msgstr "其他电脑可以在这台电脑上播放声音。"
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "其他电脑上的 App 可以使用这台电脑的麦克风，锁定时除外。"

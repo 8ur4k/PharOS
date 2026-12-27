@@ -1582,3 +1582,30 @@ msgstr "ブロックしたコンピュータ"
 
 msgid "They can no longer send requests."
 msgstr "要求を送信できなくなります。"
+
+msgid "%s Speakers"
+msgstr "%sのスピーカー"
+
+msgid "%s Microphone"
+msgstr "%sのマイク"
+
+msgid "Main Computer’s Sound"
+msgstr "メインコンピュータのサウンド"
+
+msgid "Share Speakers"
+msgstr "スピーカーを共有"
+
+msgid "Share Microphone"
+msgstr "マイクを共有"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "接続中は、ほかのコンピュータのスピーカーとマイクがこのコンピュータのサウンド設定に表示されます。"
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "ほかのコンピュータがこのコンピュータに接続すると、音はそのスピーカーから再生され、アプリはそのマイクを使用します。別の装置はいつでも選択できます。"
+
+msgid "The other computers can play their sound on this one."
+msgstr "ほかのコンピュータの音をこのコンピュータで再生できます。"
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "ほかのコンピュータのアプリがこのコンピュータのマイクを使用できます。ロック中は使用できません。"

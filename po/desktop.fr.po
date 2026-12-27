@@ -1583,3 +1583,30 @@ msgstr "Ordinateurs bloqués"
 
 msgid "They can no longer send requests."
 msgstr "Ils ne peuvent plus envoyer de demandes."
+
+msgid "%s Speakers"
+msgstr "Haut-parleurs de %s"
+
+msgid "%s Microphone"
+msgstr "Micro de %s"
+
+msgid "Main Computer’s Sound"
+msgstr "Son de l’ordinateur principal"
+
+msgid "Share Speakers"
+msgstr "Partager les haut-parleurs"
+
+msgid "Share Microphone"
+msgstr "Partager le micro"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Tant qu’ils sont connectés, les haut-parleurs et les micros des autres ordinateurs apparaissent dans les réglages du son de celui-ci."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Lorsqu’un autre ordinateur se connecte à celui-ci, le son sort de ses haut-parleurs et les apps utilisent son micro. Un autre appareil peut être choisi à tout moment."
+
+msgid "The other computers can play their sound on this one."
+msgstr "Les autres ordinateurs peuvent diffuser leur son sur celui-ci."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Les apps des autres ordinateurs peuvent utiliser le micro de celui-ci, sauf lorsqu’il est verrouillé."

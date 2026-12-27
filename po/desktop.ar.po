@@ -1587,3 +1587,30 @@ msgstr "أجهزة الكمبيوتر المحظورة"
 
 msgid "They can no longer send requests."
 msgstr "لم يعد بإمكانها إرسال طلبات."
+
+msgid "%s Speakers"
+msgstr "مكبرات صوت %s"
+
+msgid "%s Microphone"
+msgstr "ميكروفون %s"
+
+msgid "Main Computer’s Sound"
+msgstr "صوت الكمبيوتر الرئيسي"
+
+msgid "Share Speakers"
+msgstr "مشاركة مكبرات الصوت"
+
+msgid "Share Microphone"
+msgstr "مشاركة الميكروفون"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "ما دامت الأجهزة متصلة، تظهر مكبرات الصوت والميكروفونات الخاصة بها في إعدادات الصوت على هذا الجهاز."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "عندما يتصل كمبيوتر آخر بهذا الجهاز، يصدر الصوت من مكبرات صوته وتستخدم التطبيقات ميكروفونه. يمكن اختيار جهاز صوت آخر في أي وقت."
+
+msgid "The other computers can play their sound on this one."
+msgstr "يمكن للأجهزة الأخرى تشغيل صوتها على هذا الجهاز."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "يمكن للتطبيقات على الأجهزة الأخرى استخدام ميكروفون هذا الجهاز، إلا عندما يكون مقفلاً."

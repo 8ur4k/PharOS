@@ -1583,3 +1583,30 @@ msgstr "Αποκλεισμένοι υπολογιστές"
 
 msgid "They can no longer send requests."
 msgstr "Δεν μπορούν πλέον να στέλνουν αιτήματα."
+
+msgid "%s Speakers"
+msgstr "Ηχεία: %s"
+
+msgid "%s Microphone"
+msgstr "Μικρόφωνο: %s"
+
+msgid "Main Computer’s Sound"
+msgstr "Ήχος κύριου υπολογιστή"
+
+msgid "Share Speakers"
+msgstr "Κοινή χρήση ηχείων"
+
+msgid "Share Microphone"
+msgstr "Κοινή χρήση μικροφώνου"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Όσο είναι συνδεδεμένοι, τα ηχεία και τα μικρόφωνα των άλλων υπολογιστών εμφανίζονται στις ρυθμίσεις ήχου αυτού του υπολογιστή."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Όταν ένας άλλος υπολογιστής συνδέεται με αυτόν, ο ήχος ακούγεται από τα ηχεία εκείνου και οι εφαρμογές χρησιμοποιούν το μικρόφωνό του. Μπορείτε να επιλέξετε άλλη συσκευή ανά πάσα στιγμή."
+
+msgid "The other computers can play their sound on this one."
+msgstr "Οι άλλοι υπολογιστές μπορούν να αναπαράγουν τον ήχο τους σε αυτόν."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Οι εφαρμογές στους άλλους υπολογιστές μπορούν να χρησιμοποιούν το μικρόφωνο αυτού του υπολογιστή, εκτός αν είναι κλειδωμένος."

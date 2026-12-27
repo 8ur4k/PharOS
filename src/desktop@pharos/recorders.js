@@ -11,13 +11,14 @@ import St from 'gi://St';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import {CONNECT, listen} from './link.js';
 import {Board} from './mixer.js';
 import {appOf, family, run} from './util.js';
 
 const {CENTER} = Clutter.ActorAlign;
 const {VERTICAL} = Clutter.Orientation;
 const SIGNS = {mic: 'audio-input-microphone-symbolic', camera: 'camera-web-symbolic', screen: 'screen-shared-symbolic'};
-const REPLAY = 'pharos-replay';     // as sound.lua calls it
+const REPLAY = 'pharos-replay', OTHER = 'pharos-connect ';       // as sound.lua calls them; a linked computer, with its name
 const HOLDERS = ['sh', '-c', 'exec find /proc/[0-9]*/fd -maxdepth 1 -lname "/dev/video*" -printf "%h\\n"'];
 const RECORDER = '/usr/share/gnome-shell/org.gnome.Shell.Screencast';     // records for the shell
 const PATIENCE = 2000;      // ms an app gets to close its windows
@@ -130,7 +131,7 @@ export class Recorders {
         for (const {id, name, pid, mic, camera, screens = []} of [...this._heard, ...this._seen]) {
             if (id === REPLAY && quiet)
                 continue;
-            const recorder = screens.length > 0 && isRecorder(pid), app = id === REPLAY || recorder ? null : appOf(id, name, pid), key = app?.get_id() ?? id;
+            const recorder = screens.length > 0 && isRecorder(pid), app = id === REPLAY || id.startsWith(OTHER) || recorder ? null : appOf(id, name, pid), key = app?.get_id() ?? id;
             const user = users.get(key) ?? {id, app, pid, recorder, name: id === REPLAY ? 'Replay Buffer' : recorder ? _('Screen Recording') : app?.get_name() ?? name};
             if (id !== REPLAY) {
                 // a line for each, because that is what can be ended
@@ -150,15 +151,15 @@ export class Recorders {
     }
 
     _row(user) {
-        const {id, app, name, serial, recorder} = user, row = new St.BoxLayout({style_class: 'pharos-recorders-line'});
+        const {id, app, name, serial, recorder} = user, other = id.startsWith(OTHER), off = id === REPLAY || other, row = new St.BoxLayout({style_class: 'pharos-recorders-line'});
         const label = new St.BoxLayout({orientation: VERTICAL, x_expand: true, y_align: CENTER}), title = words('pharos-recorders-name');
         // a chosen part of the screen looks like a window to those who ask, and only the shell itself records one
-        const about = {screen: _('Entire Screen'), window: recorder ? null : _('Window')}[this._kinds[serial]];
+        const about = other ? 'PharOS Connect' : {screen: _('Entire Screen'), window: recorder ? null : _('Window')}[this._kinds[serial]];
         const picture = id === REPLAY ? new St.Icon({icon_name: 'pharos-replay-symbolic', icon_size: 20})
-            : app?.create_icon_texture(20) ?? new St.Icon({icon_name: recorder ? 'media-record-symbolic' : 'application-x-executable-symbolic', icon_size: 20});
+            : app?.create_icon_texture(20) ?? new St.Icon({icon_name: other ? 'computer-symbolic' : recorder ? 'media-record-symbolic' : 'application-x-executable-symbolic', icon_size: 20});
         const key = new St.Button({
-            label: serial ? _('Stop') : id === REPLAY ? _('Turn Off') : _('Quit'),
-            accessible_name: serial ? `${_('Stop')}, ${name}` : id === REPLAY ? _('Turn Off Replay Buffer') : _('Quit %s').format(name),
+            label: serial ? _('Stop') : off ? _('Turn Off') : _('Quit'),
+            accessible_name: serial ? `${_('Stop')}, ${name}` : other ? `${_('Turn Off')}, ${name}` : id === REPLAY ? _('Turn Off Replay Buffer') : _('Quit %s').format(name),
             style_class: 'pharos-control-key', can_focus: true, y_align: CENTER,
         });
         key.connect('clicked', () => {
@@ -188,6 +189,10 @@ export class Recorders {
         const {id, app, pid} = user;
         if (id === REPLAY) {
             new Gio.Settings({schema_id: 'org.gnome.shell.extensions.pharos.replay'}).set_boolean('enabled', false);
+            return;
+        }
+        if (id.startsWith(OTHER)) {
+            listen(CONNECT, this.actor, {}, () => {}, 'set microphone 0');
             return;
         }
         if (app?.get_n_windows())

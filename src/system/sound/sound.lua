@@ -71,7 +71,7 @@ function owner (node)
   local p = node.properties
   local side = SIDES [p ["media.class"]]
   if not side or p ["node.link-group"] or p ["stream.monitor"] == "true" or p ["stream.capture.sink"] == "true"
-      or p ["application.id"] == "org.gnome.VolumeControl" or p ["pharos.order"] then
+      or p ["application.id"] == "org.gnome.VolumeControl" or p ["pharos.order"] or p ["pharos.connect"] then
     return nil
   end
   if p ["media.role"] == "event" or p ["media.role"] == "Notification" then return "event", side, p end
@@ -167,6 +167,8 @@ function tell_recorders ()
         add (id, c, "mic")
       elseif node.properties ["pharos.order"] then
         add ("pharos-replay", node.properties, "mic")
+      elseif node.properties ["pharos.connect"] then
+        add ("pharos-connect " .. node.properties ["application.name"], node.properties, "mic")
       elseif node.properties ["media.class"] == "Stream/Input/Video" then
         local from = source_of (node)
         id, c = who (node)
@@ -415,6 +417,12 @@ SimpleEventHook {
   execute = tell_recorders
 }:register ()
 
+-- devices of linked computers, see connect/share.c
+function is_lent (name) return name:find ("^connect%.") ~= nil end
+function own_device (type)
+  for _, d in ipairs (order [type]) do if here [type][d.name] and not is_lent (d.name) then return d.name end end
+end
+
 -- the device chosen for the app, while it is connected; else the stream goes where all others go
 SimpleEventHook {
   name = "pharos/device",
@@ -425,6 +433,14 @@ SimpleEventHook {
     local node = si:get_associated_proxy ("node")
     local id, side = owner (node)
     local device = not target and id and apps [id] and apps [id][side] and apps [id][side].device
+    if node.properties ["pharos.connect"] then
+      -- what linked computers play here and hear from here: always the best device of our own, or it would go round and round
+      device = own_device (SIDES [props ["media.class"]] == "out" and "audio.sink" or "audio.source")
+      if not device then
+        event:stop_processing ()
+        return
+      end
+    end
     -- the microphone of Replay Buffer brings its own order along
     for name in (node.properties ["pharos.order"] or ""):gmatch ("[^,]+") do
       device = device or here ["audio.source"][name] and name
@@ -469,7 +485,9 @@ function tell_here ()
 end
 
 -- A device that is connected takes over from those below it in the order. A choice made by hand stays until then,
--- and until the chosen device goes; then the first one in the order is next.
+-- and until the chosen device goes; then the first one in the order is next. The devices of a computer that has linked
+-- this one take over at once, and when they go, what was chosen before comes back.
+left = {}                                            -- what the leading computer took the place of
 SimpleEventHook {
   name = "pharos/order",
   before = { "default-nodes/find-selected-default-node", "default-nodes/find-stored-default-node" },
@@ -484,7 +502,7 @@ SimpleEventHook {
     local key, devices, nodes = "default.configured." .. type, order [type], event:get_data ("available-nodes")
     local metadata = cutils.get_default_metadata_object ()
     local chosen = read (metadata:find (0, key)).name
-    local now, changed, new = {}, false, nil
+    local now, changed, new, leader = {}, false, nil, nil
     for _, node in ipairs (nodes and nodes:parse () or {}) do
       local name = node ["node.name"]
       if node ["media.class"] == CLASSES [type] and not is_feed (node) then
@@ -494,10 +512,12 @@ SimpleEventHook {
           changed = true
           if not before [name] then new = new or {}; new [name] = true end
           before [name] = nil
+          if node ["pharos.leads"] == "true" then leader = name end
         end
       end
     end
-    local gone = here [type][chosen] and not now [chosen]
+    -- one of another computer may also be left over from the last time this one was on
+    local gone = chosen and not now [chosen] and (here [type][chosen] or is_lent (chosen))
     for name in pairs (here [type]) do changed = changed or not now [name] end
     here [type] = now
     if changed then
@@ -509,7 +529,13 @@ SimpleEventHook {
     for i, d in ipairs (devices) do if now [d.name] then first = i break end end
     if not first then return end
     local top = devices [first].name
-    if gone or (new and new [top] and now [chosen] and first < place (devices, chosen)) then
+    if leader then
+      if chosen and not is_lent (chosen) then left [type] = chosen end
+      metadata:set (0, key, "Spa:String:JSON", Json.Object { ["name"] = leader }:to_string ())
+    elseif gone and now [left [type]] then
+      metadata:set (0, key, "Spa:String:JSON", Json.Object { ["name"] = left [type] }:to_string ())
+      left [type] = nil
+    elseif gone or (new and new [top] and now [chosen] and first < place (devices, chosen)) then
       metadata:set (0, key, "Spa:String:JSON", Json.Object { ["name"] = top }:to_string ())
     end
     -- above what was used earlier, below what is chosen now

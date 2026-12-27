@@ -124,6 +124,8 @@ export function controls(quick, pages, leave, show) {
         sound: level(sound, _('Sound'), 'audio-volume-high-symbolic', ['audio-volume-low-symbolic', 'audio-volume-high-symbolic'], pages.volume, quick._volumeOutput,
             () => round('audio-speakers-symbolic', _('Output'), () => show(pages.sound))),
         media: {group: sound, name: _('Now Playing'), icon: 'media-playback-start-symbolic', sizes: 'q', here: true, build: () => playing(leave)},
+        connectsound: {group: sound, name: _('Main Computer’s Sound'), icon: 'audio-speakers-symbolic', sizes: 'ms', here: reachable(CONNECT), ...serviceSwitch(CONNECT, 'follow')},
+        connectmic: {group: sound, name: _('Share Microphone'), icon: 'microphone-sensitivity-high-symbolic', sizes: 'ms', here: reachable(CONNECT), ...serviceSwitch(CONNECT, 'microphone')},
         microphone: {
             group: sound, name: _('Microphone'), icon: 'audio-input-microphone-symbolic', sizes: 'sm', here: !!input.stream,
             press: () => input.stream.change_is_muted(!input.stream.is_muted),

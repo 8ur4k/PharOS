@@ -1,4 +1,102 @@
 {
+ "0.8.0": {
+  "en": [
+   "PharOS Connect now also shares sound: while computers are connected, the speakers and microphones of each can be used on the others. When you connect to a computer, its sound comes to the one you sit at, and its apps hear your microphone.",
+   "What a computer shares is up to you, in Settings > PharOS Connect. The control center shows when another computer uses your microphone, and a locked computer never gives it."
+  ],
+  "ar": [
+   "يشارك PharOS Connect الصوت الآن أيضًا: ما دامت أجهزة الكمبيوتر متصلة، يمكن استخدام مكبرات الصوت والميكروفون في كل منها على الأجهزة الأخرى. عندما تتصل بكمبيوتر، يصل صوته إلى الجهاز الذي تجلس أمامه، وتسمع تطبيقاته الميكروفون الخاص بك.",
+   "أنت من يحدد ما يشاركه الكمبيوتر في الإعدادات > PharOS Connect. يعرض مركز التحكم متى يستخدم كمبيوتر آخر الميكروفون الخاص بك، ولا يتيحه الكمبيوتر المقفل أبدًا."
+  ],
+  "cs": [
+   "PharOS Connect nyní sdílí i zvuk: dokud jsou počítače připojené, lze reproduktory a mikrofon každého z nich používat na ostatních. Když se připojíte k počítači, jeho zvuk hraje na tom, u kterého sedíte, a jeho aplikace slyší váš mikrofon.",
+   "Co počítač sdílí, určujete v Nastavení > PharOS Connect. Ovládací centrum ukazuje, když váš mikrofon používá jiný počítač, a uzamčený počítač ho nikdy neposkytne."
+  ],
+  "da": [
+   "PharOS Connect deler nu også lyd: Så længe computere er forbundet, kan højttalerne og mikrofonen på hver af dem bruges på de andre. Når du opretter forbindelse til en computer, kommer dens lyd til den, du sidder ved, og dens apps hører din mikrofon.",
+   "Du bestemmer, hvad en computer deler, i Indstillinger > PharOS Connect. Kontrolcenteret viser, når en anden computer bruger din mikrofon, og en låst computer giver den aldrig fra sig."
+  ],
+  "de": [
+   "PharOS Connect teilt jetzt auch den Ton: Solange Computer verbunden sind, lassen sich Lautsprecher und Mikrofon jedes Computers auf den anderen verwenden. Verbindest du dich mit einem Computer, kommt sein Ton zu dem, an dem du sitzt, und seine Apps hören dein Mikrofon.",
+   "Was ein Computer teilt, bestimmst du unter Einstellungen > PharOS Connect. Das Kontrollzentrum zeigt, wenn ein anderer Computer dein Mikrofon verwendet, und ein gesperrter Computer gibt es nie her."
+  ],
+  "el": [
+   "Το PharOS Connect μοιράζεται πλέον και τον ήχο: όσο οι υπολογιστές είναι συνδεδεμένοι, τα ηχεία και το μικρόφωνο του καθενός μπορούν να χρησιμοποιηθούν στους άλλους. Όταν συνδέεστε σε έναν υπολογιστή, ο ήχος του έρχεται σε αυτόν όπου κάθεστε και οι εφαρμογές του ακούν το μικρόφωνό σας.",
+   "Εσείς επιλέγετε τι μοιράζεται ένας υπολογιστής, στις Ρυθμίσεις > PharOS Connect. Το κέντρο ελέγχου δείχνει πότε άλλος υπολογιστής χρησιμοποιεί το μικρόφωνό σας, και ένας κλειδωμένος υπολογιστής δεν το δίνει ποτέ."
+  ],
+  "es": [
+   "PharOS Connect ahora también comparte el sonido: mientras los ordenadores están conectados, los altavoces y el micrófono de cada uno se pueden usar en los demás. Cuando te conectas a un ordenador, su sonido llega al que tienes delante y sus apps oyen tu micrófono.",
+   "Tú decides qué comparte cada ordenador en Ajustes > PharOS Connect. El centro de control muestra cuándo otro ordenador usa tu micrófono, y un ordenador bloqueado nunca lo cede."
+  ],
+  "fi": [
+   "PharOS Connect jakaa nyt myös äänen: kun tietokoneet ovat yhteydessä, kunkin kaiuttimia ja mikrofonia voi käyttää muilla. Kun yhdistät tietokoneeseen, sen ääni kuuluu siitä koneesta, jonka ääressä istut, ja sen apit kuulevat mikrofonisi.",
+   "Päätät itse, mitä tietokone jakaa: Asetukset > PharOS Connect. Ohjauskeskus näyttää, kun toinen tietokone käyttää mikrofoniasi, eikä lukittu tietokone anna sitä koskaan."
+  ],
+  "fr": [
+   "PharOS Connect partage désormais aussi le son : tant que des ordinateurs sont connectés, les haut-parleurs et le micro de chacun sont utilisables sur les autres. Lorsque vous vous connectez à un ordinateur, son audio arrive sur celui devant lequel vous êtes, et ses apps entendent votre micro.",
+   "Vous choisissez ce qu’un ordinateur partage dans Réglages > PharOS Connect. Le centre de contrôle indique quand un autre ordinateur utilise votre micro, et un ordinateur verrouillé ne le donne jamais."
+  ],
+  "hu": [
+   "A PharOS Connect mostantól a hangot is megosztja: amíg a számítógépek csatlakoztatva vannak, mindegyik hangszórói és mikrofonja használható a többin. Ha csatlakozol egy számítógéphez, annak hangja azon szól, amelyik előtt ülsz, az appjai pedig a te mikrofonodat hallják.",
+   "Te döntöd el, mit oszt meg egy számítógép: Beállítások > PharOS Connect. A vezérlőközpont mutatja, ha egy másik számítógép a mikrofonodat használja, a zárolt számítógép pedig soha nem adja át."
+  ],
+  "it": [
+   "PharOS Connect ora condivide anche il suono: finché i computer sono connessi, gli altoparlanti e il microfono di ciascuno si possono usare sugli altri. Quando ti connetti a un computer, il suo suono arriva a quello che hai davanti e le sue app sentono il tuo microfono.",
+   "Decidi tu cosa condivide un computer in Impostazioni > PharOS Connect. Il centro di controllo mostra quando un altro computer usa il tuo microfono, e un computer bloccato non lo concede mai."
+  ],
+  "ja": [
+   "PharOS Connectでサウンドも共有できるようになりました。接続中は、それぞれのコンピュータのスピーカーとマイクをほかのコンピュータで使えます。コンピュータに接続すると、その音は目の前のコンピュータから聞こえ、アプリはあなたのマイクを使います。",
+   "何を共有するかは「設定」>「PharOS Connect」で選べます。ほかのコンピュータがマイクを使っているときはコントロールセンターに表示され、ロック中のコンピュータがマイクを提供することはありません。"
+  ],
+  "ko": [
+   "이제 PharOS Connect로 사운드도 공유합니다. 컴퓨터가 연결되어 있는 동안 각 컴퓨터의 스피커와 마이크를 다른 컴퓨터에서 사용할 수 있습니다. 컴퓨터에 연결하면 그 사운드가 지금 앞에 있는 컴퓨터에서 나오고, 그 앱은 사용자의 마이크를 듣습니다.",
+   "컴퓨터가 무엇을 공유할지는 설정 > PharOS Connect에서 선택합니다. 다른 컴퓨터가 마이크를 사용하면 제어 센터에 표시되며, 잠긴 컴퓨터는 마이크를 절대 제공하지 않습니다."
+  ],
+  "nb": [
+   "PharOS Connect deler nå også lyd: Så lenge datamaskiner er tilkoblet, kan høyttalerne og mikrofonen på hver av dem brukes på de andre. Når du kobler deg til en datamaskin, kommer lyden derfra til den du sitter ved, og appene der hører mikrofonen din.",
+   "Du bestemmer hva en datamaskin deler, i Innstillinger > PharOS Connect. Kontrollsenteret viser når en annen datamaskin bruker mikrofonen din, og en låst datamaskin gir den aldri fra seg."
+  ],
+  "nl": [
+   "PharOS Connect deelt nu ook geluid: zolang computers verbonden zijn, kun je de luidsprekers en microfoon van elke computer op de andere gebruiken. Maak je verbinding met een computer, dan komt het geluid daarvan naar de computer waar je achter zit en horen de apps jouw microfoon.",
+   "Wat een computer deelt, bepaal je in Instellingen > PharOS Connect. Het bedieningspaneel laat zien wanneer een andere computer je microfoon gebruikt, en een vergrendelde computer geeft die nooit vrij."
+  ],
+  "pl": [
+   "PharOS Connect udostępnia teraz także dźwięk: dopóki komputery są połączone, głośników i mikrofonu każdego z nich można używać na pozostałych. Gdy połączysz się z komputerem, jego dźwięk słychać na tym, przy którym siedzisz, a jego aplikacje słyszą Twój mikrofon.",
+   "O tym, co udostępnia komputer, decydujesz w Ustawienia > PharOS Connect. Centrum sterowania pokazuje, gdy inny komputer używa Twojego mikrofonu, a zablokowany komputer nigdy go nie udostępnia."
+  ],
+  "pt": [
+   "O PharOS Connect agora também partilha o som: enquanto os computadores estão ligados, os altifalantes e o microfone de cada um podem ser usados nos outros. Quando se liga a um computador, o som dele chega àquele em que está, e as apps dele ouvem o seu microfone.",
+   "É você que escolhe o que um computador partilha, em Definições > PharOS Connect. A central de controlo mostra quando outro computador usa o seu microfone, e um computador bloqueado nunca o cede."
+  ],
+  "pt_BR": [
+   "O PharOS Connect agora também compartilha o som: enquanto os computadores estão conectados, os alto-falantes e o microfone de cada um podem ser usados nos outros. Quando você se conecta a um computador, o som dele chega àquele em que você está, e os apps dele ouvem o seu microfone.",
+   "Você escolhe o que um computador compartilha em Ajustes > PharOS Connect. A central de controle mostra quando outro computador usa o seu microfone, e um computador bloqueado nunca o cede."
+  ],
+  "ru": [
+   "PharOS Connect теперь передаёт и звук: пока компьютеры подключены, динамики и микрофон каждого можно использовать на остальных. Когда Вы подключаетесь к компьютеру, его звук слышен на том, за которым Вы сидите, а его приложения слышат Ваш микрофон.",
+   "Чем делится компьютер, Вы выбираете в Настройках > PharOS Connect. Пункт управления показывает, когда другой компьютер использует Ваш микрофон, а заблокированный компьютер никогда его не передаёт."
+  ],
+  "sv": [
+   "PharOS Connect delar nu även ljud: så länge datorer är anslutna kan högtalarna och mikrofonen på var och en användas på de andra. När du ansluter till en dator kommer dess ljud till den du sitter vid, och dess appar hör din mikrofon.",
+   "Du bestämmer vad en dator delar i Inställningar > PharOS Connect. Kontrollcentret visar när en annan dator använder din mikrofon, och en låst dator lämnar aldrig ut den."
+  ],
+  "tr": [
+   "PharOS Connect artık sesi de paylaşıyor: bilgisayarlar bağlıyken her birinin hoparlörü ve mikrofonu diğerlerinde kullanılabilir. Bir bilgisayara bağlandığında onun sesi başında oturduğun bilgisayardan gelir, uygulamaları senin mikrofonunu duyar.",
+   "Bir bilgisayarın neyi paylaşacağını Ayarlar > PharOS Connect bölümünde sen seçersin. Başka bir bilgisayar mikrofonunu kullanınca denetim merkezi bunu gösterir; kilitli bilgisayar mikrofonunu hiç vermez."
+  ],
+  "uk": [
+   "PharOS Connect тепер передає і звук: поки компʼютери підʼєднано, динаміки та мікрофон кожного можна використовувати на інших. Коли ви підʼєднуєтеся до компʼютера, його звук лунає на тому, за яким ви сидите, а його програми чують ваш мікрофон.",
+   "Чим ділиться компʼютер, ви вибираєте в Параметрах > PharOS Connect. Центр керування показує, коли інший компʼютер використовує ваш мікрофон, а замкнений компʼютер ніколи його не надає."
+  ],
+  "zh_CN": [
+   "PharOS Connect 现在也能共享声音：电脑相互连接期间，每台电脑的扬声器和麦克风都可在其他电脑上使用。连接到一台电脑时，它的声音会从你面前的电脑播放，它的 App 会使用你的麦克风。",
+   "电脑共享哪些内容，由你在“设置”>“PharOS Connect”中决定。其他电脑使用你的麦克风时，控制中心会显示；锁定的电脑绝不会提供麦克风。"
+  ],
+  "zh_TW": [
+   "PharOS Connect 現在也能分享聲音：電腦相互連線期間，每部電腦的喇叭和麥克風都可在其他電腦上使用。連接到一部電腦時，它的聲音會從你面前的電腦播放，它的 App 會使用你的麥克風。",
+   "電腦要分享哪些內容，由你在「設定」>「PharOS Connect」中決定。其他電腦使用你的麥克風時，控制中心會顯示；鎖定的電腦絕不會提供麥克風。"
+  ]
+ },
  "0.7.0": {
   "en": [
    "Files dragged between two computers get through however quick the hand is, show their name, and stay in sight when you bring them back.",

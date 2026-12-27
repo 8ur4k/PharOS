@@ -213,7 +213,7 @@ msgid "Search"
 msgstr "Пошук"
 
 msgid "About This Computer"
-msgstr "Про цей комп’ютер"
+msgstr "Про цей компʼютер"
 
 msgid "System Settings…"
 msgstr "Системні параметри…"
@@ -576,7 +576,7 @@ msgid "Bluetooth Not Available"
 msgstr "Bluetooth недоступний"
 
 msgid "PharOS found no Bluetooth on this computer."
-msgstr "PharOS не знайшла Bluetooth на цьому комп’ютері."
+msgstr "PharOS не знайшла Bluetooth на цьому компʼютері."
 
 msgid "Wallpaper"
 msgstr "Шпалери"
@@ -685,7 +685,7 @@ msgid "HTTP and HTTPS connections of the chosen apps go out with the methods bel
 msgstr "З’єднання HTTP і HTTPS вибраних програм надсилаються наведеними нижче методами."
 
 msgid "HTTP and HTTPS connections of the whole computer go out with the methods below."
-msgstr "З’єднання HTTP і HTTPS усього комп’ютера надсилаються наведеними нижче методами."
+msgstr "Зʼєднання HTTP і HTTPS усього компʼютера надсилаються наведеними нижче методами."
 
 msgid "Your internet works without it"
 msgstr "Інтернет працює без нього"
@@ -790,7 +790,7 @@ msgid "Start automatically"
 msgstr "Запускати автоматично"
 
 msgid "On after every start of the computer, even if you had turned it off."
-msgstr "Вмикається під час кожного запуску комп’ютера, навіть якщо ви його вимикали."
+msgstr "Вмикається під час кожного запуску компʼютера, навіть якщо ви його вимикали."
 
 msgid "Verify"
 msgstr "Перевірити"
@@ -808,7 +808,7 @@ msgid "Applies to"
 msgstr "Застосовувати"
 
 msgid "Whole computer"
-msgstr "До всього комп’ютера"
+msgstr "До всього компʼютера"
 
 msgid "Chosen apps"
 msgstr "До вибраних програм"
@@ -910,7 +910,7 @@ msgid "Block QUIC (HTTP/3)"
 msgstr "Блокувати QUIC (HTTP/3)"
 
 msgid "Browsers then use TCP; the methods work only there. Applies only to the whole computer."
-msgstr "Тоді браузери використовують TCP, де методи працюють. Застосовується лише до всього комп’ютера."
+msgstr "Тоді браузери використовують TCP, де методи працюють. Застосовується лише до всього компʼютера."
 
 msgid "Sites Added by Hand"
 msgstr "Сайти, додані вручну"
@@ -973,7 +973,7 @@ msgid "Connected"
 msgstr "Під’єднано"
 
 msgid "Not Connected"
-msgstr "Не під’єднано"
+msgstr "Не підʼєднано"
 
 msgid "Bluetooth"
 msgstr "Bluetooth"
@@ -1174,7 +1174,7 @@ msgid "Point at a part to see what it is and how warm it is."
 msgstr "Наведіть вказівник на компонент, щоб побачити, що це і яка в нього температура."
 
 msgid "The model of this computer is not known, so there is no heat map."
-msgstr "Модель цього комп’ютера невідома, тому теплової карти немає."
+msgstr "Модель цього компʼютера невідома, тому теплової карти немає."
 
 msgid "Account"
 msgstr "Обліковий запис"
@@ -1193,7 +1193,7 @@ msgid "Remove the password?"
 msgstr "Вилучити пароль?"
 
 msgid "Without a password, anyone can use this computer, and apps can get administrator access without asking."
-msgstr "Без пароля цим комп’ютером може користуватися будь-хто, а програми можуть без запиту отримати права адміністратора."
+msgstr "Без пароля цим компʼютером може користуватися будь-хто, а програми можуть без запиту отримати права адміністратора."
 
 msgid "Remove Password…"
 msgstr "Вилучити пароль…"
@@ -1584,3 +1584,30 @@ msgstr "Заблоковані компʼютери"
 
 msgid "They can no longer send requests."
 msgstr "Вони більше не можуть надсилати запити."
+
+msgid "%s Speakers"
+msgstr "Динаміки: %s"
+
+msgid "%s Microphone"
+msgstr "Мікрофон: %s"
+
+msgid "Main Computer’s Sound"
+msgstr "Звук головного компʼютера"
+
+msgid "Share Speakers"
+msgstr "Спільний доступ до динаміків"
+
+msgid "Share Microphone"
+msgstr "Спільний доступ до мікрофона"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Поки компʼютери підʼєднано, їхні динаміки та мікрофони відображаються в параметрах звуку цього компʼютера."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Коли інший компʼютер підʼєднується до цього, звук відтворюється через його динаміки, а програми використовують його мікрофон. Будь-коли можна вибрати інший пристрій."
+
+msgid "The other computers can play their sound on this one."
+msgstr "Інші компʼютери можуть відтворювати свій звук на цьому компʼютері."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Програми на інших компʼютерах можуть використовувати мікрофон цього компʼютера, якщо його не замкнено."

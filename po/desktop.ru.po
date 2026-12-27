@@ -1584,3 +1584,30 @@ msgstr "Заблокированные компьютеры"
 
 msgid "They can no longer send requests."
 msgstr "Они больше не могут отправлять запросы."
+
+msgid "%s Speakers"
+msgstr "Динамики: %s"
+
+msgid "%s Microphone"
+msgstr "Микрофон: %s"
+
+msgid "Main Computer’s Sound"
+msgstr "Звук главного компьютера"
+
+msgid "Share Speakers"
+msgstr "Общий доступ к динамикам"
+
+msgid "Share Microphone"
+msgstr "Общий доступ к микрофону"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Пока компьютеры подключены, их динамики и микрофоны отображаются в настройках звука этого компьютера."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Когда другой компьютер подключается к этому, звук воспроизводится через его динамики, а приложения используют его микрофон. В любой момент можно выбрать другое устройство."
+
+msgid "The other computers can play their sound on this one."
+msgstr "Другие компьютеры могут воспроизводить свой звук на этом компьютере."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Приложения на других компьютерах могут использовать микрофон этого компьютера, если он не заблокирован."

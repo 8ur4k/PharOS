@@ -1583,3 +1583,30 @@ msgstr "Computer bloccati"
 
 msgid "They can no longer send requests."
 msgstr "Non possono più inviare richieste."
+
+msgid "%s Speakers"
+msgstr "Altoparlanti di %s"
+
+msgid "%s Microphone"
+msgstr "Microfono di %s"
+
+msgid "Main Computer’s Sound"
+msgstr "Suono del computer principale"
+
+msgid "Share Speakers"
+msgstr "Condividi altoparlanti"
+
+msgid "Share Microphone"
+msgstr "Condividi microfono"
+
+msgid "While they are connected, the speakers and microphones of the other computers appear in the sound settings of this one."
+msgstr "Finché sono connessi, gli altoparlanti e i microfoni degli altri computer compaiono nelle impostazioni del suono di questo."
+
+msgid "When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."
+msgstr "Quando un altro computer si connette a questo, il suono esce dai suoi altoparlanti e le app usano il suo microfono. È possibile scegliere un altro dispositivo in qualsiasi momento."
+
+msgid "The other computers can play their sound on this one."
+msgstr "Gli altri computer possono riprodurre il loro suono su questo."
+
+msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
+msgstr "Le app sugli altri computer possono usare il microfono di questo, tranne quando è bloccato."
