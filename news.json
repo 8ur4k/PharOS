@@ -1,4 +1,102 @@
 {
+ "0.5.1": {
+  "en": [
+   "Discord can share the screen again on computers with both Intel and AMD graphics. The AMD graphics card now does the work for videos, not the processor.",
+   "Macs no longer stay stuck at their slowest speed when they get warm. In long calls, power is saved earlier."
+  ],
+  "ar": [
+   "يمكن لـ Discord مشاركة الشاشة مجددًا على أجهزة الكمبيوتر المزودة برسومات Intel وAMD معًا. تتولى بطاقة رسومات AMD الآن معالجة الفيديو بدلًا من المعالج.",
+   "لم تعد أجهزة Mac تعلق عند أبطأ سرعة لها عندما تسخن. وفي المكالمات الطويلة يبدأ توفير الطاقة في وقت أبكر."
+  ],
+  "cs": [
+   "Discord může na počítačích s grafikou Intel i AMD znovu sdílet obrazovku. Video teď zpracovává grafická karta AMD, ne procesor.",
+   "Macy už po zahřátí nezůstávají na své nejnižší rychlosti. Při dlouhých hovorech se energie šetří dříve."
+  ],
+  "da": [
+   "Discord kan igen dele skærmen på computere med både Intel- og AMD-grafik. AMD-grafikkortet klarer nu arbejdet med video i stedet for processoren.",
+   "Mac-computere sidder ikke længere fast på deres laveste hastighed, når de bliver varme. Under lange opkald spares der strøm tidligere."
+  ],
+  "de": [
+   "Discord kann den Bildschirm auf Computern mit Intel- und AMD-Grafik wieder teilen. Die Arbeit für Videos übernimmt jetzt die AMD-Grafikkarte statt des Prozessors.",
+   "Warm gewordene Macs bleiben nicht mehr bei ihrer niedrigsten Geschwindigkeit hängen. Bei langen Anrufen wird früher Strom gespart."
+  ],
+  "el": [
+   "Το Discord μπορεί ξανά να μοιράζεται την οθόνη σε υπολογιστές με γραφικά Intel και AMD μαζί. Την εργασία για τα βίντεο την κάνει πλέον η κάρτα γραφικών AMD και όχι ο επεξεργαστής.",
+   "Τα Mac δεν μένουν πλέον κολλημένα στη χαμηλότερη ταχύτητά τους όταν ζεσταίνονται. Στις μεγάλες κλήσεις η εξοικονόμηση ενέργειας ξεκινά νωρίτερα."
+  ],
+  "es": [
+   "Discord puede volver a compartir la pantalla en ordenadores con gráficos Intel y AMD. Ahora es la tarjeta gráfica AMD la que procesa los vídeos, y no el procesador.",
+   "Los Mac ya no se quedan atascados en su velocidad más baja cuando se calientan. En las llamadas largas se ahorra energía antes."
+  ],
+  "fi": [
+   "Discord voi taas jakaa näytön tietokoneissa, joissa on sekä Intelin että AMD:n grafiikka. Videot käsittelee nyt AMD-näytönohjain eikä prosessori.",
+   "Macit eivät enää jää jumiin hitaimpaan nopeuteensa, kun ne lämpenevät. Pitkissä puheluissa virtaa säästetään aiemmin."
+  ],
+  "fr": [
+   "Discord peut à nouveau partager l’écran sur les ordinateurs dotés à la fois de graphismes Intel et AMD. C’est désormais la carte graphique AMD qui traite les vidéos, et non le processeur.",
+   "Les Mac ne restent plus bloqués à leur vitesse la plus basse lorsqu’ils chauffent. Lors des longs appels, l’énergie est économisée plus tôt."
+  ],
+  "hu": [
+   "A Discord újra meg tudja osztani a képernyőt az Intel és AMD grafikával is rendelkező számítógépeken. A videókat most az AMD grafikus kártya dolgozza fel, nem a processzor.",
+   "A Macek már nem ragadnak a legalacsonyabb sebességükön, amikor felmelegszenek. Hosszú hívásoknál hamarabb kezdődik az energiatakarékosság."
+  ],
+  "it": [
+   "Discord può di nuovo condividere lo schermo sui computer con grafica sia Intel sia AMD. Ora è la scheda grafica AMD a elaborare i video, non il processore.",
+   "I Mac non restano più bloccati alla velocità più bassa quando si scaldano. Nelle chiamate lunghe il risparmio energetico inizia prima."
+  ],
+  "ja": [
+   "IntelとAMDの両方のグラフィックスを搭載したコンピュータで、Discordが再び画面を共有できるようになりました。ビデオの処理は、プロセッサではなくAMDのグラフィックカードが行います。",
+   "Macが熱くなっても、最も遅い速度のままになることがなくなりました。長時間の通話では、より早く省電力になります。"
+  ],
+  "ko": [
+   "Intel과 AMD 그래픽이 모두 있는 컴퓨터에서 Discord가 다시 화면을 공유할 수 있습니다. 이제 비디오는 프로세서 대신 AMD 그래픽 카드가 처리합니다.",
+   "Mac이 뜨거워져도 더 이상 가장 느린 속도에 머물지 않습니다. 긴 통화에서는 전력을 더 일찍 절약합니다."
+  ],
+  "nb": [
+   "Discord kan dele skjermen igjen på datamaskiner med både Intel- og AMD-grafikk. AMD-skjermkortet gjør nå arbeidet med video i stedet for prosessoren.",
+   "Macer blir ikke lenger stående på sin laveste hastighet når de blir varme. I lange samtaler spares det strøm tidligere."
+  ],
+  "nl": [
+   "Discord kan het scherm weer delen op computers met zowel Intel- als AMD-graphics. De grafische kaart van AMD doet nu het werk voor video’s in plaats van de processor.",
+   "Macs blijven niet meer op hun laagste snelheid hangen wanneer ze warm worden. Tijdens lange gesprekken wordt eerder energie bespaard."
+  ],
+  "pl": [
+   "Discord znów może udostępniać ekran na komputerach z grafiką Intel i AMD. Wideo przetwarza teraz karta graficzna AMD, a nie procesor.",
+   "Maki nie pozostają już na najniższej prędkości, gdy się nagrzeją. Podczas długich rozmów energia jest oszczędzana wcześniej."
+  ],
+  "pt": [
+   "O Discord volta a poder partilhar o ecrã em computadores com gráficos Intel e AMD. É agora a placa gráfica AMD que trata dos vídeos, e não o processador.",
+   "Os Mac já não ficam presos à velocidade mais baixa quando aquecem. Nas chamadas longas, a energia é poupada mais cedo."
+  ],
+  "pt_BR": [
+   "O Discord pode compartilhar a tela novamente em computadores com gráficos Intel e AMD. Agora é a placa de vídeo AMD que processa os vídeos, e não o processador.",
+   "Os Macs não ficam mais presos na velocidade mais baixa quando esquentam. Em chamadas longas, a economia de energia começa mais cedo."
+  ],
+  "ru": [
+   "Discord снова может показывать экран на компьютерах с графикой Intel и AMD одновременно. Видео теперь обрабатывает видеокарта AMD, а не процессор.",
+   "Mac больше не застревает на самой низкой скорости при нагреве. Во время долгих звонков энергия начинает экономиться раньше."
+  ],
+  "sv": [
+   "Discord kan dela skärmen igen på datorer med både Intel- och AMD-grafik. AMD-grafikkortet sköter nu arbetet med video i stället för processorn.",
+   "Mac-datorer fastnar inte längre på sin lägsta hastighet när de blir varma. Under långa samtal sparas energi tidigare."
+  ],
+  "tr": [
+   "Discord, hem Intel hem AMD grafikleri olan bilgisayarlarda ekranı yeniden paylaşabilir. Videolarla ilgili işi artık işlemci değil, AMD ekran kartı yapar.",
+   "Mac'ler ısındığında artık en düşük hızlarında takılı kalmaz. Uzun görüşmelerde güç tasarrufu daha erken başlar."
+  ],
+  "uk": [
+   "Discord знову може показувати екран на комп’ютерах із графікою Intel та AMD одночасно. Відео тепер обробляє відеокарта AMD, а не процесор.",
+   "Mac більше не застрягає на найнижчій швидкості, коли нагрівається. Під час довгих дзвінків енергія починає заощаджуватися раніше."
+  ],
+  "zh_CN": [
+   "在同时配备 Intel 和 AMD 显卡的电脑上，Discord 又可以共享屏幕了。视频现在由 AMD 显卡处理，而不是处理器。",
+   "Mac 发热时不再一直停留在最低速度。长时间通话时会更早开始省电。"
+  ],
+  "zh_TW": [
+   "在同時配備 Intel 和 AMD 顯示卡的電腦上，Discord 又可以分享螢幕了。影片現在由 AMD 顯示卡處理，而不是處理器。",
+   "Mac 發熱時不再一直停留在最低速度。長時間通話時會更早開始省電。"
+  ]
+ },
  "0.5.0": {
   "en": [
    "If the screen, a window or part of the screen is recorded or shared, one icon shows it beside those for the microphone and the camera. Control Center says who it is and what they see, and stops it there.",

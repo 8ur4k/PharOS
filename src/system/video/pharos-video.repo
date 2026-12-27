@@ -13,3 +13,19 @@ gpgkey=file:///usr/share/pharos/rpmfusion.key
 gpgcheck=1
 includepkgs=intel-media-driver
 skip_if_unavailable=1
+
+[pharos-video-amd]
+name=RPM Fusion for Fedora $releasever - Video on AMD graphics
+metalink=https://mirrors.rpmfusion.org/metalink?repo=free-fedora-$releasever&arch=$basearch
+gpgkey=file:///usr/share/pharos/rpmfusion-free.key
+gpgcheck=1
+includepkgs=mesa-va-drivers-freeworld
+skip_if_unavailable=1
+
+[pharos-video-amd-updates]
+name=RPM Fusion for Fedora $releasever - Video on AMD graphics - Updates
+metalink=https://mirrors.rpmfusion.org/metalink?repo=free-fedora-updates-released-$releasever&arch=$basearch
+gpgkey=file:///usr/share/pharos/rpmfusion-free.key
+gpgcheck=1
+includepkgs=mesa-va-drivers-freeworld
+skip_if_unavailable=1

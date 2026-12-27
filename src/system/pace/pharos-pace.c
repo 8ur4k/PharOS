@@ -2,10 +2,12 @@
 // processor or, on a Mac, its firmware pulls the brake, and then everything stutters for minutes. This program sees the
 // brake coming and saves where nobody notices it: the processor no longer runs at its highest speeds for work that can
 // wait, a graphics card of AMD that has little to do leaves out the steps that cost the most, and the desktop draws its glass more simply.
+// The first two it also does while it is still cool, as soon as light work goes on and on, such as a video call:
+// otherwise the processor runs at its highest speed for a little drawing and uses many times the power.
 // When the computer has been calm for a while, everything is as before.
 //   pharos-pace        looks after the computer until it is stopped, or ends at once where there is nothing to do
 //   pharos-pace back   puts everything back
-// While it saves, there is the file /run/pharos-pace/strained; the desktop looks at it.
+// While it is too hot, there is the file /run/pharos-pace/strained; the desktop looks at it.
 #define _GNU_SOURCE
 #include <glob.h>
 #include <math.h>
@@ -20,6 +22,7 @@
 #define CALM 20        // degrees below the limit at which it is over; some computers never get much colder
 #define LASTING 15     // seconds it has to be hot: a short piece of work should be done quickly
 #define PATIENCE 20    // seconds it has to be calm
+#define WORK 0.5       // so many busy cores are light work and not just a computer that waits
 #define CARD_LESS 3    // so many of its upper steps a card leaves out
 #define BUSY 80        // percent from which on what a card may do is too little
 #define BUSY_FOLLOW 6.0
@@ -129,8 +132,10 @@ static void hold_processor(const char *path, int hold) {
   if (read_text(path, text, sizeof text) && !strcmp(text, hold ? "balance_performance" : "balance_power"))
     write_text(path, hold ? "balance_power" : "balance_performance");
 }
+// STEADY: light work goes on and on, STRAINED: too hot
+enum { AT_EASE, STEADY, STRAINED };
 static void save(int hold) {
-  if (hold) write_text(SIGN, "");
+  if (hold == STRAINED) write_text(SIGN, ""); else unlink(SIGN);
   // on battery the system itself has chosen the sparing word
   char profile[64] = "";
   read_text("/etc/tuned/active_profile", profile, sizeof profile);
@@ -138,22 +143,36 @@ static void save(int hold) {
   if (hold) return;
   each(CARDS, hold_card, FREE);
   held = FREE;
-  unlink(SIGN);
+}
+// how many cores were busy on average since the last call
+static double working(void) {
+  static double before_busy, before_all;
+  double t[8] = {0}, all = 0;
+  FILE *f = fopen("/proc/stat", "re");
+  if (!f) return 0;
+  if (fscanf(f, "cpu %lf %lf %lf %lf %lf %lf %lf %lf", t, t + 1, t + 2, t + 3, t + 4, t + 5, t + 6, t + 7) != 8) t[0] = 0;
+  fclose(f);
+  for (int i = 0; i < 8; i++) all += t[i];
+  const double busy = all - t[3] - t[4], share = all > before_all ? (busy - before_busy) / (all - before_all) : 0;
+  before_busy = busy; before_all = all;
+  return share * sysconf(_SC_NPROCESSORS_ONLN);
 }
 
 int main(int argc, char **argv) {
-  int strained = !access(SIGN, F_OK);
-  if (argc > 1 && !strcmp(argv[1], "back")) {
-    if (strained) { held = SPARING; save(0); }
-    return 0;
+  if (argc > 1 && !strcmp(argv[1], "back")) { held = SPARING; save(AT_EASE); return 0; }
+  // while the computer starts, the drivers can come later than this program, on a Mac the one for its firmware last
+  const int mac = !access("/sys/bus/acpi/devices/APP0001:00", F_OK);
+  for (int i = 0; i < 20; i++) {
+    find_sensors();
+    if (*heat_now && (loop_count || !mac)) break;
+    sleep(LOOK);
   }
-  // while the computer starts, the drivers can come later than this program
-  for (int i = 0; i < 20 && !*heat_now; i++) { find_sensors(); if (!*heat_now) sleep(LOOK); }
   if (!*heat_now) return 0;
 
   double heat = read_number(heat_now) / 1000, slowed = read_number(slowed_time);
-  double busy = 0;
-  int hot = 0, calm = 0, enough = LOWEST, pause = LOOK;
+  const double cores = sysconf(_SC_NPROCESSORS_ONLN);
+  double busy = 0, work = working();
+  int state = access(SIGN, F_OK) ? AT_EASE : STRAINED, hot = 0, calm = 0, steady = 0, idle = 0, enough = LOWEST, pause = LOOK;
   for (;;) {
     sleep(pause);
     const double now = read_number(heat_now) / 1000, longer = read_number(slowed_time);
@@ -172,9 +191,17 @@ int main(int argc, char **argv) {
     // the firmware of a Mac does not let go for minutes, so that comes first
     hot = brake ? LASTING : near ? hot + pause : 0;
     calm = far ? calm + pause : 0;
-    if (!strained && hot >= LASTING) { strained = 1; calm = 0; enough = LOWEST; busy = -1; save(1); }
-    else if (strained && calm >= PATIENCE) { strained = 0; save(0); }
-    if (strained) {
+    // more than half of the cores: somebody waits for heavy work, which should be done quickly while it is cool
+    work = working();
+    steady = work > WORK && work < cores / 2 ? steady + pause : 0;
+    idle = work < WORK / 2 ? idle + pause : 0;
+    const int before = state;
+    if (state < STRAINED && hot >= LASTING) { state = STRAINED; calm = 0; enough = LOWEST; }
+    else if (state == STRAINED && calm >= PATIENCE) { state = STEADY; enough = SPARING; idle = 0; }
+    else if (state == AT_EASE && steady >= LASTING) { state = STEADY; enough = SPARING; idle = 0; }
+    else if (state == STEADY && (idle >= PATIENCE || work >= cores / 2)) { state = AT_EASE; steady = 0; }
+    if (state != before) { if (state > before) busy = -1; save(state); }
+    if (state) {
       // a game needs the whole card, also when it is hot; what was too little once is not tried again until all is calm
       busiest = 0;
       each(CARDS, ask_card, 0);
@@ -183,6 +210,6 @@ int main(int argc, char **argv) {
       const int hold = busy > (held ? BUSY : BUSY / 2) && held < LOWEST ? FREE : enough;
       if (hold != held) { each(CARDS, hold_card, hold); held = hold; busy = BUSY / 2; }
     }
-    pause = strained || !far ? LOOK : 2 * LOOK;
+    pause = state || !far || work > WORK ? LOOK : 2 * LOOK;
   }
 }
