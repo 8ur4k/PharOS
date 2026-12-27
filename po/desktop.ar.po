@@ -1488,3 +1488,93 @@ msgstr "إخفاء مؤشرات الخصوصية"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "عندئذٍ لا يُظهر Replay Buffer أيقونتي الميكروفون والشاشة في شريط القائمة. وتبقى أيقونته الخاصة."
+
+msgid "Copying…"
+msgstr "جارٍ النسخ…"
+
+msgid "The files could not be copied"
+msgstr "تعذر نسخ الملفات"
+
+msgid "“%s” wants to connect"
+msgstr "يريد ”%s“ الاتصال"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "سيشارك الماوس ولوحة المفاتيح والحافظة مع هذا الكمبيوتر. اقبل فقط إذا كان يعرض الرمز نفسه: %s"
+
+msgid "Accept"
+msgstr "قبول"
+
+msgid "Decline"
+msgstr "رفض"
+
+msgid "Block"
+msgstr "حظر"
+
+msgid "Position"
+msgstr "الموضع"
+
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+msgid "Share Clipboard"
+msgstr "مشاركة الحافظة"
+
+msgid "PharOS Connect Settings…"
+msgstr "إعدادات PharOS Connect…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "ادفع المؤشر نحو أحد حواف الشاشة للاتصال."
+
+msgid "Not reachable"
+msgstr "لا يمكن الوصول إليه"
+
+msgid "Connect"
+msgstr "اتصال"
+
+msgid "Forget This Computer"
+msgstr "نسيان هذا الكمبيوتر"
+
+msgid "It shows the same code: %s"
+msgstr "يعرض الرمز نفسه: %s"
+
+msgid "Unblock"
+msgstr "إلغاء الحظر"
+
+msgid "%s declined the request."
+msgstr "رفض %s الطلب."
+
+msgid "The computer does not answer."
+msgstr "الكمبيوتر لا يستجيب."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "ماوس واحد ولوحة مفاتيح واحدة وحافظة واحدة لأجهزة الكمبيوتر المجاورة لهذا الكمبيوتر. يلزم أن يكون عليها PharOS أو Lighthouse وأن تكون على الشبكة نفسها."
+
+msgid "Arrangement"
+msgstr "الترتيب"
+
+msgid "Drag a computer to where it really stands."
+msgstr "اسحب الكمبيوتر إلى مكانه الحقيقي."
+
+msgid "My Computers"
+msgstr "أجهزة الكمبيوتر الخاصة بي"
+
+msgid "Computers Nearby"
+msgstr "أجهزة الكمبيوتر القريبة"
+
+msgid "Search Again"
+msgstr "البحث مرة أخرى"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "ما يُنسخ على أحد الأجهزة يمكن لصقه على الآخر: النصوص والصور والملفات."
+
+msgid "Stay awake while connected"
+msgstr "البقاء في وضع التنبيه أثناء الاتصال"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "عند التوصيل بمصدر الطاقة، لا يدخل هذا الكمبيوتر في وضع الإسبات ما دام أحد أجهزتي قيد التشغيل؛ تنطفئ الشاشة فقط."
+
+msgid "Blocked Computers"
+msgstr "أجهزة الكمبيوتر المحظورة"
+
+msgid "They can no longer send requests."
+msgstr "لم يعد بإمكانها إرسال طلبات."

@@ -1484,3 +1484,93 @@ msgstr "Kätke tietosuojan ilmaisimet"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer ei silloin näytä mikrofonin ja näytön kuvakkeita valikkorivillä. Sen oma kuvake jää näkyviin."
+
+msgid "Copying…"
+msgstr "Kopioidaan…"
+
+msgid "The files could not be copied"
+msgstr "Tiedostoja ei voitu kopioida"
+
+msgid "“%s” wants to connect"
+msgstr "”%s” haluaa muodostaa yhteyden"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Se jakaa hiirensä, näppäimistönsä ja leikepöytänsä tämän tietokoneen kanssa. Hyväksy vain, jos siinä näkyy sama koodi: %s"
+
+msgid "Accept"
+msgstr "Hyväksy"
+
+msgid "Decline"
+msgstr "Hylkää"
+
+msgid "Block"
+msgstr "Estä"
+
+msgid "Position"
+msgstr "Sijainti"
+
+msgid "Disconnect"
+msgstr "Katkaise yhteys"
+
+msgid "Share Clipboard"
+msgstr "Jaa leikepöytä"
+
+msgid "PharOS Connect Settings…"
+msgstr "PharOS Connectin asetukset…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Muodosta yhteys työntämällä osoitinta näytön reunaa vasten."
+
+msgid "Not reachable"
+msgstr "Ei tavoitettavissa"
+
+msgid "Connect"
+msgstr "Yhdistä"
+
+msgid "Forget This Computer"
+msgstr "Unohda tämä tietokone"
+
+msgid "It shows the same code: %s"
+msgstr "Siinä näkyy sama koodi: %s"
+
+msgid "Unblock"
+msgstr "Poista esto"
+
+msgid "%s declined the request."
+msgstr "%s hylkäsi pyynnön."
+
+msgid "The computer does not answer."
+msgstr "Tietokone ei vastaa."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Yksi hiiri, yksi näppäimistö ja yksi leikepöytä vierekkäisille tietokoneille. Niissä on oltava PharOS tai Lighthouse ja sama verkko."
+
+msgid "Arrangement"
+msgstr "Järjestely"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Vedä tietokone sinne, missä se todella on."
+
+msgid "My Computers"
+msgstr "Omat tietokoneet"
+
+msgid "Computers Nearby"
+msgstr "Lähellä olevat tietokoneet"
+
+msgid "Search Again"
+msgstr "Etsi uudelleen"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Yhdellä tietokoneella kopioitu voidaan sijoittaa toisella: teksti, kuvat ja tiedostot."
+
+msgid "Stay awake while connected"
+msgstr "Pysy hereillä yhteyden aikana"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Verkkovirtaan kytkettynä tämä tietokone ei nuku, kun jokin tietokoneistani on päällä; vain näyttö sammuu."
+
+msgid "Blocked Computers"
+msgstr "Estetyt tietokoneet"
+
+msgid "They can no longer send requests."
+msgstr "Ne eivät voi enää lähettää pyyntöjä."

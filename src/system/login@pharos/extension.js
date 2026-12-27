@@ -7,6 +7,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {ScreenShield} from 'resource:///org/gnome/shell/ui/screenShield.js';
 import {UnlockDialog} from 'resource:///org/gnome/shell/ui/unlockDialog.js';
 
+import {stayAwake} from './awake.js';
 import {Card, Clock, clockBox, places, sizeUp} from './front.js';
 import {Curtain, bridged, heard, quiet, say, state} from './opening.js';
 import {openPrivacy} from './privacy.js';
@@ -47,8 +48,10 @@ export default class PharOS extends Extension {
     enable() {
         this._inject = new InjectionManager();
         this._lockScreen();
-        if (!Main.sessionMode.isGreeter)
+        if (!Main.sessionMode.isGreeter) {
             this.privacy = openPrivacy(this._inject);
+            this._awake = stayAwake();
+        }
         // menus outside the lighthouse belong to it only while it is on screen
         const dress = () => {
             if (Main.sessionMode.isGreeter || Main.sessionMode.isLocked)
@@ -88,6 +91,8 @@ export default class PharOS extends Extension {
         this._inject = null;
         this.privacy?.destroy();
         this.privacy = null;
+        this._awake?.();
+        this._awake = null;
         if (this._dialog)
             this._leaveGreeter();
     }

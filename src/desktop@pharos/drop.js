@@ -45,7 +45,7 @@ export class WindowDrop {
     look() {
         this._folders = null;       // window of Files (its D-Bus path) -> its tabs
         this._takes = new Map();    // other windows -> whether their app opens these files
-        this._asked = this._ask();
+        this.asked = this._ask();
     }
 
     async _ask() {
@@ -62,15 +62,15 @@ export class WindowDrop {
         return tabs.length < 2 ? tabs[0] : tabs.find(t => t.name === win.title) ?? tabs.find(t => t.file.get_path() === GLib.get_home_dir());
     }
 
-    // what a drop at this place does: [sign at the pointer, action], or null
-    _plan(win, source) {
+    // what a drop on this window does: [sign at the pointer, action], or null
+    plan(win, source) {
         const {desktop, desktopFiles: files} = source, {MOVE_DROP, COPY_DROP} = DragMotionResult;
         const app = Shell.WindowTracker.get_default().get_window_app(win);
         if (app?.get_id() === FILES) {
             const folder = this._folder(win);
             if (folder?.file.get_uri() === 'trash:///')
                 return [MOVE_DROP, () => desktop.trash(files)];
-            if (!folder?.open || folder.file.equal(desktop.dir) || files.some(f => f.equal(folder.file) || folder.file.has_prefix(f)))
+            if (!folder?.open || files.some(f => f.get_parent().equal(folder.file) || f.equal(folder.file) || folder.file.has_prefix(f)))
                 return null;
             // to another disk it is a copy, as everywhere
             return folder.disk === this._home.disk
@@ -85,8 +85,7 @@ export class WindowDrop {
     }
 
     // the window under the pointer; the group of the windows has no size, so its own coordinates are worth nothing
-    _under() {
-        const [x, y] = global.get_pointer();
+    under([x, y] = global.get_pointer()) {
         return global.get_window_actors().filter(a => a.mapped).map(a => a.meta_window).findLast(w => {
             const f = w.get_frame_rect();
             return x >= f.x && x < f.x + f.width && y >= f.y && y < f.y + f.height;
@@ -96,25 +95,25 @@ export class WindowDrop {
     handleDragOver(source) {
         if (!source?.desktopFiles)
             return DragMotionResult.CONTINUE;
-        const win = this._under();
+        const win = this.under();
         if (!win)       // the shadow of a window: the desktop is under it
             return this._desktop.handleDragOver(source);
         this._desktop.target = null;
-        return this._plan(win, source)?.[0] ?? DragMotionResult.NO_DROP;
+        return this.plan(win, source)?.[0] ?? DragMotionResult.NO_DROP;
     }
 
     acceptDrop(source) {
         if (!source?.desktopFiles)
             return false;
-        const win = this._under();
+        const win = this.under();
         if (!win)
             return this._desktop.acceptDrop(source);
         if (!this._folders) {
             // a quick hand is done before Files has answered
-            this._asked.then(() => this._plan(win, source)?.[1]());
+            this.asked.then(() => this.plan(win, source)?.[1]());
             return true;
         }
-        const plan = this._plan(win, source);
+        const plan = this.plan(win, source);
         plan?.[1]();
         return !!plan;
     }

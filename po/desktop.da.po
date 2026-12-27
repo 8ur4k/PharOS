@@ -1484,3 +1484,93 @@ msgstr "Skjul indikatorer for anonymitet"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer viser så ikke symbolerne for mikrofonen og skærmen på menulinjen. Dens eget symbol bliver."
+
+msgid "Copying…"
+msgstr "Kopierer…"
+
+msgid "The files could not be copied"
+msgstr "Arkiverne kunne ikke kopieres"
+
+msgid "“%s” wants to connect"
+msgstr "“%s” vil oprette forbindelse"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Den deler sin mus, sit tastatur og sin udklipsholder med denne computer. Accepter kun, hvis den viser den samme kode: %s"
+
+msgid "Accept"
+msgstr "Accepter"
+
+msgid "Decline"
+msgstr "Afvis"
+
+msgid "Block"
+msgstr "Bloker"
+
+msgid "Position"
+msgstr "Placering"
+
+msgid "Disconnect"
+msgstr "Afbryd forbindelse"
+
+msgid "Share Clipboard"
+msgstr "Del udklipsholder"
+
+msgid "PharOS Connect Settings…"
+msgstr "Indstillinger til PharOS Connect…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Skub markøren mod en kant af skærmen for at oprette forbindelse."
+
+msgid "Not reachable"
+msgstr "Kan ikke nås"
+
+msgid "Connect"
+msgstr "Opret forbindelse"
+
+msgid "Forget This Computer"
+msgstr "Glem denne computer"
+
+msgid "It shows the same code: %s"
+msgstr "Den viser den samme kode: %s"
+
+msgid "Unblock"
+msgstr "Ophæv blokering"
+
+msgid "%s declined the request."
+msgstr "%s afviste anmodningen."
+
+msgid "The computer does not answer."
+msgstr "Computeren svarer ikke."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Én mus, ét tastatur og én udklipsholder til computerne ved siden af denne. De skal have PharOS eller Lighthouse og være på det samme netværk."
+
+msgid "Arrangement"
+msgstr "Arrangement"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Træk en computer hen, hvor den faktisk står."
+
+msgid "My Computers"
+msgstr "Mine computere"
+
+msgid "Computers Nearby"
+msgstr "Computere i nærheden"
+
+msgid "Search Again"
+msgstr "Søg igen"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Det, der kopieres på den ene computer, kan sættes ind på den anden: tekst, billeder og arkiver."
+
+msgid "Stay awake while connected"
+msgstr "Hold computeren vågen, når der er forbindelse"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Når denne computer er tilsluttet strøm, går den ikke på vågeblus, så længe en af mine computere er tændt; kun skærmen slukkes."
+
+msgid "Blocked Computers"
+msgstr "Blokerede computere"
+
+msgid "They can no longer send requests."
+msgstr "De kan ikke længere sende anmodninger."

@@ -1,6 +1,5 @@
 // Replay Buffer on the desktop: its sign in the menu bar, there only while the screen is being recorded, its shortcuts,
 // and what appears when a clip is saved. The recording itself is done by system/replay.
-import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
@@ -10,14 +9,12 @@ import St from 'gi://St';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {wrapped} from './controls.js';
-import {EASE, Signals, findApp, openUri, openWith, rtl} from './util.js';
+import {Notice} from './notice.js';
+import {Signals, findApp, openUri, openWith} from './util.js';
 
-const {CENTER} = Clutter.ActorAlign;
 const NAME = 'org.pharos.Replay', EDITOR = 'org.pharos.VideoEditor.desktop';
 const MINUTES = [1, 3, 5, 10, 15, 30, 60];      // what a clip can be shortened to
 const KEYS = Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP;
-const STAYS = 9000;     // ms
 
 const SCHEMA = 'org.gnome.shell.extensions.pharos.replay';
 
@@ -31,6 +28,7 @@ export class Replay {
         this._sharing = sharing;
         this._settings = new Gio.Settings({schema_id: SCHEMA});
         this._keys = shortcuts;
+        this._notice = new Notice('pharos-replay-symbolic', 'pharos-notice-replay');
         this._signals = new Signals();
         this._button = button('Replay Buffer', new St.Icon({icon_name: 'pharos-replay-symbolic', style_class: 'system-status-icon'}), menu => this._menu(menu));
         this._button.container.hide();
@@ -79,8 +77,8 @@ export class Replay {
                 this._show({title: _('Replay Buffer Is Paused'), text: _('The screen can’t be recorded at the moment')});
         }
         this._state = state;
-        if (this._bar && this._path)
-            this._bar.width = Math.round(this._bar.get_parent().width * (this._is('Progress') ?? 0));
+        if (this._path)
+            this._notice.progress = this._is('Progress') ?? 0;
     }
 
     _toggle() {
@@ -148,7 +146,7 @@ export class Replay {
         if (this._settings.get_boolean('chime'))
             global.display.get_sound_player().play_from_theme('complete', 'Replay Buffer', null);
         if (this._wanted) {
-            this._hide();
+            this._notice.hide();
             this._edit(file);
         } else if (this._settings.get_boolean('notice')) {
             this._show({
@@ -171,8 +169,8 @@ export class Replay {
             this._writer = Gio.bus_watch_name(Gio.BusType.SESSION, from, 0, null, () => this._written(from));
             this._edited = path;
             this._show({title: _('Saving…'), text: GLib.path_get_basename(path).slice(0, -4), busy: true});
-        } else if (this._edited === path && this._bar) {
-            this._bar.width = Math.round(this._bar.get_parent().width * part);
+        } else if (this._edited === path) {
+            this._notice.progress = part;
         }
     }
 
@@ -180,7 +178,7 @@ export class Replay {
     _written(_from, path, seconds) {
         this._forget();
         if (!path)
-            this._hide();
+            this._notice.hide();
         else
             this._show({title: _('Clip Ready'), clip: Gio.File.new_for_path(path), seconds, text: `${length(Math.round(seconds))} · ${GLib.path_get_basename(path).slice(0, -4)}`, cut: false});
     }
@@ -205,93 +203,31 @@ export class Replay {
 
     // clip: the file, or true while it is being written; then it may be edited and, if it is one of the recorder, cut
     _show({title, text = '', clip = null, seconds = 0, busy = false, cut = true, buttons = []}) {
-        const there = this._notice;
-        this._hide(true);
-        const notice = this._notice = new St.BoxLayout({style_class: 'pharos-clip-notice', orientation: Clutter.Orientation.VERTICAL, reactive: true, track_hover: true});
-        const top = new St.BoxLayout({style_class: 'pharos-clip-top'}), words = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_align: CENTER});
-        const button = (label, action, style) => {
-            const made = new St.Button({label, can_focus: true, style_class: `pharos-control-key ${style}`});
-            made.connect('clicked', action);
-            return made;
-        };
-        words.add_child(wrapped(title, 'pharos-pill-name'));
-        if (text)
-            words.add_child(wrapped(text, 'pharos-pill-state'));
-        top.add_child(new St.Icon({icon_name: 'pharos-replay-symbolic', style_class: 'pharos-clip-sign'}));
-        top.add_child(words);
-        const close = new St.Button({icon_name: 'window-close-symbolic', accessible_name: _('Close'), can_focus: true, style_class: 'pharos-control-corner', y_align: Clutter.ActorAlign.START});
-        close.connect('clicked', () => this._hide());
-        top.add_child(close);
-        notice.add_child(top);
-        if (busy) {
-            const line = new St.Bin({style_class: 'pharos-clip-progress', x_expand: true});
-            this._bar = new St.Widget({style_class: 'pharos-clip-done', width: 0, x_expand: true, x_align: Clutter.ActorAlign.START});
-            line.set_child(this._bar);
-            notice.add_child(line);
-        }
-        const row = new St.BoxLayout({style_class: 'pharos-clip-keys'});
-        for (const [label, action] of buttons) {
-            row.add_child(button(label, () => {
-                this._hide();
-                action();
-            }, 'pharos-clip-main'));
-        }
+        const keys = buttons.map(([label, action]) => [label, () => {
+            this._notice.hide();
+            action();
+        }, true]);
         if (clip) {
-            const edit = button(_('Edit Clip'), () => {
+            keys.push([_('Edit Clip'), key => {
                 if (busy) {
                     this._wanted = true;
-                    edit.set({label: _('Opens when it is ready'), reactive: false});
+                    key.set({label: _('Opens when it is ready'), reactive: false});
                     return;
                 }
-                this._hide();
+                this._notice.hide();
                 this._edit(clip);
-            }, 'pharos-clip-main');
-            row.add_child(edit);
+            }, true]);
             const fit = MINUTES.filter(m => cut && m * 60 < seconds - 5);
             for (const minutes of fit.length > 3 ? [fit[0], fit[fit.length >> 1], fit.at(-1)] : fit)
-                row.add_child(button(_('Last %d min').format(minutes), () => this._shorten(minutes), ''));
+                keys.push([_('Last %d min').format(minutes), () => this._shorten(minutes)]);
         }
-        if (row.get_n_children())
-            notice.add_child(row);
-        Main.layoutManager.addTopChrome(notice);
-
-        const {primaryMonitor: at} = Main.layoutManager, {_banner: banner, _bannerBin: bin} = Main.messageTray, [, , width] = notice.get_preferred_size();
-        const gap = 10 * St.ThemeContext.get_for_stage(global.stage).scale_factor, off = (width + gap) * (rtl() ? -1 : 1);
-        notice.set_position(rtl() ? at.x + gap : at.x + at.width - width - gap, at.y + Main.panel.height + gap + (banner ? bin.height : 0));
-        if (!there) {
-            notice.set({translation_x: off, opacity: 0});
-            notice.ease({translation_x: 0, opacity: 255, duration: 260, mode: EASE});
-        }
-        const wait = () => {
-            this._rest(notice.hover || busy ? 0 : STAYS);
-        };
-        notice.connect('notify::hover', wait);
-        wait();
-    }
-
-    _rest(ms) {
-        if (this._timer)
-            GLib.source_remove(this._timer);
-        this._timer = ms && GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, ms, () => {
-            this._timer = 0;
-            this._hide();
-        });
-    }
-
-    _hide(now = false) {
-        const notice = this._notice;
-        this._rest(0);
-        this._notice = this._bar = null;
-        if (now)
-            notice?.destroy();
-        else
-            notice?.ease({translation_x: (notice.width + 20) * (rtl() ? -1 : 1), opacity: 0, duration: 220, mode: EASE, onComplete: () => notice.destroy()});
+        this._notice.show({title, text, busy, keys});
     }
 
     destroy() {
         if (this._later)
             GLib.source_remove(this._later);
-        this._hide(true);
+        this._notice.hide(true);
         this._forget();
         Gio.DBus.session.signal_unsubscribe(this._editor);
         this._signals.clear();

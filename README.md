@@ -24,6 +24,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Replay Buffer** in Settings, off until you turn it on: keeps the last minutes of the screen and the sound, and a shortcut makes a clip of them. A sign stands in the menu bar only while it records, and nothing is left behind when it stops.
 - **Video Editor** for the clips: split, delete, join, trim, effects, and the sound of the system and the microphone on rows of their own.
 - **Screen Privacy** in Settings: chosen apps are blurred, pixelated, black or missing in recordings, screenshots and shared screens, and their sound is left out; so are all notifications or those of chosen apps. Your own screen stays as it is. (Old X11 apps can still look at each other's windows.)
+- **PharOS Connect** in Settings, off until you turn it on: one mouse, one keyboard and one clipboard for computers that stand side by side, with PharOS or with Lighthouse on a Mac. Push the pointer through the edge of the screen and it goes on at the other one; files can be dragged across.
 - **DPI Bypass** in Settings > Network, off until you turn it on: opens sites that a provider blocks by looking into connections, for the whole computer or single apps, with encrypted DNS.
 - **Quiet fans** on Macs with a T2 chip: they follow the heat of processor, graphics card, heat sink, case and every other part with a sensor, in small steps. Each part can be kept colder than usual, never warmer. The speed can also be set by hand, with a red line that shows what the heat asks for.
 - **Pace**: before a computer gets so hot that its processor or firmware slows it down, PharOS saves power where it is hardly noticed, and lets go again once it has cooled down.
@@ -103,6 +104,7 @@ The version is in `src/version`. `release.sh` signs and publishes a release. A f
 | `src/desktop@pharos/` | GNOME Shell extension: dock, menu bar, search, desktop files, glass |
 | `src/system/` | Login and lock screen, boot screens, key daemon, logo |
 | `src/system/dpi/` | DPI Bypass, a system service |
+| `src/system/connect/` | PharOS Connect, a system service |
 | `src/system/replay/` | Replay Buffer and the Video Editor |
 | `src/system/privacy/` | Screen Privacy, a library inside GNOME Shell |
 | `src/system/apps/` | Library that rearranges Settings and Files |
@@ -112,9 +114,11 @@ The version is in `src/version`. `release.sh` signs and publishes a release. A f
 | `languages.py`, `shortcuts.py` | Check of all languages, list of shortcuts for Settings |
 | `test/` | A small test of the key daemon |
 
-## About the key daemon and DPI Bypass
+## About the key daemon, PharOS Connect and DPI Bypass
 
 `pharos-keys` runs as a system service and reads the keyboard so that it can translate shortcuts. It does not store, log or send keystrokes, and its service has no network access. The source is one file: [`pharos-keys.c`](src/system/keys/pharos-keys.c).
+
+`pharos-connect` also ends by itself while PharOS Connect is off. It speaks only with computers in the local network that were accepted once, over an encrypted line (Noise XX), and types and moves the pointer only for them. The source is one file: [`pharos-connect.c`](src/system/connect/pharos-connect.c).
 
 `pharos-dpi` runs only while DPI Bypass is on or its page is open. Connections pass through it on this computer only; nothing goes to a server of ours, and what it shows as recent connections is kept in memory. DNS questions go encrypted to the provider chosen on the page. The source is one file: [`pharos-dpi.c`](src/system/dpi/pharos-dpi.c).
 

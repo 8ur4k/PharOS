@@ -1483,3 +1483,93 @@ msgstr "隐藏隐私指示器"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer 将不会在菜单栏中显示麦克风和屏幕图标。其自身的图标会保留。"
+
+msgid "Copying…"
+msgstr "正在拷贝…"
+
+msgid "The files could not be copied"
+msgstr "无法拷贝文件"
+
+msgid "“%s” wants to connect"
+msgstr "“%s”想要连接"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "它将与这台电脑共享鼠标、键盘和剪贴板。仅当它显示相同的代码时才接受：%s"
+
+msgid "Accept"
+msgstr "接受"
+
+msgid "Decline"
+msgstr "拒绝"
+
+msgid "Block"
+msgstr "阻止"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "Disconnect"
+msgstr "断开连接"
+
+msgid "Share Clipboard"
+msgstr "共享剪贴板"
+
+msgid "PharOS Connect Settings…"
+msgstr "PharOS Connect 设置…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "将指针推向屏幕边缘以连接。"
+
+msgid "Not reachable"
+msgstr "无法访问"
+
+msgid "Connect"
+msgstr "连接"
+
+msgid "Forget This Computer"
+msgstr "忽略此电脑"
+
+msgid "It shows the same code: %s"
+msgstr "它显示相同的代码：%s"
+
+msgid "Unblock"
+msgstr "取消阻止"
+
+msgid "%s declined the request."
+msgstr "%s 拒绝了请求。"
+
+msgid "The computer does not answer."
+msgstr "电脑没有响应。"
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "让并排摆放的电脑共用一个鼠标、一个键盘和一个剪贴板。它们需要 PharOS 或 Lighthouse，并处于同一网络。"
+
+msgid "Arrangement"
+msgstr "排列"
+
+msgid "Drag a computer to where it really stands."
+msgstr "将电脑拖到它实际所在的位置。"
+
+msgid "My Computers"
+msgstr "我的电脑"
+
+msgid "Computers Nearby"
+msgstr "附近的电脑"
+
+msgid "Search Again"
+msgstr "重新搜索"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "在一台电脑上拷贝的内容可粘贴到另一台：文本、图片和文件。"
+
+msgid "Stay awake while connected"
+msgstr "连接时保持唤醒"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "接通电源时，只要我的某台电脑处于开启状态，这台电脑就不会睡眠，仅关闭屏幕。"
+
+msgid "Blocked Computers"
+msgstr "已阻止的电脑"
+
+msgid "They can no longer send requests."
+msgstr "它们无法再发送请求。"

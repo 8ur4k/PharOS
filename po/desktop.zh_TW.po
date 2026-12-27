@@ -1483,3 +1483,93 @@ msgstr "隱藏隱私權指示器"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer 不會在選單列中顯示麥克風和螢幕圖像。其本身的圖像會保留。"
+
+msgid "Copying…"
+msgstr "正在拷貝…"
+
+msgid "The files could not be copied"
+msgstr "無法拷貝檔案"
+
+msgid "“%s” wants to connect"
+msgstr "「%s」想要連線"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "它將與這部電腦共享滑鼠、鍵盤和剪貼板。僅在它顯示相同的代碼時才接受：%s"
+
+msgid "Accept"
+msgstr "接受"
+
+msgid "Decline"
+msgstr "拒絕"
+
+msgid "Block"
+msgstr "封鎖"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "Disconnect"
+msgstr "中斷連線"
+
+msgid "Share Clipboard"
+msgstr "共享剪貼板"
+
+msgid "PharOS Connect Settings…"
+msgstr "PharOS Connect 設定…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "將指標推向螢幕邊緣來連線。"
+
+msgid "Not reachable"
+msgstr "無法連接"
+
+msgid "Connect"
+msgstr "連線"
+
+msgid "Forget This Computer"
+msgstr "忘記此電腦"
+
+msgid "It shows the same code: %s"
+msgstr "它顯示相同的代碼：%s"
+
+msgid "Unblock"
+msgstr "解除封鎖"
+
+msgid "%s declined the request."
+msgstr "%s 拒絕了要求。"
+
+msgid "The computer does not answer."
+msgstr "電腦沒有回應。"
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "讓並排擺放的電腦共用一個滑鼠、一個鍵盤和一個剪貼板。它們需要 PharOS 或 Lighthouse，並位於相同的網路。"
+
+msgid "Arrangement"
+msgstr "排列方式"
+
+msgid "Drag a computer to where it really stands."
+msgstr "將電腦拖到它實際所在的位置。"
+
+msgid "My Computers"
+msgstr "我的電腦"
+
+msgid "Computers Nearby"
+msgstr "附近的電腦"
+
+msgid "Search Again"
+msgstr "再次搜尋"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "在一部電腦上拷貝的內容可貼到另一部：文字、圖片和檔案。"
+
+msgid "Stay awake while connected"
+msgstr "連線時保持喚醒"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "接上電源時，只要我的其中一部電腦已開啟，這部電腦就不會睡眠，只會關閉螢幕。"
+
+msgid "Blocked Computers"
+msgstr "已封鎖的電腦"
+
+msgid "They can no longer send requests."
+msgstr "它們無法再傳送要求。"

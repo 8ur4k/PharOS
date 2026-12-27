@@ -71,11 +71,12 @@ const Tile = GObject.registerClass({GTypeName: 'PharosDesktopTile'}, class exten
                 desktop.pick(this, false);
             this._from = global.get_pointer().slice(0, 2);
             desktop.drop.look();
+            desktop.held = this._drag;
             for (const s of desktop.chosen)
                 s.opacity = 90;
         });
         this._drag.connect('drag-end', () => {
-            desktop.target = null;
+            desktop.target = desktop.held = null;
             desktop.tiles.forEach(s => (s.opacity = 255));
         });
     }

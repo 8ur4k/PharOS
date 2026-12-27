@@ -147,6 +147,10 @@ extern int gtk_accelerator_parse(const char *, unsigned *, unsigned *), gtk_acce
 extern char *gtk_accelerator_name(unsigned, unsigned), *gtk_accelerator_get_label(unsigned, unsigned);
 extern void gdk_toplevel_inhibit_system_shortcuts(W, W), gdk_toplevel_restore_system_shortcuts(W);      /* they pass by pharos-apps.c */
 
+/* PharOS Connect */
+extern W gtk_fixed_new(void), gtk_gesture_drag_new(void); extern void gtk_fixed_put(W, W, double, double), gtk_fixed_move(W, W, double, double), gtk_fixed_remove(W, W);
+extern void gtk_widget_set_vexpand(W, int);
+
 #define ON(object, signal, f, data) g_signal_connect_data(object, signal, (void (*)(void))(f), data, NULL, 0)
 #define AFTER(object, signal, f, data) g_signal_connect_data(object, signal, (void (*)(void))(f), data, NULL, 1)
 
@@ -158,7 +162,7 @@ extern void gdk_toplevel_inhibit_system_shortcuts(W, W), gdk_toplevel_restore_sy
 OURS W row_like(const char *title, const char *icon);
 OURS W above(W, const char *type);
 OURS void open_dpi(W from);
-OURS W replay_page(void), privacy_page(void);
+OURS W replay_page(void), privacy_page(void), connect_page(void);
 OURS void sound_page(W panel, W page);
 /* pieces.c */
 OURS W group(W page, const char *title, const char *about), line(W group, const char *title, const char *about), dim(W row);

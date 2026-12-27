@@ -1,0 +1,10 @@
+[Unit]
+Description=PharOS Connect: the way in for the desktop and Settings
+
+[Socket]
+ListenStream=/run/pharos-connect.sock
+SocketMode=0660
+SocketGroup=wheel
+
+[Install]
+WantedBy=sockets.target

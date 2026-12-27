@@ -1483,3 +1483,93 @@ msgstr "개인정보 보호 표시기 가리기"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer가 메뉴 막대에 마이크 및 화면 아이콘을 표시하지 않습니다. Replay Buffer 자체 아이콘은 그대로 유지됩니다."
+
+msgid "Copying…"
+msgstr "복사 중…"
+
+msgid "The files could not be copied"
+msgstr "파일을 복사할 수 없음"
+
+msgid "“%s” wants to connect"
+msgstr "‘%s’이(가) 연결하려고 함"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "마우스, 키보드 및 클립보드를 이 컴퓨터와 공유합니다. 동일한 코드가 표시되는 경우에만 수락하십시오: %s"
+
+msgid "Accept"
+msgstr "수락"
+
+msgid "Decline"
+msgstr "거절"
+
+msgid "Block"
+msgstr "차단"
+
+msgid "Position"
+msgstr "위치"
+
+msgid "Disconnect"
+msgstr "연결 해제"
+
+msgid "Share Clipboard"
+msgstr "클립보드 공유"
+
+msgid "PharOS Connect Settings…"
+msgstr "PharOS Connect 설정…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "연결하려면 포인터를 화면 가장자리로 미십시오."
+
+msgid "Not reachable"
+msgstr "연결할 수 없음"
+
+msgid "Connect"
+msgstr "연결"
+
+msgid "Forget This Computer"
+msgstr "이 컴퓨터 지우기"
+
+msgid "It shows the same code: %s"
+msgstr "동일한 코드가 표시됨: %s"
+
+msgid "Unblock"
+msgstr "차단 해제"
+
+msgid "%s declined the request."
+msgstr "%s이(가) 요청을 거절했습니다."
+
+msgid "The computer does not answer."
+msgstr "컴퓨터가 응답하지 않습니다."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "나란히 있는 컴퓨터를 하나의 마우스, 하나의 키보드, 하나의 클립보드로 사용합니다. PharOS 또는 Lighthouse와 동일한 네트워크가 필요합니다."
+
+msgid "Arrangement"
+msgstr "정렬"
+
+msgid "Drag a computer to where it really stands."
+msgstr "컴퓨터를 실제로 놓인 위치로 드래그하십시오."
+
+msgid "My Computers"
+msgstr "나의 컴퓨터"
+
+msgid "Computers Nearby"
+msgstr "주변 컴퓨터"
+
+msgid "Search Again"
+msgstr "다시 검색"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "한 컴퓨터에서 복사한 텍스트, 이미지 및 파일을 다른 컴퓨터에 붙여넣을 수 있습니다."
+
+msgid "Stay awake while connected"
+msgstr "연결된 동안 깨어 있기"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "전원에 연결되어 있으면 나의 컴퓨터 중 하나가 켜져 있는 동안 이 컴퓨터는 잠자기 상태가 되지 않으며 화면만 꺼집니다."
+
+msgid "Blocked Computers"
+msgstr "차단된 컴퓨터"
+
+msgid "They can no longer send requests."
+msgstr "더 이상 요청을 보낼 수 없습니다."

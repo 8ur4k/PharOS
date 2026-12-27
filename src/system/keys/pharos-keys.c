@@ -8,7 +8,8 @@
  *
  * The desktop writes what kind of window has the focus to FOCUS:
  * t = terminal, f = files, b = app with tabs, p = anything else,
- * k = Settings is waiting for a new shortcut: Command is Super, whatever comes with it.
+ * k = Settings is waiting for a new shortcut: Command is Super, whatever comes with it,
+ * r = the keyboard is lent to another computer (PharOS Connect): every key is itself.
  * To KEYS it writes which keys it listens to itself, as numbers: code * 16 + modifiers
  * (1 Control, 2 Option, 4 Shift, 8 Command). So a shortcut changed in Settings works at once.
  */
@@ -149,14 +150,14 @@ static void press(int c, int down) {
         if (down == !!sent[c]) return;
         sent[c] = down ? c : 0;
         *m += down ? 1 : -1;
+        if (focus == 'r') { key(c, down); return; }
         if (!cmd) switching = 0;
         want(switching ? META | (shift ? SHIFT : 0) : held());
         return;
     }
     if (down) {
         if (sent[c]) return;
-        code = translate(c, &mods);
-        want(mods);
+        if (focus == 'r') code = c; else { code = translate(c, &mods); want(mods); }
         sent[c] = code;
         key(code, 1);
     } else if (sent[c]) {
@@ -167,7 +168,7 @@ static void press(int c, int down) {
 
 static void release_all(void) {
     for (int c = 0; c < KEY_CNT; c++) {
-        if (sent[c] && !modifier(c)) key(sent[c], 0);
+        if (sent[c] && (!modifier(c) || focus == 'r')) key(sent[c], 0);
         sent[c] = 0;
     }
     cmd = ctrl = alt = altgr = shift = switching = 0;
@@ -216,11 +217,27 @@ static int grab(void) {
     return waiting;
 }
 
+/* lent or back: what is held comes up under its old name, Command and its like go down again under the new one */
+static void turn(char to) {
+    const int lent = to == 'r', change = lent != (focus == 'r');
+    focus = to;
+    if (!change) return;
+    switching = 0;
+    want(0);
+    for (int c = 0; c < KEY_CNT; c++) {
+        if (!sent[c]) continue;
+        if (modifier(c)) { key(c, lent); continue; }
+        key(sent[c], 0);
+        sent[c] = 0;
+    }
+    if (!lent) want(held());
+}
+
 static void read_focus(void) {
     char c;
     int fd = open(FOCUS, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
     if (fd < 0) return;
-    if (read(fd, &c, 1) == 1 && strchr("tfbpk", c)) focus = c;
+    if (read(fd, &c, 1) == 1 && strchr("tfbpkr", c)) turn(c);
     close(fd);
 }
 

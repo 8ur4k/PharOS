@@ -1484,3 +1484,93 @@ msgstr "Adatvédelmi jelzések elrejtése"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "A Replay Buffer ekkor nem jeleníti meg a mikrofon és a képernyő ikonját a menüsorban. A saját ikonja megmarad."
+
+msgid "Copying…"
+msgstr "Másolás…"
+
+msgid "The files could not be copied"
+msgstr "A fájlok másolása nem sikerült"
+
+msgid "“%s” wants to connect"
+msgstr "„%s” csatlakozni szeretne"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Megosztja az egerét, a billentyűzetét és a vágólapját ezzel a számítógéppel. Csak akkor fogadja el, ha ugyanezt a kódot mutatja: %s"
+
+msgid "Accept"
+msgstr "Elfogadás"
+
+msgid "Decline"
+msgstr "Elutasítás"
+
+msgid "Block"
+msgstr "Blokkolás"
+
+msgid "Position"
+msgstr "Elhelyezkedés"
+
+msgid "Disconnect"
+msgstr "Leválasztás"
+
+msgid "Share Clipboard"
+msgstr "Vágólap megosztása"
+
+msgid "PharOS Connect Settings…"
+msgstr "PharOS Connect beállításai…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "A csatlakozáshoz tolja a mutatót a képernyő egyik széléhez."
+
+msgid "Not reachable"
+msgstr "Nem érhető el"
+
+msgid "Connect"
+msgstr "Csatlakozás"
+
+msgid "Forget This Computer"
+msgstr "Számítógép elfelejtése"
+
+msgid "It shows the same code: %s"
+msgstr "Ugyanezt a kódot mutatja: %s"
+
+msgid "Unblock"
+msgstr "Blokkolás feloldása"
+
+msgid "%s declined the request."
+msgstr "%s elutasította a kérést."
+
+msgid "The computer does not answer."
+msgstr "A számítógép nem válaszol."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Egy egér, egy billentyűzet és egy vágólap az egymás mellett álló számítógépekhez. PharOS vagy Lighthouse és közös hálózat szükséges hozzá."
+
+msgid "Arrangement"
+msgstr "Elrendezés"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Húzza a számítógépet oda, ahol valójában áll."
+
+msgid "My Computers"
+msgstr "Saját számítógépek"
+
+msgid "Computers Nearby"
+msgstr "Közeli számítógépek"
+
+msgid "Search Again"
+msgstr "Keresés újra"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Amit az egyik számítógépen másol, a másikon beillesztheti: szöveget, képeket és fájlokat."
+
+msgid "Stay awake while connected"
+msgstr "Ébren marad, amíg csatlakoztatva van"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Hálózati áramról ez a számítógép nem alszik el, amíg valamelyik számítógépem be van kapcsolva; csak a képernyő kapcsol ki."
+
+msgid "Blocked Computers"
+msgstr "Blokkolt számítógépek"
+
+msgid "They can no longer send requests."
+msgstr "Többé nem küldhetnek kérést."

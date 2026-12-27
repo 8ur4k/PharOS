@@ -1485,3 +1485,93 @@ msgstr "Skrýt indikátory soukromí"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer pak v řádku nabídek nezobrazuje ikony mikrofonu a obrazovky. Jeho vlastní ikona zůstane."
+
+msgid "Copying…"
+msgstr "Kopírování…"
+
+msgid "The files could not be copied"
+msgstr "Soubory se nepodařilo zkopírovat"
+
+msgid "“%s” wants to connect"
+msgstr "„%s“ se chce připojit"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Bude s tímto počítačem sdílet svou myš, klávesnici a schránku. Přijměte, jen pokud zobrazuje stejný kód: %s"
+
+msgid "Accept"
+msgstr "Přijmout"
+
+msgid "Decline"
+msgstr "Odmítnout"
+
+msgid "Block"
+msgstr "Blokovat"
+
+msgid "Position"
+msgstr "Poloha"
+
+msgid "Disconnect"
+msgstr "Odpojit"
+
+msgid "Share Clipboard"
+msgstr "Sdílet schránku"
+
+msgid "PharOS Connect Settings…"
+msgstr "Nastavení PharOS Connect…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Chcete-li se připojit, zatlačte ukazatelem proti okraji obrazovky."
+
+msgid "Not reachable"
+msgstr "Není dostupný"
+
+msgid "Connect"
+msgstr "Připojit"
+
+msgid "Forget This Computer"
+msgstr "Ignorovat tento počítač"
+
+msgid "It shows the same code: %s"
+msgstr "Zobrazuje stejný kód: %s"
+
+msgid "Unblock"
+msgstr "Odblokovat"
+
+msgid "%s declined the request."
+msgstr "%s žádost odmítl."
+
+msgid "The computer does not answer."
+msgstr "Počítač neodpovídá."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Jedna myš, jedna klávesnice a jedna schránka pro počítače vedle tohoto. Potřebují PharOS nebo Lighthouse a stejnou síť."
+
+msgid "Arrangement"
+msgstr "Uspořádání"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Přetáhněte počítač tam, kde opravdu stojí."
+
+msgid "My Computers"
+msgstr "Moje počítače"
+
+msgid "Computers Nearby"
+msgstr "Počítače v okolí"
+
+msgid "Search Again"
+msgstr "Hledat znovu"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Co zkopírujete na jednom počítači, lze vložit na druhém: text, obrázky i soubory."
+
+msgid "Stay awake while connected"
+msgstr "Během připojení neusínat"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Při napájení ze sítě tento počítač neusne, dokud je některý z mých počítačů zapnutý; vypne se jen obrazovka."
+
+msgid "Blocked Computers"
+msgstr "Blokované počítače"
+
+msgid "They can no longer send requests."
+msgstr "Už nemohou posílat žádosti."

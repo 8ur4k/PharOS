@@ -14,7 +14,7 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
 import {fanCard, hasFans} from './fans.js';
 import {hasHeat, heatPage} from './heat.js';
-import {listen, reachable} from './link.js';
+import {CONNECT, listen, reachable} from './link.js';
 import {wrap} from './livemenu.js';
 import {findApp} from './util.js';
 
@@ -104,7 +104,8 @@ export function controls(quick, pages, leave, show) {
         bluetooth: tile(network, blue, _('Bluetooth'), 'bluetooth-active-symbolic', 'ms', {state: () => blue.subtitle, page: pages.bluetooth}),
         vpn: tile(network, vpn, _('VPN'), 'network-vpn-symbolic', 'ms', {state: () => vpn.subtitle}),
         airplane: tile(network, first(quick._rfkill), first(quick._rfkill).title, 'airplane-mode-symbolic', 'ms'),
-        dpi: {group: network, name: _('DPI Bypass'), icon: 'security-high-symbolic', sizes: 'ms', here: reachable(DPI), page: dpiPage, ...dpiSwitch()},
+        dpi: {group: network, name: _('DPI Bypass'), icon: 'security-high-symbolic', sizes: 'ms', here: reachable(DPI), page: dpiPage, ...serviceSwitch(DPI, 'enabled')},
+        connect: {group: network, name: 'PharOS Connect', icon: 'computer-symbolic', sizes: 'ms', here: reachable(CONNECT), ...serviceSwitch(CONNECT, 'on')},
 
         brightness: level(display, _('Display'), 'display-brightness-symbolic', ['display-brightness-symbolic', 'display-brightness-symbolic'],
             () => linked(light.slider, _('Display')), light),
@@ -276,18 +277,19 @@ function playing(leave) {
     return card;
 }
 
-// DPI Bypass runs as a service of its own (system/dpi); it is asked only while its control or its page can be seen
-function dpiSwitch() {
+// DPI Bypass and PharOS Connect run as services of their own (system/dpi, system/connect); they are asked only while their
+// control or their page can be seen. key: what tells whether it is on
+function serviceSwitch(socket, key) {
     let say = null, on = false;
     return {
-        press: () => say(`set enabled ${+!on}`),
+        press: () => say(`set ${key} ${+!on}`),
         follow(actor, tell) {
-            say = listen(DPI, actor, {
-                enabled(now) {
+            say = listen(socket, actor, {
+                [key](now) {
                     on = now === '1';
                     tell({on});
                 },
-            });
+            }, () => {}, 'listen');
             tell({able: false});     // until the first words have come
         },
     };

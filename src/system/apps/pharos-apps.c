@@ -3,8 +3,8 @@
  * Loaded into these two programs only (see the start scripts next to this file). It changes no file of
  * theirs: once a window has been built, its parts are found by name and moved, hidden or
  * renamed. Whatever is not found, because a newer version calls it something else, is left as it is.
- * Colours and spacing are in gtk-4.0/pharos-apps.css. The pages of PharOS itself are in dpi.c, sound.c, privacy.c and
- * replay.c, made of the parts in pieces.c.
+ * Colours and spacing are in gtk-4.0/pharos-apps.css. The pages of PharOS itself are in dpi.c, sound.c, privacy.c,
+ * replay.c and connect.c, made of the parts in pieces.c.
  */
 #define _GNU_SOURCE
 #include <dlfcn.h>
@@ -105,6 +105,7 @@ static void rename_title(W w, const char *said) { g_object_set(w, "title", said,
 #define UPDATE "system-update-symbolic"
 #define CENSOR "view-conceal-symbolic"
 #define REPLAY "pharos-replay-symbolic"
+#define TOGETHER "computer-symbolic"
 static const struct { const char *icon, *tile; int group; const char *under; } PANELS[] = {
     {USERS, "blue", 7, NULL},
     {UPDATE, "grey", 7, NULL},
@@ -113,6 +114,7 @@ static const struct { const char *icon, *tile; int group; const char *under; } P
     {NETWORK, "blue", 0, NULL},
     {VPN, "blue", 0, NULL},
     {SHIELD, "indigo", 0, NULL},
+    {TOGETHER, "purple", 0, NULL},
     {"org.gnome.Settings-mobile-network-symbolic", "green", 0, NULL},
     {"org.gnome.Settings-power-symbolic", "green", 0, NULL},
     {SYSTEM, "grey", 1, NULL},
@@ -338,9 +340,9 @@ static int settle(void *data) {
                 page = adw_navigation_view_get_visible_page(nav);
             }
         }
-        if (shows(row, CENSOR) || shows(row, REPLAY)) {
+        if (shows(row, CENSOR) || shows(row, REPLAY) || shows(row, TOGETHER)) {
             /* made anew each time it is opened, and gone with it */
-            W inside = shows(row, CENSOR) ? privacy_page() : replay_page();
+            W inside = shows(row, CENSOR) ? privacy_page() : shows(row, REPLAY) ? replay_page() : connect_page();
             if (inside) page = framed(inside, "");
         }
         if (page && page != first) adw_navigation_view_replace(nav, &page, 1);
@@ -363,11 +365,13 @@ static int settle(void *data) {
 static void settle_soon(W row) { if (!chosen) g_idle_add_full(-100, settle, NULL, NULL); chosen = row; }
 static void activated(W box, W row) { (void)box; settle_soon(row); }
 
-/* "gnome-control-center background wallpaper" is the menu of the desktop, "privacy replay-buffer" that of Replay Buffer */
+/* "gnome-control-center background wallpaper" is the menu of the desktop, "privacy replay-buffer" that of Replay Buffer,
+   "privacy pharos-connect" that of PharOS Connect */
 W adw_navigation_view_find_page(W nav, const char *tag) {
     static W (*real)(W, const char *);
     if (!real) real = (W (*)(W, const char *))dlsym(RTLD_NEXT, "adw_navigation_view_find_page");
-    if (app == SETTINGS && tag && (!strcmp(tag, "wallpaper") || !strcmp(tag, "replay-buffer"))) settle_soon(panel_row(wanted = *tag == 'w' ? WALLPAPER : REPLAY));
+    static const char *const NAMED[][2] = {{"wallpaper", WALLPAPER}, {"replay-buffer", REPLAY}, {"pharos-connect", TOGETHER}};
+    for (int i = 0; app == SETTINGS && tag && i < 3; i++) if (!strcmp(tag, NAMED[i][0])) settle_soon(panel_row(wanted = NAMED[i][1]));
     return real(nav, tag);
 }
 
@@ -926,7 +930,7 @@ void gtk_list_box_append(W box, W row) {
     if (app != SETTINGS || (box != panels && !named(box, "search_listbox"))) return;
     if (box == panels && shows(row, USERS)) update_line(box);
     if (shows(row, APPEARANCE)) own_line(box, row, WALLPAPER, T("Wallpaper"));
-    if (shows(row, NETWORK)) own_line(box, row, VPN, T("VPN"));
+    if (shows(row, NETWORK)) { own_line(box, row, VPN, T("VPN")); own_line(box, row, TOGETHER, "PharOS Connect"); }
     if (shows(row, PRIVACY)) {
         own_line(box, row, LOCK, P("Lock Screen"));
         own_line(box, row, CENSOR, T("Screen Privacy"));

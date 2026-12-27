@@ -173,6 +173,16 @@ if [ -e "$sys/pace/pharos-pace.$(uname -m)" ]; then
   ! running || systemctl restart pharos-pace.service || echo "WARNING: nothing holds the heat back"
 else echo "WARNING: no pace service for $(uname -m)"; fi
 
+say "connect"
+# off until somebody turns it on in Settings > PharOS Connect; while it is off the service ends by itself
+if [ -e "$sys/connect/pharos-connect.$(uname -m)" ]; then
+  install -m755 "$sys/connect/pharos-connect.$(uname -m)" $lib/pharos-connect.new; mv -f $lib/pharos-connect.new $lib/pharos-connect
+  # the shell takes every library in this folder whose name begins with lib
+  mkdir -p $lib/connect; install -m755 "$sys/connect/pharos-connect.$(uname -m).so" $lib/connect/new; mv -f $lib/connect/new $lib/connect/libpharos-connect.so
+  install -m644 "$sys/connect/"pharos-connect.{service,socket} $units/
+  systemctl enable -q pharos-connect.socket pharos-connect.service || echo "WARNING: PharOS Connect could not be enabled"
+else echo "WARNING: no PharOS Connect for $(uname -m)"; fi
+
 say "sound"
 install -Dm644 "$sys/sound/90-pharos.conf" /usr/share/wireplumber/wireplumber.conf.d/90-pharos.conf
 install -Dm644 "$sys/sound/sound.lua" /usr/share/wireplumber/scripts/pharos/sound.lua
@@ -238,5 +248,6 @@ if running; then
   udevadm control --reload; udevadm trigger --sysname-match=rfkill
   systemctl daemon-reload; systemctl restart pharos-keys.service || echo "WARNING: the key daemon did not start"
   systemctl start pharos-dpi.socket; systemctl try-restart pharos-dpi.service || echo "WARNING: DPI Bypass did not start"
+  systemctl start pharos-connect.socket; systemctl try-restart pharos-connect.service || echo "WARNING: PharOS Connect did not start"
 fi
 say "done"; sleep 0.2; ! grep -q "^WARNING" $log || exit 3

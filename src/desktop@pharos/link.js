@@ -13,13 +13,26 @@ export function reachable(path) {
     }
 }
 
+// PharOS Connect: its socket, and a file that is there while it is on. Returns what ends the watching.
+export const CONNECT = '/run/pharos-connect.sock';
+export function whileConnecting(begin, end) {
+    const file = Gio.File.new_for_path('/run/pharos-connect/on'), look = () => file.query_exists(null) ? begin() : end();
+    const monitor = file.monitor_file(Gio.FileMonitorFlags.NONE, null);
+    monitor.connect('changed', look);
+    look();
+    return monitor;
+}
+
 // Listens as long as "actor" lives. heard: one function for each first word; it gets the words after it. gone: the
-// program has ended. Returns what speaks to it.
-export function listen(path, actor, heard, gone = () => {}) {
+// program has ended. first: said as soon as the line is there. Returns what speaks to it.
+export function listen(path, actor, heard, gone = () => {}, first = null) {
     const stop = new Gio.Cancellable();
     let link;
+    const say = words => link?.get_socket().send_with_blocking(new TextEncoder().encode(`${words}\n`), false, null);
     const read = async () => {
         link = await new Gio.SocketClient().connect_async(new Gio.UnixSocketAddress({path}), stop);
+        if (first)
+            say(first);
         const lines = new Gio.DataInputStream({base_stream: link.get_input_stream()});
         for (;;) {
             const [text] = await lines.read_line_async(0, stop);
@@ -33,5 +46,5 @@ export function listen(path, actor, heard, gone = () => {}) {
     };
     read().catch(e => !e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED) && logError(e, 'PharOS')).finally(() => link?.close(null));
     actor.connect('destroy', () => stop.cancel());
-    return words => link?.get_socket().send_with_blocking(new TextEncoder().encode(`${words}\n`), false, null);
+    return say;
 }

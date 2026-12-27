@@ -5345,7 +5345,7 @@ stage {
   text-align: center;
 }
 
-.pharos-clip-notice {
+.pharos-notice {
   width: 350px;
   padding: 14px;
   spacing: 12px;
@@ -5353,37 +5353,48 @@ stage {
   color: #f7f0ff;
 }
 
-.pharos-clip-top {
+.pharos-notice-top {
   spacing: 12px;
 }
 
-.pharos-clip-sign {
+.pharos-connect-sign {
+  spacing: 6px;
+}
+
+.pharos-notice-sign {
   icon-size: 22px;
   padding: 9px;
   border-radius: 999px;
   color: #fff;
+}
+
+.pharos-notice-replay {
   background-color: #ec3a33;
 }
 
-.pharos-clip-keys {
+.pharos-notice-connect {
+  background-color: #a62bf0;
+}
+
+.pharos-notice-keys {
   spacing: 6px;
 }
 
-.pharos-clip-main {
+.pharos-notice-main {
   background-color: #a62bf0;
   color: #fff;
 }
-.pharos-clip-main:hover, .pharos-clip-main:focus {
+.pharos-notice-main:hover, .pharos-notice-main:focus {
   background-color: #a62bf0;
 }
 
-.pharos-clip-progress {
+.pharos-notice-progress {
   height: 4px;
   border-radius: 2px;
   background-color: rgba(232, 208, 255, 0.16);
 }
 
-.pharos-clip-done {
+.pharos-notice-done {
   height: 4px;
   border-radius: 2px;
   background-color: #a62bf0;

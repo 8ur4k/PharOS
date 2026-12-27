@@ -16,6 +16,7 @@ image.pharos-black { background-image: linear-gradient(to bottom, #4a4654, #1f1c
 image.pharos-red { background-image: linear-gradient(to bottom, #ff6a61, #ec3a33); }
 image.pharos-pink { background-image: linear-gradient(to bottom, #ff6390, #ee2f62); }
 image.pharos-indigo { background-image: linear-gradient(to bottom, #8583f0, #5b57d6); }
+image.pharos-purple { background-image: linear-gradient(to bottom, #b06bff, #7a35e0); }
 image.pharos-orange { background-image: linear-gradient(to bottom, #ffb04a, #f58a12); }
 
 /* the account at the top, and the line of an update that waits */
@@ -37,6 +38,14 @@ label.pharos-section { font-size: 0.82em; font-weight: 700; opacity: 0.55; paddi
 .pharos-files placessidebar row image:first-child { color: var(--accent-color); }
 .pharos-files placessidebar row { min-height: 28px; border-radius: 8px; }
 label.pharos-folder { font-weight: 800; font-size: 1.08em; padding: 0 8px; }
+
+/* PharOS Connect: the computers on their table */
+.pharos-table { border-radius: 12px; background-color: alpha(currentColor, .06); }
+.pharos-computer { border-radius: 7px; border: 1px solid rgba(255, 255, 255, .3); color: #ffffff; background-image: linear-gradient(to bottom, #7d768f, #5b556b); }
+.pharos-computer label { font-size: .8em; font-weight: 600; }
+.pharos-computer.mine { background-image: linear-gradient(to bottom, #a35cff, #6a22d9); }
+.pharos-computer.away { opacity: .45; }
+.pharos-computer.held { box-shadow: 0 6px 16px rgba(0, 0, 0, .4); }
 
 /* the clips of Replay Buffer */
 .pharos-clip { border-radius: 10px; background-color: alpha(currentColor, .08); }

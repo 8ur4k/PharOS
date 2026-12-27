@@ -1484,3 +1484,93 @@ msgstr "Ocultar indicadores de privacidad"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer no muestra entonces los iconos del micrófono y la pantalla en la barra de menús. Su propio icono permanece."
+
+msgid "Copying…"
+msgstr "Copiando…"
+
+msgid "The files could not be copied"
+msgstr "No se han podido copiar los archivos"
+
+msgid "“%s” wants to connect"
+msgstr "“%s” quiere conectarse"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Compartirá su ratón, teclado y portapapeles con este ordenador. Acepta solo si muestra el mismo código: %s"
+
+msgid "Accept"
+msgstr "Aceptar"
+
+msgid "Decline"
+msgstr "Rechazar"
+
+msgid "Block"
+msgstr "Bloquear"
+
+msgid "Position"
+msgstr "Posición"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Share Clipboard"
+msgstr "Compartir portapapeles"
+
+msgid "PharOS Connect Settings…"
+msgstr "Ajustes de PharOS Connect…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Empuja el puntero contra un borde de la pantalla para conectar."
+
+msgid "Not reachable"
+msgstr "No disponible"
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Forget This Computer"
+msgstr "Omitir este ordenador"
+
+msgid "It shows the same code: %s"
+msgstr "Muestra el mismo código: %s"
+
+msgid "Unblock"
+msgstr "Desbloquear"
+
+msgid "%s declined the request."
+msgstr "%s ha rechazado la solicitud."
+
+msgid "The computer does not answer."
+msgstr "El ordenador no responde."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Un solo ratón, un solo teclado y un solo portapapeles para los ordenadores que están junto a este. Necesitan PharOS o Lighthouse y la misma red."
+
+msgid "Arrangement"
+msgstr "Disposición"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Arrastra un ordenador al lugar donde está realmente."
+
+msgid "My Computers"
+msgstr "Mis ordenadores"
+
+msgid "Computers Nearby"
+msgstr "Ordenadores cercanos"
+
+msgid "Search Again"
+msgstr "Buscar de nuevo"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Lo que se copia en un ordenador se puede pegar en el otro: texto, imágenes y archivos."
+
+msgid "Stay awake while connected"
+msgstr "Mantener activo mientras haya conexión"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Con el adaptador de corriente, este ordenador no entra en reposo mientras uno de mis ordenadores esté encendido; solo se apaga la pantalla."
+
+msgid "Blocked Computers"
+msgstr "Ordenadores bloqueados"
+
+msgid "They can no longer send requests."
+msgstr "Ya no pueden enviar solicitudes."

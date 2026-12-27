@@ -12,6 +12,7 @@ import * as Background from 'resource:///org/gnome/shell/ui/background.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {WindowDimmer} from 'resource:///org/gnome/shell/ui/windowManager.js';
 
+import {Connect} from './connect.js';
 import {Desktop} from './desktop.js';
 import {Dock} from './dock.js';
 import {Genie} from './genie.js';
@@ -35,7 +36,7 @@ const SURFACES = {
     'osd-window': 'bar',
     'switcher-list': 'menu',
     'resize-popup': 'bar',
-    'pharos-clip-notice': 'menu',
+    'pharos-notice': 'menu',
 };
 
 function findSurface(actor, depth = 0) {
@@ -166,6 +167,7 @@ export default class PharosDesktop extends Extension {
         this._shortcuts = new Shortcuts(this._settings);
         this._menuBar = new MenuBar(this.dir, this._settings, this._windowRules, {spotlight: () => this._spotlight.toggle(), shortcuts: this._shortcuts});
         this._desktop = this._menuBar.desktop = new Desktop(this._settings, this._windowRules);
+        this._connect = new Connect(this._windowRules, this._desktop);
         Main.wm.addKeybinding('spotlight', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
             Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.POPUP, () => this._spotlight.toggle());
         Main.wm.addKeybinding('dock-hiding', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
@@ -251,12 +253,13 @@ export default class PharosDesktop extends Extension {
         this._shortcuts.destroy();
         this._shortcuts = null;
         this._desktop.destroy();
+        this._connect.destroy();
         this._menuBar.destroy();
         this._spotlightGlass.destroy();
         this._spotlight.destroy();
         this._windowRules.destroy();
         this._genie.destroy();
-        this._desktop = this._menuBar = this._spotlight = this._spotlightGlass = this._windowRules = this._genie = null;
+        this._connect = this._desktop = this._menuBar = this._spotlight = this._spotlightGlass = this._windowRules = this._genie = null;
         this._corner(false);
         this._language.destroy();
         this._language = null;

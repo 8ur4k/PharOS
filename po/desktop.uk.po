@@ -1485,3 +1485,93 @@ msgstr "Сховати індикатори приватності"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer не показуватиме значки мікрофона й екрана в смузі меню. Його власний значок залишиться."
+
+msgid "Copying…"
+msgstr "Копіювання…"
+
+msgid "The files could not be copied"
+msgstr "Не вдалося скопіювати файли"
+
+msgid "“%s” wants to connect"
+msgstr "«%s» хоче підʼєднатися"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Миша, клавіатура та буфер обміну будуть спільними з цим компʼютером. Приймайте, лише якщо там показано той самий код: %s"
+
+msgid "Accept"
+msgstr "Прийняти"
+
+msgid "Decline"
+msgstr "Відхилити"
+
+msgid "Block"
+msgstr "Заблокувати"
+
+msgid "Position"
+msgstr "Розташування"
+
+msgid "Disconnect"
+msgstr "Відʼєднати"
+
+msgid "Share Clipboard"
+msgstr "Спільний буфер обміну"
+
+msgid "PharOS Connect Settings…"
+msgstr "Параметри PharOS Connect…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Щоб підʼєднатися, підштовхніть курсор до краю екрана."
+
+msgid "Not reachable"
+msgstr "Недоступний"
+
+msgid "Connect"
+msgstr "Підʼєднати"
+
+msgid "Forget This Computer"
+msgstr "Забути цей компʼютер"
+
+msgid "It shows the same code: %s"
+msgstr "Там показано той самий код: %s"
+
+msgid "Unblock"
+msgstr "Розблокувати"
+
+msgid "%s declined the request."
+msgstr "%s відхиляє запит."
+
+msgid "The computer does not answer."
+msgstr "Компʼютер не відповідає."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Одна миша, одна клавіатура й один буфер обміну для компʼютерів, що стоять поруч. На них потрібні PharOS або Lighthouse і та сама мережа."
+
+msgid "Arrangement"
+msgstr "Розміщення"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Перетягніть компʼютер туди, де він насправді стоїть."
+
+msgid "My Computers"
+msgstr "Мої компʼютери"
+
+msgid "Computers Nearby"
+msgstr "Компʼютери поблизу"
+
+msgid "Search Again"
+msgstr "Шукати знову"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Скопійоване на одному компʼютері можна вставити на іншому: текст, зображення й файли."
+
+msgid "Stay awake while connected"
+msgstr "Не засинати, коли підʼєднано"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Під час живлення від мережі цей компʼютер не переходить у режим сну, доки ввімкнено один із моїх компʼютерів; вимикається лише екран."
+
+msgid "Blocked Computers"
+msgstr "Заблоковані компʼютери"
+
+msgid "They can no longer send requests."
+msgstr "Вони більше не можуть надсилати запити."

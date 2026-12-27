@@ -62,7 +62,7 @@ export class Windows {
     }
 
     syncFocus() {
-        const letter = this.desktopFocused ? 'f' : LETTER[kindOf(this._tracker.focus_app)];
+        const letter = this._lent ? 'r' : this.desktopFocused ? 'f' : LETTER[kindOf(this._tracker.focus_app)];
         if (letter === this._letter)
             return;
         this._letter = letter;
@@ -73,6 +73,12 @@ export class Windows {
         } catch {
             // no key daemon on this computer
         }
+    }
+
+    // the keyboard goes to another computer, so every key is itself
+    lend(on) {
+        this._lent = on;
+        this.syncFocus();
     }
 
     hide(app) {

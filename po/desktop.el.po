@@ -1484,3 +1484,93 @@ msgstr "Απόκρυψη ενδείξεων απορρήτου"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Το Replay Buffer δεν εμφανίζει τότε τα εικονίδια για το μικρόφωνο και την οθόνη στη γραμμή μενού. Το δικό του εικονίδιο παραμένει."
+
+msgid "Copying…"
+msgstr "Αντιγραφή…"
+
+msgid "The files could not be copied"
+msgstr "Δεν ήταν δυνατή η αντιγραφή των αρχείων"
+
+msgid "“%s” wants to connect"
+msgstr "Το «%s» θέλει να συνδεθεί"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Θα μοιράζεται το ποντίκι, το πληκτρολόγιο και το πρόχειρό του με αυτόν τον υπολογιστή. Αποδεχτείτε μόνο αν εμφανίζει τον ίδιο κωδικό: %s"
+
+msgid "Accept"
+msgstr "Αποδοχή"
+
+msgid "Decline"
+msgstr "Απόρριψη"
+
+msgid "Block"
+msgstr "Αποκλεισμός"
+
+msgid "Position"
+msgstr "Θέση"
+
+msgid "Disconnect"
+msgstr "Αποσύνδεση"
+
+msgid "Share Clipboard"
+msgstr "Κοινή χρήση προχείρου"
+
+msgid "PharOS Connect Settings…"
+msgstr "Ρυθμίσεις PharOS Connect…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Σπρώξτε τον δείκτη προς μια άκρη της οθόνης για σύνδεση."
+
+msgid "Not reachable"
+msgstr "Μη προσβάσιμος"
+
+msgid "Connect"
+msgstr "Σύνδεση"
+
+msgid "Forget This Computer"
+msgstr "Διαγραφή αυτού του υπολογιστή"
+
+msgid "It shows the same code: %s"
+msgstr "Εμφανίζει τον ίδιο κωδικό: %s"
+
+msgid "Unblock"
+msgstr "Κατάργηση αποκλεισμού"
+
+msgid "%s declined the request."
+msgstr "Το %s απέρριψε το αίτημα."
+
+msgid "The computer does not answer."
+msgstr "Ο υπολογιστής δεν απαντά."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Ένα ποντίκι, ένα πληκτρολόγιο και ένα πρόχειρο για τους υπολογιστές δίπλα σε αυτόν. Χρειάζονται PharOS ή Lighthouse και το ίδιο δίκτυο."
+
+msgid "Arrangement"
+msgstr "Διευθέτηση"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Σύρετε έναν υπολογιστή εκεί όπου πραγματικά βρίσκεται."
+
+msgid "My Computers"
+msgstr "Οι υπολογιστές μου"
+
+msgid "Computers Nearby"
+msgstr "Κοντινοί υπολογιστές"
+
+msgid "Search Again"
+msgstr "Νέα αναζήτηση"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Ό,τι αντιγράφεται στον έναν υπολογιστή μπορεί να επικολληθεί στον άλλον: κείμενο, εικόνες και αρχεία."
+
+msgid "Stay awake while connected"
+msgstr "Παραμονή σε αφύπνιση κατά τη σύνδεση"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Με τροφοδοσία ρεύματος, αυτός ο υπολογιστής δεν μεταβαίνει σε ύπνο όσο κάποιος από τους υπολογιστές μου είναι ανοικτός· σβήνει μόνο η οθόνη."
+
+msgid "Blocked Computers"
+msgstr "Αποκλεισμένοι υπολογιστές"
+
+msgid "They can no longer send requests."
+msgstr "Δεν μπορούν πλέον να στέλνουν αιτήματα."

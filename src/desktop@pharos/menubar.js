@@ -25,7 +25,7 @@ import {FILES} from './windows.js';
 
 const RECENT = GLib.build_filenamev([GLib.get_user_data_dir(), 'recently-used.xbel']);
 
-const BarButton = GObject.registerClass({GTypeName: 'PharosBarButton'}, class extends PanelMenu.Button {
+export const BarButton = GObject.registerClass({GTypeName: 'PharosBarButton'}, class extends PanelMenu.Button {
     // fill(menu): writes its menu; or press(): what it does without one
     _init(name, child, fill, press) {
         super._init(0, name, true);

@@ -1485,3 +1485,93 @@ msgstr "Скрыть индикаторы конфиденциальности"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer не будет показывать значки микрофона и экрана в строке меню. Его собственный значок останется."
+
+msgid "Copying…"
+msgstr "Копирование…"
+
+msgid "The files could not be copied"
+msgstr "Не удалось скопировать файлы"
+
+msgid "“%s” wants to connect"
+msgstr "«%s» хочет подключиться"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Мышь, клавиатура и буфер обмена будут общими с этим компьютером. Принимайте, только если там показан тот же код: %s"
+
+msgid "Accept"
+msgstr "Принять"
+
+msgid "Decline"
+msgstr "Отклонить"
+
+msgid "Block"
+msgstr "Заблокировать"
+
+msgid "Position"
+msgstr "Расположение"
+
+msgid "Disconnect"
+msgstr "Отключить"
+
+msgid "Share Clipboard"
+msgstr "Общий буфер обмена"
+
+msgid "PharOS Connect Settings…"
+msgstr "Настройки PharOS Connect…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Чтобы подключиться, подтолкните указатель к краю экрана."
+
+msgid "Not reachable"
+msgstr "Недоступен"
+
+msgid "Connect"
+msgstr "Подключить"
+
+msgid "Forget This Computer"
+msgstr "Забыть этот компьютер"
+
+msgid "It shows the same code: %s"
+msgstr "Там показан тот же код: %s"
+
+msgid "Unblock"
+msgstr "Разблокировать"
+
+msgid "%s declined the request."
+msgstr "%s отклоняет запрос."
+
+msgid "The computer does not answer."
+msgstr "Компьютер не отвечает."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Одна мышь, одна клавиатура и один буфер обмена для стоящих рядом компьютеров. На них нужны PharOS или Lighthouse и та же сеть."
+
+msgid "Arrangement"
+msgstr "Размещение"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Перетяните компьютер туда, где он действительно стоит."
+
+msgid "My Computers"
+msgstr "Мои компьютеры"
+
+msgid "Computers Nearby"
+msgstr "Компьютеры поблизости"
+
+msgid "Search Again"
+msgstr "Искать снова"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Скопированное на одном компьютере можно вставить на другом: текст, изображения и файлы."
+
+msgid "Stay awake while connected"
+msgstr "Не засыпать при подключении"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "При питании от сети этот компьютер не переходит в режим сна, пока включен один из моих компьютеров; выключается только экран."
+
+msgid "Blocked Computers"
+msgstr "Заблокированные компьютеры"
+
+msgid "They can no longer send requests."
+msgstr "Они больше не могут отправлять запросы."

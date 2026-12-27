@@ -1484,3 +1484,93 @@ msgstr "Göm integritetsindikatorer"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer visar då inte symbolerna för mikrofonen och skärmen i menyraden. Dess egen symbol finns kvar."
+
+msgid "Copying…"
+msgstr "Kopierar…"
+
+msgid "The files could not be copied"
+msgstr "Filerna kunde inte kopieras"
+
+msgid "“%s” wants to connect"
+msgstr "”%s” vill ansluta"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Den delar sin mus, sitt tangentbord och sitt urklipp med den här datorn. Godkänn bara om den visar samma kod: %s"
+
+msgid "Accept"
+msgstr "Godkänn"
+
+msgid "Decline"
+msgstr "Avböj"
+
+msgid "Block"
+msgstr "Blockera"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Disconnect"
+msgstr "Koppla ifrån"
+
+msgid "Share Clipboard"
+msgstr "Dela urklipp"
+
+msgid "PharOS Connect Settings…"
+msgstr "Inställningar för PharOS Connect…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Tryck pekaren mot en kant av skärmen för att ansluta."
+
+msgid "Not reachable"
+msgstr "Kan inte nås"
+
+msgid "Connect"
+msgstr "Anslut"
+
+msgid "Forget This Computer"
+msgstr "Glöm den här datorn"
+
+msgid "It shows the same code: %s"
+msgstr "Den visar samma kod: %s"
+
+msgid "Unblock"
+msgstr "Avblockera"
+
+msgid "%s declined the request."
+msgstr "%s avböjde förfrågan."
+
+msgid "The computer does not answer."
+msgstr "Datorn svarar inte."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "En mus, ett tangentbord och ett urklipp för datorerna bredvid den här. De behöver PharOS eller Lighthouse och samma nätverk."
+
+msgid "Arrangement"
+msgstr "Placering"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Dra en dator till den plats där den verkligen står."
+
+msgid "My Computers"
+msgstr "Mina datorer"
+
+msgid "Computers Nearby"
+msgstr "Datorer i närheten"
+
+msgid "Search Again"
+msgstr "Sök igen"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Det som kopieras på en dator kan klistras in på den andra: text, bilder och filer."
+
+msgid "Stay awake while connected"
+msgstr "Håll datorn vaken när den är ansluten"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Vid nätström går den här datorn inte i vila så länge en av mina datorer är på. Bara skärmen stängs av."
+
+msgid "Blocked Computers"
+msgstr "Blockerade datorer"
+
+msgid "They can no longer send requests."
+msgstr "De kan inte längre skicka förfrågningar."

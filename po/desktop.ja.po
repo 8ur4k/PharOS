@@ -1483,3 +1483,93 @@ msgstr "プライバシーインジケータを隠す"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Bufferによるマイクと画面のアイコンがメニューバーに表示されなくなります。Replay Buffer自体のアイコンは残ります。"
+
+msgid "Copying…"
+msgstr "コピー中…"
+
+msgid "The files could not be copied"
+msgstr "ファイルをコピーできませんでした"
+
+msgid "“%s” wants to connect"
+msgstr "“%s”が接続を求めています"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "マウス、キーボード、クリップボードをこのコンピュータと共有します。同じコードが表示されている場合にのみ承認してください: %s"
+
+msgid "Accept"
+msgstr "承認"
+
+msgid "Decline"
+msgstr "拒否"
+
+msgid "Block"
+msgstr "ブロック"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "Disconnect"
+msgstr "接続解除"
+
+msgid "Share Clipboard"
+msgstr "クリップボードを共有"
+
+msgid "PharOS Connect Settings…"
+msgstr "PharOS Connect設定…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "接続するには、ポインタを画面の端に押し付けてください。"
+
+msgid "Not reachable"
+msgstr "接続できません"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Forget This Computer"
+msgstr "このコンピュータの登録を解除"
+
+msgid "It shows the same code: %s"
+msgstr "同じコードが表示されます: %s"
+
+msgid "Unblock"
+msgstr "ブロックを解除"
+
+msgid "%s declined the request."
+msgstr "%sが要求を拒否しました。"
+
+msgid "The computer does not answer."
+msgstr "コンピュータが応答しません。"
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "隣り合うコンピュータを1つのマウス、1つのキーボード、1つのクリップボードで使えます。PharOSまたはLighthouseと、同じネットワークが必要です。"
+
+msgid "Arrangement"
+msgstr "配置"
+
+msgid "Drag a computer to where it really stands."
+msgstr "コンピュータを実際に置いてある場所にドラッグしてください。"
+
+msgid "My Computers"
+msgstr "自分のコンピュータ"
+
+msgid "Computers Nearby"
+msgstr "近くのコンピュータ"
+
+msgid "Search Again"
+msgstr "もう一度検索"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "一方のコンピュータでコピーしたテキスト、画像、ファイルを、もう一方でペーストできます。"
+
+msgid "Stay awake while connected"
+msgstr "接続中はスリープしない"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "電源に接続しているとき、自分のコンピュータのいずれかがオンの間はこのコンピュータはスリープしません。画面だけがオフになります。"
+
+msgid "Blocked Computers"
+msgstr "ブロックしたコンピュータ"
+
+msgid "They can no longer send requests."
+msgstr "要求を送信できなくなります。"

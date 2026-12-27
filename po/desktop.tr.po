@@ -1484,3 +1484,93 @@ msgstr "Gizlilik Göstergelerini Gizle"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer, menü çubuğunda mikrofon ve ekran simgelerini göstermez. Kendi simgesi kalır."
+
+msgid "Copying…"
+msgstr "Kopyalanıyor…"
+
+msgid "The files could not be copied"
+msgstr "Dosyalar kopyalanamadı"
+
+msgid "“%s” wants to connect"
+msgstr "“%s” bağlanmak istiyor"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "Mouse’unu, klavyesini ve panosunu bu bilgisayarla paylaşacak. Yalnızca aynı kodu gösteriyorsa kabul edin: %s"
+
+msgid "Accept"
+msgstr "Kabul Et"
+
+msgid "Decline"
+msgstr "Reddet"
+
+msgid "Block"
+msgstr "Engelle"
+
+msgid "Position"
+msgstr "Konum"
+
+msgid "Disconnect"
+msgstr "Bağlantıyı Kes"
+
+msgid "Share Clipboard"
+msgstr "Panoyu Paylaş"
+
+msgid "PharOS Connect Settings…"
+msgstr "PharOS Connect Ayarları…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Bağlanmak için imleci ekranın bir kenarına doğru itin."
+
+msgid "Not reachable"
+msgstr "Ulaşılamıyor"
+
+msgid "Connect"
+msgstr "Bağlan"
+
+msgid "Forget This Computer"
+msgstr "Bu Bilgisayarı Unut"
+
+msgid "It shows the same code: %s"
+msgstr "Aynı kodu gösterir: %s"
+
+msgid "Unblock"
+msgstr "Engeli Kaldır"
+
+msgid "%s declined the request."
+msgstr "%s isteği reddetti."
+
+msgid "The computer does not answer."
+msgstr "Bilgisayar yanıt vermiyor."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Yan yana duran bilgisayarlar için tek mouse, tek klavye ve tek pano. Onlarda da PharOS veya Lighthouse olmalı ve aynı ağda olmalılar."
+
+msgid "Arrangement"
+msgstr "Düzen"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Bir bilgisayarı gerçekte durduğu yere sürükleyin."
+
+msgid "My Computers"
+msgstr "Bilgisayarlarım"
+
+msgid "Computers Nearby"
+msgstr "Yakındaki Bilgisayarlar"
+
+msgid "Search Again"
+msgstr "Yeniden Ara"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Bir bilgisayarda kopyalanan şey diğerine yapıştırılabilir: metin, resim ve dosya."
+
+msgid "Stay awake while connected"
+msgstr "Bağlıyken uyanık kal"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Prize takılıyken, bilgisayarlarımdan biri açık olduğu sürece bu bilgisayar uyumaz; yalnızca ekranı kapanır."
+
+msgid "Blocked Computers"
+msgstr "Engellenen Bilgisayarlar"
+
+msgid "They can no longer send requests."
+msgstr "Artık istek gönderemezler."

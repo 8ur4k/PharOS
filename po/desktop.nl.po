@@ -1484,3 +1484,93 @@ msgstr "Verberg privacy-indicatoren"
 
 msgid "Replay Buffer then doesn’t show the icons for the microphone and the screen in the menu bar. Its own icon stays."
 msgstr "Replay Buffer toont dan de symbolen voor de microfoon en het scherm niet in de menubalk. Het eigen symbool blijft staan."
+
+msgid "Copying…"
+msgstr "Kopiëren…"
+
+msgid "The files could not be copied"
+msgstr "De bestanden kunnen niet worden gekopieerd"
+
+msgid "“%s” wants to connect"
+msgstr "‘%s’ wil verbinding maken"
+
+msgid "It will share its mouse, keyboard and clipboard with this computer. Accept only if it shows the same code: %s"
+msgstr "De muis, het toetsenbord en het klembord worden met deze computer gedeeld. Accepteer alleen als dezelfde code wordt getoond: %s"
+
+msgid "Accept"
+msgstr "Accepteer"
+
+msgid "Decline"
+msgstr "Weiger"
+
+msgid "Block"
+msgstr "Blokkeer"
+
+msgid "Position"
+msgstr "Positie"
+
+msgid "Disconnect"
+msgstr "Verbreek verbinding"
+
+msgid "Share Clipboard"
+msgstr "Deel klembord"
+
+msgid "PharOS Connect Settings…"
+msgstr "Instellingen voor PharOS Connect…"
+
+msgid "Push the pointer against an edge of the screen to connect."
+msgstr "Duw de aanwijzer tegen een rand van het scherm om verbinding te maken."
+
+msgid "Not reachable"
+msgstr "Niet bereikbaar"
+
+msgid "Connect"
+msgstr "Verbind"
+
+msgid "Forget This Computer"
+msgstr "Vergeet deze computer"
+
+msgid "It shows the same code: %s"
+msgstr "Dezelfde code wordt daar getoond: %s"
+
+msgid "Unblock"
+msgstr "Hef blokkering op"
+
+msgid "%s declined the request."
+msgstr "%s heeft het verzoek geweigerd."
+
+msgid "The computer does not answer."
+msgstr "De computer reageert niet."
+
+msgid "One mouse, one keyboard and one clipboard for the computers beside this one. They need PharOS or Lighthouse and the same network."
+msgstr "Eén muis, één toetsenbord en één klembord voor de computers naast deze. Ze hebben PharOS of Lighthouse en hetzelfde netwerk nodig."
+
+msgid "Arrangement"
+msgstr "Rangschikking"
+
+msgid "Drag a computer to where it really stands."
+msgstr "Sleep een computer naar de plek waar hij echt staat."
+
+msgid "My Computers"
+msgstr "Mijn computers"
+
+msgid "Computers Nearby"
+msgstr "Computers in de buurt"
+
+msgid "Search Again"
+msgstr "Zoek opnieuw"
+
+msgid "What is copied on one computer can be pasted on the other: text, pictures and files."
+msgstr "Wat je op de ene computer kopieert, kun je op de andere plakken: tekst, afbeeldingen en bestanden."
+
+msgid "Stay awake while connected"
+msgstr "Blijf actief bij verbinding"
+
+msgid "On mains power this computer does not sleep while one of my computers is on; only the screen turns off."
+msgstr "Op netstroom gaat deze computer niet in de sluimerstand zolang een van mijn computers aanstaat; alleen het scherm gaat uit."
+
+msgid "Blocked Computers"
+msgstr "Geblokkeerde computers"
+
+msgid "They can no longer send requests."
+msgstr "Ze kunnen geen verzoeken meer sturen."
