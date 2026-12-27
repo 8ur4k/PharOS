@@ -327,7 +327,9 @@ export class Connect {
     }
 
     _tell() {
-        this._say(`screen ${size().join(' ')} ${+this._mouse.get_boolean('natural-scroll')}`);
+        const {primaryIndex, primaryMonitor: main} = Main.layoutManager;
+        const screen = global.backend.get_monitor_manager().get_logical_monitors().find(m => m.get_number() === primaryIndex)?.get_monitors()[0].get_connector();
+        this._say(`screen ${size().join(' ')} ${+this._mouse.get_boolean('natural-scroll')} ${screen ? `${screen} ${main.width} ${main.height}` : ''}`);
     }
 
     get _linked() {

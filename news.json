@@ -1,4 +1,78 @@
 {
+ "0.6.2": {
+  "en": [
+   "PharOS Connect lays the screens beside each other at their real size, so the pointer crosses exactly where you arrange them."
+  ],
+  "ar": [
+   "يضع PharOS Connect الشاشات جنبًا إلى جنب بحجمها الحقيقي، فيعبر المؤشر تمامًا حيث ترتبها."
+  ],
+  "cs": [
+   "PharOS Connect klade obrazovky vedle sebe ve skutečné velikosti, takže ukazatel přechází přesně tam, kde je uspořádáte."
+  ],
+  "da": [
+   "PharOS Connect placerer skærmene ved siden af hinanden i deres virkelige størrelse, så markøren krydser præcis der, hvor du arrangerer dem."
+  ],
+  "de": [
+   "PharOS Connect legt die Bildschirme in ihrer echten Größe nebeneinander, sodass der Zeiger genau dort wechselt, wo du sie anordnest."
+  ],
+  "el": [
+   "Το PharOS Connect τοποθετεί τις οθόνες δίπλα-δίπλα στο πραγματικό τους μέγεθος, ώστε ο δείκτης να περνά ακριβώς εκεί που τις διευθετείτε."
+  ],
+  "es": [
+   "PharOS Connect coloca las pantallas una junto a otra a su tamaño real, así que el puntero cruza justo por donde las organizas."
+  ],
+  "fi": [
+   "PharOS Connect asettaa näytöt vierekkäin todellisessa koossaan, joten osoitin siirtyy täsmälleen siitä, mihin järjestät ne."
+  ],
+  "fr": [
+   "PharOS Connect place les écrans côte à côte à leur taille réelle : le pointeur passe exactement là où vous les disposez."
+  ],
+  "hu": [
+   "A PharOS Connect valódi méretükben helyezi egymás mellé a képernyőket, így a mutató pontosan ott lép át, ahová elrendezi őket."
+  ],
+  "it": [
+   "PharOS Connect affianca gli schermi nelle loro dimensioni reali, così il puntatore passa esattamente dove li disponi."
+  ],
+  "ja": [
+   "PharOS Connectが画面を実際の大きさで並べるようになり、ポインタは配置したとおりの位置で移動します。"
+  ],
+  "ko": [
+   "PharOS Connect가 화면을 실제 크기로 나란히 배치하므로 포인터가 정렬한 위치 그대로 넘어갑니다."
+  ],
+  "nb": [
+   "PharOS Connect legger skjermene ved siden av hverandre i virkelig størrelse, så pekeren krysser nøyaktig der du ordner dem."
+  ],
+  "nl": [
+   "PharOS Connect legt de schermen op ware grootte naast elkaar, zodat de aanwijzer precies oversteekt waar je ze ordent."
+  ],
+  "pl": [
+   "PharOS Connect układa ekrany obok siebie w ich rzeczywistym rozmiarze, więc wskaźnik przechodzi dokładnie tam, gdzie je ułożysz."
+  ],
+  "pt": [
+   "O PharOS Connect coloca os ecrãs lado a lado no tamanho real, para que o cursor passe exatamente onde os dispõe."
+  ],
+  "pt_BR": [
+   "O PharOS Connect coloca as telas lado a lado no tamanho real, para que o cursor passe exatamente onde você as organiza."
+  ],
+  "ru": [
+   "PharOS Connect располагает экраны рядом в их реальном размере, поэтому указатель переходит именно там, где вы их расположили."
+  ],
+  "sv": [
+   "PharOS Connect lägger skärmarna bredvid varandra i verklig storlek, så att pekaren går över precis där du ordnar dem."
+  ],
+  "tr": [
+   "PharOS Connect ekranları gerçek boyutlarıyla yan yana koyuyor; imleç tam yerleştirdiğiniz hizadan geçiyor."
+  ],
+  "uk": [
+   "PharOS Connect розташовує екрани поруч у їхньому справжньому розмірі, тож курсор переходить саме там, де ви їх розмістили."
+  ],
+  "zh_CN": [
+   "PharOS Connect 现在按实际大小并排摆放屏幕，指针会准确地在你排列的位置穿过。"
+  ],
+  "zh_TW": [
+   "PharOS Connect 現在依實際大小並排擺放螢幕，指標會準確地在你排列的位置穿過。"
+  ]
+ },
  "0.6.1": {
   "en": [
    "PharOS Connect: the pointer no longer stays at the edge of the screen it has just left."
