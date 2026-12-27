@@ -24,7 +24,7 @@ typedef struct {
     unsigned hearing, again;
     char *in, name[72];
     size_t size;
-    W on, notice, table, table_group, real_group, share, sound, mine, clip, awake, real, follow, speaker, microphone, nudge[2];
+    W on, notice, table, table_group, real_group, share, sound, mine, clip, awake, real, follow, speaker, microphone, camera, nudge[2];
     Lines known, near_, blocked;
     Computer computer[16];
     char last[65];              /* the one that was moved last; the buttons beside the title move it on */
@@ -200,17 +200,17 @@ static void nudged(W b, Page *p) {
 /* ---- what the service says */
 static void show(Page *p, char *all) {
     static const char *const KNOWN[] = {"peer", NULL}, *const NEAR[] = {"asks", "waits", "near", NULL}, *const BLOCKED[] = {"blocked", NULL};
-    int on = 0, clip = 0, awake = 0, real = 0, follow = 0, speaker = 0, microphone = 0, at;
+    int on = 0, clip = 0, awake = 0, real = 0, follow = 0, speaker = 0, microphone = 0, camera = 0, at;
     char id[65], code[8], verb[12];
     for (char *l = all; *l; l += strcspn(l, "\n") + 1) {
         sscanf(l, "on %d", &on); sscanf(l, "clip %d", &clip); sscanf(l, "awake %d", &awake); sscanf(l, "real %d", &real);
-        sscanf(l, "follow %d", &follow); sscanf(l, "speaker %d", &speaker); sscanf(l, "microphone %d", &microphone);
+        sscanf(l, "follow %d", &follow); sscanf(l, "speaker %d", &speaker); sscanf(l, "microphone %d", &microphone); sscanf(l, "camera %d", &camera);
         sscanf(l, "screen %d %d", &p->w, &p->h); sscanf(l, "me %*s %71[^\n]", p->name);
     }
     p->loading = 1;
     gtk_widget_set_visible(p->notice, 0);
     g_object_set(p->on, "active", on, "sensitive", 1, NULL); g_object_set(p->clip, "active", clip, NULL); g_object_set(p->awake, "active", awake, NULL); g_object_set(p->real, "active", real, NULL);
-    g_object_set(p->follow, "active", follow, NULL); g_object_set(p->speaker, "active", speaker, NULL); g_object_set(p->microphone, "active", microphone, NULL);
+    g_object_set(p->follow, "active", follow, NULL); g_object_set(p->speaker, "active", speaker, NULL); g_object_set(p->microphone, "active", microphone, NULL); g_object_set(p->camera, "active", camera, NULL);
     p->loading = 0;
     if (fresh(&p->known, all, KNOWN)) {
         if (p->mine) gtk_fixed_remove(p->table, p->mine);
@@ -351,6 +351,7 @@ W connect_page(void) {
     p->follow = toggle(p, p->sound, "follow", T("Main Computer’s Sound"), T("When another computer connects to this one, sound plays on its speakers and apps hear its microphone. Another device can be chosen at any time."));
     p->speaker = toggle(p, p->sound, "speaker", T("Share Speakers"), T("The other computers can play their sound on this one."));
     p->microphone = toggle(p, p->sound, "microphone", T("Share Microphone"), T("Apps on the other computers can use the microphone of this one, except while it is locked."));
+    p->camera = toggle(p, p->share, "camera", T("Share Camera"), T("Apps on the other computers can use the camera of this one, except while it is locked."));
     p->blocked.group = group(page, T("Blocked Computers"), T("They can no longer send requests."));
 
     gtk_widget_set_visible(p->notice, 0); gtk_widget_set_visible(p->table_group, 0); gtk_widget_set_visible(p->real_group, 0); gtk_widget_set_visible(p->known.group, 0);

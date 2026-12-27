@@ -1,7 +1,7 @@
 // PharOS Connect on the desktop: the edges of the screen that lead to the computer beside this one, the light that shows
 // how hard somebody pushes, our mouse and keyboard while they are over there, the clipboard, the files in the hand, the
 // sign in the menu bar and the question of a computer that wants to connect. It also starts the program that lends
-// loudspeakers and microphones to linked computers and brings theirs here; the service ends it. The line to the others,
+// loudspeakers, microphone and camera to linked computers and brings theirs here; the service ends it. The line to the others,
 // and their pointer
 // and keys here, belong to the service in system/connect; without it, or while it is off, nothing of this is there.
 import Clutter from 'gi://Clutter';
@@ -487,7 +487,7 @@ export class Connect {
             return;
         }
         this._begun = now;
-        run(PROGRAM, 'share', _('%s Speakers'), _('%s Microphone'));
+        run(PROGRAM, 'share', _('%s Speakers'), _('%s Microphone'), _('%s Camera'));
     }
 
     // which devices of its own this computer can lend: 1 loudspeakers, 2 a microphone

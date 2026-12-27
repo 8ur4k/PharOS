@@ -168,7 +168,7 @@ function tell_recorders ()
       elseif node.properties ["pharos.order"] then
         add ("pharos-replay", node.properties, "mic")
       elseif node.properties ["pharos.connect"] then
-        add ("pharos-connect " .. node.properties ["application.name"], node.properties, "mic")
+        add ("pharos-connect " .. node.properties ["application.name"], node.properties, node.properties ["media.class"] == "Stream/Input/Video" and "camera" or "mic")
       elseif node.properties ["media.class"] == "Stream/Input/Video" then
         local from = source_of (node)
         id, c = who (node)
@@ -419,6 +419,14 @@ SimpleEventHook {
 
 -- devices of linked computers, see connect/share.c
 function is_lent (name) return name:find ("^connect%.") ~= nil end
+function own_camera ()
+  local best, most
+  for node in cutils.get_object_manager ("node"):iterate { Constraint { "media.class", "=", "Video/Source" } } do
+    local rank = tonumber (node.properties ["priority.session"]) or 0
+    if not is_lent (node.properties ["node.name"]) and (not most or rank > most) then best, most = node.properties ["node.name"], rank end
+  end
+  return best
+end
 function own_device (type)
   for _, d in ipairs (order [type]) do if here [type][d.name] and not is_lent (d.name) then return d.name end end
 end
@@ -435,7 +443,11 @@ SimpleEventHook {
     local device = not target and id and apps [id] and apps [id][side] and apps [id][side].device
     if node.properties ["pharos.connect"] then
       -- what linked computers play here and hear from here: always the best device of our own, or it would go round and round
-      device = own_device (SIDES [props ["media.class"]] == "out" and "audio.sink" or "audio.source")
+      if props ["media.class"] == "Stream/Input/Video" then
+        device = own_camera ()
+      else
+        device = own_device (SIDES [props ["media.class"]] == "out" and "audio.sink" or "audio.source")
+      end
       if not device then
         event:stop_processing ()
         return

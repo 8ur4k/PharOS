@@ -1613,3 +1613,12 @@ msgstr "Οι άλλοι υπολογιστές μπορούν να αναπαρ�
 
 msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
 msgstr "Οι εφαρμογές στους άλλους υπολογιστές μπορούν να χρησιμοποιούν το μικρόφωνο αυτού του υπολογιστή, εκτός αν είναι κλειδωμένος."
+
+msgid "%s Camera"
+msgstr "Κάμερα: %s"
+
+msgid "Share Camera"
+msgstr "Κοινή χρήση κάμερας"
+
+msgid "Apps on the other computers can use the camera of this one, except while it is locked."
+msgstr "Οι εφαρμογές στους άλλους υπολογιστές μπορούν να χρησιμοποιούν την κάμερα αυτού του υπολογιστή, εκτός αν είναι κλειδωμένος."

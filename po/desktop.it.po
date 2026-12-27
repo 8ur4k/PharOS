@@ -1613,3 +1613,12 @@ msgstr "Gli altri computer possono riprodurre il loro suono su questo."
 
 msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
 msgstr "Le app sugli altri computer possono usare il microfono di questo, tranne quando è bloccato."
+
+msgid "%s Camera"
+msgstr "Fotocamera di %s"
+
+msgid "Share Camera"
+msgstr "Condividi fotocamera"
+
+msgid "Apps on the other computers can use the camera of this one, except while it is locked."
+msgstr "Le app sugli altri computer possono usare la fotocamera di questo, tranne quando è bloccato."

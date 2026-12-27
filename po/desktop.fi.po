@@ -1613,3 +1613,12 @@ msgstr "Muut tietokoneet voivat toistaa äänensä tällä tietokoneella."
 
 msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
 msgstr "Muiden tietokoneiden apit voivat käyttää tämän tietokoneen mikrofonia paitsi silloin, kun tietokone on lukittu."
+
+msgid "%s Camera"
+msgstr "%s – kamera"
+
+msgid "Share Camera"
+msgstr "Jaa kamera"
+
+msgid "Apps on the other computers can use the camera of this one, except while it is locked."
+msgstr "Muiden tietokoneiden apit voivat käyttää tämän tietokoneen kameraa paitsi silloin, kun tietokone on lukittu."

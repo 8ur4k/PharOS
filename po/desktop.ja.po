@@ -1612,3 +1612,12 @@ msgstr "ほかのコンピュータの音をこのコンピュータで再生で
 
 msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
 msgstr "ほかのコンピュータのアプリがこのコンピュータのマイクを使用できます。ロック中は使用できません。"
+
+msgid "%s Camera"
+msgstr "%sのカメラ"
+
+msgid "Share Camera"
+msgstr "カメラを共有"
+
+msgid "Apps on the other computers can use the camera of this one, except while it is locked."
+msgstr "ほかのコンピュータのアプリがこのコンピュータのカメラを使用できます。ロック中は使用できません。"

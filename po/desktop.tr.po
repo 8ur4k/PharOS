@@ -1613,3 +1613,12 @@ msgstr "Diğer bilgisayarlar seslerini bu bilgisayarda çalabilir."
 
 msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
 msgstr "Diğer bilgisayarlardaki uygulamalar bu bilgisayarın mikrofonunu kullanabilir; bilgisayar kilitliyken kullanamaz."
+
+msgid "%s Camera"
+msgstr "%s Kamerası"
+
+msgid "Share Camera"
+msgstr "Kamerayı Paylaş"
+
+msgid "Apps on the other computers can use the camera of this one, except while it is locked."
+msgstr "Diğer bilgisayarlardaki uygulamalar bu bilgisayarın kamerasını kullanabilir; bilgisayar kilitliyken kullanamaz."

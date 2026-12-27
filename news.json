@@ -1,4 +1,102 @@
 {
+ "0.9.0": {
+  "en": [
+   "PharOS Connect now also shares the camera: apps can use the camera of a connected computer, from PharOS or from a Mac with Lighthouse. It appears among the cameras under that computer's name.",
+   "The camera is on only while an app uses it. The control center then shows which computer that is and can turn it off, and a locked computer never gives its camera. The switch is in Settings > PharOS Connect."
+  ],
+  "ar": [
+   "يشارك PharOS Connect الكاميرا الآن أيضًا: يمكن للتطبيقات استخدام كاميرا كمبيوتر متصل، سواء كان يعمل بنظام PharOS أو كان جهاز Mac مزودًا بتطبيق Lighthouse. تظهر بين الكاميرات باسم ذلك الكمبيوتر.",
+   "لا تعمل الكاميرا إلا أثناء استخدام أحد التطبيقات لها. يعرض مركز التحكم عندئذٍ الكمبيوتر الذي يستخدمها ويمكنه إيقافها، ولا يتيح الكمبيوتر المقفل كاميرته أبدًا. ستجد المفتاح في الإعدادات > PharOS Connect."
+  ],
+  "cs": [
+   "PharOS Connect nyní sdílí i kameru: aplikace mohou používat kameru připojeného počítače, ať už s PharOS, nebo Macu s Lighthouse. Mezi kamerami se objeví pod jménem daného počítače.",
+   "Kamera je zapnutá, jen když ji nějaká aplikace používá. Ovládací centrum pak ukazuje, který počítač to je, a může ji vypnout; uzamčený počítač svou kameru nikdy neposkytne. Přepínač je v Nastavení > PharOS Connect."
+  ],
+  "da": [
+   "PharOS Connect deler nu også kameraet: Apps kan bruge kameraet på en forbundet computer, med PharOS eller en Mac med Lighthouse. Det vises blandt kameraerne under computerens navn.",
+   "Kameraet er kun tændt, mens en app bruger det. Kontrolcenteret viser så, hvilken computer det er, og kan slå det fra, og en låst computer giver aldrig sit kamera fra sig. Kontakten findes i Indstillinger > PharOS Connect."
+  ],
+  "de": [
+   "PharOS Connect teilt jetzt auch die Kamera: Apps können die Kamera eines verbundenen Computers verwenden, mit PharOS oder eines Mac mit Lighthouse. Sie erscheint unter dem Namen dieses Computers bei den Kameras.",
+   "Die Kamera ist nur an, solange eine App sie verwendet. Das Kontrollzentrum zeigt dann, welcher Computer das ist, und kann sie ausschalten; ein gesperrter Computer gibt seine Kamera nie her. Den Schalter findest du unter Einstellungen > PharOS Connect."
+  ],
+  "el": [
+   "Το PharOS Connect μοιράζεται πλέον και την κάμερα: οι εφαρμογές μπορούν να χρησιμοποιούν την κάμερα ενός συνδεδεμένου υπολογιστή, με PharOS ή ενός Mac με Lighthouse. Εμφανίζεται στις κάμερες με το όνομα εκείνου του υπολογιστή.",
+   "Η κάμερα είναι ανοιχτή μόνο όσο τη χρησιμοποιεί μια εφαρμογή. Το κέντρο ελέγχου δείχνει τότε ποιος υπολογιστής είναι αυτός και μπορεί να την απενεργοποιήσει, και ένας κλειδωμένος υπολογιστής δεν δίνει ποτέ την κάμερά του. Ο διακόπτης βρίσκεται στις Ρυθμίσεις > PharOS Connect."
+  ],
+  "es": [
+   "PharOS Connect ahora también comparte la cámara: las apps pueden usar la cámara de un ordenador conectado, con PharOS o de un Mac con Lighthouse. Aparece entre las cámaras con el nombre de ese ordenador.",
+   "La cámara solo está encendida mientras una app la usa. El centro de control muestra entonces qué ordenador es y puede apagarla, y un ordenador bloqueado nunca cede su cámara. El interruptor está en Ajustes > PharOS Connect."
+  ],
+  "fi": [
+   "PharOS Connect jakaa nyt myös kameran: apit voivat käyttää yhdistetyn tietokoneen kameraa, olipa siinä PharOS tai Mac, jossa on Lighthouse. Se näkyy kameroiden joukossa kyseisen tietokoneen nimellä.",
+   "Kamera on päällä vain, kun jokin appi käyttää sitä. Ohjauskeskus näyttää silloin, mikä tietokone se on, ja voi sammuttaa kameran, eikä lukittu tietokone anna kameraansa koskaan. Kytkin on kohdassa Asetukset > PharOS Connect."
+  ],
+  "fr": [
+   "PharOS Connect partage désormais aussi la caméra : les apps peuvent utiliser celle d’un ordinateur connecté, sous PharOS ou d’un Mac avec Lighthouse. Elle apparaît parmi les caméras sous le nom de cet ordinateur.",
+   "La caméra n’est allumée que lorsqu’une app l’utilise. Le centre de contrôle indique alors de quel ordinateur il s’agit et peut la désactiver, et un ordinateur verrouillé ne donne jamais sa caméra. Le réglage se trouve dans Réglages > PharOS Connect."
+  ],
+  "hu": [
+   "A PharOS Connect mostantól a kamerát is megosztja: az appok használhatják egy csatlakoztatott számítógép kameráját, legyen az PharOS vagy Lighthouse-t futtató Mac. A kamerák között az adott számítógép nevén jelenik meg.",
+   "A kamera csak addig van bekapcsolva, amíg egy app használja. A vezérlőközpont ilyenkor mutatja, melyik számítógép az, és ki is tudja kapcsolni, a zárolt számítógép pedig soha nem adja át a kameráját. A kapcsoló helye: Beállítások > PharOS Connect."
+  ],
+  "it": [
+   "PharOS Connect ora condivide anche la fotocamera: le app possono usare quella di un computer connesso, con PharOS o di un Mac con Lighthouse. Appare tra le fotocamere con il nome di quel computer.",
+   "La fotocamera è accesa solo mentre un’app la usa. Il centro di controllo mostra allora quale computer è e può disattivarla, e un computer bloccato non concede mai la propria. L’interruttore è in Impostazioni > PharOS Connect."
+  ],
+  "ja": [
+   "PharOS Connectでカメラも共有できるようになりました。接続中のPharOSコンピュータや、Lighthouseを入れたMacのカメラをアプリで使えます。カメラの一覧にそのコンピュータの名前で表示されます。",
+   "カメラがオンになるのは、アプリが使っている間だけです。そのときコントロールセンターに、どのコンピュータが使っているかが表示され、そこでオフにできます。ロック中のコンピュータがカメラを提供することはありません。スイッチは「設定」>「PharOS Connect」にあります。"
+  ],
+  "ko": [
+   "이제 PharOS Connect로 카메라도 공유합니다. 앱에서 연결된 PharOS 컴퓨터나 Lighthouse가 설치된 Mac의 카메라를 사용할 수 있습니다. 카메라 목록에 해당 컴퓨터의 이름으로 나타납니다.",
+   "카메라는 앱이 사용하는 동안에만 켜집니다. 그때 제어 센터에 어떤 컴퓨터가 사용하는지 표시되고 거기서 끌 수 있으며, 잠긴 컴퓨터는 카메라를 절대 제공하지 않습니다. 스위치는 설정 > PharOS Connect에 있습니다."
+  ],
+  "nb": [
+   "PharOS Connect deler nå også kameraet: Apper kan bruke kameraet på en tilkoblet datamaskin, med PharOS eller en Mac med Lighthouse. Det vises blant kameraene under navnet på datamaskinen.",
+   "Kameraet er bare på mens en app bruker det. Kontrollsenteret viser da hvilken datamaskin det er, og kan slå det av, og en låst datamaskin gir aldri fra seg kameraet. Bryteren finner du i Innstillinger > PharOS Connect."
+  ],
+  "nl": [
+   "PharOS Connect deelt nu ook de camera: apps kunnen de camera van een verbonden computer gebruiken, met PharOS of van een Mac met Lighthouse. Die staat onder de naam van die computer bij de camera’s.",
+   "De camera is alleen aan zolang een app hem gebruikt. Het bedieningspaneel laat dan zien welke computer dat is en kan hem uitschakelen, en een vergrendelde computer geeft zijn camera nooit vrij. De schakelaar staat in Instellingen > PharOS Connect."
+  ],
+  "pl": [
+   "PharOS Connect udostępnia teraz także kamerę: aplikacje mogą używać kamery połączonego komputera, z PharOS lub Maca z Lighthouse. Pojawia się ona wśród kamer pod nazwą tego komputera.",
+   "Kamera jest włączona tylko wtedy, gdy używa jej aplikacja. Centrum sterowania pokazuje wówczas, który to komputer, i pozwala ją wyłączyć, a zablokowany komputer nigdy nie udostępnia swojej kamery. Przełącznik znajduje się w Ustawienia > PharOS Connect."
+  ],
+  "pt": [
+   "O PharOS Connect agora também partilha a câmara: as apps podem usar a câmara de um computador ligado, com PharOS ou de um Mac com o Lighthouse. Aparece entre as câmaras com o nome desse computador.",
+   "A câmara só está ligada enquanto uma app a usa. A central de controlo mostra então qual é o computador e pode desligá-la, e um computador bloqueado nunca cede a sua câmara. O interruptor está em Definições > PharOS Connect."
+  ],
+  "pt_BR": [
+   "O PharOS Connect agora também compartilha a câmera: os apps podem usar a câmera de um computador conectado, com PharOS ou de um Mac com o Lighthouse. Ela aparece entre as câmeras com o nome desse computador.",
+   "A câmera só fica ligada enquanto um app a usa. A central de controle mostra então qual é o computador e pode desativá-la, e um computador bloqueado nunca cede a câmera. O interruptor está em Ajustes > PharOS Connect."
+  ],
+  "ru": [
+   "PharOS Connect теперь передаёт и изображение с камеры: приложения могут использовать камеру подключённого компьютера с PharOS или Mac с Lighthouse. Она появляется среди камер под именем этого компьютера.",
+   "Камера включена, только пока её использует приложение. Пункт управления тогда показывает, какой это компьютер, и позволяет её выключить, а заблокированный компьютер никогда не передаёт свою камеру. Переключатель находится в Настройках > PharOS Connect."
+  ],
+  "sv": [
+   "PharOS Connect delar nu även kameran: appar kan använda kameran på en ansluten dator, med PharOS eller en Mac med Lighthouse. Den visas bland kamerorna under datorns namn.",
+   "Kameran är bara på medan en app använder den. Kontrollcentret visar då vilken dator det är och kan stänga av den, och en låst dator lämnar aldrig ut sin kamera. Reglaget finns i Inställningar > PharOS Connect."
+  ],
+  "tr": [
+   "PharOS Connect artık kamerayı da paylaşıyor: uygulamalar, bağlı bir PharOS bilgisayarının veya Lighthouse kurulu bir Mac'in kamerasını kullanabilir. Kameralar arasında o bilgisayarın adıyla görünür.",
+   "Kamera yalnızca bir uygulama onu kullanırken açılır. Denetim merkezi o sırada hangi bilgisayarın kullandığını gösterir ve kamerayı kapatabilir; kilitli bir bilgisayar kamerasını asla vermez. Anahtarı Ayarlar > PharOS Connect'te."
+  ],
+  "uk": [
+   "PharOS Connect тепер передає й зображення з камери: програми можуть використовувати камеру підключеного комп’ютера з PharOS або Mac із Lighthouse. Вона з’являється серед камер під назвою цього комп’ютера.",
+   "Камера ввімкнена, лише поки її використовує програма. Центр керування тоді показує, який це комп’ютер, і дає змогу її вимкнути, а заблокований комп’ютер ніколи не передає свою камеру. Перемикач розташовано в Параметрах > PharOS Connect."
+  ],
+  "zh_CN": [
+   "PharOS Connect 现在也能共享摄像头：App 可以使用已连接电脑的摄像头，无论是 PharOS 电脑还是装有 Lighthouse 的 Mac。它会以那台电脑的名称出现在摄像头列表中。",
+   "摄像头仅在 App 使用时才会打开。此时控制中心会显示是哪台电脑在使用，并可将其关闭；锁定的电脑绝不会提供摄像头。开关位于“设置”>“PharOS Connect”。"
+  ],
+  "zh_TW": [
+   "PharOS Connect 現在也能分享攝影機：App 可以使用已連線電腦的攝影機，無論是 PharOS 電腦還是裝有 Lighthouse 的 Mac。它會以那部電腦的名稱出現在攝影機列表中。",
+   "攝影機只有在 App 使用時才會開啟。此時控制中心會顯示是哪部電腦在使用，並可將其關閉；鎖定的電腦絕不會提供攝影機。開關位於「設定」>「PharOS Connect」。"
+  ]
+ },
  "0.8.1": {
   "en": [
    "Opening the Wi-Fi menu no longer makes the pointer of a linked computer, or sound and calls over Wi-Fi, stutter for some seconds. Nearby networks are now looked for when you choose “Other Networks”.",

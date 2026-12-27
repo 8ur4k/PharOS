@@ -186,13 +186,13 @@ export class Recorders {
 
     // First as from the dock, so that an app can ask about unsaved work. Some only hide then and go on listening.
     _quit(user) {
-        const {id, app, pid} = user;
+        const {id, app, pid, mic, camera} = user;
         if (id === REPLAY) {
             new Gio.Settings({schema_id: 'org.gnome.shell.extensions.pharos.replay'}).set_boolean('enabled', false);
             return;
         }
         if (id.startsWith(OTHER)) {
-            listen(CONNECT, this.actor, {}, () => {}, 'set microphone 0');
+            listen(CONNECT, this.actor, {}, () => {}, [mic && 'set microphone 0', camera && 'set camera 0'].filter(Boolean).join('\n'));
             return;
         }
         if (app?.get_n_windows())

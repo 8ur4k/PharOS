@@ -1614,3 +1614,12 @@ msgstr "Інші компʼютери можуть відтворювати св
 
 msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
 msgstr "Програми на інших компʼютерах можуть використовувати мікрофон цього компʼютера, якщо його не замкнено."
+
+msgid "%s Camera"
+msgstr "Камера: %s"
+
+msgid "Share Camera"
+msgstr "Спільний доступ до камери"
+
+msgid "Apps on the other computers can use the camera of this one, except while it is locked."
+msgstr "Програми на інших компʼютерах можуть використовувати камеру цього компʼютера, якщо його не замкнено."

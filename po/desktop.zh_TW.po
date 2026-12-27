@@ -1612,3 +1612,12 @@ msgstr "其他電腦可以在這部電腦上播放聲音。"
 
 msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
 msgstr "其他電腦上的 App 可以使用這部電腦的麥克風，鎖定時除外。"
+
+msgid "%s Camera"
+msgstr "%s的攝影機"
+
+msgid "Share Camera"
+msgstr "分享攝影機"
+
+msgid "Apps on the other computers can use the camera of this one, except while it is locked."
+msgstr "其他電腦上的 App 可以使用這部電腦的攝影機，鎖定時除外。"

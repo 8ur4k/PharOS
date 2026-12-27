@@ -1614,3 +1614,12 @@ msgstr "Ostatní počítače mohou přehrávat svůj zvuk na tomto počítači."
 
 msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
 msgstr "Aplikace na ostatních počítačích mohou používat mikrofon tohoto počítače, pokud není uzamčený."
+
+msgid "%s Camera"
+msgstr "%s – kamera"
+
+msgid "Share Camera"
+msgstr "Sdílet kameru"
+
+msgid "Apps on the other computers can use the camera of this one, except while it is locked."
+msgstr "Aplikace na ostatních počítačích mohou používat kameru tohoto počítače, pokud není uzamčený."

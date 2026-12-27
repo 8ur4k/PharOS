@@ -126,6 +126,7 @@ export function controls(quick, pages, leave, show) {
         media: {group: sound, name: _('Now Playing'), icon: 'media-playback-start-symbolic', sizes: 'q', here: true, build: () => playing(leave)},
         connectsound: {group: sound, name: _('Main Computer’s Sound'), icon: 'audio-speakers-symbolic', sizes: 'ms', here: reachable(CONNECT), ...serviceSwitch(CONNECT, 'follow')},
         connectmic: {group: sound, name: _('Share Microphone'), icon: 'microphone-sensitivity-high-symbolic', sizes: 'ms', here: reachable(CONNECT), ...serviceSwitch(CONNECT, 'microphone')},
+        connectcamera: {group: sound, name: _('Share Camera'), icon: 'camera-web-symbolic', sizes: 'ms', here: reachable(CONNECT), ...serviceSwitch(CONNECT, 'camera')},
         microphone: {
             group: sound, name: _('Microphone'), icon: 'audio-input-microphone-symbolic', sizes: 'sm', here: !!input.stream,
             press: () => input.stream.change_is_muted(!input.stream.is_muted),

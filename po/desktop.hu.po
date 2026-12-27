@@ -1613,3 +1613,12 @@ msgstr "A többi számítógép lejátszhatja a hangját ezen a számítógépen
 
 msgid "Apps on the other computers can use the microphone of this one, except while it is locked."
 msgstr "A többi számítógép appjai használhatják ennek a számítógépnek a mikrofonját, kivéve, ha zárolva van."
+
+msgid "%s Camera"
+msgstr "%s – kamera"
+
+msgid "Share Camera"
+msgstr "Kamera megosztása"
+
+msgid "Apps on the other computers can use the camera of this one, except while it is locked."
+msgstr "A többi számítógép appjai használhatják ennek a számítógépnek a kameráját, kivéve, ha zárolva van."
