@@ -1,4 +1,102 @@
 {
+ "0.10.1": {
+  "en": [
+   "Automatic brightness now dims the screen in the dark on Macs with a T2 chip as well. It took a dark room for a bright one there, because the light sensor of these Macs counts in thousandths.",
+   "What you set by hand now stays until the light around you clearly changes. Turning A off and on starts afresh."
+  ],
+  "ar": [
+   "أصبح السطوع التلقائي يعتّم الشاشة في الظلام على أجهزة Mac المزودة بشريحة T2 أيضًا. كان يظن الغرفة المظلمة مضيئة هناك، لأن مستشعر الضوء في هذه الأجهزة يعدّ بالأجزاء من الألف.",
+   "يبقى الآن السطوع الذي تضبطه بنفسك حتى يتغير الضوء المحيط بك بوضوح. إيقاف A ثم تشغيله يبدأ من جديد."
+  ],
+  "cs": [
+   "Automatický jas teď ve tmě ztlumí obrazovku i na Macích s čipem T2. Tmavou místnost tam považoval za světlou, protože světelný senzor těchto Maců počítá v tisícinách.",
+   "Jas, který nastavíte sami, teď zůstane, dokud se okolní světlo výrazně nezmění. Vypnutím a zapnutím tlačítka A začnete znovu."
+  ],
+  "da": [
+   "Automatisk lysstyrke dæmper nu også skærmen i mørke på Mac-computere med T2-chip. Den opfattede et mørkt rum som lyst, fordi lyssensoren i disse Mac-computere tæller i tusindedele.",
+   "Det, du selv indstiller, bliver nu stående, indtil lyset omkring dig ændrer sig tydeligt. Når du slår A fra og til, begynder den forfra."
+  ],
+  "de": [
+   "Die automatische Helligkeit dimmt den Bildschirm im Dunkeln jetzt auch auf Macs mit T2-Chip. Sie hielt dort einen dunklen Raum für hell, weil der Lichtsensor dieser Macs in Tausendsteln zählt.",
+   "Was du selbst einstellst, bleibt jetzt, bis sich das Licht um dich herum deutlich ändert. Wenn du A aus- und wieder einschaltest, beginnt sie von vorn."
+  ],
+  "el": [
+   "Η αυτόματη φωτεινότητα χαμηλώνει πλέον την οθόνη στο σκοτάδι και στα Mac με τσιπ T2. Εκεί περνούσε ένα σκοτεινό δωμάτιο για φωτεινό, επειδή ο αισθητήρας φωτός αυτών των Mac μετρά σε χιλιοστά.",
+   "Ό,τι ορίζετε μόνοι σας παραμένει πλέον μέχρι να αλλάξει αισθητά το φως γύρω σας. Αν απενεργοποιήσετε και ενεργοποιήσετε ξανά το A, ξεκινά από την αρχή."
+  ],
+  "es": [
+   "El brillo automático ahora también atenúa la pantalla en la oscuridad en los Mac con chip T2. Allí tomaba una habitación oscura por una luminosa, porque el sensor de luz de estos Mac cuenta en milésimas.",
+   "Lo que ajustas a mano ahora se mantiene hasta que la luz que te rodea cambia claramente. Al desactivar y activar A, empieza de nuevo."
+  ],
+  "fi": [
+   "Automaattinen kirkkaus himmentää nyt näytön pimeässä myös T2-sirulla varustetuissa Maceissa. Se luuli pimeää huonetta valoisaksi, koska näiden Macien valoanturi laskee tuhannesosissa.",
+   "Itse säätämäsi kirkkaus pysyy nyt, kunnes ympäröivä valo muuttuu selvästi. Kun laitat A:n pois ja takaisin päälle, se aloittaa alusta."
+  ],
+  "fr": [
+   "La luminosité automatique baisse désormais l’écran dans l’obscurité sur les Mac dotés d’une puce T2 aussi. Elle y prenait une pièce sombre pour une pièce claire, car le capteur de lumière de ces Mac compte en millièmes.",
+   "Ce que vous réglez à la main reste désormais jusqu’à ce que la lumière qui vous entoure change nettement. Désactiver puis réactiver A la fait repartir de zéro."
+  ],
+  "hu": [
+   "Az automatikus fényerő mostantól a T2 chippel rendelkező Maceken is elhalványítja a képernyőt sötétben. Ott világosnak vélte a sötét szobát, mert ezeknek a Maceknek a fényérzékelője ezredekben számol.",
+   "Amit saját maga állít be, az mostantól megmarad, amíg a környező fény egyértelműen meg nem változik. Az A ki- és bekapcsolásával elölről kezdi."
+  ],
+  "it": [
+   "La luminosità automatica ora attenua lo schermo al buio anche sui Mac con chip T2. Lì scambiava una stanza buia per una luminosa, perché il sensore di luce di questi Mac conta in millesimi.",
+   "Ciò che imposti a mano ora resta finché la luce che ti circonda non cambia nettamente. Disattivando e riattivando A si ricomincia da capo."
+  ],
+  "ja": [
+   "明るさの自動調節が、T2チップ搭載のMacでも暗い場所で画面を暗くするようになりました。これらのMacの光センサーは1000分の1単位で数えるため、暗い部屋を明るい部屋と取り違えていました。",
+   "自分で設定した明るさは、周囲の光がはっきり変わるまで保たれるようになりました。Aをオフにしてからオンにすると、最初からやり直します。"
+  ],
+  "ko": [
+   "이제 자동 밝기가 T2 칩이 탑재된 Mac에서도 어두운 곳에서 화면을 어둡게 합니다. 이러한 Mac의 조도 센서는 1000분의 1 단위로 세기 때문에 어두운 방을 밝은 방으로 잘못 알았습니다.",
+   "이제 직접 설정한 밝기는 주변의 빛이 뚜렷하게 바뀔 때까지 유지됩니다. A를 껐다가 켜면 처음부터 다시 시작합니다."
+  ],
+  "nb": [
+   "Automatisk lysstyrke demper nå skjermen i mørket også på Mac-maskiner med T2-chip. Den tok et mørkt rom for å være lyst der, fordi lyssensoren i disse Mac-maskinene teller i tusendeler.",
+   "Det du stiller inn selv, blir nå værende til lyset rundt deg endrer seg tydelig. Når du slår A av og på, begynner den på nytt."
+  ],
+  "nl": [
+   "De automatische helderheid dimt het scherm in het donker nu ook op Macs met een T2-chip. Een donkere kamer werd daar voor een lichte aangezien, omdat de lichtsensor van deze Macs in duizendsten telt.",
+   "Wat je zelf instelt, blijft nu staan tot het licht om je heen duidelijk verandert. Als je A uit- en weer inschakelt, begint het opnieuw."
+  ],
+  "pl": [
+   "Automatyczna jasność przyciemnia teraz ekran w ciemności także na Macach z czipem T2. Brała tam ciemny pokój za jasny, ponieważ czujnik światła tych Maców liczy w tysięcznych.",
+   "To, co ustawisz ręcznie, pozostaje teraz do chwili, gdy światło wokół Ciebie wyraźnie się zmieni. Wyłączenie i włączenie A zaczyna od nowa."
+  ],
+  "pt": [
+   "O brilho automático passa a escurecer o ecrã no escuro também nos Mac com chip T2. Aí tomava uma divisão escura por uma clara, porque o sensor de luz destes Mac conta em milésimos.",
+   "O que define manualmente mantém-se agora até a luz à sua volta mudar claramente. Desativar e ativar o A recomeça do início."
+  ],
+  "pt_BR": [
+   "O brilho automático agora também escurece a tela no escuro nos Macs com chip T2. Neles, ele tomava um cômodo escuro por um claro, porque o sensor de luz desses Macs conta em milésimos.",
+   "O que você ajusta manualmente agora permanece até a luz ao seu redor mudar claramente. Desativar e ativar o A recomeça do zero."
+  ],
+  "ru": [
+   "Автояркость теперь затемняет экран в темноте и на компьютерах Mac с чипом T2. Там она принимала тёмную комнату за светлую, потому что датчик света этих Mac считает в тысячных долях.",
+   "Яркость, заданная вручную, теперь сохраняется, пока свет вокруг заметно не изменится. Если выключить и снова включить A, всё начнётся заново."
+  ],
+  "sv": [
+   "Automatisk ljusstyrka dämpar nu skärmen i mörker även på Mac-datorer med T2-krets. Den tog ett mörkt rum för ett ljust där, eftersom ljussensorn i dessa Mac-datorer räknar i tusendelar.",
+   "Det du själv ställer in ligger nu kvar tills ljuset omkring dig tydligt förändras. När du slår av och på A börjar den om från början."
+  ],
+  "tr": [
+   "Otomatik parlaklık artık T2 çipli Mac'lerde de karanlıkta ekranı kısar. Bu Mac'lerin ışık sensörü binde birlerle saydığı için karanlık odayı aydınlık sanıyordu.",
+   "Elle ayarladığınız parlaklık artık çevrenizdeki ışık belirgin biçimde değişene kadar kalır. A'yı kapatıp açmak her şeyi baştan başlatır."
+  ],
+  "uk": [
+   "Автояскравість тепер затемнює екран у темряві й на комп’ютерах Mac із чипом T2. Там вона сприймала темну кімнату за світлу, бо датчик світла цих Mac рахує в тисячних частках.",
+   "Яскравість, задана вручну, тепер зберігається, доки світло навколо помітно не зміниться. Якщо вимкнути й знову ввімкнути A, усе почнеться заново."
+  ],
+  "zh_CN": [
+   "在配备 T2 芯片的 Mac 上，自动亮度调节现在也会在黑暗中调暗屏幕。这些 Mac 的光线传感器以千分之一为单位计数，因此之前把黑暗的房间当成了明亮的房间。",
+   "您手动设置的亮度现在会一直保持，直到周围光线明显变化。关闭再打开 A 会重新开始。"
+  ],
+  "zh_TW": [
+   "在配備 T2 晶片的 Mac 上，自動亮度現在也會在黑暗中調暗螢幕。這些 Mac 的光線感測器以千分之一為單位計數，因此先前把黑暗的房間當成了明亮的房間。",
+   "您手動設定的亮度現在會一直保持，直到周圍光線明顯改變。關閉再打開 A 會重新開始。"
+  ]
+ },
  "0.10.0": {
   "en": [
    "The new automatic brightness adapts the screen to the light around you, calmly and in small steps. Shadows passing by and wrong values of the light sensor no longer change anything.",

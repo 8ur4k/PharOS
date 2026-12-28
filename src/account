@@ -26,6 +26,9 @@ fi
 # up to 3.6 every update left another picture of each app icon here
 rm -rf "${XDG_CACHE_HOME:-$HOME/.cache}/pharos/icons"
 
+# in 0.10.0 the wishes for the brightness were learnt from a light a thousand times too bright
+dconf reset /org/gnome/shell/extensions/pharos/brightness-curve
+
 # a wallpaper that is no longer there gives way to ours
 for k in picture-uri picture-uri-dark; do
   f=$(gsettings get org.gnome.desktop.background $k); f=${f#"'file://"}; f=${f%"'"}
