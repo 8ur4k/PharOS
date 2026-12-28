@@ -736,15 +736,38 @@ static W side(void) {
     ON(row, "notify::selected", side_picked, NULL);
     return row;
 }
-static void dock_panel(W panel) {
-    W page = find(panel, "AdwPreferencesPage", NULL), dock, desk, size, schema;
-    if (!page) return;
+static int ours(void) {
     if (!pharos) {
-        schema = g_settings_schema_source_lookup(g_settings_schema_source_get_default(), "org.gnome.shell.extensions.pharos", 1);
-        if (!schema) return;
+        W schema = g_settings_schema_source_lookup(g_settings_schema_source_get_default(), "org.gnome.shell.extensions.pharos", 1);
+        if (!schema) return 0;
         g_settings_schema_unref(schema);
         pharos = g_settings_new("org.gnome.shell.extensions.pharos");
     }
+    return 1;
+}
+/* the brightness by the light is ours (login@pharos/ambient.js): the same line in the same place, with our setting. GNOME goes
+ * on showing and hiding its own, which hangs nowhere any more */
+static void power_panel(W panel) {
+    W theirs = find(panel, NULL, "als_row"), dim = find(panel, NULL, "dim_screen_row"), low = find(panel, NULL, "power_saver_low_battery_row"), group = above(theirs, "AdwPreferencesGroup"), row;
+    char *title = NULL, *subtitle = NULL;
+    glob_t sensor;
+    if (!group || !dim || !low || !ours()) return;
+    g_object_ref(theirs); adw_preferences_group_remove(group, theirs);
+    if (glob("/sys/bus/iio/devices/*/in_illuminance_*", GLOB_NOSORT, NULL, &sensor)) return;
+    globfree(&sensor);
+    g_object_get(theirs, "title", &title, "subtitle", &subtitle, NULL);
+    row = toggle(title, "auto-brightness");
+    g_object_set(row, "subtitle", subtitle, "use-underline", 1, NULL);
+    g_free(title); g_free(subtitle);
+    adw_preferences_group_add(group, row);
+    for (int i = 0; i < 2; i++) {
+        W after = i ? low : dim;
+        g_object_ref(after); adw_preferences_group_remove(group, after); adw_preferences_group_add(group, after); g_object_unref(after);
+    }
+}
+static void dock_panel(W panel) {
+    W page = find(panel, "AdwPreferencesPage", NULL), dock, desk, size;
+    if (!page || !ours()) return;
     hide(find(panel, NULL, "hot_corner_row"));
     dock = adw_preferences_group_new(); adw_preferences_group_set_title(dock, "Dock");
     adw_preferences_group_add(dock, slider(T("Size"), "dock-size", 28, 112));
@@ -883,6 +906,7 @@ void gtk_widget_init_template(W widget) {
         else if (is(widget, "CcSoundPanel")) sound_panel(widget);
         else if (is(widget, "CcNetworkPanel")) network_panel(widget);
         else if (is(widget, "CcMultitaskingPanel")) dock_panel(widget);
+        else if (is(widget, "CcPowerPanel")) power_panel(widget);
     } else if (app == FILES && is(widget, "NautilusWindow")) { careful(); files_window(widget); }
 }
 

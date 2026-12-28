@@ -989,6 +989,9 @@ msgstr "Skärminspelning"
 msgid "Display"
 msgstr "Skärm"
 
+msgid "Automatic Brightness"
+msgstr "Automatisk ljusstyrka"
+
 msgid "Keyboard Brightness"
 msgstr "Tangentbordets ljusstyrka"
 

@@ -990,6 +990,9 @@ msgstr "Nagrywanie ekranu"
 msgid "Display"
 msgstr "Ekran"
 
+msgid "Automatic Brightness"
+msgstr "Automatyczna jasność"
+
 msgid "Keyboard Brightness"
 msgstr "Jasność klawiatury"
 

@@ -988,6 +988,9 @@ msgstr "螢幕錄製"
 msgid "Display"
 msgstr "顯示器"
 
+msgid "Automatic Brightness"
+msgstr "自動亮度"
+
 msgid "Keyboard Brightness"
 msgstr "鍵盤亮度"
 

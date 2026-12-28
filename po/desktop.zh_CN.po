@@ -988,6 +988,9 @@ msgstr "录屏"
 msgid "Display"
 msgstr "显示器"
 
+msgid "Automatic Brightness"
+msgstr "自动亮度调节"
+
 msgid "Keyboard Brightness"
 msgstr "键盘亮度"
 

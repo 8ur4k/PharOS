@@ -990,6 +990,9 @@ msgstr "Nahrávání obrazovky"
 msgid "Display"
 msgstr "Displej"
 
+msgid "Automatic Brightness"
+msgstr "Automatický jas"
+
 msgid "Keyboard Brightness"
 msgstr "Jas klávesnice"
 

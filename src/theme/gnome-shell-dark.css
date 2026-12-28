@@ -5134,6 +5134,14 @@ stage {
   background-color: rgba(232, 208, 255, 0.16);
   border: none;
 }
+.pharos-level .pharos-round:checked {
+  background-color: #d9219f;
+  background-gradient-direction: horizontal;
+  background-gradient-start: #d9219f;
+  background-gradient-end: #8a35f5;
+  color: #fff;
+  border: none;
+}
 
 .pharos-level-line {
   spacing: 8px;

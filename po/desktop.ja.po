@@ -988,6 +988,9 @@ msgstr "画面収録"
 msgid "Display"
 msgstr "ディスプレイ"
 
+msgid "Automatic Brightness"
+msgstr "明るさの自動調節"
+
 msgid "Keyboard Brightness"
 msgstr "キーボードの輝度"
 

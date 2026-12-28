@@ -989,6 +989,9 @@ msgstr "Εγγραφή οθόνης"
 msgid "Display"
 msgstr "Οθόνη"
 
+msgid "Automatic Brightness"
+msgstr "Αυτόματη φωτεινότητα"
+
 msgid "Keyboard Brightness"
 msgstr "Φωτεινότητα πληκτρολογίου"
 

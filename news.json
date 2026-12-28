@@ -1,4 +1,102 @@
 {
+ "0.10.0": {
+  "en": [
+   "The new automatic brightness adapts the screen to the light around you, calmly and in small steps. Shadows passing by and wrong values of the light sensor no longer change anything.",
+   "The button A beside the brightness slider in the control center turns it on and off. When you move the slider yourself, it remembers how bright you like it in that light."
+  ],
+  "ar": [
+   "يكيّف السطوع التلقائي الجديد الشاشة مع الضوء المحيط بك بهدوء وبخطوات صغيرة. لم تعد الظلال العابرة والقيم الخاطئة لمستشعر الضوء تغيّر شيئًا.",
+   "الزر A بجانب شريط تمرير السطوع في مركز التحكم يشغّله ويوقفه. عندما تحرّك شريط التمرير بنفسك، يتذكر السطوع الذي تفضله في ذلك الضوء."
+  ],
+  "cs": [
+   "Nový automatický jas přizpůsobuje obrazovku okolnímu světlu klidně a po malých krocích. Procházející stíny a chybné hodnoty světelného senzoru už nic nezmění.",
+   "Tlačítko A vedle jezdce jasu v Ovládacím centru jej zapíná a vypíná. Když jezdec posunete sami, zapamatuje si, jaký jas máte při daném světle rádi."
+  ],
+  "da": [
+   "Den nye automatiske lysstyrke tilpasser skærmen til lyset omkring dig, roligt og i små trin. Skygger, der passerer, og forkerte værdier fra lyssensoren ændrer ikke længere noget.",
+   "Knappen A ved siden af mærket for lysstyrke i Kontrolcenter slår den til og fra. Når du selv flytter mærket, husker den, hvor lys du vil have skærmen i det lys."
+  ],
+  "de": [
+   "Die neue automatische Helligkeit passt den Bildschirm ruhig und in kleinen Schritten an das Licht um dich herum an. Vorbeiziehende Schatten und falsche Werte des Lichtsensors ändern nichts mehr.",
+   "Die Taste A neben dem Helligkeitsregler im Kontrollzentrum schaltet sie ein und aus. Wenn du den Regler selbst bewegst, merkt sie sich, wie hell du es bei diesem Licht magst."
+  ],
+  "el": [
+   "Η νέα αυτόματη φωτεινότητα προσαρμόζει την οθόνη στο φως γύρω σας, ήρεμα και με μικρά βήματα. Οι περαστικές σκιές και οι λανθασμένες τιμές του αισθητήρα φωτός δεν αλλάζουν πλέον τίποτα.",
+   "Το κουμπί A δίπλα στο ρυθμιστικό φωτεινότητας στο κέντρο ελέγχου την ενεργοποιεί και την απενεργοποιεί. Όταν μετακινείτε μόνοι σας το ρυθμιστικό, θυμάται πόση φωτεινότητα προτιμάτε σε εκείνο το φως."
+  ],
+  "es": [
+   "El nuevo brillo automático adapta la pantalla a la luz que te rodea, con calma y en pequeños pasos. Las sombras pasajeras y los valores erróneos del sensor de luz ya no cambian nada.",
+   "El botón A junto al regulador de brillo del centro de control lo activa y lo desactiva. Cuando mueves el regulador, recuerda qué brillo prefieres con esa luz."
+  ],
+  "fi": [
+   "Uusi automaattinen kirkkaus mukauttaa näytön ympäröivään valoon rauhallisesti ja pienin askelin. Ohimenevät varjot ja valoanturin virheelliset arvot eivät enää muuta mitään.",
+   "Ohjauskeskuksen kirkkaussäätimen vieressä oleva painike A laittaa sen päälle ja pois. Kun siirrät säädintä itse, se muistaa, miten kirkkaasta pidät siinä valossa."
+  ],
+  "fr": [
+   "La nouvelle luminosité automatique adapte l’écran à la lumière qui vous entoure, en douceur et par petites étapes. Les ombres passagères et les valeurs erronées du capteur de lumière ne changent plus rien.",
+   "Le bouton A à côté du curseur de luminosité dans le centre de contrôle l’active et la désactive. Lorsque vous déplacez vous-même le curseur, elle retient la luminosité que vous aimez sous cette lumière."
+  ],
+  "hu": [
+   "Az új automatikus fényerő nyugodtan, kis lépésekben igazítja a képernyőt a környező fényhez. Az elhaladó árnyékok és a fényérzékelő hibás értékei már semmit sem változtatnak.",
+   "A Vezérlőközpontban a fényerő csúszkája melletti A gomb kapcsolja be és ki. Ha saját maga mozgatja a csúszkát, megjegyzi, milyen fényerőt szeret az adott fényben."
+  ],
+  "it": [
+   "La nuova luminosità automatica adatta lo schermo alla luce che ti circonda, con calma e a piccoli passi. Le ombre di passaggio e i valori errati del sensore di luce non cambiano più nulla.",
+   "Il pulsante A accanto al cursore della luminosità in Centro di Controllo la attiva e la disattiva. Quando sposti tu il cursore, ricorda quanta luminosità preferisci con quella luce."
+  ],
+  "ja": [
+   "新しい明るさの自動調節は、周囲の光に合わせて画面を少しずつ穏やかに調整します。通り過ぎる影や光センサーの誤った値で明るさが変わることはなくなりました。",
+   "コントロールセンターの明るさスライダの横にあるAボタンで、オン/オフを切り替えられます。スライダを自分で動かすと、その明るさの環境での好みを記憶します。"
+  ],
+  "ko": [
+   "새로운 자동 밝기는 주변의 빛에 맞춰 화면을 조금씩 차분하게 조절합니다. 지나가는 그림자나 조도 센서의 잘못된 값 때문에 밝기가 바뀌는 일이 더 이상 없습니다.",
+   "제어 센터의 밝기 슬라이더 옆에 있는 A 버튼으로 켜고 끌 수 있습니다. 슬라이더를 직접 움직이면 그 빛에서 선호하는 밝기를 기억합니다."
+  ],
+  "nb": [
+   "Den nye automatiske lysstyrken tilpasser skjermen til lyset rundt deg, rolig og i små trinn. Skygger som passerer, og feil verdier fra lyssensoren endrer ikke lenger noe.",
+   "Knappen A ved siden av skyveknappen for lysstyrke i Kontrollsenter slår den på og av. Når du flytter skyveknappen selv, husker den hvor lyst du vil ha det i det lyset."
+  ],
+  "nl": [
+   "De nieuwe automatische helderheid past het scherm rustig en in kleine stappen aan het licht om je heen aan. Voorbijgaande schaduwen en verkeerde waarden van de lichtsensor veranderen niets meer.",
+   "Met de knop A naast de helderheidsregelaar in het bedieningspaneel zet je deze aan en uit. Als je de regelaar zelf verschuift, wordt onthouden hoe helder je het bij dat licht wilt."
+  ],
+  "pl": [
+   "Nowa automatyczna jasność dopasowuje ekran do otaczającego światła spokojnie i małymi krokami. Przechodzące cienie i błędne wartości czujnika światła niczego już nie zmieniają.",
+   "Przycisk A obok suwaka jasności w centrum sterowania włącza ją i wyłącza. Gdy samodzielnie przesuniesz suwak, zapamięta, jaką jasność lubisz przy tym świetle."
+  ],
+  "pt": [
+   "O novo brilho automático adapta o ecrã à luz à sua volta, com calma e em pequenos passos. As sombras passageiras e os valores errados do sensor de luz já não alteram nada.",
+   "O botão A junto ao nivelador de brilho na central de controlo ativa-o e desativa-o. Quando move o nivelador, memoriza o brilho que prefere com essa luz."
+  ],
+  "pt_BR": [
+   "O novo brilho automático adapta a tela à luz ao seu redor, com calma e em pequenos passos. Sombras passageiras e valores errados do sensor de luz não mudam mais nada.",
+   "O botão A ao lado do controle de brilho na Central de Controle o ativa e desativa. Quando você move o controle, ele memoriza o brilho que você prefere com aquela luz."
+  ],
+  "ru": [
+   "Новая автояркость подстраивает экран под окружающий свет спокойно и небольшими шагами. Мимолётные тени и ошибочные значения датчика света больше ничего не меняют.",
+   "Кнопка A рядом с бегунком яркости в Пункте управления включает и выключает её. Если передвинуть бегунок вручную, она запомнит, какая яркость нравится Вам при таком свете."
+  ],
+  "sv": [
+   "Den nya automatiska ljusstyrkan anpassar skärmen till ljuset omkring dig, lugnt och i små steg. Skuggor som passerar och felaktiga värden från ljussensorn ändrar inte längre något.",
+   "Knappen A bredvid reglaget för ljusstyrka i Kontrollcenter slår på och av den. När du själv flyttar reglaget kommer den ihåg hur ljust du vill ha det i det ljuset."
+  ],
+  "tr": [
+   "Yeni otomatik parlaklık, ekranı çevrenizdeki ışığa sakin ve küçük adımlarla uydurur. Geçen gölgeler ve ışık sensörünün yanlış değerleri artık hiçbir şeyi değiştirmez.",
+   "Denetim merkezinde parlaklık sürgüsünün yanındaki A düğmesi onu açıp kapatır. Sürgüyü kendiniz oynattığınızda, o ışıkta nasıl bir parlaklık istediğinizi hatırlar."
+  ],
+  "uk": [
+   "Нова автояскравість пристосовує екран до навколишнього світла спокійно й невеликими кроками. Скороминущі тіні та хибні значення датчика світла більше нічого не змінюють.",
+   "Кнопка A поруч із повзунком яскравості в Центрі керування вмикає та вимикає її. Якщо пересунути повзунок вручну, вона запам’ятає, яка яскравість подобається Вам за такого світла."
+  ],
+  "zh_CN": [
+   "新的自动亮度调节会根据周围光线，平稳地逐步调整屏幕。一闪而过的阴影和光线传感器的错误数值不再引起任何变化。",
+   "控制中心里亮度滑块旁边的 A 按钮可打开或关闭此功能。当您自己移动滑块时，它会记住您在这种光线下喜欢的亮度。"
+  ],
+  "zh_TW": [
+   "新的自動亮度會依周圍的光線，平穩地逐步調整螢幕。一閃而過的陰影和光線感測器的錯誤數值不再造成任何變化。",
+   "控制中心裡亮度滑桿旁的 A 按鈕可開啟或關閉此功能。當您自行移動滑桿時，它會記住您在這種光線下喜歡的亮度。"
+  ]
+ },
  "0.9.0": {
   "en": [
    "PharOS Connect now also shares the camera: apps can use the camera of a connected computer, from PharOS or from a Mac with Lighthouse. It appears among the cameras under that computer's name.",

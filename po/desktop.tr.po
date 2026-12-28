@@ -989,6 +989,9 @@ msgstr "Ekran Kaydı"
 msgid "Display"
 msgstr "Ekran"
 
+msgid "Automatic Brightness"
+msgstr "Otomatik Parlaklık"
+
 msgid "Keyboard Brightness"
 msgstr "Klavye Parlaklığı"
 

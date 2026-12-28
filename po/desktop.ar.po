@@ -993,6 +993,9 @@ msgstr "تسجيل الشاشة"
 msgid "Display"
 msgstr "الشاشة"
 
+msgid "Automatic Brightness"
+msgstr "السطوع التلقائي"
+
 msgid "Keyboard Brightness"
 msgstr "إضاءة لوحة المفاتيح"
 

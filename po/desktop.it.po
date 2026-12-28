@@ -989,6 +989,9 @@ msgstr "Registrazione schermo"
 msgid "Display"
 msgstr "Monitor"
 
+msgid "Automatic Brightness"
+msgstr "Luminosità automatica"
+
 msgid "Keyboard Brightness"
 msgstr "Luminosità tastiera"
 

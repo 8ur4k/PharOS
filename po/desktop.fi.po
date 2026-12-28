@@ -989,6 +989,9 @@ msgstr "Näytön tallennus"
 msgid "Display"
 msgstr "Näyttö"
 
+msgid "Automatic Brightness"
+msgstr "Automaattinen kirkkaus"
+
 msgid "Keyboard Brightness"
 msgstr "Näppäimistön kirkkaus"
 

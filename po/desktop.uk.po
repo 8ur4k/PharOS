@@ -990,6 +990,9 @@ msgstr "Запис екрана"
 msgid "Display"
 msgstr "Дисплей"
 
+msgid "Automatic Brightness"
+msgstr "Автояскравість"
+
 msgid "Keyboard Brightness"
 msgstr "Яскравість клавіатури"
 

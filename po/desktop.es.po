@@ -989,6 +989,9 @@ msgstr "Grabación de pantalla"
 msgid "Display"
 msgstr "Pantalla"
 
+msgid "Automatic Brightness"
+msgstr "Brillo automático"
+
 msgid "Keyboard Brightness"
 msgstr "Brillo del teclado"
 

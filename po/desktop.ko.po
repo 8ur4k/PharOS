@@ -988,6 +988,9 @@ msgstr "화면 기록"
 msgid "Display"
 msgstr "디스플레이"
 
+msgid "Automatic Brightness"
+msgstr "자동 밝기"
+
 msgid "Keyboard Brightness"
 msgstr "키보드 밝기"
 

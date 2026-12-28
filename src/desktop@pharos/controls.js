@@ -16,6 +16,7 @@ import {fanCard, hasFans} from './fans.js';
 import {hasHeat, heatPage} from './heat.js';
 import {CONNECT, listen, reachable} from './link.js';
 import {wrap} from './livemenu.js';
+import {hasLight} from './lux.js';
 import {findApp} from './util.js';
 
 const {CENTER} = Clutter.ActorAlign;
@@ -59,10 +60,10 @@ export function controls(quick, pages, leave, show) {
         },
     });
     // a key of the settings; values: for off and on
-    const key = (group, schema, id, name, icon, values = [false, true]) => {
+    const key = (group, schema, id, name, icon, values = [false, true], here = true) => {
         const settings = new Gio.Settings({schema_id: schema}), on = () => settings.get_value(id).recursiveUnpack() === values[1];
         return {
-            group, name, icon, sizes: 'sm', here: true,
+            group, name, icon, sizes: 'sm', here,
             press: () => typeof values[0] === 'string' ? settings.set_string(id, values[+!on()]) : settings.set_boolean(id, values[+!on()]),
             follow(actor, tell) {
                 const look = () => tell({on: on()});
@@ -96,6 +97,7 @@ export function controls(quick, pages, leave, show) {
 
     const network = _('Network'), display = _('Display'), sound = _('Sound'), system = _('System'), access = _('Accessibility');
     const applications = 'org.gnome.desktop.a11y.applications';
+    const automatic = key(display, OURS, 'auto-brightness', _('Automatic Brightness'), ours('automatic').gicon, undefined, hasLight());
     return {
         wifi: tile(network, wifi, _('Wi-Fi'), 'network-wireless-symbolic', 'ms', {state: () => wifi.subtitle, page: pages.network}),
         ethernet: tile(network, wired, _('Ethernet'), 'network-wired-symbolic', 'ms', {
@@ -108,7 +110,8 @@ export function controls(quick, pages, leave, show) {
         connect: {group: network, name: 'PharOS Connect', icon: 'computer-symbolic', sizes: 'ms', here: reachable(CONNECT), ...serviceSwitch(CONNECT, 'on')},
 
         brightness: level(display, _('Display'), 'display-brightness-symbolic', ['display-brightness-symbolic', 'display-brightness-symbolic'],
-            () => linked(light.slider, _('Display')), light),
+            () => linked(light.slider, _('Display')), light, automatic.here && (() => build(automatic, 's'))),
+        automatic,
         keys: level(display, _('Keyboard Brightness'), 'keyboard-brightness-symbolic', ['keyboard-brightness-symbolic', 'keyboard-brightness-symbolic'],
             () => keyboard(keys), keys),
         dark: tile(display, first(quick._darkMode), first(quick._darkMode).title, 'dark-mode-symbolic', 'sm'),

@@ -989,6 +989,9 @@ msgstr "Schermopname"
 msgid "Display"
 msgstr "Beeldscherm"
 
+msgid "Automatic Brightness"
+msgstr "Automatische helderheid"
+
 msgid "Keyboard Brightness"
 msgstr "Helderheid toetsenbord"
 

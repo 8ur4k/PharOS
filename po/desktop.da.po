@@ -989,6 +989,9 @@ msgstr "Skærmoptagelse"
 msgid "Display"
 msgstr "Skærm"
 
+msgid "Automatic Brightness"
+msgstr "Automatisk lysstyrke"
+
 msgid "Keyboard Brightness"
 msgstr "Tastaturets lysstyrke"
 
