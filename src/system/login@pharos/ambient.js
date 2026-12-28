@@ -1,6 +1,6 @@
 // Automatic brightness: the screen of the computer itself follows the light around it (desktop@pharos/lux.js), slowly.
-// What somebody sets by hand stays until the light is clearly another one, and is learnt a little. It takes the place of GNOME's, which is locked in update.sh. It lives
-// here because this also runs while the screen is locked.
+// What somebody sets by hand stays until the light is clearly another one, and is learnt a little. It takes the place of
+// GNOME's, which is locked in update.sh. It lives here because this also runs while the screen is locked.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
