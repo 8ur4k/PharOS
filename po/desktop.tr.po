@@ -1640,3 +1640,6 @@ msgstr "Parmak İzi"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "Parmak izlerinizi değiştirmek için parolanızı girin."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "İlk girişte parolanız gerekli. Sonrasında parmak iziniz yeterli."

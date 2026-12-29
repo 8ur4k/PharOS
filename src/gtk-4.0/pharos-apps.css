@@ -63,10 +63,3 @@ button.pharos-editor-play { min-width: 44px; min-height: 44px; }
 .pharos-editor-lines { border-radius: 14px; background: #120b24; color: #ffffff; }
 .pharos-editor-lanes { padding: 0 2px 0 6px; }
 .pharos-editor-danger { color: var(--destructive-color); }
-
-/* Fingerprint (finger/finger.js): two hands to choose a finger */
-button.pharos-finger { min-width: 0; padding: 0; border-radius: 15px 15px 7px 7px; background: alpha(currentColor, 0.13); transition: background 150ms; }
-button.pharos-finger:hover { background: alpha(currentColor, 0.2); }
-button.pharos-finger:checked { background: linear-gradient(to bottom, #c58bff, #7a35e0); }
-button.pharos-finger:disabled { background: alpha(currentColor, 0.13); filter: none; opacity: 0.4; }
-.pharos-palm { border-radius: 9px 9px 26px 26px; background: alpha(currentColor, 0.13); }

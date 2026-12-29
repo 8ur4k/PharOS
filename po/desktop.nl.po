@@ -1640,3 +1640,6 @@ msgstr "Vingerafdruk"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "Voer je wachtwoord in om je vingerafdrukken te wijzigen."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "Voor de eerste keer inloggen is je wachtwoord nodig. Daarna is je vingerafdruk voldoende."

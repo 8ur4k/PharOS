@@ -389,36 +389,6 @@ msgstr "剪輯和編輯片段"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "影片;編輯;剪輯;修剪;片段;replay;"
 
-msgid "Left little finger"
-msgstr "左手小指"
-
-msgid "Left ring finger"
-msgstr "左手無名指"
-
-msgid "Left middle finger"
-msgstr "左手中指"
-
-msgid "Left index finger"
-msgstr "左手食指"
-
-msgid "Left thumb"
-msgstr "左手拇指"
-
-msgid "Right thumb"
-msgstr "右手拇指"
-
-msgid "Right index finger"
-msgstr "右手食指"
-
-msgid "Right middle finger"
-msgstr "右手中指"
-
-msgid "Right ring finger"
-msgstr "右手無名指"
-
-msgid "Right little finger"
-msgstr "右手小指"
-
 msgid "Use the middle of your finger."
 msgstr "請使用手指的中間部位。"
 
@@ -479,12 +449,6 @@ msgstr "加入指紋"
 msgid "Remove this fingerprint?"
 msgstr "要移除此指紋嗎？"
 
-msgid "Which finger do you want to add?"
-msgstr "您想加入哪一根手指？"
-
-msgid "Continue"
-msgstr "繼續"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "無法加入指紋"
 
@@ -500,8 +464,8 @@ msgstr "這是您自己的指紋。空白的部分尚未擷取。"
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "此讀取器不會對外提供指紋。圖片顯示的是進度，並非您自己的指紋。"
 
-msgid "This finger is already set up."
-msgstr "此手指已設定。"
+msgid "This finger is already set up"
+msgstr "此手指已設定"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "讀取器已沒有空間。請先移除一個指紋。"
@@ -538,3 +502,12 @@ msgstr "所有區域皆已辨識。"
 
 msgid "Add Another Finger"
 msgstr "加入其他手指"
+
+msgid "Do you want to set it up again?"
+msgstr "要重新設定嗎？"
+
+msgid "Set Up Again"
+msgstr "重新設定"
+
+msgid "Fingerprint %d"
+msgstr "指紋%d"

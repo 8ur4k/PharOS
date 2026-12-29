@@ -1640,3 +1640,6 @@ msgstr "Fingeravtrykk"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "Skriv inn passordet for å endre fingeravtrykkene."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "Passordet ditt kreves for den første påloggingen. Etterpå er fingeravtrykket nok."

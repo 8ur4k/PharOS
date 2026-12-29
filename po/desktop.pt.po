@@ -1640,3 +1640,6 @@ msgstr "Impressão digital"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "Introduza a palavra-passe para alterar as suas impressões digitais."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "A palavra-passe é necessária para o primeiro início de sessão. Depois, basta a impressão digital."

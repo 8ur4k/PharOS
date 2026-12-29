@@ -1,0 +1,9 @@
+# Stands in the place of fprintd.service on Macs with Touch ID behind a T2 (see generator).
+[Unit]
+Description=Touch ID
+
+[Service]
+Type=dbus
+BusName=net.reactivated.Fprint
+ExecStart=/usr/bin/python3 -sE /usr/share/pharos/touchid/service.py
+UnsetEnvironment=LD_PRELOAD

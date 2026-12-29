@@ -389,36 +389,6 @@ msgstr "Leikkaa ja muokkaa leikkeitä"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;muokkaa;leikkaa;lyhennä;leike;replay;"
 
-msgid "Left little finger"
-msgstr "Vasen pikkusormi"
-
-msgid "Left ring finger"
-msgstr "Vasen nimetön"
-
-msgid "Left middle finger"
-msgstr "Vasen keskisormi"
-
-msgid "Left index finger"
-msgstr "Vasen etusormi"
-
-msgid "Left thumb"
-msgstr "Vasen peukalo"
-
-msgid "Right thumb"
-msgstr "Oikea peukalo"
-
-msgid "Right index finger"
-msgstr "Oikea etusormi"
-
-msgid "Right middle finger"
-msgstr "Oikea keskisormi"
-
-msgid "Right ring finger"
-msgstr "Oikea nimetön"
-
-msgid "Right little finger"
-msgstr "Oikea pikkusormi"
-
 msgid "Use the middle of your finger."
 msgstr "Käytä sormen keskiosaa."
 
@@ -479,12 +449,6 @@ msgstr "Lisää sormenjälki"
 msgid "Remove this fingerprint?"
 msgstr "Poistetaanko tämä sormenjälki?"
 
-msgid "Which finger do you want to add?"
-msgstr "Minkä sormen haluat lisätä?"
-
-msgid "Continue"
-msgstr "Jatka"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Sormenjälkeä ei voitu lisätä"
 
@@ -500,8 +464,8 @@ msgstr "Tämä on oma sormenjälkesi. Tyhjät kohdat puuttuvat vielä."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Tämä lukija pitää jäljen omana tietonaan. Kuva näyttää, miten pitkällä olet, ei omaa jälkeäsi."
 
-msgid "This finger is already set up."
-msgstr "Tämä sormi on jo otettu käyttöön."
+msgid "This finger is already set up"
+msgstr "Tämä sormi on jo otettu käyttöön"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "Lukijassa ei ole enää tilaa. Poista ensin jokin sormenjälki."
@@ -538,3 +502,12 @@ msgstr "Kaikki kohdat tunnistettiin."
 
 msgid "Add Another Finger"
 msgstr "Lisää toinen sormi"
+
+msgid "Do you want to set it up again?"
+msgstr "Haluatko ottaa sen käyttöön uudelleen?"
+
+msgid "Set Up Again"
+msgstr "Ota käyttöön uudelleen"
+
+msgid "Fingerprint %d"
+msgstr "Sormenjälki %d"

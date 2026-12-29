@@ -1644,3 +1644,6 @@ msgstr "بصمة الإصبع"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "أدخل كلمة السر لتغيير بصماتك."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "كلمة السر مطلوبة لتسجيل الدخول الأول. بعد ذلك تكفي بصمة إصبعك."

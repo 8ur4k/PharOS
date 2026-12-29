@@ -3,6 +3,8 @@ Description=Offer to set up a fingerprint after the first login
 PartOf=graphical-session.target
 After=gnome-session-initialized.target
 ConditionPathExists=!%S/pharos/finger-asked
+# not on the login screen, which is a session of its own
+ConditionGroup=!gdm
 # not while PharOS is only tried out from its installation disc
 ConditionKernelCommandLine=!rd.live.image
 

@@ -389,36 +389,6 @@ msgstr "Klipleri kesin ve düzenleyin"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;düzenle;kes;kırp;klip;replay;"
 
-msgid "Left little finger"
-msgstr "Sol serçe parmak"
-
-msgid "Left ring finger"
-msgstr "Sol yüzük parmağı"
-
-msgid "Left middle finger"
-msgstr "Sol orta parmak"
-
-msgid "Left index finger"
-msgstr "Sol işaret parmağı"
-
-msgid "Left thumb"
-msgstr "Sol başparmak"
-
-msgid "Right thumb"
-msgstr "Sağ başparmak"
-
-msgid "Right index finger"
-msgstr "Sağ işaret parmağı"
-
-msgid "Right middle finger"
-msgstr "Sağ orta parmak"
-
-msgid "Right ring finger"
-msgstr "Sağ yüzük parmağı"
-
-msgid "Right little finger"
-msgstr "Sağ serçe parmak"
-
 msgid "Use the middle of your finger."
 msgstr "Parmağınızın ortasını kullanın."
 
@@ -479,12 +449,6 @@ msgstr "Parmak İzi Ekle"
 msgid "Remove this fingerprint?"
 msgstr "Bu parmak izi silinsin mi?"
 
-msgid "Which finger do you want to add?"
-msgstr "Hangi parmağı eklemek istiyorsunuz?"
-
-msgid "Continue"
-msgstr "Sürdür"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Parmak izi eklenemedi"
 
@@ -500,8 +464,8 @@ msgstr "Bu sizin kendi parmak iziniz. Boş yerler henüz eksik."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Bu okuyucu parmak izinizi kendinde tutar. Resim kendi izinizi değil, ne kadar ilerlediğinizi gösterir."
 
-msgid "This finger is already set up."
-msgstr "Bu parmak zaten ayarlanmış."
+msgid "This finger is already set up"
+msgstr "Bu parmak zaten var"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "Okuyucuda yer kalmadı. Önce bir parmak izini silin."
@@ -538,3 +502,12 @@ msgstr "Her yeri tanındı."
 
 msgid "Add Another Finger"
 msgstr "Başka Parmak Ekle"
+
+msgid "Do you want to set it up again?"
+msgstr "Yeniden kaydetmek ister misiniz?"
+
+msgid "Set Up Again"
+msgstr "Yeniden Kaydet"
+
+msgid "Fingerprint %d"
+msgstr "Parmak İzi %d"

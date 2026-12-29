@@ -1,6 +1,6 @@
 #!/usr/bin/gjs -m
 // PharOS Fingerprint: adds fingers, tries them and removes them. The same window whether it comes by itself after the
-// first login ("first", pharos-finger.service) or from Settings > Users. fprintd does the work and keeps the prints; it
+// first login ("first", pharos-finger.service) or from Settings. fprintd does the work and keeps the prints; it
 // asks for the password before it lets anybody change them.
 import Adw from 'gi://Adw?version=1';
 import Gio from 'gi://Gio';
@@ -19,20 +19,10 @@ const FPRINT = 'net.reactivated.Fprint', DEVICE = `${FPRINT}.Device`;
 const ASKED = GLib.build_filenamev([GLib.get_user_state_dir(), 'pharos', 'finger-asked']);
 const ASKED_ENOUGH = 3;     // tries for each place
 
-// as fprintd calls them, from the left little finger to the right one
-const FINGERS = {
-    'left-little-finger': _('Left little finger'),
-    'left-ring-finger': _('Left ring finger'),
-    'left-middle-finger': _('Left middle finger'),
-    'left-index-finger': _('Left index finger'),
-    'left-thumb': _('Left thumb'),
-    'right-thumb': _('Right thumb'),
-    'right-index-finger': _('Right index finger'),
-    'right-middle-finger': _('Right middle finger'),
-    'right-ring-finger': _('Right ring finger'),
-    'right-little-finger': _('Right little finger'),
-};
-const LENGTHS = {'little-finger': 52, 'ring-finger': 74, 'middle-finger': 82, 'index-finger': 74, thumb: 62};
+// fprintd wants the name of a finger; which one it really is does not matter, so these are only places, taken in this order
+const SLOTS = ['right-index-finger', 'left-index-finger', 'right-thumb', 'left-thumb', 'right-middle-finger', 'left-middle-finger',
+    'right-ring-finger', 'left-ring-finger', 'right-little-finger', 'left-little-finger'];
+const called = finger => _('Fingerprint %d').replace('%d', SLOTS.indexOf(finger) + 1);
 
 const WHERE = {
     middle: _('Use the middle of your finger.'),
@@ -82,7 +72,7 @@ class Reader {
     async fingers() {
         try {
             const [list] = await this.do('ListEnrolledFingers', '');
-            return Object.keys(FINGERS).filter(f => list.includes(f));
+            return SLOTS.filter(f => list.includes(f));
         } catch (e) {
             if (Gio.DBusError.get_remote_error(e) === `${FPRINT}.Error.NoEnrolledPrints`)
                 return [];
@@ -141,8 +131,8 @@ class Window {
         this._win.present();
     }
 
-    // buttons: [text, what it does], the first one is the one that is meant
-    _show(title, text, {picture = false, middle = null, note = '', buttons = []} = {}) {
+    // buttons: [text, what it does], the first one is the one that is meant, unless there is none ("plain")
+    _show(title, text, {picture = false, middle = null, note = '', buttons = [], plain = false} = {}) {
         this._title.label = title;
         this._picture.visible = picture;
         for (const [label, words] of [[this._text, text], [this._note, note]]) {
@@ -154,10 +144,10 @@ class Window {
         while (this._buttons.get_first_child())
             this._buttons.remove(this._buttons.get_first_child());
         buttons.forEach(([name, action], i) => {
-            const button = new Gtk.Button({label: name, css_classes: i ? ['pill', 'flat'] : ['pill', 'suggested-action']});
+            const button = new Gtk.Button({label: name, css_classes: i || plain ? ['pill', 'flat'] : ['pill', 'suggested-action']});
             button.connect('clicked', () => action());
             this._buttons.append(button);
-            if (!i)
+            if (!i && !plain)
                 button.grab_focus();
         });
     }
@@ -190,7 +180,8 @@ class Window {
         }
         this._picture.start();
         this._picture.fill(1);
-        const buttons = [[_('Set Up'), () => this._choose([])]];
+        this._picture.turn();
+        const buttons = [[_('Set Up'), () => this._add()]];
         if (this._first)
             buttons.push([_('Set Up Later'), () => this._win.close()]);
         this._show(_('Fingerprint'), _('Unlock your screen and confirm changes with a touch instead of your password.'), {picture: true, buttons,
@@ -200,20 +191,20 @@ class Window {
     _list(fingers) {
         const group = new Adw.PreferencesGroup();
         for (const finger of fingers) {
-            const row = new Adw.ActionRow({title: FINGERS[finger]});
+            const row = new Adw.ActionRow({title: called(finger)});
             const button = new Gtk.Button({icon_name: 'user-trash-symbolic', tooltip_text: _('Remove'), valign: Gtk.Align.CENTER, css_classes: ['flat']});
             button.connect('clicked', () => this._remove(finger));
             row.add_suffix(button);
             group.add(row);
         }
         const buttons = [[_('Done'), () => this._win.close()]];
-        if (fingers.length < Object.keys(FINGERS).length)
-            buttons.push([_('Add Fingerprint'), () => this._choose(fingers)]);
+        if (fingers.length < SLOTS.length)
+            buttons.push([_('Add Fingerprint'), () => this._add()]);
         this._show(_('Fingerprint'), _('Unlock your screen and confirm changes with a touch instead of your password.'), {middle: group, buttons});
     }
 
     _remove(finger) {
-        const dialog = new Adw.AlertDialog({heading: _('Remove this fingerprint?'), body: FINGERS[finger]});
+        const dialog = new Adw.AlertDialog({heading: _('Remove this fingerprint?'), body: called(finger)});
         dialog.add_response('no', _('Cancel'));
         dialog.add_response('yes', _('Remove'));
         dialog.set_response_appearance('yes', Adw.ResponseAppearance.DESTRUCTIVE);
@@ -226,63 +217,17 @@ class Window {
         dialog.present(this._win);
     }
 
-    // two hands: four fingers on a palm, the thumb beside it
-    _choose(had) {
-        const names = Object.keys(FINGERS), hands = new Gtk.Box({spacing: 30, halign: Gtk.Align.CENTER, margin_top: 12});
-        const name = new Gtk.Label({css_classes: ['heading']}), buttons = {};
-        let chosen = null;
-        const one = finger => {
-            const thumb = finger.endsWith('thumb');
-            const button = new Gtk.ToggleButton({height_request: LENGTHS[finger.replace(/^[a-z]+-/, '')], width_request: 30, valign: Gtk.Align.END,
-                margin_bottom: thumb ? 22 : 0, tooltip_text: FINGERS[finger], css_classes: ['pharos-finger'], sensitive: !had.includes(finger),
-                group: buttons[names[0]] ?? null});
-            button.update_property([Gtk.AccessibleProperty.LABEL], [FINGERS[finger]]);
-            button.connect('toggled', () => {
-                if (button.active) {
-                    chosen = finger;
-                    name.label = FINGERS[finger];
-                }
-            });
-            buttons[finger] = button;
-            return button;
-        };
-        for (const five of [names.slice(0, 5), names.slice(5)]) {
-            const hand = new Gtk.Box({spacing: 5}), palm = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 5}), row = new Gtk.Box({spacing: 5});
-            for (const box of [hands, hand, row])
-                box.set_direction(Gtk.TextDirection.LTR);       // a left hand is on the left everywhere
-            for (const finger of five) {
-                if (finger.endsWith('thumb'))
-                    hand.append(one(finger));
-                else
-                    row.append(one(finger));
-            }
-            palm.append(row);
-            palm.append(new Gtk.Box({css_classes: ['pharos-palm'], height_request: 64}));
-            if (five[0].endsWith('thumb'))
-                hand.append(palm);
-            else
-                hand.prepend(palm);
-            hands.append(hand);
-        }
-        // the one most people touch a reader with, if it is free
-        buttons[['right-index-finger', 'left-index-finger', 'right-thumb', 'left-thumb', ...names].find(f => !had.includes(f))].active = true;
-        const box = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 18});
-        box.append(hands);
-        box.append(name);
-        this._show(_('Which finger do you want to add?'), '', {middle: box, buttons: [[_('Continue'), () => this._add(chosen)],
-            [_('Cancel'), () => this._first ? this._win.close() : this.open()]]});
-    }
-
-    async _add(finger) {
+    // a new finger, or "old" once more from the start
+    async _add(old = null) {
         try {
             await this._reader.hold(async () => {
                 this._swipe = await this._reader.about('scan-type') === 'swipe';
-                // once more from the start
                 const fingers = await this._reader.fingers();
-                if (fingers.includes(finger)) {
-                    await this._reader.do('DeleteEnrolledFinger', finger);
+                if (fingers.includes(old)) {
+                    await this._reader.do('DeleteEnrolledFinger', old);
                     this.some = fingers.length > 1;
                 }
+                const finger = old ?? SLOTS.find(f => !fingers.includes(f));
                 if (await this._enrol(finger))
                     await this._try(finger);
             });
@@ -294,12 +239,12 @@ class Window {
             if (Gio.DBusError.get_remote_error(e) === `${FPRINT}.Error.PermissionDenied`)
                 this.open();
             else
-                this._failed('', finger);
+                this._failed('');
         }
     }
 
-    _failed(why, finger) {
-        this._show(_('The fingerprint couldn’t be added'), why, {buttons: [[_('Try Again'), () => this._add(finger)], [_('Cancel'), () => this.open()]]});
+    _failed(why) {
+        this._show(_('The fingerprint couldn’t be added'), why, {buttons: [[_('Try Again'), () => this._add()], [_('Cancel'), () => this.open()]]});
     }
 
     // one answer of the reader after the other, until "hear" gives something else than undefined
@@ -321,13 +266,28 @@ class Window {
     // true once fprintd has the finger
     async _enrol(finger) {
         const stages = await this._reader.about('num-enroll-stages'), own = new Own();
-        let done = 0, real = false, over = false, work = Promise.resolve();
+        let known = null, done = 0, exact = false, real = false, over = false, work = Promise.resolve();
         // laying a touch over the others takes a second; what comes after it waits for it
         const then = f => void (work = work.then(() => this._closed || over ? null : f()).catch(e => logError(e, 'finger')));
         this._picture.start();
-        this._show(this._swipe ? _('Swipe your finger across the reader') : _('Place your finger on the reader'), this._where(null, 0),
-            {picture: true, note: ' '});
+        this._show(this._swipe ? _('Swipe your finger across the reader') : _('Place your finger on the reader'), this._where(null, 0, 0),
+            {picture: true, note: ' ', plain: true, buttons: [[_('Cancel'), () => this._stop()]]});
+        const came = part => {
+            done++;
+            this._picture.fill(part);
+            then(() => {
+                this.say(this._where(real ? own.seen() : null, part, done));
+                this._note.label = real ? _('This is your own fingerprint. The empty parts are still missing.')
+                    : _('This reader keeps your print to itself. The picture shows how far you have come, not your own print.');
+            });
+        };
         const answer = this._listen((name, args) => {
+            if (name === 'Progress') {      // Touch ID knows it better than by counting
+                exact = true;
+                this._picture.touched();
+                came(args.deepUnpack()[0]);
+                return undefined;
+            }
             if (name === 'Picture') {
                 const [w, h, fine] = args.recursiveUnpack(), bytes = args.get_child_value(3).get_data_as_bytes().toArray();
                 then(async () => {
@@ -336,6 +296,12 @@ class Window {
                         this._picture.show_own(own);
                     }
                 });
+                return undefined;
+            }
+            if (name === 'Known') {
+                const [user, slot] = args.deepUnpack();
+                if (user === GLib.get_user_name())      // that of another account is not ours to change
+                    known = slot;
                 return undefined;
             }
             if (name !== 'EnrollStatus')
@@ -347,13 +313,8 @@ class Window {
                 return what;
             }
             if (what === 'stage-passed') {
-                done++;
-                this._picture.fill(done / stages);
-                then(() => {
-                    this.say(this._where(real ? own.seen() : null, done / stages));
-                    this._note.label = real ? _('This is your own fingerprint. The empty parts are still missing.')
-                        : _('This reader keeps your print to itself. The picture shows how far you have come, not your own print.');
-                });
+                if (!exact)
+                    came((done + 1) / stages);
             } else {
                 this._again(what);
             }
@@ -366,23 +327,54 @@ class Window {
             return false;
         if (result === 'completed') {
             this._picture.fill(1);
+            this._picture.turn();
             this.some = true;
             return true;
         }
-        this._failed({
-            duplicate: _('This finger is already set up.'),
-            'data-full': _('The reader has no room left. Remove a fingerprint first.'),
-        }[result] ?? '', finger);
+        if (result === null) {
+            this.open();
+        } else if (result === 'duplicate' && known) {
+            await work;
+            this._picture.start();
+            this._picture.fill(1);
+            this._show(_('This finger is already set up'), _('Do you want to set it up again?'), {picture: true, buttons: [
+                [_('Set Up Again'), () => this._add(known)], [_('Cancel'), () => this.open()]]});
+        } else {
+            this._failed({
+                duplicate: _('This finger is already set up'),
+                'data-full': _('The reader has no room left. Remove a fingerprint first.'),
+            }[result] ?? '');
+        }
         return false;
     }
 
-    // which part comes next: the one that is seen least, or, if nothing is seen, first the middle and then around it
-    _where(seen, part) {
+    // one look at a finger: match or no-match
+    async _look(finger) {
+        const answer = this._listen((name, args) => {
+            if (name !== 'VerifyStatus')
+                return undefined;
+            const [result, over] = args.deepUnpack(), what = result.replace(/^verify-/, '');
+            this._picture.touched();
+            if (over)
+                return what;
+            this._again(what);
+            return undefined;
+        });
+        await this._reader.do('VerifyStart', finger);
+        const result = await answer;
+        await this._reader.do('VerifyStop').catch(() => {});
+        if (!this._closed && !['match', 'no-match'].includes(result))
+            throw new Error(`the reader said ${result}`);
+        return result;
+    }
+
+    // which part comes next: the one that is seen least, or, if nothing is seen, first the middle and then around it in turn
+    _where(seen, part, touches) {
         if (this._swipe)
             return _('Swipe slowly and evenly, a little further to one side each time.');
         if (seen)
             return WHERE[Object.keys(PLACES).reduce((a, b) => seen[b] < seen[a] ? b : a)];
-        return WHERE[part < 0.5 ? 'middle' : ['tip', 'left', 'right'][Math.min(Math.floor((part - 0.5) * 6), 2)]];
+        return WHERE[part < 0.5 ? 'middle' : ['tip', 'left', 'right'][touches % 3]];
     }
 
     // What the reader says about its own work is not enough: every part has to open the lock once.
@@ -394,23 +386,9 @@ class Window {
             this._picture.ask(place);
             this.say(WHERE[place]);
             for (let i = 0; i < ASKED_ENOUGH && !well; i++) {
-                const answer = this._listen((name, args) => {
-                    if (name !== 'VerifyStatus')
-                        return undefined;
-                    const [result, over] = args.deepUnpack(), what = result.replace(/^verify-/, '');
-                    this._picture.touched();
-                    if (over)
-                        return what;
-                    this._again(what);
-                    return undefined;
-                });
-                await this._reader.do('VerifyStart', finger);
-                const result = await answer;
-                await this._reader.do('VerifyStop').catch(() => {});
+                const result = await this._look(finger);
                 if (this._closed)
                     return;
-                if (!['match', 'no-match'].includes(result))
-                    throw new Error(`the reader said ${result}`);
                 well = result === 'match';
                 this._note.label = well ? _('Recognized') : _('Not recognized. Try once more.');
             }
@@ -423,8 +401,9 @@ class Window {
             this._show(_('Some parts weren’t recognized'), _('Start over, so that it works however you touch the reader.'), {picture: true, buttons: [
                 [_('Start Over'), () => this._add(finger)], [_('Keep It Anyway'), () => this._ready()]]});
         } else {
+            this._picture.finish();
             this._show(_('Your fingerprint is ready'), _('Every part was recognized.'), {picture: true, buttons: [
-                [_('Done'), () => this._ready()], [_('Add Another Finger'), async () => this._choose(await this._reader.fingers())]]});
+                [_('Done'), () => this._ready()], [_('Add Another Finger'), () => this._add()]]});
         }
     }
 

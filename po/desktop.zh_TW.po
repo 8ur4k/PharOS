@@ -1639,3 +1639,6 @@ msgstr "指紋"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "請輸入密碼以更改指紋。"
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "首次登入需要輸入密碼。之後使用指紋即可。"

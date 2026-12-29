@@ -389,36 +389,6 @@ msgstr "Tnij i edytuj klipy"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "wideo;edycja;cięcie;skracanie;klip;replay;"
 
-msgid "Left little finger"
-msgstr "Lewy mały palec"
-
-msgid "Left ring finger"
-msgstr "Lewy palec serdeczny"
-
-msgid "Left middle finger"
-msgstr "Lewy palec środkowy"
-
-msgid "Left index finger"
-msgstr "Lewy palec wskazujący"
-
-msgid "Left thumb"
-msgstr "Lewy kciuk"
-
-msgid "Right thumb"
-msgstr "Prawy kciuk"
-
-msgid "Right index finger"
-msgstr "Prawy palec wskazujący"
-
-msgid "Right middle finger"
-msgstr "Prawy palec środkowy"
-
-msgid "Right ring finger"
-msgstr "Prawy palec serdeczny"
-
-msgid "Right little finger"
-msgstr "Prawy mały palec"
-
 msgid "Use the middle of your finger."
 msgstr "Użyj środka palca."
 
@@ -479,12 +449,6 @@ msgstr "Dodaj odcisk palca"
 msgid "Remove this fingerprint?"
 msgstr "Usunąć ten odcisk palca?"
 
-msgid "Which finger do you want to add?"
-msgstr "Który palec chcesz dodać?"
-
-msgid "Continue"
-msgstr "Dalej"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Nie udało się dodać odcisku palca"
 
@@ -500,8 +464,8 @@ msgstr "To Twój własny odcisk palca. Pustych miejsc jeszcze brakuje."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Ten czytnik zachowuje odcisk dla siebie. Obrazek pokazuje postęp, a nie Twój własny odcisk."
 
-msgid "This finger is already set up."
-msgstr "Ten palec jest już skonfigurowany."
+msgid "This finger is already set up"
+msgstr "Ten palec jest już skonfigurowany"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "W czytniku nie ma już miejsca. Najpierw usuń jakiś odcisk palca."
@@ -538,3 +502,12 @@ msgstr "Rozpoznano wszystkie miejsca."
 
 msgid "Add Another Finger"
 msgstr "Dodaj kolejny palec"
+
+msgid "Do you want to set it up again?"
+msgstr "Czy chcesz skonfigurować go ponownie?"
+
+msgid "Set Up Again"
+msgstr "Skonfiguruj ponownie"
+
+msgid "Fingerprint %d"
+msgstr "Odcisk palca %d"

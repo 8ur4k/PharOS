@@ -1,4 +1,126 @@
 {
+ "0.11.0": {
+  "en": [
+   "Fingerprint: on computers with a reader you can add your finger at the first login, or later in Settings. Its own print is drawn while you do, and shows what is still missing.",
+   "Touch ID now works on Macs with a T2 chip.",
+   "The first login after switching on needs your password. After that your finger unlocks the screen and takes the place of the password. Only adding or removing fingerprints always asks for it."
+  ],
+  "ar": [
+   "بصمة الإصبع: على أجهزة الكمبيوتر المزودة بقارئ يمكنك إضافة إصبعك عند تسجيل الدخول الأول أو لاحقًا من الإعدادات. تُرسم بصمتك أثناء ذلك وتظهر الأجزاء الناقصة.",
+   "يعمل Touch ID الآن على أجهزة Mac المزودة بشريحة T2.",
+   "يتطلب أول تسجيل دخول بعد التشغيل كلمة السر. بعد ذلك يفتح إصبعك قفل الشاشة ويحل محل كلمة السر. إضافة البصمات أو إزالتها فقط تتطلبها دائمًا."
+  ],
+  "cs": [
+   "Otisk prstu: na počítačích se čtečkou můžete přidat prst při prvním přihlášení nebo později v Nastavení. Přitom se kreslí váš vlastní otisk a je vidět, co ještě chybí.",
+   "Touch ID teď funguje na Macích s čipem T2.",
+   "První přihlášení po zapnutí vyžaduje heslo. Potom prst odemkne obrazovku a nahradí heslo. Jen přidání nebo odebrání otisků ho vyžaduje vždy."
+  ],
+  "da": [
+   "Fingeraftryk: på computere med en læser kan du tilføje din finger ved det første login eller senere i Indstillinger. Dit eget aftryk tegnes imens og viser, hvad der mangler.",
+   "Touch ID fungerer nu på Mac-computere med T2-chip.",
+   "Det første login efter start kræver din adgangskode. Derefter låser din finger skærmen op og træder i stedet for adgangskoden. Kun tilføjelse og fjernelse af fingeraftryk kræver den altid."
+  ],
+  "de": [
+   "Fingerabdruck: Auf Computern mit Sensor kannst du deinen Finger bei der ersten Anmeldung oder später in den Einstellungen hinzufügen. Dabei wird dein eigener Abdruck gezeichnet und zeigt, was noch fehlt.",
+   "Touch ID funktioniert jetzt auf Macs mit T2-Chip.",
+   "Die erste Anmeldung nach dem Einschalten erfordert dein Passwort. Danach entsperrt dein Finger den Bildschirm und ersetzt das Passwort. Nur beim Hinzufügen oder Entfernen von Fingerabdrücken wird es immer verlangt."
+  ],
+  "el": [
+   "Δακτυλικό αποτύπωμα: σε υπολογιστές με αισθητήρα μπορείτε να προσθέσετε το δάχτυλό σας στην πρώτη σύνδεση ή αργότερα από τις Ρυθμίσεις. Στο μεταξύ σχεδιάζεται το δικό σας αποτύπωμα και φαίνεται τι λείπει ακόμη.",
+   "Το Touch ID λειτουργεί πλέον σε Mac με τσιπ T2.",
+   "Η πρώτη σύνδεση μετά την ενεργοποίηση απαιτεί το συνθηματικό σας. Μετά το δάχτυλό σας ξεκλειδώνει την οθόνη και αντικαθιστά το συνθηματικό. Μόνο η προσθήκη ή η αφαίρεση αποτυπωμάτων το ζητά πάντα."
+  ],
+  "es": [
+   "Huella digital: en los ordenadores con lector puedes añadir tu dedo en el primer inicio de sesión o más tarde en Ajustes. Mientras tanto se dibuja tu propia huella y se ve lo que falta.",
+   "Touch ID ya funciona en los Mac con chip T2.",
+   "El primer inicio de sesión tras encender requiere tu contraseña. Después, tu dedo desbloquea la pantalla y sustituye a la contraseña. Solo añadir o eliminar huellas la pide siempre."
+  ],
+  "fi": [
+   "Sormenjälki: tietokoneissa, joissa on lukija, voit lisätä sormen ensimmäisen kirjautumisen yhteydessä tai myöhemmin Asetuksissa. Samalla piirretään oma sormenjälkesi ja näytetään, mitä vielä puuttuu.",
+   "Touch ID toimii nyt Maceissa, joissa on T2-siru.",
+   "Ensimmäinen kirjautuminen käynnistyksen jälkeen vaatii salasanan. Sen jälkeen sormi avaa näytön lukituksen ja korvaa salasanan. Vain sormenjälkien lisääminen ja poistaminen vaatii sen aina."
+  ],
+  "fr": [
+   "Empreinte digitale : sur les ordinateurs dotés d’un lecteur, vous pouvez ajouter votre doigt à la première ouverture de session ou plus tard dans Réglages. Votre propre empreinte est alors dessinée et montre ce qui manque encore.",
+   "Touch ID fonctionne désormais sur les Mac dotés d’une puce T2.",
+   "La première ouverture de session après l’allumage exige votre mot de passe. Ensuite, votre doigt déverrouille l’écran et remplace le mot de passe. Seuls l’ajout et la suppression d’empreintes le demandent toujours."
+  ],
+  "hu": [
+   "Ujjlenyomat: olvasóval rendelkező számítógépeken az első bejelentkezéskor vagy később a Beállításokban adhatja hozzá az ujját. Közben a saját ujjlenyomata rajzolódik ki, és látszik, mi hiányzik még.",
+   "A Touch ID mostantól működik a T2 chippel rendelkező Maceken.",
+   "A bekapcsolás utáni első bejelentkezéshez a jelszava szükséges. Utána az ujja feloldja a képernyőt és helyettesíti a jelszót. Csak az ujjlenyomatok hozzáadása és eltávolítása kéri mindig."
+  ],
+  "it": [
+   "Impronta digitale: sui computer con un lettore puoi aggiungere il dito al primo login o più tardi in Impostazioni. Intanto viene disegnata la tua impronta e si vede che cosa manca ancora.",
+   "Touch ID ora funziona sui Mac con chip T2.",
+   "Il primo login dopo l’accensione richiede la password. Poi il dito sblocca lo schermo e sostituisce la password. Solo l’aggiunta e la rimozione di impronte la richiedono sempre."
+  ],
+  "ja": [
+   "指紋：リーダーのあるコンピュータでは、最初のログイン時、またはあとから「設定」で指を追加できます。追加中はご自身の指紋が描かれ、足りない部分が表示されます。",
+   "T2チップ搭載のMacでTouch IDを使えるようになりました。",
+   "電源を入れたあとの最初のログインにはパスワードが必要です。その後は指で画面のロックを解除でき、パスワードの代わりになります。指紋の追加と削除のときだけは、常にパスワードが必要です。"
+  ],
+  "ko": [
+   "지문: 판독기가 있는 컴퓨터에서는 첫 로그인 때 또는 나중에 설정에서 손가락을 추가할 수 있습니다. 추가하는 동안 본인의 지문이 그려지고 아직 부족한 부분이 표시됩니다.",
+   "이제 T2 칩이 탑재된 Mac에서 Touch ID가 작동합니다.",
+   "전원을 켠 후 첫 로그인에는 암호가 필요합니다. 그 후에는 손가락으로 화면 잠금을 해제하고 암호를 대신할 수 있습니다. 지문을 추가하거나 제거할 때만 항상 암호를 요청합니다."
+  ],
+  "nb": [
+   "Fingeravtrykk: På datamaskiner med leser kan du legge til fingeren ved første pålogging eller senere i Innstillinger. Ditt eget avtrykk tegnes underveis og viser hva som mangler.",
+   "Touch ID fungerer nå på Macer med T2-chip.",
+   "Den første påloggingen etter oppstart krever passordet ditt. Deretter låser fingeren opp skjermen og erstatter passordet. Bare det å legge til eller fjerne fingeravtrykk krever det alltid."
+  ],
+  "nl": [
+   "Vingerafdruk: op computers met een lezer kun je je vinger toevoegen bij de eerste keer inloggen of later in Instellingen. Ondertussen wordt je eigen afdruk getekend en zie je wat er nog ontbreekt.",
+   "Touch ID werkt nu op Macs met een T2-chip.",
+   "De eerste keer inloggen na het aanzetten vereist je wachtwoord. Daarna ontgrendelt je vinger het scherm en vervangt die het wachtwoord. Alleen voor het toevoegen of verwijderen van vingerafdrukken blijft het altijd nodig."
+  ],
+  "pl": [
+   "Odcisk palca: na komputerach z czytnikiem możesz dodać palec przy pierwszym logowaniu lub później w Ustawieniach. Rysowany jest przy tym Twój własny odcisk i widać, czego jeszcze brakuje.",
+   "Touch ID działa teraz na Macach z czipem T2.",
+   "Pierwsze logowanie po włączeniu wymaga hasła. Potem palec odblokowuje ekran i zastępuje hasło. Tylko dodawanie i usuwanie odcisków zawsze go wymaga."
+  ],
+  "pt": [
+   "Impressão digital: em computadores com leitor, pode adicionar o dedo no primeiro início de sessão ou mais tarde em Definições. Entretanto, a sua própria impressão é desenhada e mostra o que ainda falta.",
+   "O Touch ID funciona agora nos Mac com chip T2.",
+   "O primeiro início de sessão depois de ligar requer a palavra-passe. Depois, o dedo desbloqueia o ecrã e substitui a palavra-passe. Só adicionar ou remover impressões digitais a pede sempre."
+  ],
+  "pt_BR": [
+   "Impressão digital: em computadores com leitor, você pode adicionar o dedo no primeiro início de sessão ou depois em Ajustes. Enquanto isso, a sua própria impressão é desenhada e mostra o que ainda falta.",
+   "O Touch ID agora funciona em Macs com chip T2.",
+   "O primeiro início de sessão depois de ligar requer a sua senha. Depois disso, o dedo desbloqueia a tela e substitui a senha. Só adicionar ou remover impressões digitais sempre a solicita."
+  ],
+  "ru": [
+   "Отпечаток пальца: на компьютерах со сканером палец можно добавить при первом входе или позже в «Настройках». При этом рисуется Ваш собственный отпечаток и видно, чего ещё не хватает.",
+   "Touch ID теперь работает на компьютерах Mac с чипом T2.",
+   "Для первого входа после включения нужен пароль. Потом палец разблокирует экран и заменяет пароль. Только при добавлении и удалении отпечатков пароль запрашивается всегда."
+  ],
+  "sv": [
+   "Fingeravtryck: på datorer med läsare kan du lägga till ditt finger vid den första inloggningen eller senare i Inställningar. Under tiden ritas ditt eget avtryck och visar vad som saknas.",
+   "Touch ID fungerar nu på Mac-datorer med T2-chip.",
+   "Den första inloggningen efter start kräver ditt lösenord. Därefter låser fingret upp skärmen och ersätter lösenordet. Bara när fingeravtryck läggs till eller tas bort krävs det alltid."
+  ],
+  "tr": [
+   "Parmak izi: okuyucusu olan bilgisayarlarda parmağınızı ilk girişte veya daha sonra Ayarlar'daki hesabınızdan ekleyebilirsiniz. Eklerken kendi parmak iziniz çizilir ve eksik kalan yerler gösterilir.",
+   "Touch ID artık T2 çipli Mac'lerde çalışıyor.",
+   "Bilgisayar açıldıktan sonraki ilk girişte parolanız gerekir. Sonrasında parmağınız ekranın kilidini açar ve parolanın yerine geçer. Yalnızca parmak izi eklerken veya silerken her zaman parola istenir."
+  ],
+  "uk": [
+   "Відбиток пальця: на компʼютерах зі сканером палець можна додати під час першого входу або пізніше у «Параметрах». При цьому малюється ваш власний відбиток і видно, чого ще бракує.",
+   "Touch ID тепер працює на компʼютерах Mac із чипом T2.",
+   "Для першого входу після ввімкнення потрібен пароль. Потім палець розблоковує екран і замінює пароль. Лише додавання та вилучення відбитків завжди потребує пароля."
+  ],
+  "zh_CN": [
+   "指纹：在配有指纹读取器的电脑上，可以在首次登录时添加手指，也可以稍后在“设置”中添加。添加时会画出你自己的指纹，并显示还缺少的部分。",
+   "触控 ID 现在可在配备 T2 芯片的 Mac 上使用。",
+   "开机后的首次登录需要输入密码。之后手指即可解锁屏幕并代替密码。只有添加或移除指纹时始终需要密码。"
+  ],
+  "zh_TW": [
+   "指紋：在配備指紋讀取器的電腦上，可以在首次登入時加入手指，也可以稍後在「設定」中加入。加入時會畫出你自己的指紋，並顯示還缺少的部分。",
+   "Touch ID 現在可在配備 T2 晶片的 Mac 上使用。",
+   "開機後的首次登入需要輸入密碼。之後手指即可解鎖螢幕並取代密碼。只有加入或移除指紋時一律需要密碼。"
+  ]
+ },
  "0.10.1": {
   "en": [
    "Automatic brightness now dims the screen in the dark on Macs with a T2 chip as well. It took a dark room for a bright one there, because the light sensor of these Macs counts in thousandths.",

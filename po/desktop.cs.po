@@ -1641,3 +1641,6 @@ msgstr "Otisk prstu"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "Chcete-li změnit otisky prstů, zadejte heslo."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "K prvnímu přihlášení je potřeba heslo. Potom už stačí otisk prstu."

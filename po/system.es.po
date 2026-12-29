@@ -389,36 +389,6 @@ msgstr "Corta y edita clips"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "vídeo;editar;cortar;recortar;clip;replay;"
 
-msgid "Left little finger"
-msgstr "Meñique izquierdo"
-
-msgid "Left ring finger"
-msgstr "Anular izquierdo"
-
-msgid "Left middle finger"
-msgstr "Corazón izquierdo"
-
-msgid "Left index finger"
-msgstr "Índice izquierdo"
-
-msgid "Left thumb"
-msgstr "Pulgar izquierdo"
-
-msgid "Right thumb"
-msgstr "Pulgar derecho"
-
-msgid "Right index finger"
-msgstr "Índice derecho"
-
-msgid "Right middle finger"
-msgstr "Corazón derecho"
-
-msgid "Right ring finger"
-msgstr "Anular derecho"
-
-msgid "Right little finger"
-msgstr "Meñique derecho"
-
 msgid "Use the middle of your finger."
 msgstr "Usa el centro del dedo."
 
@@ -479,12 +449,6 @@ msgstr "Añadir huella"
 msgid "Remove this fingerprint?"
 msgstr "¿Eliminar esta huella?"
 
-msgid "Which finger do you want to add?"
-msgstr "¿Qué dedo quieres añadir?"
-
-msgid "Continue"
-msgstr "Continuar"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "No se ha podido añadir la huella"
 
@@ -500,8 +464,8 @@ msgstr "Esta es tu propia huella. Las partes vacías aún faltan."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Este lector se guarda tu huella. La imagen muestra cuánto has avanzado, no tu propia huella."
 
-msgid "This finger is already set up."
-msgstr "Este dedo ya está configurado."
+msgid "This finger is already set up"
+msgstr "Este dedo ya está configurado"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "No queda espacio en el lector. Elimina antes una huella."
@@ -538,3 +502,12 @@ msgstr "Se han reconocido todas las partes."
 
 msgid "Add Another Finger"
 msgstr "Añadir otro dedo"
+
+msgid "Do you want to set it up again?"
+msgstr "¿Quieres configurarlo de nuevo?"
+
+msgid "Set Up Again"
+msgstr "Configurar de nuevo"
+
+msgid "Fingerprint %d"
+msgstr "Huella digital %d"

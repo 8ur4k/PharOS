@@ -389,36 +389,6 @@ msgstr "クリップをカットして編集"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "ビデオ;編集;カット;トリム;クリップ;replay;"
 
-msgid "Left little finger"
-msgstr "左手の小指"
-
-msgid "Left ring finger"
-msgstr "左手の薬指"
-
-msgid "Left middle finger"
-msgstr "左手の中指"
-
-msgid "Left index finger"
-msgstr "左手の人差し指"
-
-msgid "Left thumb"
-msgstr "左手の親指"
-
-msgid "Right thumb"
-msgstr "右手の親指"
-
-msgid "Right index finger"
-msgstr "右手の人差し指"
-
-msgid "Right middle finger"
-msgstr "右手の中指"
-
-msgid "Right ring finger"
-msgstr "右手の薬指"
-
-msgid "Right little finger"
-msgstr "右手の小指"
-
 msgid "Use the middle of your finger."
 msgstr "指の中央を使ってください。"
 
@@ -479,12 +449,6 @@ msgstr "指紋を追加"
 msgid "Remove this fingerprint?"
 msgstr "この指紋を削除しますか?"
 
-msgid "Which finger do you want to add?"
-msgstr "どの指を追加しますか?"
-
-msgid "Continue"
-msgstr "続ける"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "指紋を追加できませんでした"
 
@@ -500,8 +464,8 @@ msgstr "これはあなた自身の指紋です。空白の部分がまだ足り
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "このリーダーは指紋を外部に渡しません。画像は進み具合を示すもので、あなた自身の指紋ではありません。"
 
-msgid "This finger is already set up."
-msgstr "この指はすでに設定されています。"
+msgid "This finger is already set up"
+msgstr "この指はすでに設定されています"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "リーダーに空きがありません。先に指紋を1つ削除してください。"
@@ -538,3 +502,12 @@ msgstr "すべての部分が認識されました。"
 
 msgid "Add Another Finger"
 msgstr "別の指を追加"
+
+msgid "Do you want to set it up again?"
+msgstr "もう一度設定しますか?"
+
+msgid "Set Up Again"
+msgstr "もう一度設定"
+
+msgid "Fingerprint %d"
+msgstr "指紋%d"

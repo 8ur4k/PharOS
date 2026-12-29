@@ -389,36 +389,6 @@ msgstr "Обрезка и правка клипов"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "видео;правка;обрезка;сокращение;клип;replay;"
 
-msgid "Left little finger"
-msgstr "Левый мизинец"
-
-msgid "Left ring finger"
-msgstr "Левый безымянный палец"
-
-msgid "Left middle finger"
-msgstr "Левый средний палец"
-
-msgid "Left index finger"
-msgstr "Левый указательный палец"
-
-msgid "Left thumb"
-msgstr "Левый большой палец"
-
-msgid "Right thumb"
-msgstr "Правый большой палец"
-
-msgid "Right index finger"
-msgstr "Правый указательный палец"
-
-msgid "Right middle finger"
-msgstr "Правый средний палец"
-
-msgid "Right ring finger"
-msgstr "Правый безымянный палец"
-
-msgid "Right little finger"
-msgstr "Правый мизинец"
-
 msgid "Use the middle of your finger."
 msgstr "Приложите середину пальца."
 
@@ -479,12 +449,6 @@ msgstr "Добавить отпечаток"
 msgid "Remove this fingerprint?"
 msgstr "Удалить этот отпечаток?"
 
-msgid "Which finger do you want to add?"
-msgstr "Какой палец Вы хотите добавить?"
-
-msgid "Continue"
-msgstr "Продолжить"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Не удалось добавить отпечаток"
 
@@ -500,8 +464,8 @@ msgstr "Это Ваш собственный отпечаток. Пустых у
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Этот сканер не передаёт отпечаток. Рисунок показывает ход добавления, а не Ваш собственный отпечаток."
 
-msgid "This finger is already set up."
-msgstr "Этот палец уже настроен."
+msgid "This finger is already set up"
+msgstr "Этот палец уже настроен"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "В сканере больше нет места. Сначала удалите один из отпечатков."
@@ -538,3 +502,12 @@ msgstr "Все участки распознаны."
 
 msgid "Add Another Finger"
 msgstr "Добавить другой палец"
+
+msgid "Do you want to set it up again?"
+msgstr "Настроить его заново?"
+
+msgid "Set Up Again"
+msgstr "Настроить заново"
+
+msgid "Fingerprint %d"
+msgstr "Отпечаток пальца %d"

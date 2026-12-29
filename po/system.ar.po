@@ -389,36 +389,6 @@ msgstr "قص المقاطع وتحريرها"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "فيديو;تحرير;قص;تقصير;مقطع;replay;"
 
-msgid "Left little finger"
-msgstr "الخنصر الأيسر"
-
-msgid "Left ring finger"
-msgstr "البنصر الأيسر"
-
-msgid "Left middle finger"
-msgstr "الوسطى اليسرى"
-
-msgid "Left index finger"
-msgstr "السبابة اليسرى"
-
-msgid "Left thumb"
-msgstr "الإبهام الأيسر"
-
-msgid "Right thumb"
-msgstr "الإبهام الأيمن"
-
-msgid "Right index finger"
-msgstr "السبابة اليمنى"
-
-msgid "Right middle finger"
-msgstr "الوسطى اليمنى"
-
-msgid "Right ring finger"
-msgstr "البنصر الأيمن"
-
-msgid "Right little finger"
-msgstr "الخنصر الأيمن"
-
 msgid "Use the middle of your finger."
 msgstr "استخدم منتصف إصبعك."
 
@@ -479,12 +449,6 @@ msgstr "إضافة بصمة"
 msgid "Remove this fingerprint?"
 msgstr "هل تريد إزالة هذه البصمة؟"
 
-msgid "Which finger do you want to add?"
-msgstr "أي إصبع تريد إضافته؟"
-
-msgid "Continue"
-msgstr "متابعة"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "تعذرت إضافة البصمة"
 
@@ -500,8 +464,8 @@ msgstr "هذه بصمتك أنت. الأجزاء الفارغة ما زالت ن
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "يحتفظ هذا القارئ ببصمتك لنفسه. توضح الصورة مدى تقدمك، وليست بصمتك الفعلية."
 
-msgid "This finger is already set up."
-msgstr "تم إعداد هذا الإصبع من قبل."
+msgid "This finger is already set up"
+msgstr "تم إعداد هذا الإصبع من قبل"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "لم تعد هناك مساحة في القارئ. أزل بصمة أولاً."
@@ -538,3 +502,12 @@ msgstr "تم التعرف على كل الأجزاء."
 
 msgid "Add Another Finger"
 msgstr "إضافة إصبع آخر"
+
+msgid "Do you want to set it up again?"
+msgstr "هل تريد إعداده مرة أخرى؟"
+
+msgid "Set Up Again"
+msgstr "إعداد مرة أخرى"
+
+msgid "Fingerprint %d"
+msgstr "بصمة الإصبع %d"

@@ -9,5 +9,8 @@ polkit.addRule(function (action, subject) {
         'org.freedesktop.Flatpak.appstream-update', 'org.freedesktop.Flatpak.metadata-update',
         'org.freedesktop.Flatpak.update-remote' /* Software renews its lists */].indexOf(action.id) >= 0)
         return polkit.Result.YES;
+    // the login screen listens to the fingerprint reader, only to say that it wants the password (login@pharos/finger.js)
+    if (subject.isInGroup('gdm') && ['net.reactivated.fprint.device.verify', 'net.reactivated.fprint.device.setusername'].indexOf(action.id) >= 0)
+        return polkit.Result.YES;
     return polkit.Result.NOT_HANDLED;
 });

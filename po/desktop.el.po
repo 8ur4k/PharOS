@@ -1640,3 +1640,6 @@ msgstr "Δακτυλικό αποτύπωμα"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "Εισαγάγετε το συνθηματικό σας για να αλλάξετε τα αποτυπώματά σας."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "Για την πρώτη σύνδεση απαιτείται το συνθηματικό σας. Μετά αρκεί το δακτυλικό σας αποτύπωμα."

@@ -389,36 +389,6 @@ msgstr "Taglia e modifica clip"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;modifica;taglia;accorcia;clip;replay;"
 
-msgid "Left little finger"
-msgstr "Mignolo sinistro"
-
-msgid "Left ring finger"
-msgstr "Anulare sinistro"
-
-msgid "Left middle finger"
-msgstr "Medio sinistro"
-
-msgid "Left index finger"
-msgstr "Indice sinistro"
-
-msgid "Left thumb"
-msgstr "Pollice sinistro"
-
-msgid "Right thumb"
-msgstr "Pollice destro"
-
-msgid "Right index finger"
-msgstr "Indice destro"
-
-msgid "Right middle finger"
-msgstr "Medio destro"
-
-msgid "Right ring finger"
-msgstr "Anulare destro"
-
-msgid "Right little finger"
-msgstr "Mignolo destro"
-
 msgid "Use the middle of your finger."
 msgstr "Usa il centro del dito."
 
@@ -479,12 +449,6 @@ msgstr "Aggiungi impronta"
 msgid "Remove this fingerprint?"
 msgstr "Rimuovere questa impronta?"
 
-msgid "Which finger do you want to add?"
-msgstr "Quale dito vuoi aggiungere?"
-
-msgid "Continue"
-msgstr "Continua"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Impossibile aggiungere l’impronta"
 
@@ -500,8 +464,8 @@ msgstr "Questa è la tua impronta. Le parti vuote mancano ancora."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Questo lettore tiene l’impronta per sé. L’immagine mostra a che punto sei, non la tua impronta."
 
-msgid "This finger is already set up."
-msgstr "Questo dito è già configurato."
+msgid "This finger is already set up"
+msgstr "Questo dito è già configurato"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "Il lettore non ha più spazio. Rimuovi prima un’impronta."
@@ -538,3 +502,12 @@ msgstr "Ogni parte è stata riconosciuta."
 
 msgid "Add Another Finger"
 msgstr "Aggiungi un altro dito"
+
+msgid "Do you want to set it up again?"
+msgstr "Vuoi configurarlo di nuovo?"
+
+msgid "Set Up Again"
+msgstr "Configura di nuovo"
+
+msgid "Fingerprint %d"
+msgstr "Impronta digitale %d"

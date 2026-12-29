@@ -1641,3 +1641,6 @@ msgstr "Odcisk palca"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "Podaj hasło, aby zmienić swoje odciski palców."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "Do pierwszego logowania potrzebne jest hasło. Potem wystarczy odcisk palca."

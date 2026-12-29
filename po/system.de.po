@@ -389,36 +389,6 @@ msgstr "Clips schneiden und bearbeiten"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;bearbeiten;schneiden;kürzen;clip;replay;"
 
-msgid "Left little finger"
-msgstr "Linker kleiner Finger"
-
-msgid "Left ring finger"
-msgstr "Linker Ringfinger"
-
-msgid "Left middle finger"
-msgstr "Linker Mittelfinger"
-
-msgid "Left index finger"
-msgstr "Linker Zeigefinger"
-
-msgid "Left thumb"
-msgstr "Linker Daumen"
-
-msgid "Right thumb"
-msgstr "Rechter Daumen"
-
-msgid "Right index finger"
-msgstr "Rechter Zeigefinger"
-
-msgid "Right middle finger"
-msgstr "Rechter Mittelfinger"
-
-msgid "Right ring finger"
-msgstr "Rechter Ringfinger"
-
-msgid "Right little finger"
-msgstr "Rechter kleiner Finger"
-
 msgid "Use the middle of your finger."
 msgstr "Verwende die Mitte deines Fingers."
 
@@ -479,12 +449,6 @@ msgstr "Fingerabdruck hinzufügen"
 msgid "Remove this fingerprint?"
 msgstr "Diesen Fingerabdruck entfernen?"
 
-msgid "Which finger do you want to add?"
-msgstr "Welchen Finger möchtest du hinzufügen?"
-
-msgid "Continue"
-msgstr "Fortfahren"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Der Fingerabdruck konnte nicht hinzugefügt werden"
 
@@ -500,8 +464,8 @@ msgstr "Das ist dein eigener Fingerabdruck. Die leeren Stellen fehlen noch."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Dieser Leser behält deinen Abdruck für sich. Das Bild zeigt, wie weit du bist, nicht deinen eigenen Abdruck."
 
-msgid "This finger is already set up."
-msgstr "Dieser Finger ist bereits konfiguriert."
+msgid "This finger is already set up"
+msgstr "Dieser Finger ist bereits konfiguriert"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "Im Leser ist kein Platz mehr. Entferne zuerst einen Fingerabdruck."
@@ -538,3 +502,12 @@ msgstr "Jede Stelle wurde erkannt."
 
 msgid "Add Another Finger"
 msgstr "Weiteren Finger hinzufügen"
+
+msgid "Do you want to set it up again?"
+msgstr "Möchtest du ihn erneut konfigurieren?"
+
+msgid "Set Up Again"
+msgstr "Erneut konfigurieren"
+
+msgid "Fingerprint %d"
+msgstr "Fingerabdruck %d"

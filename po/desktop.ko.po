@@ -1639,3 +1639,6 @@ msgstr "지문"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "지문을 변경하려면 암호를 입력하십시오."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "첫 로그인에는 암호가 필요합니다. 그 후에는 지문만으로 충분합니다."

@@ -3,6 +3,9 @@
  * before that word, as the signal "Picture" of the same object, to the one program that has claimed the reader and to
  * nobody else. Most new readers keep the picture in their chip; then nothing is sent. Nothing is ever written.
  *
+ * It also tells whose finger it was when fprintd refuses one that is known already, as the signal "Known" (ss): the account
+ * and the finger, by the name it was given.
+ *
  * Picture (uuday): width, height, points in a millimetre, a byte for each point: 0 = the finger was not there,
  * 1 = valley to 255 = ridge, the same strength everywhere, however hard the finger pressed. */
 #define _GNU_SOURCE
@@ -14,13 +17,14 @@
 typedef void *W;
 typedef void (*Progress)(W device, int stages, W print, void *data, void *error);
 typedef void (*Destroy)(void *);
+extern int fp_print_get_finger(W); extern const char *fp_print_get_username(W);
 extern W fp_print_get_image(W); extern unsigned fp_image_get_width(W), fp_image_get_height(W); extern double fp_image_get_ppmm(W);
 extern const unsigned char *fp_image_get_data(W, unsigned long *);
 extern const char *g_dbus_method_invocation_get_method_name(W), *g_dbus_method_invocation_get_sender(W);
 extern void *g_variant_new(const char *, ...), *g_variant_new_fixed_array(const void *, const void *, unsigned long, unsigned long), *g_variant_ref_sink(void *);
 extern void g_variant_unref(void *);
 
-static void *picture;   /* of the last touch, until it is told */
+static void *picture, *known;   /* of the last touch, until they are told */
 static char *to;        /* who sets up a finger, its unique name on the bus */
 
 enum { LEAST = 40 };   /* less is only noise */
@@ -111,6 +115,14 @@ int fp_device_identify_finish(W device, W res, W *match, W *print, void **error)
     W image;
     if (!real) real = (int (*)(W, W, W *, W *, void **))dlsym(RTLD_NEXT, "fp_device_identify_finish");
     well = real(device, res, match, print, error);
+    if (well && to && match && *match) {
+        static const char *const names[] = {"", "left-thumb", "left-index-finger", "left-middle-finger", "left-ring-finger", "left-little-finger",
+            "right-thumb", "right-index-finger", "right-middle-finger", "right-ring-finger", "right-little-finger"};
+        const int finger = fp_print_get_finger(*match);
+        const char *user = fp_print_get_username(*match);
+        if (known) g_variant_unref(known);
+        known = g_variant_ref_sink(g_variant_new("(ss)", user ? user : "", finger > 0 && finger <= 10 ? names[finger] : ""));
+    }
     if (well && to && print && *print && (image = fp_print_get_image(*print))) take(image);
     return well;
 }
@@ -130,10 +142,12 @@ void g_dbus_method_invocation_return_value(W call, void *what) {
 int g_dbus_connection_emit_signal(W bus, const char *whom, const char *path, const char *face, const char *name, void *what, void **error) {
     static int (*real)(W, const char *, const char *, const char *, const char *, void *, void **);
     if (!real) real = (int (*)(W, const char *, const char *, const char *, const char *, void *, void **))dlsym(RTLD_NEXT, "g_dbus_connection_emit_signal");
-    if (picture && !strcmp(name, "EnrollStatus")) {
-        if (to) real(bus, to, path, face, "Picture", picture, NULL);
-        g_variant_unref(picture);
-        picture = NULL;
+    if (!strcmp(name, "EnrollStatus")) {
+        if (to && picture) real(bus, to, path, face, "Picture", picture, NULL);
+        if (to && known) real(bus, to, path, face, "Known", known, NULL);
+        if (picture) g_variant_unref(picture);
+        if (known) g_variant_unref(known);
+        picture = known = NULL;
     }
     return real(bus, whom, path, face, name, what, error);
 }

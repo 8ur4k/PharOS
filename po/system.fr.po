@@ -389,36 +389,6 @@ msgstr "Couper et modifier des clips"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "vidéo;modifier;couper;raccourcir;clip;replay;"
 
-msgid "Left little finger"
-msgstr "Auriculaire gauche"
-
-msgid "Left ring finger"
-msgstr "Annulaire gauche"
-
-msgid "Left middle finger"
-msgstr "Majeur gauche"
-
-msgid "Left index finger"
-msgstr "Index gauche"
-
-msgid "Left thumb"
-msgstr "Pouce gauche"
-
-msgid "Right thumb"
-msgstr "Pouce droit"
-
-msgid "Right index finger"
-msgstr "Index droit"
-
-msgid "Right middle finger"
-msgstr "Majeur droit"
-
-msgid "Right ring finger"
-msgstr "Annulaire droit"
-
-msgid "Right little finger"
-msgstr "Auriculaire droit"
-
 msgid "Use the middle of your finger."
 msgstr "Utilisez le milieu de votre doigt."
 
@@ -479,12 +449,6 @@ msgstr "Ajouter une empreinte"
 msgid "Remove this fingerprint?"
 msgstr "Supprimer cette empreinte ?"
 
-msgid "Which finger do you want to add?"
-msgstr "Quel doigt voulez-vous ajouter ?"
-
-msgid "Continue"
-msgstr "Continuer"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Impossible d’ajouter l’empreinte"
 
@@ -500,8 +464,8 @@ msgstr "Voici votre propre empreinte. Les parties vides manquent encore."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Ce lecteur garde votre empreinte pour lui. L’image montre votre progression, pas votre propre empreinte."
 
-msgid "This finger is already set up."
-msgstr "Ce doigt est déjà configuré."
+msgid "This finger is already set up"
+msgstr "Ce doigt est déjà configuré"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "Le lecteur est plein. Supprimez d’abord une empreinte."
@@ -538,3 +502,12 @@ msgstr "Chaque partie a été reconnue."
 
 msgid "Add Another Finger"
 msgstr "Ajouter un autre doigt"
+
+msgid "Do you want to set it up again?"
+msgstr "Voulez-vous le configurer à nouveau ?"
+
+msgid "Set Up Again"
+msgstr "Configurer à nouveau"
+
+msgid "Fingerprint %d"
+msgstr "Empreinte digitale %d"

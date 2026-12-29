@@ -389,36 +389,6 @@ msgstr "Klipek vágása és szerkesztése"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "videó;szerkesztés;vágás;rövidítés;klip;replay;"
 
-msgid "Left little finger"
-msgstr "Bal kisujj"
-
-msgid "Left ring finger"
-msgstr "Bal gyűrűsujj"
-
-msgid "Left middle finger"
-msgstr "Bal középső ujj"
-
-msgid "Left index finger"
-msgstr "Bal mutatóujj"
-
-msgid "Left thumb"
-msgstr "Bal hüvelykujj"
-
-msgid "Right thumb"
-msgstr "Jobb hüvelykujj"
-
-msgid "Right index finger"
-msgstr "Jobb mutatóujj"
-
-msgid "Right middle finger"
-msgstr "Jobb középső ujj"
-
-msgid "Right ring finger"
-msgstr "Jobb gyűrűsujj"
-
-msgid "Right little finger"
-msgstr "Jobb kisujj"
-
 msgid "Use the middle of your finger."
 msgstr "Használja az ujja közepét."
 
@@ -479,12 +449,6 @@ msgstr "Ujjlenyomat hozzáadása"
 msgid "Remove this fingerprint?"
 msgstr "Eltávolítja ezt az ujjlenyomatot?"
 
-msgid "Which finger do you want to add?"
-msgstr "Melyik ujját szeretné hozzáadni?"
-
-msgid "Continue"
-msgstr "Folytatás"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Az ujjlenyomatot nem sikerült hozzáadni"
 
@@ -500,8 +464,8 @@ msgstr "Ez a saját ujjlenyomata. Az üres részek még hiányoznak."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Ez az olvasó magának tartja meg a lenyomatot. A kép azt mutatja, hol tart, nem a saját lenyomatát."
 
-msgid "This finger is already set up."
-msgstr "Ez az ujj már be van állítva."
+msgid "This finger is already set up"
+msgstr "Ez az ujj már be van állítva"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "Az olvasóban nincs több hely. Előbb távolítson el egy ujjlenyomatot."
@@ -538,3 +502,12 @@ msgstr "Minden rész felismerhető volt."
 
 msgid "Add Another Finger"
 msgstr "Másik ujj hozzáadása"
+
+msgid "Do you want to set it up again?"
+msgstr "Szeretné újra beállítani?"
+
+msgid "Set Up Again"
+msgstr "Beállítás újra"
+
+msgid "Fingerprint %d"
+msgstr "%d. ujjlenyomat"

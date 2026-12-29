@@ -1640,3 +1640,6 @@ msgstr "Ujjlenyomat"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "Az ujjlenyomatai módosításához adja meg a jelszavát."
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "Az első bejelentkezéshez a jelszava szükséges. Utána elég az ujjlenyomata."

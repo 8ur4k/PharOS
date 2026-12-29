@@ -1639,3 +1639,6 @@ msgstr "指紋"
 
 msgid "Enter your password to change your fingerprints."
 msgstr "指紋を変更するには、パスワードを入力してください。"
+
+msgid "Your password is needed for the first login. After that, your fingerprint is enough."
+msgstr "最初のログインにはパスワードが必要です。その後は指紋だけで使用できます。"

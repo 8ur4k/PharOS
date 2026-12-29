@@ -389,36 +389,6 @@ msgstr "Klip og rediger klip"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;redigere;klippe;forkorte;klip;replay;"
 
-msgid "Left little finger"
-msgstr "Venstre lillefinger"
-
-msgid "Left ring finger"
-msgstr "Venstre ringfinger"
-
-msgid "Left middle finger"
-msgstr "Venstre langfinger"
-
-msgid "Left index finger"
-msgstr "Venstre pegefinger"
-
-msgid "Left thumb"
-msgstr "Venstre tommelfinger"
-
-msgid "Right thumb"
-msgstr "Højre tommelfinger"
-
-msgid "Right index finger"
-msgstr "Højre pegefinger"
-
-msgid "Right middle finger"
-msgstr "Højre langfinger"
-
-msgid "Right ring finger"
-msgstr "Højre ringfinger"
-
-msgid "Right little finger"
-msgstr "Højre lillefinger"
-
 msgid "Use the middle of your finger."
 msgstr "Brug midten af fingeren."
 
@@ -479,12 +449,6 @@ msgstr "Tilføj fingeraftryk"
 msgid "Remove this fingerprint?"
 msgstr "Fjern dette fingeraftryk?"
 
-msgid "Which finger do you want to add?"
-msgstr "Hvilken finger vil du tilføje?"
-
-msgid "Continue"
-msgstr "Fortsæt"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Fingeraftrykket kunne ikke tilføjes"
 
@@ -500,8 +464,8 @@ msgstr "Dette er dit eget fingeraftryk. De tomme områder mangler stadig."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Læseren beholder dit aftryk for sig selv. Billedet viser, hvor langt du er, ikke dit eget aftryk."
 
-msgid "This finger is already set up."
-msgstr "Denne finger er allerede indstillet."
+msgid "This finger is already set up"
+msgstr "Denne finger er allerede indstillet"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "Der er ikke mere plads i læseren. Fjern først et fingeraftryk."
@@ -538,3 +502,12 @@ msgstr "Alle områder blev genkendt."
 
 msgid "Add Another Finger"
 msgstr "Tilføj en finger til"
+
+msgid "Do you want to set it up again?"
+msgstr "Vil du indstille den igen?"
+
+msgid "Set Up Again"
+msgstr "Indstil igen"
+
+msgid "Fingerprint %d"
+msgstr "Fingeraftryk %d"

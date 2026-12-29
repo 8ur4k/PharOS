@@ -389,36 +389,6 @@ msgstr "Klipp og rediger klipp"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;redigere;klippe;forkorte;klipp;replay;"
 
-msgid "Left little finger"
-msgstr "Venstre lillefinger"
-
-msgid "Left ring finger"
-msgstr "Venstre ringfinger"
-
-msgid "Left middle finger"
-msgstr "Venstre langfinger"
-
-msgid "Left index finger"
-msgstr "Venstre pekefinger"
-
-msgid "Left thumb"
-msgstr "Venstre tommel"
-
-msgid "Right thumb"
-msgstr "Høyre tommel"
-
-msgid "Right index finger"
-msgstr "Høyre pekefinger"
-
-msgid "Right middle finger"
-msgstr "Høyre langfinger"
-
-msgid "Right ring finger"
-msgstr "Høyre ringfinger"
-
-msgid "Right little finger"
-msgstr "Høyre lillefinger"
-
 msgid "Use the middle of your finger."
 msgstr "Bruk midten av fingeren."
 
@@ -479,12 +449,6 @@ msgstr "Legg til fingeravtrykk"
 msgid "Remove this fingerprint?"
 msgstr "Fjerne dette fingeravtrykket?"
 
-msgid "Which finger do you want to add?"
-msgstr "Hvilken finger vil du legge til?"
-
-msgid "Continue"
-msgstr "Fortsett"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Kunne ikke legge til fingeravtrykket"
 
@@ -500,8 +464,8 @@ msgstr "Dette er ditt eget fingeravtrykk. De tomme delene mangler fortsatt."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Denne leseren holder avtrykket for seg selv. Bildet viser hvor langt du har kommet, ikke ditt eget avtrykk."
 
-msgid "This finger is already set up."
-msgstr "Denne fingeren er allerede konfigurert."
+msgid "This finger is already set up"
+msgstr "Denne fingeren er allerede konfigurert"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "Leseren har ikke mer plass. Fjern et fingeravtrykk først."
@@ -538,3 +502,12 @@ msgstr "Alle deler ble gjenkjent."
 
 msgid "Add Another Finger"
 msgstr "Legg til en finger til"
+
+msgid "Do you want to set it up again?"
+msgstr "Vil du konfigurere den på nytt?"
+
+msgid "Set Up Again"
+msgstr "Konfigurer på nytt"
+
+msgid "Fingerprint %d"
+msgstr "Fingeravtrykk %d"

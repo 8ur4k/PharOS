@@ -389,36 +389,6 @@ msgstr "Corte e edite clipes"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "vídeo;editar;cortar;encurtar;clipe;replay;"
 
-msgid "Left little finger"
-msgstr "Mindinho esquerdo"
-
-msgid "Left ring finger"
-msgstr "Anelar esquerdo"
-
-msgid "Left middle finger"
-msgstr "Médio esquerdo"
-
-msgid "Left index finger"
-msgstr "Indicador esquerdo"
-
-msgid "Left thumb"
-msgstr "Polegar esquerdo"
-
-msgid "Right thumb"
-msgstr "Polegar direito"
-
-msgid "Right index finger"
-msgstr "Indicador direito"
-
-msgid "Right middle finger"
-msgstr "Médio direito"
-
-msgid "Right ring finger"
-msgstr "Anelar direito"
-
-msgid "Right little finger"
-msgstr "Mindinho direito"
-
 msgid "Use the middle of your finger."
 msgstr "Utilize o centro do dedo."
 
@@ -479,12 +449,6 @@ msgstr "Adicionar impressão digital"
 msgid "Remove this fingerprint?"
 msgstr "Remover esta impressão digital?"
 
-msgid "Which finger do you want to add?"
-msgstr "Que dedo pretende adicionar?"
-
-msgid "Continue"
-msgstr "Continuar"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Não foi possível adicionar a impressão digital"
 
@@ -500,8 +464,8 @@ msgstr "Esta é a sua própria impressão digital. As partes vazias ainda faltam
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Este leitor guarda a impressão só para si. A imagem mostra o seu progresso, não a sua própria impressão."
 
-msgid "This finger is already set up."
-msgstr "Este dedo já está configurado."
+msgid "This finger is already set up"
+msgstr "Este dedo já está configurado"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "O leitor não tem mais espaço. Remova primeiro uma impressão digital."
@@ -538,3 +502,12 @@ msgstr "Todas as partes foram reconhecidas."
 
 msgid "Add Another Finger"
 msgstr "Adicionar outro dedo"
+
+msgid "Do you want to set it up again?"
+msgstr "Pretende configurá-lo novamente?"
+
+msgid "Set Up Again"
+msgstr "Configurar novamente"
+
+msgid "Fingerprint %d"
+msgstr "Impressão digital %d"

@@ -389,36 +389,6 @@ msgstr "Обрізайте та редагуйте кліпи"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "відео;редагування;обрізання;скорочення;кліп;replay;"
 
-msgid "Left little finger"
-msgstr "Лівий мізинець"
-
-msgid "Left ring finger"
-msgstr "Лівий підмізинний палець"
-
-msgid "Left middle finger"
-msgstr "Лівий середній палець"
-
-msgid "Left index finger"
-msgstr "Лівий вказівний палець"
-
-msgid "Left thumb"
-msgstr "Лівий великий палець"
-
-msgid "Right thumb"
-msgstr "Правий великий палець"
-
-msgid "Right index finger"
-msgstr "Правий вказівний палець"
-
-msgid "Right middle finger"
-msgstr "Правий середній палець"
-
-msgid "Right ring finger"
-msgstr "Правий підмізинний палець"
-
-msgid "Right little finger"
-msgstr "Правий мізинець"
-
 msgid "Use the middle of your finger."
 msgstr "Прикладіть середину пальця."
 
@@ -479,12 +449,6 @@ msgstr "Додати відбиток"
 msgid "Remove this fingerprint?"
 msgstr "Вилучити цей відбиток?"
 
-msgid "Which finger do you want to add?"
-msgstr "Який палець Ви хочете додати?"
-
-msgid "Continue"
-msgstr "Продовжити"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "Не вдалося додати відбиток"
 
@@ -500,8 +464,8 @@ msgstr "Це Ваш власний відбиток. Порожніх ділян
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Цей сканер не передає відбиток. Малюнок показує хід додавання, а не Ваш власний відбиток."
 
-msgid "This finger is already set up."
-msgstr "Цей палець уже налаштовано."
+msgid "This finger is already set up"
+msgstr "Цей палець уже налаштовано"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "У сканері більше немає місця. Спочатку вилучіть один із відбитків."
@@ -538,3 +502,12 @@ msgstr "Усі ділянки розпізнано."
 
 msgid "Add Another Finger"
 msgstr "Додати інший палець"
+
+msgid "Do you want to set it up again?"
+msgstr "Налаштувати його знову?"
+
+msgid "Set Up Again"
+msgstr "Налаштувати знову"
+
+msgid "Fingerprint %d"
+msgstr "Відбиток пальця %d"

@@ -389,36 +389,6 @@ msgstr "Knip en bewerk clips"
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;bewerken;knippen;inkorten;clip;replay;"
 
-msgid "Left little finger"
-msgstr "Linkerpink"
-
-msgid "Left ring finger"
-msgstr "Linkerringvinger"
-
-msgid "Left middle finger"
-msgstr "Linkermiddelvinger"
-
-msgid "Left index finger"
-msgstr "Linkerwijsvinger"
-
-msgid "Left thumb"
-msgstr "Linkerduim"
-
-msgid "Right thumb"
-msgstr "Rechterduim"
-
-msgid "Right index finger"
-msgstr "Rechterwijsvinger"
-
-msgid "Right middle finger"
-msgstr "Rechtermiddelvinger"
-
-msgid "Right ring finger"
-msgstr "Rechterringvinger"
-
-msgid "Right little finger"
-msgstr "Rechterpink"
-
 msgid "Use the middle of your finger."
 msgstr "Gebruik het midden van je vinger."
 
@@ -479,12 +449,6 @@ msgstr "Voeg vingerafdruk toe"
 msgid "Remove this fingerprint?"
 msgstr "Deze vingerafdruk verwijderen?"
 
-msgid "Which finger do you want to add?"
-msgstr "Welke vinger wil je toevoegen?"
-
-msgid "Continue"
-msgstr "Ga door"
-
 msgid "The fingerprint couldn’t be added"
 msgstr "De vingerafdruk kan niet worden toegevoegd"
 
@@ -500,8 +464,8 @@ msgstr "Dit is je eigen vingerafdruk. De lege delen ontbreken nog."
 msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
 msgstr "Deze lezer houdt je afdruk voor zichzelf. De afbeelding laat zien hoever je bent, niet je eigen afdruk."
 
-msgid "This finger is already set up."
-msgstr "Deze vinger is al ingesteld."
+msgid "This finger is already set up"
+msgstr "Deze vinger is al ingesteld"
 
 msgid "The reader has no room left. Remove a fingerprint first."
 msgstr "De lezer is vol. Verwijder eerst een vingerafdruk."
@@ -538,3 +502,12 @@ msgstr "Elk deel is herkend."
 
 msgid "Add Another Finger"
 msgstr "Voeg nog een vinger toe"
+
+msgid "Do you want to set it up again?"
+msgstr "Wil je hem opnieuw instellen?"
+
+msgid "Set Up Again"
+msgstr "Stel opnieuw in"
+
+msgid "Fingerprint %d"
+msgstr "Vingerafdruk %d"

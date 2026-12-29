@@ -1,5 +1,5 @@
 // The picture of a finger while it is set up. Own: the real print, laid together from the touches of a reader that shows
-// them (system/finger/look.c), empty where nothing was seen yet. Drawn: ridges of nobody that fill as far as the reader
+// them (system/finger/look.c), empty where nothing was seen yet. Drawn: ridges of nobody that light up as far as the reader
 // says; most readers keep the print in their chip. Picture: the widget for both, with the four places that are tried.
 import Cairo from 'cairo';
 import Adw from 'gi://Adw?version=1';
@@ -9,9 +9,8 @@ import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk?version=4.0';
 
-// where a finger is touched; from the middle of the oval, in parts of its half width and height
+// where a finger is touched; from the middle of the print, in parts of its half width and height
 export const PLACES = {middle: [0, 0.05], tip: [0, -0.68], left: [-0.62, 0.05], right: [0.62, 0.05]};
-const PURPLE = [168, 92, 255], GOLD = [255, 196, 92];
 
 // ---- the real one
 const FINE = 10;                    // points in a millimetre
@@ -157,7 +156,7 @@ export class Own {
         return {all: all[0] / all[1], ...Object.fromEntries(Object.entries(parts).map(([name, [n, of]]) => [name, n / of]))};
     }
 
-    // the oval as a picture, three times as fine, with clear edges
+    // the oval as a picture, three times as fine, with clear edges; only its strength counts, the colour comes later
     pixbuf() {
         const [rx, ry] = OVAL, [mx, my] = this._middle;
         const at = (x, y) => x >= 0 && y >= 0 && x < W && y < H ? this.points[y * W + x] : 0;
@@ -206,57 +205,148 @@ function taken(width, height, bytes, scale) {
     return out.map(([x, y, v]) => [x - sx / out.length, y - sy / out.length, v]);
 }
 
-// a picture in our colours; "ink" tells how strong a point is
+// a picture without colours; "ink" tells how strong a point is
 function paint(w, h, ink) {
     const out = new Uint8Array(w * h * 4);
-    for (let y = 0; y < h; y++) {
-        const part = y / h;
-        for (let x = 0; x < w; x++) {
-            const i = (y * w + x) * 4;
-            for (let c = 0; c < 3; c++)
-                out[i + c] = PURPLE[c] + (GOLD[c] - PURPLE[c]) * part;
-            out[i + 3] = 255 * ink(x, y);
-        }
-    }
+    for (let i = 0; i < w * h; i++)
+        out[i * 4 + 3] = 255 * ink(i % w, Math.floor(i / w));
     return GdkPixbuf.Pixbuf.new_from_bytes(new GLib.Bytes(out), GdkPixbuf.Colorspace.RGB, true, 8, w, h, w * 4);
 }
 
-// ---- the drawn one: arches around a core, a little uneven, as a loop has them
-function drawn() {
-    const w = 416, h = 544;
-    return paint(w, h, (px, py) => {
-        const x = (px - w / 2) / 16, y = (py - h * 0.46) / 16;
-        const lean = x + 0.9 * Math.sin(y / 7) + 0.25 * Math.sin(y / 2.3 + x / 5);
-        const far = y < 0 ? Math.hypot(lean, y * 0.86) : Math.hypot(lean, y * 0.12) + 0.05 * y * Math.exp(-lean * lean / 30);
-        const wave = Math.sin(far * 3.6 + 0.5 * Math.sin(x / 3 + y / 4));
-        const gap = Math.sin(x * 1.7 + 3 * Math.sin(y * 0.9)) * Math.sin(y * 1.1 + 2 * Math.sin(x * 0.7));     // ridges end here and there
-        return Math.min(Math.max((wave - 0.05 - (gap > 0.93 ? 1.2 : 0)) * 2.4, 0), 1);
+// ---- the drawn one
+const HALF = [106, 142];            // half its width and height
+const APART = 10.4, NEAR = 7.4;     // from ridge to ridge, and where one ends because another is too close
+const STEP = 1.5;
+// where the ridges turn around, and where three ways of them meet: a whorl
+const CORES = [[-3, -36], [4, 0]], DELTAS = [[-104, 92], [98, 100]];
+
+const inside = (x, y, less) => (Math.abs(x) / (HALF[0] - less)) ** 2.3 + (Math.abs(y) / (HALF[1] - less)) ** 2.3 < 1;
+
+function direction(x, y) {
+    const around = points => points.reduce((sum, [px, py]) => sum + Math.atan2(y - py, x - px), 0);
+    return (around(CORES) - around(DELTAS)) / 2;
+}
+
+// Lines that follow the ridges of a finger, the next one always beside those that are there. Each a list of [x, y] from the
+// middle of the print.
+function ridges() {
+    const cells = new Map(), lines = [], key = (x, y) => Math.floor(x / APART) * 1000 + Math.floor(y / APART);
+    const put = p => {
+        const k = key(...p);
+        if (!cells.has(k))
+            cells.set(k, []);
+        cells.get(k).push(p);
+    };
+    const free = (x, y, far) => {
+        for (const dx of [-APART, 0, APART]) {
+            for (const dy of [-APART, 0, APART]) {
+                if (cells.get(key(x + dx, y + dy))?.some(([px, py]) => Math.hypot(px - x, py - y) < far))
+                    return false;
+            }
+        }
+        return true;
+    };
+    // from one point to one side
+    const follow = (x, y, side, less, own) => {
+        const out = [];
+        let before = direction(x, y) + (side < 0 ? Math.PI : 0);
+        for (let i = 0; i < 700; i++) {
+            let to = direction(x, y);
+            if (Math.cos(to - before) < 0)
+                to += Math.PI;
+            before = to;
+            x += STEP * Math.cos(to);
+            y += STEP * Math.sin(to);
+            // a ring closes, a spiral ends beside itself
+            const met = [...own, ...out].slice(0, -Math.ceil(NEAR * 2 / STEP)).some(([px, py]) => Math.hypot(px - x, py - y) < NEAR);
+            const core = CORES.some(([px, py]) => Math.hypot(px - x, py - y) < STEP * 2);
+            if (met || core || !inside(x, y, less) || !free(x, y, NEAR))
+                break;
+            out.push([x, y]);
+        }
+        return out;
+    };
+    const seeds = [[0, -18]];
+    while (seeds.length) {
+        const [x, y] = seeds.shift(), less = 6 * (0.5 + 0.5 * Math.sin(lines.length * 2.4));     // no edge as if cut with scissors
+        if (!inside(x, y, less) || !free(x, y, APART * 0.97))
+            continue;
+        const one = follow(x, y, 1, less, [[x, y]]), other = follow(x, y, -1, less, one.toReversed());
+        const line = [...other.reverse(), [x, y], ...one];
+        if (line.length * STEP < 13)
+            continue;
+        line.forEach(put);
+        lines.push(line);
+        for (let i = 0; i < line.length; i += 4) {
+            const a = direction(...line[i]) + Math.PI / 2;
+            for (const side of [APART, -APART])
+                seeds.push([line[i][0] + side * Math.cos(a), line[i][1] + side * Math.sin(a)]);
+        }
+    }
+    // long ridges break here and there
+    return lines.flatMap((line, i) => {
+        if (line.length * STEP < 130)
+            return [line];
+        const at = Math.floor(line.length * (0.22 + 0.56 * (i * 0.618 % 1))), gap = Math.ceil(9 / STEP / 2);
+        return [line.slice(0, at - gap), line.slice(at + gap)];
     });
 }
 
-const oval = (cr, w, h) => {
-    cr.save();
-    cr.translate(w / 2, h / 2);
-    cr.scale(w / 2, h / 2);
-    cr.arc(0, 0, 1, 0, 2 * Math.PI);
-    cr.restore();
-};
+// ---- the widget
+const ROOM = [330, 336];            // the light around the print needs some
+const COLOURS = [[0, 0.52, 0.36, 1], [0.45, 0.88, 0.33, 0.86], [0.78, 1, 0.56, 0.5], [1, 1, 0.79, 0.4]];
+const GOLD = [1, 0.8, 0.42], RED = [1, 0.32, 0.36];
+const TINTS = {gold: Cairo.SolidPattern.createRGB(...GOLD), red: Cairo.SolidPattern.createRGB(...RED), white: Cairo.SolidPattern.createRGB(1, 1, 1)};
+const REACH = 1.5;                  // where the last ridge is lit
+const SPOT = 74;                    // how far a place reaches
+const FADED = 0.13;                 // ridges that are still missing
+
+// from one colour to nothing, around a point
+function light(x, y, far, [r, g, b], most) {
+    const out = new Cairo.RadialGradient(x, y, 0, x, y, far);
+    for (const [at, part] of [[0, 1], [0.35, 0.72], [0.7, 0.2], [1, 0]])
+        out.addColorStopRGBA(at, r, g, b, most * part);
+    return out;
+}
+
+function colours() {
+    const out = new Cairo.LinearGradient(-40, -HALF[1], 40, HALF[1]);
+    COLOURS.forEach(([at, ...rgb]) => out.addColorStopRGBA(at, ...rgb, 1));
+    return out;
+}
+
+// a picture as large as the widget, "fine" points for each of its own
+function picture(fine, f) {
+    const out = new Cairo.ImageSurface(Cairo.Format.ARGB32, Math.ceil(ROOM[0] * fine), Math.ceil(ROOM[1] * fine));
+    out.setDeviceScale(fine, fine);
+    const cr = new Cairo.Context(out);
+    cr.translate(ROOM[0] / 2, ROOM[1] / 2);
+    f(cr);
+    cr.$dispose();
+    return out;
+}
 
 export const Picture = GObject.registerClass(class PharosFingerPicture extends Gtk.DrawingArea {
     _init() {
-        super._init({content_width: 208, content_height: 272, halign: Gtk.Align.CENTER, accessible_role: Gtk.AccessibleRole.IMG});
-        this._ridges = drawn();
+        super._init({content_width: ROOM[0], content_height: ROOM[1], halign: Gtk.Align.CENTER, accessible_role: Gtk.AccessibleRole.IMG});
+        // how far from the middle each point lights up; every ridge a little sooner or later than the one beside it
+        this._ridges = ridges().map((line, i) => line.map(([x, y]) => [x, y, Math.hypot(x / HALF[0], (y + 12) / HALF[1]) + 0.04 * Math.sin(i * 2.4)])
+            .filter((_p, n, all) => n % 3 === 0 || n === all.length - 1));
+        this._layers = new Map();
         this.set_draw_func((_a, cr, w, h) => {
-            this._draw(cr, w, h);
+            cr.translate(w / 2, h / 2);
+            this._draw(cr);
             cr.$dispose();
         });
-        this._fill = this._animation(700, v => (this._part = v));
-        this._touch = this._animation(600, v => (this._pulse = v));
+        this._fill = this._animation(900, v => (this._part = v));
+        this._touch = this._animation(900, v => (this._pulse = v));
+        this._turn = this._animation(2600, v => (this._beam = v), Adw.Easing.EASE_IN_OUT_SINE);
+        this._mix = this._animation(500, v => (this._fresh = v));
         this.start();
     }
 
-    _animation(duration, f) {
-        return new Adw.TimedAnimation({widget: this, duration, value_from: 0, value_to: 0, easing: Adw.Easing.EASE_OUT_CUBIC,
+    _animation(duration, f, easing = Adw.Easing.EASE_OUT_CUBIC) {
+        return new Adw.TimedAnimation({widget: this, duration, value_from: 0, value_to: 1, easing,
             target: Adw.CallbackAnimationTarget.new(v => {
                 f(v);
                 this.queue_draw();
@@ -265,11 +355,14 @@ export const Picture = GObject.registerClass(class PharosFingerPicture extends G
 
     // empty again
     start() {
-        this._own = null;
+        for (const a of [this._fill, this._touch, this._turn, this._mix])
+            a.reset();
+        this._own = this._before = null;
+        this._layers.clear();
         this._tried = new Map();
         this._now = null;
-        this._part = this._pulse = 0;
-        this._fill.reset();
+        this._part = this._beam = 0;
+        this._pulse = this._fresh = 1;
         this.queue_draw();
     }
 
@@ -279,86 +372,187 @@ export const Picture = GObject.registerClass(class PharosFingerPicture extends G
         this._fill.play();
     }
 
+    // the light of the tower goes over it once
+    turn() {
+        this._turn.play();
+    }
+
     // the real print, as far as it is known
     show_own(own) {
+        this._before = this._own && this._layer('ours');
         this._own = own.pixbuf();
-        this.queue_draw();
+        this._layers.clear();
+        this._mix.play();
     }
 
     touched() {
-        this._touch.value_from = 1;
-        this._touch.value_to = 0;
         this._touch.play();
     }
 
     // the places: which one is asked for, and how the others went
     ask(place) {
         this._now = place;
-        this.queue_draw();
+        this._mix.play();
     }
 
     tried(place, well) {
         this._tried.set(place, well);
-        this.queue_draw();
+        this._mix.play();
     }
 
-    _draw(cr, w, h) {
-        const ink = this.get_color();
-        const soft = alpha => cr.setSourceRGBA(ink.red, ink.green, ink.blue, alpha);
-        oval(cr, w, h);
-        soft(0.05 + 0.05 * this._pulse);
-        cr.fillPreserve();
-        cr.clip();
-        cr.save();
-        const from = this._own ?? this._ridges;
-        cr.scale(w / from.get_width(), h / from.get_height());
-        Gdk.cairo_set_source_pixbuf(cr, from, 0, 0);
-        if (this._own) {
-            cr.paint();
-        } else {
-            cr.paintWithAlpha(0.16);
-            // from the middle outwards, with a soft edge
-            const reach = Math.hypot(from.get_width(), from.get_height()) / 2 * 1.15 * this._part;
-            if (reach > 1) {
-                const light = new Cairo.RadialGradient(from.get_width() / 2, from.get_height() / 2, 0, from.get_width() / 2, from.get_height() / 2, reach);
-                light.addColorStopRGBA(0, 0, 0, 0, 1);
-                light.addColorStopRGBA(0.82, 0, 0, 0, 1);
-                light.addColorStopRGBA(1, 0, 0, 0, 0);
-                cr.mask(light);
+    // every place went well: the whole print again
+    finish() {
+        this._tried.clear();
+        this.turn();
+    }
+
+    // the ridges as far as they are lit, in the colour that is set
+    _lines(cr, reach, width) {
+        cr.setLineWidth(width);
+        cr.setLineCap(Cairo.LineCap.ROUND);
+        cr.setLineJoin(Cairo.LineJoin.ROUND);
+        for (const line of this._ridges) {
+            let on = false;
+            for (const [x, y, far] of line) {
+                if (far <= reach) {
+                    if (on)
+                        cr.lineTo(x, y);
+                    else
+                        cr.moveTo(x, y);
+                }
+                on = far <= reach;
             }
         }
-        cr.restore();
-        cr.resetClip();
-        oval(cr, w - 2, h - 2);
-        cr.setLineWidth(2);
-        if (this._own)
-            cr.setDash([5, 5], 0);
-        soft(0.22 + 0.4 * this._pulse);
         cr.stroke();
-        cr.setDash([], 0);
-        for (const [name, [x, y]] of Object.entries(PLACES)) {
-            if (name !== this._now && !this._tried.has(name))
-                continue;
-            const well = this._tried.get(name), cx = w / 2 * (1 + x), cy = h / 2 * (1 + y);
-            cr.arc(cx, cy, 15, 0, 2 * Math.PI);
-            if (well === undefined) {
-                cr.setSourceRGBA(1, 0.77, 0.36, 0.3);
-                cr.fillPreserve();
-                cr.setSourceRGBA(1, 0.77, 0.36, 1);
-                cr.setLineWidth(2.5);
-                cr.stroke();
-                continue;
+    }
+
+    // The whole print in one colour, or in all of ours. Drawn once and kept: a frame only lays such pictures over each other.
+    _layer(name) {
+        const fine = this.get_scale_factor();
+        if (fine !== this._fine)
+            this._layers.clear();
+        this._fine = fine;
+        if (!this._layers.has(name)) {
+            this._layers.set(name, picture(fine, cr => {
+                let print = null;
+                if (this._own) {
+                    this._size(cr);
+                    Gdk.cairo_set_source_pixbuf(cr, this._own, 0, 0);
+                    print = cr.getSource();
+                    cr.restore();
+                }
+                cr.setSource(TINTS[name] ?? colours());
+                if (print) {
+                    this._size(cr);
+                    cr.mask(print);
+                    cr.restore();
+                } else {
+                    this._lines(cr, Infinity, 4.6);
+                }
+            }));
+        }
+        return this._layers.get(name);
+    }
+
+    _size(cr) {
+        cr.save();
+        cr.translate(-HALF[0], -HALF[1]);
+        cr.scale(2 * HALF[0] / this._own.get_width(), 2 * HALF[1] / this._own.get_height());
+    }
+
+    _lay(cr, name, through) {
+        cr.setSourceSurface(this._layer(name), -ROOM[0] / 2, -ROOM[1] / 2);
+        if (through)
+            cr.mask(through);
+        else
+            cr.paint();
+    }
+
+    // the shine around the ridges: the same ones on a very small picture, which grows soft when it is made large
+    _shine(cr, reach) {
+        const small = picture(1 / 6, c => {
+            c.setSource(colours());
+            if (this._own)
+                this._lay(c, 'ours');
+            else
+                this._lines(c, reach, 9);
+        });
+        cr.setSourceSurface(small, -ROOM[0] / 2, -ROOM[1] / 2);
+        cr.paintWithAlpha(0.42);
+    }
+
+    _draw(cr) {
+        const ink = this.get_color(), trying = this._now || this._tried.size;
+        const lit = this._own ? 1 : this._part;
+        // light behind it, more with every part; a touch makes it flare up
+        cr.setSource(light(0, 6, 165, [0.6, 0.3, 1], 0.1 + 0.14 * lit + 0.3 * (1 - this._pulse)));
+        cr.paint();
+        if (this._own) {
+            // the finger, where nothing was seen yet
+            cr.save();
+            cr.scale(...HALF);
+            const ground = new Cairo.RadialGradient(0, 0, 0, 0, 0, 1.12);
+            for (const [at, alpha] of [[0, 0.09], [0.6, 0.08], [0.82, 0.04], [1, 0]])
+                ground.addColorStopRGBA(at, ink.red, ink.green, ink.blue, alpha);
+            cr.setSource(ground);
+            cr.paint();
+            cr.restore();
+        }
+        if (!this._own || trying) {
+            cr.pushGroup();
+            cr.setSourceRGBA(ink.red, ink.green, ink.blue, 1);
+            cr.maskSurface(this._layer('ours'), -ROOM[0] / 2, -ROOM[1] / 2);
+            cr.popGroupToSource();
+            cr.paintWithAlpha(FADED);
+        }
+        if (trying) {
+            for (const [name, [x, y]] of Object.entries(PLACES))
+                this._place(cr, name, x * HALF[0], y * HALF[1]);
+        } else if (this._own) {
+            this._shine(cr);
+            if (this._before) {
+                cr.setSourceSurface(this._before, -ROOM[0] / 2, -ROOM[1] / 2);
+                cr.paintWithAlpha(1 - this._fresh);
             }
-            cr.setSourceRGBA(...well ? [0.18, 0.68, 0.36, 1] : [0.9, 0.26, 0.24, 1]);
-            cr.fill();
-            cr.setSourceRGBA(1, 1, 1, 1);
-            cr.setLineWidth(2.5);
-            cr.setLineCap(Cairo.LineCap.ROUND);
-            for (const line of well ? [[[-6, 0], [-2, 5], [6, -5]]] : [[[-5, -5], [5, 5]], [[5, -5], [-5, 5]]]) {
-                cr.moveTo(cx + line[0][0], cy + line[0][1]);
-                line.slice(1).forEach(([dx, dy]) => cr.lineTo(cx + dx, cy + dy));
-                cr.stroke();
+            cr.setSourceSurface(this._layer('ours'), -ROOM[0] / 2, -ROOM[1] / 2);
+            cr.paintWithAlpha(this._fresh);
+        } else if (lit > 0) {
+            this._shine(cr, REACH * lit);
+            if (lit === 1) {
+                this._lay(cr, 'ours');
+            } else {
+                cr.setSource(colours());
+                this._lines(cr, REACH * lit, 4.6);
             }
         }
+        if (this._beam > 0 && this._beam < 1) {
+            // two beams, as a lighthouse has them: half a turn is a whole one
+            const a = Math.PI * this._beam, [x, y] = [-70 * Math.sin(a), 70 * Math.cos(a)];
+            const beam = new Cairo.LinearGradient(-x, -y, x, y), most = Math.sin(Math.PI * this._beam);
+            for (const [at, part] of [[0, 0], [0.3, 0.12], [0.5, 1], [0.7, 0.12], [1, 0]])
+                beam.addColorStopRGBA(at, 0, 0, 0, part * most);
+            this._lay(cr, 'white', beam);
+        }
+    }
+
+    // one part of the finger: gold while it is asked for, in our colours once it was recognized, red if it was not
+    _place(cr, name, x, y) {
+        const well = this._tried.get(name), asked = name === this._now && well === undefined;
+        if (!asked && well === undefined)
+            return;
+        const far = asked ? SPOT * (0.6 + 0.4 * this._fresh) : SPOT;
+        cr.save();
+        cr.rectangle(x - far, y - far, 2 * far, 2 * far);
+        cr.clip();
+        if (!well) {
+            cr.setSource(light(x, y, far, asked ? GOLD : RED, 0.34));
+            cr.paint();
+        }
+        const through = new Cairo.RadialGradient(x, y, 0, x, y, far);
+        through.addColorStopRGBA(0, 0, 0, 0, 1);
+        through.addColorStopRGBA(0.72, 0, 0, 0, 1);
+        through.addColorStopRGBA(1, 0, 0, 0, 0);
+        this._lay(cr, asked ? 'gold' : well ? 'ours' : 'red', through);
+        cr.restore();
     }
 });

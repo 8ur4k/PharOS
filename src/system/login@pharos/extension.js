@@ -9,6 +9,7 @@ import {UnlockDialog} from 'resource:///org/gnome/shell/ui/unlockDialog.js';
 
 import {followLight} from './ambient.js';
 import {stayAwake} from './awake.js';
+import {answerTouch} from './finger.js';
 import {Card, Clock, clockBox, places, sizeUp} from './front.js';
 import {Curtain, bridged, heard, quiet, say, state} from './opening.js';
 import {openPrivacy} from './privacy.js';
@@ -108,6 +109,7 @@ export default class PharOS extends Extension {
             return;
         Main.layoutManager.disconnectObject(this);
         dialog._authPrompt.disconnectObject(this);
+        this._quietReader();
         this._clock.destroy();
         this._card?.destroy();
         this._shores.forEach(s => s.actor.destroy());
@@ -164,6 +166,7 @@ export default class PharOS extends Extension {
                 self._card.allocate(column(box, self._card));
         });
         dialog.queue_relayout();
+        this._quietReader = answerTouch(dialog);
         this._farewell(Proto, dialog);
 
         await this._people(dialog);
@@ -212,6 +215,7 @@ export default class PharOS extends Extension {
 
     // The questions fade from the login screen, and its light turns until the desktop takes over.
     _farewell(Proto, dialog) {
+        const self = this;
         let curtain = null, watch = 0, turning = false;
         const back = () => {
             curtain?.destroy();
@@ -219,6 +223,7 @@ export default class PharOS extends Extension {
             turning = false;
         };
         this._inject.overrideMethod(Proto, '_startSession', () => function (service) {
+            self._quietReader();
             curtain = new Curtain();
             curtain.beam(() => {
                 // The new session takes the screen for a moment, and the picture stops. The light
