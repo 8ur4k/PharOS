@@ -95,6 +95,8 @@ show-image-thumbnails='always'
 
 [org/gnome/shell]
 enabled-extensions=['desktop@pharos', 'login@pharos']
+# GNOME hides logging out from whoever is alone on the computer; a Mac does not
+always-show-log-out=true
 
 [org/gnome/desktop/background]
 picture-uri='file:///usr/share/backgrounds/pharos/pharos-light.jpg'
