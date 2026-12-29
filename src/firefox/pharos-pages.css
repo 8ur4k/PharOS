@@ -1,0 +1,12 @@
+/* PharOS: the empty page of Firefox. */
+@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
+  @media (prefers-color-scheme: dark) {
+    :root, body { --newtab-background-color: #14061f !important; --newtab-background-color-secondary: #25113f !important; --newtab-background-card: #25113f !important; --background-color-box: #25113f !important; --card-background-color: #25113f !important; --newtab-weather-background-color: #25113f !important; background-color: #14061f !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :is(.widgets-container, .weather, .lists, .focus-timer, .clocks, .widget) :is(moz-box, moz-card, article) , .widgets-container > *, .weather, .weatherCard, .top-site-outer .tile { background-color: #25113f !important; }
+  }
+  @media (prefers-color-scheme: light) {
+    :root, body { --newtab-background-color: #f7f1ff !important; background-color: #f7f1ff !important; }
+  }
+}

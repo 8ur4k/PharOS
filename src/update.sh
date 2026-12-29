@@ -47,7 +47,7 @@ for n in wait watch progress left_ptr_watch; do ln -s ../../Adwaita/cursors/defa
 gtk-update-icon-cache -q -f /usr/share/icons/PharOS
 fresh "$src/backgrounds" /usr/share/backgrounds/pharos
 mkdir -p /usr/share/gnome-background-properties; mv /usr/share/backgrounds/pharos/pharos.xml /usr/share/gnome-background-properties/
-for d in gtk-3.0 gtk-4.0 terminal apps theme locale; do fresh "$src/$d" $base/$d; done
+for d in gtk-3.0 gtk-4.0 firefox terminal apps theme locale; do fresh "$src/$d" $base/$d; done
 install -m755 "$src/account" $lib/account
 install -m755 "$src/apps/after-crash" $lib/after-crash; rm $base/apps/after-crash
 mv $base/apps/org.pharos.{Update,VideoEditor}.desktop /usr/share/applications/
@@ -139,6 +139,9 @@ mkdir -p $user/gnome-session-manager@gnome-initial-setup.service.d
 printf '[Service]\nTimeoutStopSec=5\n' > $user/gnome-session-manager@gnome-initial-setup.service.d/90-pharos.conf
 printf '[Service]\nExecStartPre=-%s/prepare\nEnvironmentFile=-%%t/pharos-shell.env\n' $lib > $user/org.gnome.Shell@gdm.service.d/90-pharos.conf
 printf '[Service]\nExecStartPre=-%s/account\nExecStartPre=-%s/prepare desktop\nEnvironmentFile=-%%t/pharos-shell.env\n' $lib $lib > $user/org.gnome.Shell@user.service.d/90-pharos.conf
+# under two names, so that one of them is read after the file of the distribution
+for n in 00-pharos zz-pharos; do install -Dm644 "$src/firefox/pharos.js" /usr/lib64/firefox/browser/defaults/preferences/$n.js; done
+rm $base/firefox/pharos.js
 install -Dm755 "$sys/boot/environment" /etc/systemd/user-environment-generators/60-pharos
 
 say "keys"
@@ -203,15 +206,6 @@ need=()
 for p in pipewire-gstreamer gstreamer1-plugins-{good,bad-free} gstreamer1-plugin-{libav,gtk4,openh264} openh264; do rpm -q --quiet $p || need+=($p); done
 ! running || [ ${#need[@]} = 0 ] || dnf install -y --allowerasing "${need[@]}" || echo "WARNING: Replay Buffer needs: ${need[*]}"
 
-say "browser"
-install -m644 "$sys/browser/mimeapps.list" /etc/xdg/mimeapps.list
-# Only the first version that has it changes the browser; whoever takes Chrome away later is not asked again.
-# It waits for the next start: packages may be ready for the restart, and they were reckoned with Firefox.
-new=; [ -e $lib/browser ] || new=1
-install -m755 "$sys/browser/browser" $lib/browser
-install -m644 "$sys/browser/pharos-browser.service" $units/
-[ -z "$new" ] || systemctl enable -q pharos-browser.service || echo "WARNING: Chrome will not come by itself"
-
 say "video"
 # Fedora's drivers for the graphics of Intel and AMD leave out H.264 and HEVC, so the processor had to do that work.
 # Discord cannot share the screen with the driver of Intel alone where there is a card of AMD too.
@@ -242,8 +236,8 @@ fi
 
 # what older versions left behind
 sed -i 's/^\(title PharOS .*\) 45 (Workstation Edition)$/\1/' /boot/loader/entries/*.conf 2>/dev/null
-rm -rf /usr/local/share/pharos $base/firefox $units/gdm.service.d/90-pharos.conf
-rm -f $base/{dark.png,backdrop.js} $lib/plymouth /usr/lib64/firefox/browser/defaults/preferences/{00,zz}-pharos.js
+rm -rf /usr/local/share/pharos $units/gdm.service.d/90-pharos.conf
+rm -f $base/{dark.png,backdrop.js} $lib/plymouth
 rm -f /usr/share/applications/org.pharos.Password.desktop   # 0.0.1; it is in Settings now
 # the login of enterprises leaves an account and folders behind
 if ! rpm -q --quiet sssd-common; then ! id sssd >/dev/null 2>&1 || userdel sssd; rm -rf /etc/sssd /var/{lib/sss,log/sssd}; fi

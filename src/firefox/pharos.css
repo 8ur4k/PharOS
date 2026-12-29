@@ -1,0 +1,66 @@
+/* PharOS: the window of Firefox. Leaves themes alone that were chosen in Firefox itself. */
+:root {
+  --pharos-bar: #1d0b33;
+  --pharos-field: rgba(255, 255, 255, 0.09);
+  --pharos-tab: rgba(255, 255, 255, 0.14);
+  --pharos-ink: #f3ecfb;
+  --pharos-line: rgba(255, 255, 255, 0.08);
+  --pharos-menu: #22103b;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --pharos-bar: #ece3fa;
+    --pharos-field: rgba(60, 20, 110, 0.08);
+    --pharos-tab: rgba(255, 255, 255, 0.85);
+    --pharos-ink: #1c0d2f;
+    --pharos-line: rgba(60, 20, 110, 0.12);
+    --pharos-menu: #f7f1ff;
+  }
+}
+
+:root:not([lwtheme]) {
+  --toolbox-bgcolor: var(--pharos-bar) !important;
+  --toolbox-bgcolor-inactive: var(--pharos-bar) !important;
+  --toolbar-bgcolor: transparent !important;
+  --toolbar-color: var(--pharos-ink) !important;
+  --tab-selected-bgcolor: var(--pharos-tab) !important;
+  --tab-selected-textcolor: var(--pharos-ink) !important;
+  --toolbar-field-background-color: var(--pharos-field) !important;
+  --toolbar-field-color: var(--pharos-ink) !important;
+  --toolbar-field-focus-background-color: light-dark(#ffffff, #2a1446) !important;
+  --chrome-content-separator-color: var(--pharos-line) !important;
+  --arrowpanel-background: var(--pharos-menu) !important;
+  --arrowpanel-color: var(--pharos-ink) !important;
+  --arrowpanel-border-color: var(--pharos-line) !important;
+  --sidebar-background-color: var(--pharos-bar) !important;
+}
+:root:not([lwtheme]) :is(#navigator-toolbox, #sidebar-main, #sidebar-box) { background-color: var(--pharos-bar) !important; background-image: none !important; color: var(--pharos-ink) !important; }
+:root:not([lwtheme]) :is(#TabsToolbar, #nav-bar, #PersonalToolbar, #toolbar-menubar, #titlebar) { background-color: transparent !important; background-image: none !important; color: var(--pharos-ink) !important; }
+:root:not([lwtheme]) #navigator-toolbox { border-bottom-color: var(--pharos-line) !important; }
+
+:root:not([lwtheme]) .tab-background:is([selected], [multiselected]) { background-color: var(--pharos-tab) !important; background-image: none !important; box-shadow: none !important; outline-color: transparent !important; }
+:root:not([lwtheme]) :is(#urlbar, .urlbar):not([open]) > :is(#urlbar-background, .urlbar-background) { background-color: var(--pharos-field) !important; border-color: transparent !important; }
+:root:not([lwtheme]) :is(#urlbar, .urlbar)[open] > :is(#urlbar-background, .urlbar-background) { background-color: var(--pharos-menu) !important; }
+:root:not([lwtheme]) :is(menupopup, panel) { --panel-background: var(--pharos-menu) !important; --panel-background-color: var(--pharos-menu) !important; --panel-color: var(--pharos-ink) !important; --panel-border-color: var(--pharos-line) !important; }
+:root:not([lwtheme]) :is(menupopup, panel)::part(content) { background-color: var(--pharos-menu) !important; border-color: var(--pharos-line) !important; }
+:root:not([lwtheme]) :is(#tabbrowser-tabbox, #appcontent) { outline: none !important; box-shadow: none !important; }
+
+/* the three window buttons, as everywhere else */
+.titlebar-buttonbox-container { margin-inline: 5px 8px !important; }
+.titlebar-buttonbox { appearance: none !important; align-items: center !important; }
+.titlebar-button {
+  appearance: none !important; background: none !important; border: none !important; box-shadow: none !important; outline: none !important;
+  margin: 0 !important; padding: 0 3.5px !important; width: auto !important; min-width: 0 !important; height: auto !important; opacity: 1 !important;
+}
+.titlebar-button::before, .titlebar-button::after { display: none !important; }
+.titlebar-button > :is(.toolbarbutton-icon, image, img) {
+  appearance: none !important; display: flex !important; box-sizing: border-box !important;
+  width: 13px !important; height: 13px !important; min-width: 13px !important; padding: 3px !important; margin: 0 !important;
+  border: none !important; border-radius: 50% !important; box-shadow: none !important; outline: none !important; opacity: 1 !important;
+  -moz-context-properties: fill, stroke, fill-opacity, stroke-opacity !important; fill: transparent !important; stroke: transparent !important; color: transparent !important;
+}
+.titlebar-close > :is(.toolbarbutton-icon, image, img) { background: #ff5f57 !important; list-style-image: url("chrome://global/skin/icons/close.svg") !important; }
+.titlebar-min > :is(.toolbarbutton-icon, image, img) { background: #febc2e !important; }
+:is(.titlebar-max, .titlebar-restore) > :is(.toolbarbutton-icon, image, img) { background: #28c840 !important; }
+.titlebar-buttonbox:hover .titlebar-button > :is(.toolbarbutton-icon, image, img) { fill: rgba(60, 0, 0, 0.72) !important; stroke: rgba(60, 0, 0, 0.72) !important; color: rgba(60, 0, 0, 0.72) !important; }
+:root:-moz-window-inactive .titlebar-buttonbox:not(:hover) .titlebar-button > :is(.toolbarbutton-icon, image, img) { background: rgba(128, 118, 140, 0.45) !important; }
