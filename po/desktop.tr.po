@@ -1625,3 +1625,18 @@ msgstr "Kamerayı Paylaş"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "Diğer bilgisayarlardaki uygulamalar bu bilgisayarın kamerasını kullanabilir; bilgisayar kilitliyken kullanamaz."
+
+msgid "Use Password…"
+msgstr "Parola Kullan…"
+
+msgid "Touch the fingerprint reader."
+msgstr "Parmak izi okuyucusuna dokunun."
+
+msgid "Not recognized. Try once more."
+msgstr "Tanınmadı. Bir kez daha deneyin."
+
+msgid "Fingerprint"
+msgstr "Parmak İzi"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "Parmak izlerinizi değiştirmek için parolanızı girin."

@@ -190,6 +190,16 @@ install -Dm644 "$sys/sound/90-pharos.conf" /usr/share/wireplumber/wireplumber.co
 install -Dm644 "$sys/sound/sound.lua" /usr/share/wireplumber/scripts/pharos/sound.lua
 rm -f /usr/share/wireplumber/scripts/pharos/headphones.lua   # 3.2.0
 
+say "fingerprint"
+# the screens for setting it up, and the question for the password
+fresh "$src/finger" $base/finger
+mv $base/finger/pharos-finger.service $user/; systemctl --global enable -q pharos-finger.service
+if [ -e "$sys/finger/pharos-finger.$(uname -m).so" ]; then
+  install -m755 "$sys/finger/pharos-finger.$(uname -m).so" $lib/pharos-finger.new; mv -f $lib/pharos-finger.new $lib/pharos-finger.so
+  install -Dm644 "$sys/finger/90-pharos.conf" $units/fprintd.service.d/90-pharos.conf
+else echo "WARNING: no pictures of fingerprints for $(uname -m)"; fi
+install -m644 "$sys/finger/polkit-1" /etc/pam.d/polkit-1
+
 say "screen privacy"
 if [ -e "$sys/privacy/pharos-privacy.$(uname -m).so" ]; then
   # the shell takes every library in this folder whose name begins with lib
@@ -246,7 +256,7 @@ sed -i '/^[[:space:]]*\(Automatic\|Timed\)Login/d' /etc/gdm/custom.conf
 # last of all: a version that was only installed in part is offered again
 install -m644 "$src/version" $base/version; $lib/refresh
 if running; then
-  restorecon -R $data /usr/local/bin /usr/share/locale $exts $base $lib $units $user /usr/share/plymouth/themes /usr/share/icons /usr/share/pixmaps /usr/share/backgrounds /usr/share/applications /usr/share/dbus-1 /usr/share/polkit-1 /usr/lib/udev/rules.d /etc/dconf /etc/os-release
+  restorecon -R $data /usr/local/bin /usr/share/locale $exts $base $lib $units $user /usr/share/plymouth/themes /usr/share/icons /usr/share/pixmaps /usr/share/backgrounds /usr/share/applications /usr/share/dbus-1 /usr/share/polkit-1 /usr/lib/udev/rules.d /etc/dconf /etc/os-release /etc/pam.d
   udevadm control --reload; udevadm trigger --sysname-match=rfkill
   systemctl daemon-reload; systemctl restart pharos-keys.service || echo "WARNING: the key daemon did not start"
   systemctl start pharos-dpi.socket; systemctl try-restart pharos-dpi.service || echo "WARNING: DPI Bypass did not start"

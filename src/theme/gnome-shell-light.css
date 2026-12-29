@@ -5371,6 +5371,12 @@ stage {
   text-align: center;
 }
 
+.pharos-touch {
+  icon-size: 56px;
+  margin: 6px 0;
+  color: #9a25e0;
+}
+
 .pharos-notice {
   width: 350px;
   padding: 14px;

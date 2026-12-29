@@ -388,3 +388,153 @@ msgstr "Corte e edite clipes"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "vídeo;editar;cortar;encurtar;clipe;replay;"
+
+msgid "Left little finger"
+msgstr "Mindinho esquerdo"
+
+msgid "Left ring finger"
+msgstr "Anelar esquerdo"
+
+msgid "Left middle finger"
+msgstr "Médio esquerdo"
+
+msgid "Left index finger"
+msgstr "Indicador esquerdo"
+
+msgid "Left thumb"
+msgstr "Polegar esquerdo"
+
+msgid "Right thumb"
+msgstr "Polegar direito"
+
+msgid "Right index finger"
+msgstr "Indicador direito"
+
+msgid "Right middle finger"
+msgstr "Médio direito"
+
+msgid "Right ring finger"
+msgstr "Anelar direito"
+
+msgid "Right little finger"
+msgstr "Mindinho direito"
+
+msgid "Use the middle of your finger."
+msgstr "Utilize o centro do dedo."
+
+msgid "Use the tip of your finger."
+msgstr "Utilize a ponta do dedo."
+
+msgid "Use the left edge of your finger."
+msgstr "Utilize o lado esquerdo do dedo."
+
+msgid "Use the right edge of your finger."
+msgstr "Utilize o lado direito do dedo."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "O toque não foi nítido. Tente novamente."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Mova o dedo para o centro do leitor."
+
+msgid "Lift your finger and try again."
+msgstr "Levante o dedo e tente novamente."
+
+msgid "Fingerprint"
+msgstr "Impressão digital"
+
+msgid "Swipe more slowly."
+msgstr "Deslize mais devagar."
+
+msgid "Set a password first"
+msgstr "Defina primeiro uma palavra-passe"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "A impressão digital substitui a palavra-passe, por isso a sua conta precisa de uma."
+
+msgid "Open Settings"
+msgstr "Abrir Definições"
+
+msgid "Set Up"
+msgstr "Configurar"
+
+msgid "Set Up Later"
+msgstr "Configurar mais tarde"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Desbloqueie o ecrã e confirme alterações com um toque em vez da palavra-passe."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "A sua impressão digital permanece neste computador. Após reiniciar, a palavra-passe é necessária uma vez."
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Done"
+msgstr "OK"
+
+msgid "Add Fingerprint"
+msgstr "Adicionar impressão digital"
+
+msgid "Remove this fingerprint?"
+msgstr "Remover esta impressão digital?"
+
+msgid "Which finger do you want to add?"
+msgstr "Que dedo pretende adicionar?"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "Não foi possível adicionar a impressão digital"
+
+msgid "Swipe your finger across the reader"
+msgstr "Deslize o dedo pelo leitor"
+
+msgid "Place your finger on the reader"
+msgstr "Coloque o dedo no leitor"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Esta é a sua própria impressão digital. As partes vazias ainda faltam."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Este leitor guarda a impressão só para si. A imagem mostra o seu progresso, não a sua própria impressão."
+
+msgid "This finger is already set up."
+msgstr "Este dedo já está configurado."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "O leitor não tem mais espaço. Remova primeiro uma impressão digital."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Deslize devagar e de forma uniforme, um pouco mais para o lado de cada vez."
+
+msgid "Let’s make sure it works"
+msgstr "Vamos confirmar que funciona"
+
+msgid "Recognized"
+msgstr "Reconhecido"
+
+msgid "Not recognized. Try once more."
+msgstr "Não reconhecido. Tente mais uma vez."
+
+msgid "Some parts weren’t recognized"
+msgstr "Algumas partes não foram reconhecidas"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Comece de novo, para funcionar seja como for que toque no leitor."
+
+msgid "Start Over"
+msgstr "Começar de novo"
+
+msgid "Keep It Anyway"
+msgstr "Manter mesmo assim"
+
+msgid "Your fingerprint is ready"
+msgstr "A sua impressão digital está pronta"
+
+msgid "Every part was recognized."
+msgstr "Todas as partes foram reconhecidas."
+
+msgid "Add Another Finger"
+msgstr "Adicionar outro dedo"

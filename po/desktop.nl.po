@@ -1625,3 +1625,18 @@ msgstr "Deel camera"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "Apps op de andere computers kunnen de camera van deze computer gebruiken, behalve als deze vergrendeld is."
+
+msgid "Use Password…"
+msgstr "Gebruik wachtwoord…"
+
+msgid "Touch the fingerprint reader."
+msgstr "Raak de vingerafdruklezer aan."
+
+msgid "Not recognized. Try once more."
+msgstr "Niet herkend. Probeer het nog een keer."
+
+msgid "Fingerprint"
+msgstr "Vingerafdruk"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "Voer je wachtwoord in om je vingerafdrukken te wijzigen."

@@ -388,3 +388,153 @@ msgstr "Střih a úpravy klipů"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;úpravy;střih;zkrátit;klip;replay;"
+
+msgid "Left little finger"
+msgstr "Levý malíček"
+
+msgid "Left ring finger"
+msgstr "Levý prsteníček"
+
+msgid "Left middle finger"
+msgstr "Levý prostředníček"
+
+msgid "Left index finger"
+msgstr "Levý ukazováček"
+
+msgid "Left thumb"
+msgstr "Levý palec"
+
+msgid "Right thumb"
+msgstr "Pravý palec"
+
+msgid "Right index finger"
+msgstr "Pravý ukazováček"
+
+msgid "Right middle finger"
+msgstr "Pravý prostředníček"
+
+msgid "Right ring finger"
+msgstr "Pravý prsteníček"
+
+msgid "Right little finger"
+msgstr "Pravý malíček"
+
+msgid "Use the middle of your finger."
+msgstr "Použijte střed prstu."
+
+msgid "Use the tip of your finger."
+msgstr "Použijte špičku prstu."
+
+msgid "Use the left edge of your finger."
+msgstr "Použijte levý okraj prstu."
+
+msgid "Use the right edge of your finger."
+msgstr "Použijte pravý okraj prstu."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Dotyk nebyl zřetelný. Zkuste to znovu."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Posuňte prst doprostřed čtečky."
+
+msgid "Lift your finger and try again."
+msgstr "Zvedněte prst a zkuste to znovu."
+
+msgid "Fingerprint"
+msgstr "Otisk prstu"
+
+msgid "Swipe more slowly."
+msgstr "Přejeďte pomaleji."
+
+msgid "Set a password first"
+msgstr "Nejprve nastavte heslo"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Otisk prstu nahrazuje heslo, váš účet proto nějaké potřebuje."
+
+msgid "Open Settings"
+msgstr "Otevřít Nastavení"
+
+msgid "Set Up"
+msgstr "Nastavit"
+
+msgid "Set Up Later"
+msgstr "Nastavit později"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Odemykejte obrazovku a potvrzujte změny dotykem místo hesla."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Váš otisk zůstává v tomto počítači. Po restartu budete jednou potřebovat heslo."
+
+msgid "Remove"
+msgstr "Odstranit"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Add Fingerprint"
+msgstr "Přidat otisk prstu"
+
+msgid "Remove this fingerprint?"
+msgstr "Odstranit tento otisk prstu?"
+
+msgid "Which finger do you want to add?"
+msgstr "Který prst chcete přidat?"
+
+msgid "Continue"
+msgstr "Pokračovat"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "Otisk prstu nelze přidat"
+
+msgid "Swipe your finger across the reader"
+msgstr "Přejeďte prstem přes čtečku"
+
+msgid "Place your finger on the reader"
+msgstr "Položte prst na čtečku"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Toto je váš vlastní otisk. Prázdná místa ještě chybí."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Tato čtečka si otisk nechává pro sebe. Obrázek ukazuje, jak daleko jste, ne váš vlastní otisk."
+
+msgid "This finger is already set up."
+msgstr "Tento prst je už nastavený."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "Ve čtečce už není místo. Nejprve odstraňte některý otisk."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Přejíždějte pomalu a rovnoměrně, pokaždé o kousek víc ke straně."
+
+msgid "Let’s make sure it works"
+msgstr "Ověřme, že to funguje"
+
+msgid "Recognized"
+msgstr "Rozpoznáno"
+
+msgid "Not recognized. Try once more."
+msgstr "Nerozpoznáno. Zkuste to ještě jednou."
+
+msgid "Some parts weren’t recognized"
+msgstr "Některá místa nebyla rozpoznána"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Začněte znovu, aby to fungovalo při jakémkoli dotyku čtečky."
+
+msgid "Start Over"
+msgstr "Začít znovu"
+
+msgid "Keep It Anyway"
+msgstr "Přesto ponechat"
+
+msgid "Your fingerprint is ready"
+msgstr "Váš otisk je připraven"
+
+msgid "Every part was recognized."
+msgstr "Všechna místa byla rozpoznána."
+
+msgid "Add Another Finger"
+msgstr "Přidat další prst"

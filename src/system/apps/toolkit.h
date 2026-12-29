@@ -18,6 +18,7 @@ extern void *g_object_get_data(W, const char *); extern void g_object_set_data(W
 extern W g_object_bind_property(W, const char *, W, const char *, int);
 extern unsigned long g_signal_connect_data(W, const char *, void (*)(void), void *, void *, int);
 extern void g_signal_emit_by_name(W, const char *, ...);
+extern unsigned g_signal_lookup(const char *, GType), g_signal_handlers_disconnect_matched(W, int, unsigned, unsigned, void *, void *, void *);
 extern unsigned g_idle_add(int (*)(void *), void *), g_timeout_add(unsigned, int (*)(void *), void *);
 extern unsigned g_idle_add_full(int, int (*)(void *), void *, Destroy);
 extern void g_object_set_data_full(W, const char *, void *, Destroy); extern void *g_variant_new_string(const char *);

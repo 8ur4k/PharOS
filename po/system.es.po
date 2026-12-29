@@ -388,3 +388,153 @@ msgstr "Corta y edita clips"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "vídeo;editar;cortar;recortar;clip;replay;"
+
+msgid "Left little finger"
+msgstr "Meñique izquierdo"
+
+msgid "Left ring finger"
+msgstr "Anular izquierdo"
+
+msgid "Left middle finger"
+msgstr "Corazón izquierdo"
+
+msgid "Left index finger"
+msgstr "Índice izquierdo"
+
+msgid "Left thumb"
+msgstr "Pulgar izquierdo"
+
+msgid "Right thumb"
+msgstr "Pulgar derecho"
+
+msgid "Right index finger"
+msgstr "Índice derecho"
+
+msgid "Right middle finger"
+msgstr "Corazón derecho"
+
+msgid "Right ring finger"
+msgstr "Anular derecho"
+
+msgid "Right little finger"
+msgstr "Meñique derecho"
+
+msgid "Use the middle of your finger."
+msgstr "Usa el centro del dedo."
+
+msgid "Use the tip of your finger."
+msgstr "Usa la punta del dedo."
+
+msgid "Use the left edge of your finger."
+msgstr "Usa el borde izquierdo del dedo."
+
+msgid "Use the right edge of your finger."
+msgstr "Usa el borde derecho del dedo."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Ese toque no ha sido claro. Inténtalo de nuevo."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Mueve el dedo al centro del lector."
+
+msgid "Lift your finger and try again."
+msgstr "Levanta el dedo e inténtalo de nuevo."
+
+msgid "Fingerprint"
+msgstr "Huella digital"
+
+msgid "Swipe more slowly."
+msgstr "Desliza más despacio."
+
+msgid "Set a password first"
+msgstr "Define primero una contraseña"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Una huella sustituye a tu contraseña, así que tu cuenta necesita una."
+
+msgid "Open Settings"
+msgstr "Abrir Ajustes"
+
+msgid "Set Up"
+msgstr "Configurar"
+
+msgid "Set Up Later"
+msgstr "Configurar más tarde"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Desbloquea la pantalla y confirma cambios con un toque en lugar de tu contraseña."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Tu huella se queda en este ordenador. Después de reiniciar, necesitas la contraseña una vez."
+
+msgid "Remove"
+msgstr "Eliminar"
+
+msgid "Done"
+msgstr "Aceptar"
+
+msgid "Add Fingerprint"
+msgstr "Añadir huella"
+
+msgid "Remove this fingerprint?"
+msgstr "¿Eliminar esta huella?"
+
+msgid "Which finger do you want to add?"
+msgstr "¿Qué dedo quieres añadir?"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "No se ha podido añadir la huella"
+
+msgid "Swipe your finger across the reader"
+msgstr "Desliza el dedo por el lector"
+
+msgid "Place your finger on the reader"
+msgstr "Coloca el dedo en el lector"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Esta es tu propia huella. Las partes vacías aún faltan."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Este lector se guarda tu huella. La imagen muestra cuánto has avanzado, no tu propia huella."
+
+msgid "This finger is already set up."
+msgstr "Este dedo ya está configurado."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "No queda espacio en el lector. Elimina antes una huella."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Desliza despacio y de manera uniforme, cada vez un poco más hacia un lado."
+
+msgid "Let’s make sure it works"
+msgstr "Vamos a comprobar que funciona"
+
+msgid "Recognized"
+msgstr "Reconocido"
+
+msgid "Not recognized. Try once more."
+msgstr "No reconocido. Inténtalo una vez más."
+
+msgid "Some parts weren’t recognized"
+msgstr "Algunas partes no se han reconocido"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Empieza de nuevo para que funcione toques como toques el lector."
+
+msgid "Start Over"
+msgstr "Empezar de nuevo"
+
+msgid "Keep It Anyway"
+msgstr "Conservar de todos modos"
+
+msgid "Your fingerprint is ready"
+msgstr "Tu huella está lista"
+
+msgid "Every part was recognized."
+msgstr "Se han reconocido todas las partes."
+
+msgid "Add Another Finger"
+msgstr "Añadir otro dedo"

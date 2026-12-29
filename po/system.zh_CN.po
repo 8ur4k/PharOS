@@ -388,3 +388,153 @@ msgstr "剪切和编辑片段"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "视频;编辑;剪切;修剪;片段;replay;"
+
+msgid "Left little finger"
+msgstr "左手小指"
+
+msgid "Left ring finger"
+msgstr "左手无名指"
+
+msgid "Left middle finger"
+msgstr "左手中指"
+
+msgid "Left index finger"
+msgstr "左手食指"
+
+msgid "Left thumb"
+msgstr "左手拇指"
+
+msgid "Right thumb"
+msgstr "右手拇指"
+
+msgid "Right index finger"
+msgstr "右手食指"
+
+msgid "Right middle finger"
+msgstr "右手中指"
+
+msgid "Right ring finger"
+msgstr "右手无名指"
+
+msgid "Right little finger"
+msgstr "右手小指"
+
+msgid "Use the middle of your finger."
+msgstr "请使用手指的中间部位。"
+
+msgid "Use the tip of your finger."
+msgstr "请使用指尖。"
+
+msgid "Use the left edge of your finger."
+msgstr "请使用手指的左侧边缘。"
+
+msgid "Use the right edge of your finger."
+msgstr "请使用手指的右侧边缘。"
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "未能清晰读取。请再试一次。"
+
+msgid "Move your finger to the middle of the reader."
+msgstr "请将手指移到读取器中央。"
+
+msgid "Lift your finger and try again."
+msgstr "请抬起手指，然后再试一次。"
+
+msgid "Fingerprint"
+msgstr "指纹"
+
+msgid "Swipe more slowly."
+msgstr "请放慢轻扫速度。"
+
+msgid "Set a password first"
+msgstr "请先设置密码"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "指纹用于代替密码，因此你的账户需要设有密码。"
+
+msgid "Open Settings"
+msgstr "打开设置"
+
+msgid "Set Up"
+msgstr "设置"
+
+msgid "Set Up Later"
+msgstr "稍后设置"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "轻触即可解锁屏幕和确认更改，无需输入密码。"
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "你的指纹仅保留在这台电脑上。重新启动后，需要输入一次密码。"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Add Fingerprint"
+msgstr "添加指纹"
+
+msgid "Remove this fingerprint?"
+msgstr "要移除此指纹吗？"
+
+msgid "Which finger do you want to add?"
+msgstr "你想添加哪根手指？"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "无法添加指纹"
+
+msgid "Swipe your finger across the reader"
+msgstr "请在读取器上轻扫手指"
+
+msgid "Place your finger on the reader"
+msgstr "请将手指放在读取器上"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "这是你自己的指纹。空白部分尚未采集。"
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "此读取器不会向外提供指纹。图片显示的是进度，并非你自己的指纹。"
+
+msgid "This finger is already set up."
+msgstr "此手指已设置。"
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "读取器已没有空间。请先移除一个指纹。"
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "请缓慢均匀地轻扫，每次稍微向一侧移动。"
+
+msgid "Let’s make sure it works"
+msgstr "来确认一下能否正常使用"
+
+msgid "Recognized"
+msgstr "已识别"
+
+msgid "Not recognized. Try once more."
+msgstr "无法识别。请再试一次。"
+
+msgid "Some parts weren’t recognized"
+msgstr "部分区域无法识别"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "请重新开始，以便无论怎样触碰读取器都能识别。"
+
+msgid "Start Over"
+msgstr "重新开始"
+
+msgid "Keep It Anyway"
+msgstr "仍然保留"
+
+msgid "Your fingerprint is ready"
+msgstr "你的指纹已准备就绪"
+
+msgid "Every part was recognized."
+msgstr "所有区域均已识别。"
+
+msgid "Add Another Finger"
+msgstr "添加其他手指"

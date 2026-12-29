@@ -1624,3 +1624,18 @@ msgstr "カメラを共有"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "ほかのコンピュータのアプリがこのコンピュータのカメラを使用できます。ロック中は使用できません。"
+
+msgid "Use Password…"
+msgstr "パスワードを使用…"
+
+msgid "Touch the fingerprint reader."
+msgstr "指紋リーダーに触れてください。"
+
+msgid "Not recognized. Try once more."
+msgstr "認識されませんでした。もう一度お試しください。"
+
+msgid "Fingerprint"
+msgstr "指紋"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "指紋を変更するには、パスワードを入力してください。"

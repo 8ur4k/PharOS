@@ -40,7 +40,7 @@ def texts():
         for k in ET.parse(f).getroot().find('schema').iter('key'):
             if k.get('type') == 'as':
                 desktop.setdefault(k.findtext('summary'), f)
-    for f in sorted(glob.glob('src/apps/*.js') + glob.glob('src/system/replay/*.js')):
+    for f in sorted(glob.glob('src/apps/*.js') + glob.glob('src/system/replay/*.js') + glob.glob('src/finger/*.js')):
         for m in JS.findall(read(f)):
             system.setdefault(m.replace("\\'", "'"), f)
     for f in glob.glob('po/*.desktop.in'):

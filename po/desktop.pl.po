@@ -1626,3 +1626,18 @@ msgstr "Udostępniaj kamerę"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "Aplikacje na innych komputerach mogą używać kamery tego komputera, chyba że jest zablokowany."
+
+msgid "Use Password…"
+msgstr "Użyj hasła…"
+
+msgid "Touch the fingerprint reader."
+msgstr "Dotknij czytnika linii papilarnych."
+
+msgid "Not recognized. Try once more."
+msgstr "Nie rozpoznano. Spróbuj jeszcze raz."
+
+msgid "Fingerprint"
+msgstr "Odcisk palca"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "Podaj hasło, aby zmienić swoje odciski palców."

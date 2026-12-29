@@ -388,3 +388,153 @@ msgstr "クリップをカットして編集"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "ビデオ;編集;カット;トリム;クリップ;replay;"
+
+msgid "Left little finger"
+msgstr "左手の小指"
+
+msgid "Left ring finger"
+msgstr "左手の薬指"
+
+msgid "Left middle finger"
+msgstr "左手の中指"
+
+msgid "Left index finger"
+msgstr "左手の人差し指"
+
+msgid "Left thumb"
+msgstr "左手の親指"
+
+msgid "Right thumb"
+msgstr "右手の親指"
+
+msgid "Right index finger"
+msgstr "右手の人差し指"
+
+msgid "Right middle finger"
+msgstr "右手の中指"
+
+msgid "Right ring finger"
+msgstr "右手の薬指"
+
+msgid "Right little finger"
+msgstr "右手の小指"
+
+msgid "Use the middle of your finger."
+msgstr "指の中央を使ってください。"
+
+msgid "Use the tip of your finger."
+msgstr "指先を使ってください。"
+
+msgid "Use the left edge of your finger."
+msgstr "指の左端を使ってください。"
+
+msgid "Use the right edge of your finger."
+msgstr "指の右端を使ってください。"
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "はっきり読み取れませんでした。もう一度お試しください。"
+
+msgid "Move your finger to the middle of the reader."
+msgstr "指をリーダーの中央に動かしてください。"
+
+msgid "Lift your finger and try again."
+msgstr "指を離して、もう一度お試しください。"
+
+msgid "Fingerprint"
+msgstr "指紋"
+
+msgid "Swipe more slowly."
+msgstr "もっとゆっくりスワイプしてください。"
+
+msgid "Set a password first"
+msgstr "先にパスワードを設定してください"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "指紋はパスワードの代わりになるため、アカウントにパスワードが必要です。"
+
+msgid "Open Settings"
+msgstr "設定を開く"
+
+msgid "Set Up"
+msgstr "設定"
+
+msgid "Set Up Later"
+msgstr "あとで設定"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "パスワードの代わりに指で触れるだけで、画面のロックを解除したり変更を承認したりできます。"
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "指紋はこのコンピュータの外に出ることはありません。再起動後は一度パスワードが必要です。"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Add Fingerprint"
+msgstr "指紋を追加"
+
+msgid "Remove this fingerprint?"
+msgstr "この指紋を削除しますか?"
+
+msgid "Which finger do you want to add?"
+msgstr "どの指を追加しますか?"
+
+msgid "Continue"
+msgstr "続ける"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "指紋を追加できませんでした"
+
+msgid "Swipe your finger across the reader"
+msgstr "リーダーの上で指をスワイプしてください"
+
+msgid "Place your finger on the reader"
+msgstr "リーダーに指を置いてください"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "これはあなた自身の指紋です。空白の部分がまだ足りません。"
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "このリーダーは指紋を外部に渡しません。画像は進み具合を示すもので、あなた自身の指紋ではありません。"
+
+msgid "This finger is already set up."
+msgstr "この指はすでに設定されています。"
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "リーダーに空きがありません。先に指紋を1つ削除してください。"
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "ゆっくり一定の速さで、毎回少しずつ横にずらしてスワイプしてください。"
+
+msgid "Let’s make sure it works"
+msgstr "正しく動作するか確認しましょう"
+
+msgid "Recognized"
+msgstr "認識されました"
+
+msgid "Not recognized. Try once more."
+msgstr "認識されませんでした。もう一度お試しください。"
+
+msgid "Some parts weren’t recognized"
+msgstr "認識されなかった部分があります"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "リーダーにどのように触れても認識されるように、最初からやり直してください。"
+
+msgid "Start Over"
+msgstr "最初からやり直す"
+
+msgid "Keep It Anyway"
+msgstr "このまま使う"
+
+msgid "Your fingerprint is ready"
+msgstr "指紋の準備ができました"
+
+msgid "Every part was recognized."
+msgstr "すべての部分が認識されました。"
+
+msgid "Add Another Finger"
+msgstr "別の指を追加"

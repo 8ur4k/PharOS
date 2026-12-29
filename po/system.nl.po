@@ -388,3 +388,153 @@ msgstr "Knip en bewerk clips"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;bewerken;knippen;inkorten;clip;replay;"
+
+msgid "Left little finger"
+msgstr "Linkerpink"
+
+msgid "Left ring finger"
+msgstr "Linkerringvinger"
+
+msgid "Left middle finger"
+msgstr "Linkermiddelvinger"
+
+msgid "Left index finger"
+msgstr "Linkerwijsvinger"
+
+msgid "Left thumb"
+msgstr "Linkerduim"
+
+msgid "Right thumb"
+msgstr "Rechterduim"
+
+msgid "Right index finger"
+msgstr "Rechterwijsvinger"
+
+msgid "Right middle finger"
+msgstr "Rechtermiddelvinger"
+
+msgid "Right ring finger"
+msgstr "Rechterringvinger"
+
+msgid "Right little finger"
+msgstr "Rechterpink"
+
+msgid "Use the middle of your finger."
+msgstr "Gebruik het midden van je vinger."
+
+msgid "Use the tip of your finger."
+msgstr "Gebruik het topje van je vinger."
+
+msgid "Use the left edge of your finger."
+msgstr "Gebruik de linkerrand van je vinger."
+
+msgid "Use the right edge of your finger."
+msgstr "Gebruik de rechterrand van je vinger."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Die aanraking was niet duidelijk. Probeer het opnieuw."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Beweeg je vinger naar het midden van de lezer."
+
+msgid "Lift your finger and try again."
+msgstr "Til je vinger op en probeer het opnieuw."
+
+msgid "Fingerprint"
+msgstr "Vingerafdruk"
+
+msgid "Swipe more slowly."
+msgstr "Veeg langzamer."
+
+msgid "Set a password first"
+msgstr "Stel eerst een wachtwoord in"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Een vingerafdruk vervangt je wachtwoord, dus je account heeft er een nodig."
+
+msgid "Open Settings"
+msgstr "Open Instellingen"
+
+msgid "Set Up"
+msgstr "Stel in"
+
+msgid "Set Up Later"
+msgstr "Stel later in"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Ontgrendel je scherm en bevestig wijzigingen met een aanraking in plaats van je wachtwoord."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Je vingerafdruk blijft op deze computer. Na een herstart heb je één keer je wachtwoord nodig."
+
+msgid "Remove"
+msgstr "Verwijder"
+
+msgid "Done"
+msgstr "Gereed"
+
+msgid "Add Fingerprint"
+msgstr "Voeg vingerafdruk toe"
+
+msgid "Remove this fingerprint?"
+msgstr "Deze vingerafdruk verwijderen?"
+
+msgid "Which finger do you want to add?"
+msgstr "Welke vinger wil je toevoegen?"
+
+msgid "Continue"
+msgstr "Ga door"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "De vingerafdruk kan niet worden toegevoegd"
+
+msgid "Swipe your finger across the reader"
+msgstr "Veeg met je vinger over de lezer"
+
+msgid "Place your finger on the reader"
+msgstr "Leg je vinger op de lezer"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Dit is je eigen vingerafdruk. De lege delen ontbreken nog."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Deze lezer houdt je afdruk voor zichzelf. De afbeelding laat zien hoever je bent, niet je eigen afdruk."
+
+msgid "This finger is already set up."
+msgstr "Deze vinger is al ingesteld."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "De lezer is vol. Verwijder eerst een vingerafdruk."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Veeg langzaam en gelijkmatig, elke keer iets verder opzij."
+
+msgid "Let’s make sure it works"
+msgstr "Even controleren of het werkt"
+
+msgid "Recognized"
+msgstr "Herkend"
+
+msgid "Not recognized. Try once more."
+msgstr "Niet herkend. Probeer het nog een keer."
+
+msgid "Some parts weren’t recognized"
+msgstr "Sommige delen zijn niet herkend"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Begin opnieuw, zodat het werkt hoe je de lezer ook aanraakt."
+
+msgid "Start Over"
+msgstr "Begin opnieuw"
+
+msgid "Keep It Anyway"
+msgstr "Bewaar toch"
+
+msgid "Your fingerprint is ready"
+msgstr "Je vingerafdruk is klaar"
+
+msgid "Every part was recognized."
+msgstr "Elk deel is herkend."
+
+msgid "Add Another Finger"
+msgstr "Voeg nog een vinger toe"

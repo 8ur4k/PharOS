@@ -1625,3 +1625,18 @@ msgstr "Kamera megosztása"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "A többi számítógép appjai használhatják ennek a számítógépnek a kameráját, kivéve, ha zárolva van."
+
+msgid "Use Password…"
+msgstr "Jelszó használata…"
+
+msgid "Touch the fingerprint reader."
+msgstr "Érintse meg az ujjlenyomat-olvasót."
+
+msgid "Not recognized. Try once more."
+msgstr "Nem ismerhető fel. Próbálja meg még egyszer."
+
+msgid "Fingerprint"
+msgstr "Ujjlenyomat"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "Az ujjlenyomatai módosításához adja meg a jelszavát."

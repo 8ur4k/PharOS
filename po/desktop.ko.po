@@ -1624,3 +1624,18 @@ msgstr "카메라 공유"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "다른 컴퓨터의 앱이 이 컴퓨터의 카메라를 사용할 수 있습니다. 잠겨 있는 동안에는 사용할 수 없습니다."
+
+msgid "Use Password…"
+msgstr "암호 사용…"
+
+msgid "Touch the fingerprint reader."
+msgstr "지문 판독기를 터치하십시오."
+
+msgid "Not recognized. Try once more."
+msgstr "인식되지 않았습니다. 한 번 더 시도하십시오."
+
+msgid "Fingerprint"
+msgstr "지문"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "지문을 변경하려면 암호를 입력하십시오."

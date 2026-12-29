@@ -388,3 +388,153 @@ msgstr "Klipp og rediger klipp"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;redigere;klippe;forkorte;klipp;replay;"
+
+msgid "Left little finger"
+msgstr "Venstre lillefinger"
+
+msgid "Left ring finger"
+msgstr "Venstre ringfinger"
+
+msgid "Left middle finger"
+msgstr "Venstre langfinger"
+
+msgid "Left index finger"
+msgstr "Venstre pekefinger"
+
+msgid "Left thumb"
+msgstr "Venstre tommel"
+
+msgid "Right thumb"
+msgstr "Høyre tommel"
+
+msgid "Right index finger"
+msgstr "Høyre pekefinger"
+
+msgid "Right middle finger"
+msgstr "Høyre langfinger"
+
+msgid "Right ring finger"
+msgstr "Høyre ringfinger"
+
+msgid "Right little finger"
+msgstr "Høyre lillefinger"
+
+msgid "Use the middle of your finger."
+msgstr "Bruk midten av fingeren."
+
+msgid "Use the tip of your finger."
+msgstr "Bruk tuppen av fingeren."
+
+msgid "Use the left edge of your finger."
+msgstr "Bruk venstre kant av fingeren."
+
+msgid "Use the right edge of your finger."
+msgstr "Bruk høyre kant av fingeren."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Berøringen var ikke tydelig. Prøv igjen."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Flytt fingeren til midten av leseren."
+
+msgid "Lift your finger and try again."
+msgstr "Løft fingeren og prøv igjen."
+
+msgid "Fingerprint"
+msgstr "Fingeravtrykk"
+
+msgid "Swipe more slowly."
+msgstr "Sveip saktere."
+
+msgid "Set a password first"
+msgstr "Angi et passord først"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Et fingeravtrykk erstatter passordet, så kontoen din må ha et."
+
+msgid "Open Settings"
+msgstr "Åpne Innstillinger"
+
+msgid "Set Up"
+msgstr "Konfigurer"
+
+msgid "Set Up Later"
+msgstr "Konfigurer senere"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Lås opp skjermen og bekreft endringer med en berøring i stedet for passordet."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Fingeravtrykket blir værende på denne datamaskinen. Etter en omstart trenger du passordet én gang."
+
+msgid "Remove"
+msgstr "Fjern"
+
+msgid "Done"
+msgstr "Ferdig"
+
+msgid "Add Fingerprint"
+msgstr "Legg til fingeravtrykk"
+
+msgid "Remove this fingerprint?"
+msgstr "Fjerne dette fingeravtrykket?"
+
+msgid "Which finger do you want to add?"
+msgstr "Hvilken finger vil du legge til?"
+
+msgid "Continue"
+msgstr "Fortsett"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "Kunne ikke legge til fingeravtrykket"
+
+msgid "Swipe your finger across the reader"
+msgstr "Sveip fingeren over leseren"
+
+msgid "Place your finger on the reader"
+msgstr "Legg fingeren på leseren"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Dette er ditt eget fingeravtrykk. De tomme delene mangler fortsatt."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Denne leseren holder avtrykket for seg selv. Bildet viser hvor langt du har kommet, ikke ditt eget avtrykk."
+
+msgid "This finger is already set up."
+msgstr "Denne fingeren er allerede konfigurert."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "Leseren har ikke mer plass. Fjern et fingeravtrykk først."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Sveip sakte og jevnt, litt lenger til siden hver gang."
+
+msgid "Let’s make sure it works"
+msgstr "La oss forsikre oss om at det virker"
+
+msgid "Recognized"
+msgstr "Gjenkjent"
+
+msgid "Not recognized. Try once more."
+msgstr "Ikke gjenkjent. Prøv en gang til."
+
+msgid "Some parts weren’t recognized"
+msgstr "Noen deler ble ikke gjenkjent"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Begynn på nytt, slik at det virker uansett hvordan du berører leseren."
+
+msgid "Start Over"
+msgstr "Begynn på nytt"
+
+msgid "Keep It Anyway"
+msgstr "Behold likevel"
+
+msgid "Your fingerprint is ready"
+msgstr "Fingeravtrykket er klart"
+
+msgid "Every part was recognized."
+msgstr "Alle deler ble gjenkjent."
+
+msgid "Add Another Finger"
+msgstr "Legg til en finger til"

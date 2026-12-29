@@ -24,6 +24,7 @@ import {MenuBar} from './menubar.js';
 import {Plates} from './plates.js';
 import {Shortcuts} from './shortcuts.js';
 import {Spotlight} from './spotlight.js';
+import {Touches} from './touch.js';
 import {Signals, dropKeyboard, ownPicture, privacy, run} from './util.js';
 import {Windows} from './windows.js';
 
@@ -177,6 +178,7 @@ export default class PharosDesktop extends Extension {
         this._addAppsKey(() => this._launcher.toggle());
         this._corner();
         this._language = new Language();
+        this._touches = new Touches();
 
         // The step back behind a dialog: full strength turns light glass to mud.
         this._inject = new InjectionManager();
@@ -263,6 +265,8 @@ export default class PharosDesktop extends Extension {
         this._corner(false);
         this._language.destroy();
         this._language = null;
+        this._touches.destroy();
+        this._touches = null;
         dropKeyboard();
         for (const {glass} of this._launcherGlass)
             glass.destroy();

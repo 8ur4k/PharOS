@@ -388,3 +388,153 @@ msgstr "클립 자르기 및 편집"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "비디오;편집;자르기;다듬기;클립;replay;"
+
+msgid "Left little finger"
+msgstr "왼손 새끼손가락"
+
+msgid "Left ring finger"
+msgstr "왼손 약지"
+
+msgid "Left middle finger"
+msgstr "왼손 중지"
+
+msgid "Left index finger"
+msgstr "왼손 검지"
+
+msgid "Left thumb"
+msgstr "왼손 엄지"
+
+msgid "Right thumb"
+msgstr "오른손 엄지"
+
+msgid "Right index finger"
+msgstr "오른손 검지"
+
+msgid "Right middle finger"
+msgstr "오른손 중지"
+
+msgid "Right ring finger"
+msgstr "오른손 약지"
+
+msgid "Right little finger"
+msgstr "오른손 새끼손가락"
+
+msgid "Use the middle of your finger."
+msgstr "손가락 가운데를 사용하십시오."
+
+msgid "Use the tip of your finger."
+msgstr "손가락 끝을 사용하십시오."
+
+msgid "Use the left edge of your finger."
+msgstr "손가락 왼쪽 가장자리를 사용하십시오."
+
+msgid "Use the right edge of your finger."
+msgstr "손가락 오른쪽 가장자리를 사용하십시오."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "선명하게 인식되지 않았습니다. 다시 시도하십시오."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "손가락을 판독기 가운데로 옮기십시오."
+
+msgid "Lift your finger and try again."
+msgstr "손가락을 떼고 다시 시도하십시오."
+
+msgid "Fingerprint"
+msgstr "지문"
+
+msgid "Swipe more slowly."
+msgstr "더 천천히 쓸어넘기십시오."
+
+msgid "Set a password first"
+msgstr "먼저 암호를 설정하십시오"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "지문은 암호를 대신하므로 계정에 암호가 있어야 합니다."
+
+msgid "Open Settings"
+msgstr "설정 열기"
+
+msgid "Set Up"
+msgstr "설정"
+
+msgid "Set Up Later"
+msgstr "나중에 설정"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "암호 대신 손가락을 대서 화면을 잠금 해제하고 변경 사항을 승인하십시오."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "지문은 이 컴퓨터에만 보관됩니다. 재시동한 후에는 암호가 한 번 필요합니다."
+
+msgid "Remove"
+msgstr "제거"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Add Fingerprint"
+msgstr "지문 추가"
+
+msgid "Remove this fingerprint?"
+msgstr "이 지문을 제거하겠습니까?"
+
+msgid "Which finger do you want to add?"
+msgstr "어느 손가락을 추가하겠습니까?"
+
+msgid "Continue"
+msgstr "계속"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "지문을 추가할 수 없음"
+
+msgid "Swipe your finger across the reader"
+msgstr "판독기 위로 손가락을 쓸어넘기십시오"
+
+msgid "Place your finger on the reader"
+msgstr "판독기에 손가락을 올려놓으십시오"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "사용자 본인의 지문입니다. 비어 있는 부분이 아직 부족합니다."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "이 판독기는 지문을 외부에 전달하지 않습니다. 그림은 진행 상태를 나타내며 사용자 본인의 지문이 아닙니다."
+
+msgid "This finger is already set up."
+msgstr "이 손가락은 이미 설정되어 있습니다."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "판독기에 남은 공간이 없습니다. 먼저 지문을 제거하십시오."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "천천히 고르게, 매번 조금씩 옆으로 옮겨 쓸어넘기십시오."
+
+msgid "Let’s make sure it works"
+msgstr "작동하는지 확인합니다"
+
+msgid "Recognized"
+msgstr "인식됨"
+
+msgid "Not recognized. Try once more."
+msgstr "인식되지 않았습니다. 한 번 더 시도하십시오."
+
+msgid "Some parts weren’t recognized"
+msgstr "일부 영역이 인식되지 않음"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "판독기를 어떻게 터치해도 작동하도록 처음부터 다시 시작하십시오."
+
+msgid "Start Over"
+msgstr "처음부터 다시 시작"
+
+msgid "Keep It Anyway"
+msgstr "그대로 유지"
+
+msgid "Your fingerprint is ready"
+msgstr "지문이 준비됨"
+
+msgid "Every part was recognized."
+msgstr "모든 영역이 인식되었습니다."
+
+msgid "Add Another Finger"
+msgstr "다른 손가락 추가"

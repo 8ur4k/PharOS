@@ -388,3 +388,153 @@ msgstr "Обрізайте та редагуйте кліпи"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "відео;редагування;обрізання;скорочення;кліп;replay;"
+
+msgid "Left little finger"
+msgstr "Лівий мізинець"
+
+msgid "Left ring finger"
+msgstr "Лівий підмізинний палець"
+
+msgid "Left middle finger"
+msgstr "Лівий середній палець"
+
+msgid "Left index finger"
+msgstr "Лівий вказівний палець"
+
+msgid "Left thumb"
+msgstr "Лівий великий палець"
+
+msgid "Right thumb"
+msgstr "Правий великий палець"
+
+msgid "Right index finger"
+msgstr "Правий вказівний палець"
+
+msgid "Right middle finger"
+msgstr "Правий середній палець"
+
+msgid "Right ring finger"
+msgstr "Правий підмізинний палець"
+
+msgid "Right little finger"
+msgstr "Правий мізинець"
+
+msgid "Use the middle of your finger."
+msgstr "Прикладіть середину пальця."
+
+msgid "Use the tip of your finger."
+msgstr "Прикладіть кінчик пальця."
+
+msgid "Use the left edge of your finger."
+msgstr "Прикладіть лівий край пальця."
+
+msgid "Use the right edge of your finger."
+msgstr "Прикладіть правий край пальця."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Дотик був нечітким. Спробуйте ще раз."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Посуньте палець до центру сканера."
+
+msgid "Lift your finger and try again."
+msgstr "Підніміть палець і спробуйте ще раз."
+
+msgid "Fingerprint"
+msgstr "Відбиток пальця"
+
+msgid "Swipe more slowly."
+msgstr "Проводьте повільніше."
+
+msgid "Set a password first"
+msgstr "Спочатку встановіть пароль"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Відбиток замінює пароль, тому Ваш обліковий запис повинен його мати."
+
+msgid "Open Settings"
+msgstr "Відкрити Параметри"
+
+msgid "Set Up"
+msgstr "Налаштувати"
+
+msgid "Set Up Later"
+msgstr "Налаштувати пізніше"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Відмикайте екран і підтверджуйте зміни дотиком замість пароля."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Ваш відбиток залишається на цьому комп’ютері. Після перезапуску один раз знадобиться пароль."
+
+msgid "Remove"
+msgstr "Вилучити"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Add Fingerprint"
+msgstr "Додати відбиток"
+
+msgid "Remove this fingerprint?"
+msgstr "Вилучити цей відбиток?"
+
+msgid "Which finger do you want to add?"
+msgstr "Який палець Ви хочете додати?"
+
+msgid "Continue"
+msgstr "Продовжити"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "Не вдалося додати відбиток"
+
+msgid "Swipe your finger across the reader"
+msgstr "Проведіть пальцем по сканеру"
+
+msgid "Place your finger on the reader"
+msgstr "Прикладіть палець до сканера"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Це Ваш власний відбиток. Порожніх ділянок ще бракує."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Цей сканер не передає відбиток. Малюнок показує хід додавання, а не Ваш власний відбиток."
+
+msgid "This finger is already set up."
+msgstr "Цей палець уже налаштовано."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "У сканері більше немає місця. Спочатку вилучіть один із відбитків."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Проводьте повільно й рівномірно, щоразу трохи далі вбік."
+
+msgid "Let’s make sure it works"
+msgstr "Перевірмо, чи все працює"
+
+msgid "Recognized"
+msgstr "Розпізнано"
+
+msgid "Not recognized. Try once more."
+msgstr "Не розпізнано. Спробуйте ще раз."
+
+msgid "Some parts weren’t recognized"
+msgstr "Деякі ділянки не розпізнано"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Почніть спочатку, щоб відбиток працював за будь-якого дотику до сканера."
+
+msgid "Start Over"
+msgstr "Почати спочатку"
+
+msgid "Keep It Anyway"
+msgstr "Усе одно залишити"
+
+msgid "Your fingerprint is ready"
+msgstr "Ваш відбиток готовий"
+
+msgid "Every part was recognized."
+msgstr "Усі ділянки розпізнано."
+
+msgid "Add Another Finger"
+msgstr "Додати інший палець"

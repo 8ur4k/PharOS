@@ -1,0 +1,10 @@
+#%PAM-1.0
+# Whoever answers with nothing is asked for a finger instead; the desktop does that by itself (touch.js).
+# Everywhere else, on the lock screen too, the order of the system stays.
+auth       required     pam_env.so
+auth       sufficient   pam_unix.so nullok
+auth       sufficient   pam_fprintd.so
+auth       required     pam_deny.so
+account    include      system-auth
+password   include      system-auth
+session    include      system-auth

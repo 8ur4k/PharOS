@@ -388,3 +388,153 @@ msgstr "Klipek vágása és szerkesztése"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "videó;szerkesztés;vágás;rövidítés;klip;replay;"
+
+msgid "Left little finger"
+msgstr "Bal kisujj"
+
+msgid "Left ring finger"
+msgstr "Bal gyűrűsujj"
+
+msgid "Left middle finger"
+msgstr "Bal középső ujj"
+
+msgid "Left index finger"
+msgstr "Bal mutatóujj"
+
+msgid "Left thumb"
+msgstr "Bal hüvelykujj"
+
+msgid "Right thumb"
+msgstr "Jobb hüvelykujj"
+
+msgid "Right index finger"
+msgstr "Jobb mutatóujj"
+
+msgid "Right middle finger"
+msgstr "Jobb középső ujj"
+
+msgid "Right ring finger"
+msgstr "Jobb gyűrűsujj"
+
+msgid "Right little finger"
+msgstr "Jobb kisujj"
+
+msgid "Use the middle of your finger."
+msgstr "Használja az ujja közepét."
+
+msgid "Use the tip of your finger."
+msgstr "Használja az ujja hegyét."
+
+msgid "Use the left edge of your finger."
+msgstr "Használja az ujja bal szélét."
+
+msgid "Use the right edge of your finger."
+msgstr "Használja az ujja jobb szélét."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Az érintés nem volt tiszta. Próbálja újra."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Vigye az ujját az olvasó közepére."
+
+msgid "Lift your finger and try again."
+msgstr "Emelje fel az ujját, és próbálja újra."
+
+msgid "Fingerprint"
+msgstr "Ujjlenyomat"
+
+msgid "Swipe more slowly."
+msgstr "Húzza lassabban."
+
+msgid "Set a password first"
+msgstr "Előbb állítson be jelszót"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Az ujjlenyomat a jelszót helyettesíti, ezért a fiókjának szüksége van jelszóra."
+
+msgid "Open Settings"
+msgstr "Beállítások megnyitása"
+
+msgid "Set Up"
+msgstr "Beállítás"
+
+msgid "Set Up Later"
+msgstr "Beállítás később"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Oldja fel a képernyőt, és hagyja jóvá a módosításokat egy érintéssel a jelszó helyett."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Az ujjlenyomata ezen a számítógépen marad. Újraindítás után egyszer szükség van a jelszóra."
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Done"
+msgstr "Kész"
+
+msgid "Add Fingerprint"
+msgstr "Ujjlenyomat hozzáadása"
+
+msgid "Remove this fingerprint?"
+msgstr "Eltávolítja ezt az ujjlenyomatot?"
+
+msgid "Which finger do you want to add?"
+msgstr "Melyik ujját szeretné hozzáadni?"
+
+msgid "Continue"
+msgstr "Folytatás"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "Az ujjlenyomatot nem sikerült hozzáadni"
+
+msgid "Swipe your finger across the reader"
+msgstr "Húzza végig az ujját az olvasón"
+
+msgid "Place your finger on the reader"
+msgstr "Helyezze az ujját az olvasóra"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Ez a saját ujjlenyomata. Az üres részek még hiányoznak."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Ez az olvasó magának tartja meg a lenyomatot. A kép azt mutatja, hol tart, nem a saját lenyomatát."
+
+msgid "This finger is already set up."
+msgstr "Ez az ujj már be van állítva."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "Az olvasóban nincs több hely. Előbb távolítson el egy ujjlenyomatot."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Húzza lassan és egyenletesen, minden alkalommal kicsit oldalabbra."
+
+msgid "Let’s make sure it works"
+msgstr "Győződjünk meg róla, hogy működik"
+
+msgid "Recognized"
+msgstr "Felismerve"
+
+msgid "Not recognized. Try once more."
+msgstr "Nem ismerhető fel. Próbálja meg még egyszer."
+
+msgid "Some parts weren’t recognized"
+msgstr "Néhány rész nem volt felismerhető"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Kezdje elölről, hogy bárhogyan is érinti meg az olvasót, működjön."
+
+msgid "Start Over"
+msgstr "Újrakezdés"
+
+msgid "Keep It Anyway"
+msgstr "Megtartás mindenképp"
+
+msgid "Your fingerprint is ready"
+msgstr "Az ujjlenyomata készen áll"
+
+msgid "Every part was recognized."
+msgstr "Minden rész felismerhető volt."
+
+msgid "Add Another Finger"
+msgstr "Másik ujj hozzáadása"

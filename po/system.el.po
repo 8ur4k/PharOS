@@ -388,3 +388,153 @@ msgstr "Κοπή και επεξεργασία κλιπ"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "βίντεο;επεξεργασία;κοπή;σύντμηση;κλιπ;replay;"
+
+msgid "Left little finger"
+msgstr "Αριστερό μικρό δάχτυλο"
+
+msgid "Left ring finger"
+msgstr "Αριστερός παράμεσος"
+
+msgid "Left middle finger"
+msgstr "Αριστερός μέσος"
+
+msgid "Left index finger"
+msgstr "Αριστερός δείκτης"
+
+msgid "Left thumb"
+msgstr "Αριστερός αντίχειρας"
+
+msgid "Right thumb"
+msgstr "Δεξιός αντίχειρας"
+
+msgid "Right index finger"
+msgstr "Δεξιός δείκτης"
+
+msgid "Right middle finger"
+msgstr "Δεξιός μέσος"
+
+msgid "Right ring finger"
+msgstr "Δεξιός παράμεσος"
+
+msgid "Right little finger"
+msgstr "Δεξί μικρό δάχτυλο"
+
+msgid "Use the middle of your finger."
+msgstr "Χρησιμοποιήστε το κέντρο του δαχτύλου σας."
+
+msgid "Use the tip of your finger."
+msgstr "Χρησιμοποιήστε την άκρη του δαχτύλου σας."
+
+msgid "Use the left edge of your finger."
+msgstr "Χρησιμοποιήστε την αριστερή πλευρά του δαχτύλου σας."
+
+msgid "Use the right edge of your finger."
+msgstr "Χρησιμοποιήστε τη δεξιά πλευρά του δαχτύλου σας."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Το άγγιγμα δεν ήταν καθαρό. Δοκιμάστε ξανά."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Μετακινήστε το δάχτυλό σας στο κέντρο του αναγνώστη."
+
+msgid "Lift your finger and try again."
+msgstr "Σηκώστε το δάχτυλό σας και δοκιμάστε ξανά."
+
+msgid "Fingerprint"
+msgstr "Δακτυλικό αποτύπωμα"
+
+msgid "Swipe more slowly."
+msgstr "Σύρετε πιο αργά."
+
+msgid "Set a password first"
+msgstr "Ορίστε πρώτα ένα συνθηματικό"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Το αποτύπωμα αντικαθιστά το συνθηματικό σας, επομένως ο λογαριασμός σας χρειάζεται ένα."
+
+msgid "Open Settings"
+msgstr "Άνοιγμα Ρυθμίσεων"
+
+msgid "Set Up"
+msgstr "Διαμόρφωση"
+
+msgid "Set Up Later"
+msgstr "Διαμόρφωση αργότερα"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Ξεκλειδώστε την οθόνη και επιβεβαιώστε αλλαγές με ένα άγγιγμα αντί για το συνθηματικό σας."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Το αποτύπωμά σας παραμένει σε αυτόν τον υπολογιστή. Μετά από επανεκκίνηση, χρειάζεστε μία φορά το συνθηματικό σας."
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgid "Done"
+msgstr "Τέλος"
+
+msgid "Add Fingerprint"
+msgstr "Προσθήκη αποτυπώματος"
+
+msgid "Remove this fingerprint?"
+msgstr "Αφαίρεση αυτού του αποτυπώματος;"
+
+msgid "Which finger do you want to add?"
+msgstr "Ποιο δάχτυλο θέλετε να προσθέσετε;"
+
+msgid "Continue"
+msgstr "Συνέχεια"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "Δεν ήταν δυνατή η προσθήκη του αποτυπώματος"
+
+msgid "Swipe your finger across the reader"
+msgstr "Σύρετε το δάχτυλό σας πάνω στον αναγνώστη"
+
+msgid "Place your finger on the reader"
+msgstr "Τοποθετήστε το δάχτυλό σας στον αναγνώστη"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Αυτό είναι το δικό σας αποτύπωμα. Τα κενά σημεία λείπουν ακόμη."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Αυτός ο αναγνώστης κρατά το αποτύπωμα για τον εαυτό του. Η εικόνα δείχνει την πρόοδό σας, όχι το δικό σας αποτύπωμα."
+
+msgid "This finger is already set up."
+msgstr "Αυτό το δάχτυλο έχει ήδη διαμορφωθεί."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "Δεν υπάρχει άλλος χώρος στον αναγνώστη. Αφαιρέστε πρώτα ένα αποτύπωμα."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Σύρετε αργά και ομοιόμορφα, κάθε φορά λίγο πιο πλάγια."
+
+msgid "Let’s make sure it works"
+msgstr "Ας βεβαιωθούμε ότι λειτουργεί"
+
+msgid "Recognized"
+msgstr "Αναγνωρίστηκε"
+
+msgid "Not recognized. Try once more."
+msgstr "Δεν αναγνωρίστηκε. Δοκιμάστε άλλη μία φορά."
+
+msgid "Some parts weren’t recognized"
+msgstr "Ορισμένα σημεία δεν αναγνωρίστηκαν"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Ξεκινήστε από την αρχή, ώστε να λειτουργεί όπως κι αν αγγίζετε τον αναγνώστη."
+
+msgid "Start Over"
+msgstr "Έναρξη από την αρχή"
+
+msgid "Keep It Anyway"
+msgstr "Διατήρηση παρ’ όλα αυτά"
+
+msgid "Your fingerprint is ready"
+msgstr "Το αποτύπωμά σας είναι έτοιμο"
+
+msgid "Every part was recognized."
+msgstr "Όλα τα σημεία αναγνωρίστηκαν."
+
+msgid "Add Another Finger"
+msgstr "Προσθήκη άλλου δαχτύλου"

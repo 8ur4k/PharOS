@@ -1,0 +1,13 @@
+[Unit]
+Description=Offer to set up a fingerprint after the first login
+PartOf=graphical-session.target
+After=gnome-session-initialized.target
+ConditionPathExists=!%S/pharos/finger-asked
+# not while PharOS is only tried out from its installation disc
+ConditionKernelCommandLine=!rd.live.image
+
+[Service]
+ExecStart=/usr/bin/gjs -m /usr/share/pharos/finger/finger.js first
+
+[Install]
+WantedBy=gnome-session-initialized.target

@@ -1625,3 +1625,18 @@ msgstr "Partager la caméra"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "Les apps des autres ordinateurs peuvent utiliser la caméra de celui-ci, sauf lorsqu’il est verrouillé."
+
+msgid "Use Password…"
+msgstr "Utiliser le mot de passe…"
+
+msgid "Touch the fingerprint reader."
+msgstr "Touchez le lecteur d’empreintes."
+
+msgid "Not recognized. Try once more."
+msgstr "Non reconnu. Essayez encore une fois."
+
+msgid "Fingerprint"
+msgstr "Empreinte digitale"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "Saisissez votre mot de passe pour modifier vos empreintes."

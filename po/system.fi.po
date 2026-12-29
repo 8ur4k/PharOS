@@ -388,3 +388,153 @@ msgstr "Leikkaa ja muokkaa leikkeitä"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;muokkaa;leikkaa;lyhennä;leike;replay;"
+
+msgid "Left little finger"
+msgstr "Vasen pikkusormi"
+
+msgid "Left ring finger"
+msgstr "Vasen nimetön"
+
+msgid "Left middle finger"
+msgstr "Vasen keskisormi"
+
+msgid "Left index finger"
+msgstr "Vasen etusormi"
+
+msgid "Left thumb"
+msgstr "Vasen peukalo"
+
+msgid "Right thumb"
+msgstr "Oikea peukalo"
+
+msgid "Right index finger"
+msgstr "Oikea etusormi"
+
+msgid "Right middle finger"
+msgstr "Oikea keskisormi"
+
+msgid "Right ring finger"
+msgstr "Oikea nimetön"
+
+msgid "Right little finger"
+msgstr "Oikea pikkusormi"
+
+msgid "Use the middle of your finger."
+msgstr "Käytä sormen keskiosaa."
+
+msgid "Use the tip of your finger."
+msgstr "Käytä sormen päätä."
+
+msgid "Use the left edge of your finger."
+msgstr "Käytä sormen vasenta reunaa."
+
+msgid "Use the right edge of your finger."
+msgstr "Käytä sormen oikeaa reunaa."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Kosketus ei ollut selvä. Yritä uudelleen."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Siirrä sormi lukijan keskelle."
+
+msgid "Lift your finger and try again."
+msgstr "Nosta sormi ja yritä uudelleen."
+
+msgid "Fingerprint"
+msgstr "Sormenjälki"
+
+msgid "Swipe more slowly."
+msgstr "Pyyhkäise hitaammin."
+
+msgid "Set a password first"
+msgstr "Aseta ensin salasana"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Sormenjälki korvaa salasanan, joten tilisi tarvitsee salasanan."
+
+msgid "Open Settings"
+msgstr "Avaa Asetukset"
+
+msgid "Set Up"
+msgstr "Ota käyttöön"
+
+msgid "Set Up Later"
+msgstr "Ota käyttöön myöhemmin"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Avaa näytön lukitus ja vahvista muutokset koskettamalla salasanan sijasta."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Sormenjälkesi pysyy tässä tietokoneessa. Uudelleenkäynnistyksen jälkeen tarvitset salasanaa kerran."
+
+msgid "Remove"
+msgstr "Poista"
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "Add Fingerprint"
+msgstr "Lisää sormenjälki"
+
+msgid "Remove this fingerprint?"
+msgstr "Poistetaanko tämä sormenjälki?"
+
+msgid "Which finger do you want to add?"
+msgstr "Minkä sormen haluat lisätä?"
+
+msgid "Continue"
+msgstr "Jatka"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "Sormenjälkeä ei voitu lisätä"
+
+msgid "Swipe your finger across the reader"
+msgstr "Pyyhkäise sormella lukijan yli"
+
+msgid "Place your finger on the reader"
+msgstr "Aseta sormi lukijalle"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Tämä on oma sormenjälkesi. Tyhjät kohdat puuttuvat vielä."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Tämä lukija pitää jäljen omana tietonaan. Kuva näyttää, miten pitkällä olet, ei omaa jälkeäsi."
+
+msgid "This finger is already set up."
+msgstr "Tämä sormi on jo otettu käyttöön."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "Lukijassa ei ole enää tilaa. Poista ensin jokin sormenjälki."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Pyyhkäise hitaasti ja tasaisesti, joka kerta hieman enemmän sivulta."
+
+msgid "Let’s make sure it works"
+msgstr "Varmistetaan, että se toimii"
+
+msgid "Recognized"
+msgstr "Tunnistettu"
+
+msgid "Not recognized. Try once more."
+msgstr "Ei tunnistettu. Yritä vielä kerran."
+
+msgid "Some parts weren’t recognized"
+msgstr "Joitakin kohtia ei tunnistettu"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Aloita alusta, jotta se toimii riippumatta siitä, miten kosketat lukijaa."
+
+msgid "Start Over"
+msgstr "Aloita alusta"
+
+msgid "Keep It Anyway"
+msgstr "Säilytä silti"
+
+msgid "Your fingerprint is ready"
+msgstr "Sormenjälkesi on valmis"
+
+msgid "Every part was recognized."
+msgstr "Kaikki kohdat tunnistettiin."
+
+msgid "Add Another Finger"
+msgstr "Lisää toinen sormi"

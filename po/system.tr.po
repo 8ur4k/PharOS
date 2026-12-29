@@ -388,3 +388,153 @@ msgstr "Klipleri kesin ve düzenleyin"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "video;düzenle;kes;kırp;klip;replay;"
+
+msgid "Left little finger"
+msgstr "Sol serçe parmak"
+
+msgid "Left ring finger"
+msgstr "Sol yüzük parmağı"
+
+msgid "Left middle finger"
+msgstr "Sol orta parmak"
+
+msgid "Left index finger"
+msgstr "Sol işaret parmağı"
+
+msgid "Left thumb"
+msgstr "Sol başparmak"
+
+msgid "Right thumb"
+msgstr "Sağ başparmak"
+
+msgid "Right index finger"
+msgstr "Sağ işaret parmağı"
+
+msgid "Right middle finger"
+msgstr "Sağ orta parmak"
+
+msgid "Right ring finger"
+msgstr "Sağ yüzük parmağı"
+
+msgid "Right little finger"
+msgstr "Sağ serçe parmak"
+
+msgid "Use the middle of your finger."
+msgstr "Parmağınızın ortasını kullanın."
+
+msgid "Use the tip of your finger."
+msgstr "Parmağınızın ucunu kullanın."
+
+msgid "Use the left edge of your finger."
+msgstr "Parmağınızın sol kenarını kullanın."
+
+msgid "Use the right edge of your finger."
+msgstr "Parmağınızın sağ kenarını kullanın."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Bu dokunuş net değildi. Yeniden deneyin."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Parmağınızı okuyucunun ortasına getirin."
+
+msgid "Lift your finger and try again."
+msgstr "Parmağınızı kaldırıp yeniden deneyin."
+
+msgid "Fingerprint"
+msgstr "Parmak İzi"
+
+msgid "Swipe more slowly."
+msgstr "Daha yavaş kaydırın."
+
+msgid "Set a password first"
+msgstr "Önce bir parola ayarlayın"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Parmak izi parolanızın yerini tutar, bu yüzden hesabınızın bir parolası olmalı."
+
+msgid "Open Settings"
+msgstr "Ayarlar’ı Aç"
+
+msgid "Set Up"
+msgstr "Ayarla"
+
+msgid "Set Up Later"
+msgstr "Daha Sonra Ayarla"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Ekranınızın kilidini parolanız yerine bir dokunuşla açın ve değişiklikleri bir dokunuşla onaylayın."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Parmak iziniz bu bilgisayarda kalır. Yeniden başlattıktan sonra parolanız bir kez gerekir."
+
+msgid "Remove"
+msgstr "Sil"
+
+msgid "Done"
+msgstr "Bitti"
+
+msgid "Add Fingerprint"
+msgstr "Parmak İzi Ekle"
+
+msgid "Remove this fingerprint?"
+msgstr "Bu parmak izi silinsin mi?"
+
+msgid "Which finger do you want to add?"
+msgstr "Hangi parmağı eklemek istiyorsunuz?"
+
+msgid "Continue"
+msgstr "Sürdür"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "Parmak izi eklenemedi"
+
+msgid "Swipe your finger across the reader"
+msgstr "Parmağınızı okuyucunun üzerinden kaydırın"
+
+msgid "Place your finger on the reader"
+msgstr "Parmağınızı okuyucuya koyun"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Bu sizin kendi parmak iziniz. Boş yerler henüz eksik."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Bu okuyucu parmak izinizi kendinde tutar. Resim kendi izinizi değil, ne kadar ilerlediğinizi gösterir."
+
+msgid "This finger is already set up."
+msgstr "Bu parmak zaten ayarlanmış."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "Okuyucuda yer kalmadı. Önce bir parmak izini silin."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Yavaşça ve eşit hızda, her seferinde biraz daha yana kaydırın."
+
+msgid "Let’s make sure it works"
+msgstr "Çalıştığından emin olalım"
+
+msgid "Recognized"
+msgstr "Tanındı"
+
+msgid "Not recognized. Try once more."
+msgstr "Tanınmadı. Bir kez daha deneyin."
+
+msgid "Some parts weren’t recognized"
+msgstr "Bazı yerler tanınmadı"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Okuyucuya nasıl dokunursanız dokunun çalışması için baştan başlayın."
+
+msgid "Start Over"
+msgstr "Baştan Başla"
+
+msgid "Keep It Anyway"
+msgstr "Yine de Kullan"
+
+msgid "Your fingerprint is ready"
+msgstr "Parmak iziniz hazır"
+
+msgid "Every part was recognized."
+msgstr "Her yeri tanındı."
+
+msgid "Add Another Finger"
+msgstr "Başka Parmak Ekle"

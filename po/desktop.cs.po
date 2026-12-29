@@ -1626,3 +1626,18 @@ msgstr "Sdílet kameru"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "Aplikace na ostatních počítačích mohou používat kameru tohoto počítače, pokud není uzamčený."
+
+msgid "Use Password…"
+msgstr "Použít heslo…"
+
+msgid "Touch the fingerprint reader."
+msgstr "Dotkněte se čtečky otisků prstů."
+
+msgid "Not recognized. Try once more."
+msgstr "Nerozpoznáno. Zkuste to ještě jednou."
+
+msgid "Fingerprint"
+msgstr "Otisk prstu"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "Chcete-li změnit otisky prstů, zadejte heslo."

@@ -388,3 +388,153 @@ msgstr "Couper et modifier des clips"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "vidéo;modifier;couper;raccourcir;clip;replay;"
+
+msgid "Left little finger"
+msgstr "Auriculaire gauche"
+
+msgid "Left ring finger"
+msgstr "Annulaire gauche"
+
+msgid "Left middle finger"
+msgstr "Majeur gauche"
+
+msgid "Left index finger"
+msgstr "Index gauche"
+
+msgid "Left thumb"
+msgstr "Pouce gauche"
+
+msgid "Right thumb"
+msgstr "Pouce droit"
+
+msgid "Right index finger"
+msgstr "Index droit"
+
+msgid "Right middle finger"
+msgstr "Majeur droit"
+
+msgid "Right ring finger"
+msgstr "Annulaire droit"
+
+msgid "Right little finger"
+msgstr "Auriculaire droit"
+
+msgid "Use the middle of your finger."
+msgstr "Utilisez le milieu de votre doigt."
+
+msgid "Use the tip of your finger."
+msgstr "Utilisez le bout de votre doigt."
+
+msgid "Use the left edge of your finger."
+msgstr "Utilisez le bord gauche de votre doigt."
+
+msgid "Use the right edge of your finger."
+msgstr "Utilisez le bord droit de votre doigt."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "Ce contact n’était pas net. Réessayez."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "Déplacez votre doigt vers le milieu du lecteur."
+
+msgid "Lift your finger and try again."
+msgstr "Levez votre doigt et réessayez."
+
+msgid "Fingerprint"
+msgstr "Empreinte digitale"
+
+msgid "Swipe more slowly."
+msgstr "Glissez plus lentement."
+
+msgid "Set a password first"
+msgstr "Définissez d’abord un mot de passe"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "Une empreinte remplace votre mot de passe, votre compte doit donc en avoir un."
+
+msgid "Open Settings"
+msgstr "Ouvrir Réglages"
+
+msgid "Set Up"
+msgstr "Configurer"
+
+msgid "Set Up Later"
+msgstr "Configurer plus tard"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "Déverrouillez l’écran et confirmez les modifications d’un simple toucher, sans votre mot de passe."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "Votre empreinte reste sur cet ordinateur. Après un redémarrage, votre mot de passe est requis une fois."
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Done"
+msgstr "Terminé"
+
+msgid "Add Fingerprint"
+msgstr "Ajouter une empreinte"
+
+msgid "Remove this fingerprint?"
+msgstr "Supprimer cette empreinte ?"
+
+msgid "Which finger do you want to add?"
+msgstr "Quel doigt voulez-vous ajouter ?"
+
+msgid "Continue"
+msgstr "Continuer"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "Impossible d’ajouter l’empreinte"
+
+msgid "Swipe your finger across the reader"
+msgstr "Glissez votre doigt sur le lecteur"
+
+msgid "Place your finger on the reader"
+msgstr "Placez votre doigt sur le lecteur"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "Voici votre propre empreinte. Les parties vides manquent encore."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "Ce lecteur garde votre empreinte pour lui. L’image montre votre progression, pas votre propre empreinte."
+
+msgid "This finger is already set up."
+msgstr "Ce doigt est déjà configuré."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "Le lecteur est plein. Supprimez d’abord une empreinte."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "Glissez lentement et régulièrement, un peu plus sur le côté à chaque fois."
+
+msgid "Let’s make sure it works"
+msgstr "Vérifions que cela fonctionne"
+
+msgid "Recognized"
+msgstr "Reconnu"
+
+msgid "Not recognized. Try once more."
+msgstr "Non reconnu. Essayez encore une fois."
+
+msgid "Some parts weren’t recognized"
+msgstr "Certaines parties n’ont pas été reconnues"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "Recommencez, pour que cela fonctionne quelle que soit votre façon de toucher le lecteur."
+
+msgid "Start Over"
+msgstr "Recommencer"
+
+msgid "Keep It Anyway"
+msgstr "Conserver quand même"
+
+msgid "Your fingerprint is ready"
+msgstr "Votre empreinte est prête"
+
+msgid "Every part was recognized."
+msgstr "Chaque partie a été reconnue."
+
+msgid "Add Another Finger"
+msgstr "Ajouter un autre doigt"

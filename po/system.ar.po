@@ -388,3 +388,153 @@ msgstr "قص المقاطع وتحريرها"
 
 msgid "video;edit;cut;trim;clip;replay;"
 msgstr "فيديو;تحرير;قص;تقصير;مقطع;replay;"
+
+msgid "Left little finger"
+msgstr "الخنصر الأيسر"
+
+msgid "Left ring finger"
+msgstr "البنصر الأيسر"
+
+msgid "Left middle finger"
+msgstr "الوسطى اليسرى"
+
+msgid "Left index finger"
+msgstr "السبابة اليسرى"
+
+msgid "Left thumb"
+msgstr "الإبهام الأيسر"
+
+msgid "Right thumb"
+msgstr "الإبهام الأيمن"
+
+msgid "Right index finger"
+msgstr "السبابة اليمنى"
+
+msgid "Right middle finger"
+msgstr "الوسطى اليمنى"
+
+msgid "Right ring finger"
+msgstr "البنصر الأيمن"
+
+msgid "Right little finger"
+msgstr "الخنصر الأيمن"
+
+msgid "Use the middle of your finger."
+msgstr "استخدم منتصف إصبعك."
+
+msgid "Use the tip of your finger."
+msgstr "استخدم طرف إصبعك."
+
+msgid "Use the left edge of your finger."
+msgstr "استخدم الحافة اليسرى لإصبعك."
+
+msgid "Use the right edge of your finger."
+msgstr "استخدم الحافة اليمنى لإصبعك."
+
+msgid "That touch wasn’t clear. Try again."
+msgstr "لم تكن اللمسة واضحة. حاول مرة أخرى."
+
+msgid "Move your finger to the middle of the reader."
+msgstr "حرّك إصبعك إلى منتصف القارئ."
+
+msgid "Lift your finger and try again."
+msgstr "ارفع إصبعك وحاول مرة أخرى."
+
+msgid "Fingerprint"
+msgstr "بصمة الإصبع"
+
+msgid "Swipe more slowly."
+msgstr "مرّر بسرعة أبطأ."
+
+msgid "Set a password first"
+msgstr "عيّن كلمة سر أولاً"
+
+msgid "A fingerprint takes the place of your password, so your account needs one."
+msgstr "تحل البصمة محل كلمة السر، لذلك يحتاج حسابك إلى كلمة سر."
+
+msgid "Open Settings"
+msgstr "فتح الإعدادات"
+
+msgid "Set Up"
+msgstr "إعداد"
+
+msgid "Set Up Later"
+msgstr "الإعداد لاحقًا"
+
+msgid "Unlock your screen and confirm changes with a touch instead of your password."
+msgstr "افتح قفل الشاشة وأكّد التغييرات بلمسة بدلاً من كلمة السر."
+
+msgid "Your fingerprint stays on this computer. After a restart, you need your password once."
+msgstr "تبقى بصمتك على هذا الكمبيوتر. بعد إعادة التشغيل، تحتاج إلى كلمة السر مرة واحدة."
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Add Fingerprint"
+msgstr "إضافة بصمة"
+
+msgid "Remove this fingerprint?"
+msgstr "هل تريد إزالة هذه البصمة؟"
+
+msgid "Which finger do you want to add?"
+msgstr "أي إصبع تريد إضافته؟"
+
+msgid "Continue"
+msgstr "متابعة"
+
+msgid "The fingerprint couldn’t be added"
+msgstr "تعذرت إضافة البصمة"
+
+msgid "Swipe your finger across the reader"
+msgstr "مرّر إصبعك على القارئ"
+
+msgid "Place your finger on the reader"
+msgstr "ضع إصبعك على القارئ"
+
+msgid "This is your own fingerprint. The empty parts are still missing."
+msgstr "هذه بصمتك أنت. الأجزاء الفارغة ما زالت ناقصة."
+
+msgid "This reader keeps your print to itself. The picture shows how far you have come, not your own print."
+msgstr "يحتفظ هذا القارئ ببصمتك لنفسه. توضح الصورة مدى تقدمك، وليست بصمتك الفعلية."
+
+msgid "This finger is already set up."
+msgstr "تم إعداد هذا الإصبع من قبل."
+
+msgid "The reader has no room left. Remove a fingerprint first."
+msgstr "لم تعد هناك مساحة في القارئ. أزل بصمة أولاً."
+
+msgid "Swipe slowly and evenly, a little further to one side each time."
+msgstr "مرّر ببطء وبسرعة ثابتة، وإلى الجانب قليلاً في كل مرة."
+
+msgid "Let’s make sure it works"
+msgstr "لنتأكد من أنها تعمل"
+
+msgid "Recognized"
+msgstr "تم التعرف عليه"
+
+msgid "Not recognized. Try once more."
+msgstr "لم يتم التعرف عليه. حاول مرة أخرى."
+
+msgid "Some parts weren’t recognized"
+msgstr "لم يتم التعرف على بعض الأجزاء"
+
+msgid "Start over, so that it works however you touch the reader."
+msgstr "ابدأ من جديد لتعمل البصمة كيفما لمست القارئ."
+
+msgid "Start Over"
+msgstr "البدء من جديد"
+
+msgid "Keep It Anyway"
+msgstr "الاحتفاظ بها على أي حال"
+
+msgid "Your fingerprint is ready"
+msgstr "بصمتك جاهزة"
+
+msgid "Every part was recognized."
+msgstr "تم التعرف على كل الأجزاء."
+
+msgid "Add Another Finger"
+msgstr "إضافة إصبع آخر"

@@ -1626,3 +1626,18 @@ msgstr "Общий доступ к камере"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "Приложения на других компьютерах могут использовать камеру этого компьютера, если он не заблокирован."
+
+msgid "Use Password…"
+msgstr "Использовать пароль…"
+
+msgid "Touch the fingerprint reader."
+msgstr "Коснитесь сканера отпечатков."
+
+msgid "Not recognized. Try once more."
+msgstr "Не распознано. Попробуйте ещё раз."
+
+msgid "Fingerprint"
+msgstr "Отпечаток пальца"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "Введите пароль, чтобы изменить отпечатки."

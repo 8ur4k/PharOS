@@ -464,6 +464,28 @@ static void users_page(W page) {
     follow_me(row, password_shown);
 }
 
+/* "Fingerprint" opens our own window (finger.js) in place of GNOME's; GNOME does not notice what is done there */
+static void finger_shown(W tool, W result, void *row) {
+    g_subprocess_wait_finish(tool, result, NULL);
+    g_object_set(row, "secondary-label", g_subprocess_get_successful(tool) ? dgettext("gnome-control-center-2.0", "Enabled") : dgettext("gnome-control-center-2.0", "Disabled"), NULL);
+    gtk_widget_set_sensitive(row, 1);
+    g_object_unref(tool); g_object_unref(row);
+}
+static void finger_opened(W row) {
+    W tool = g_subprocess_new(0, NULL, "gjs", "-m", "/usr/share/pharos/finger/finger.js", NULL);
+    if (!tool) return;
+    gtk_widget_set_sensitive(row, 0);
+    g_subprocess_wait_async(tool, NULL, finger_shown, g_object_ref(row));
+}
+static void user_page(W page) {
+    W finger = find(page, NULL, "fingerprint_row");
+    take_out(find(page, NULL, "auto_login_row"));
+    if (!finger) return;
+    RENAME(finger, "Fingerprint");
+    g_signal_handlers_disconnect_matched(finger, 1, g_signal_lookup("activated", adw_action_row_get_type()), 0, NULL, NULL, NULL);
+    ON(finger, "activated", finger_opened, NULL);
+}
+
 /* ---- Settings: the window */
 static int reopen(void *bar) {
     if (!gtk_search_bar_get_search_mode(bar)) gtk_search_bar_set_search_mode(bar, 1);
@@ -883,7 +905,7 @@ void gtk_widget_init_template(W widget) {
             g_object_set(widget, "content-width", 460, NULL);
         }
         else if (is(widget, "CcSystemPanel")) general_panel(widget);
-        else if (is(widget, "CcUserPage")) take_out(find(widget, NULL, "auto_login_row"));
+        else if (is(widget, "CcUserPage")) user_page(widget);
         else if (is(widget, "CcUsersPage")) users_page(widget);
         else if (is(widget, "CcAboutPage")) about_page(widget);
         else if (is(widget, "CcRegionPage")) RENAME(widget, "Language & Region");

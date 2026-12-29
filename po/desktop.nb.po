@@ -1625,3 +1625,18 @@ msgstr "Del kamera"
 
 msgid "Apps on the other computers can use the camera of this one, except while it is locked."
 msgstr "Apper på de andre datamaskinene kan bruke kameraet på denne, unntatt når den er låst."
+
+msgid "Use Password…"
+msgstr "Bruk passord…"
+
+msgid "Touch the fingerprint reader."
+msgstr "Berør fingeravtrykksleseren."
+
+msgid "Not recognized. Try once more."
+msgstr "Ikke gjenkjent. Prøv en gang til."
+
+msgid "Fingerprint"
+msgstr "Fingeravtrykk"
+
+msgid "Enter your password to change your fingerprints."
+msgstr "Skriv inn passordet for å endre fingeravtrykkene."
