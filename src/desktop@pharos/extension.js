@@ -11,6 +11,7 @@ import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extension
 import * as Background from 'resource:///org/gnome/shell/ui/background.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {WindowDimmer} from 'resource:///org/gnome/shell/ui/windowManager.js';
+import {Workspace} from 'resource:///org/gnome/shell/ui/workspace.js';
 
 import {Connect} from './connect.js';
 import {Desktop} from './desktop.js';
@@ -25,7 +26,7 @@ import {Plates} from './plates.js';
 import {Shortcuts} from './shortcuts.js';
 import {Spotlight} from './spotlight.js';
 import {Touches} from './touch.js';
-import {Signals, dropKeyboard, ownPicture, privacy, run} from './util.js';
+import {Signals, dropKeyboard, isRemnant, ownPicture, privacy, run} from './util.js';
 import {Windows} from './windows.js';
 
 const APPS = 'toggle-application-view';
@@ -146,6 +147,16 @@ export default class PharosDesktop extends Extension {
         Main.layoutManager.overviewGroup.insert_child_at_index(this._melt, 0);
         this._melt.show();
 
+        // what is left of a window that was put away is neither an app nor something for the overview
+        this._inject = new InjectionManager();
+        this._inject.overrideMethod(Shell.AppSystem.prototype, 'get_running', original => function () {
+            return original.call(this).filter(app => !app.is_window_backed() || !app.get_windows().every(isRemnant));
+        });
+        // one that comes while the overview is open has no name and picture yet either
+        this._inject.overrideMethod(Workspace.prototype, '_isOverviewWindow', original => function (win) {
+            return original.call(this, win) && (this.mapped || !isRemnant(win));
+        });
+
         this._settings = this.getSettings();
         this._plates = new Plates(this.dir, this._settings);
         this._dock = new Dock(this._settings, () => run('gnome-control-center', 'multitasking'));
@@ -181,7 +192,6 @@ export default class PharosDesktop extends Extension {
         this._touches = new Touches();
 
         // The step back behind a dialog: full strength turns light glass to mud.
-        this._inject = new InjectionManager();
         const self = this;
         this._inject.overrideMethod(WindowDimmer.prototype, 'setDimmed', original => function (dimmed, animate) {
             original.call(this, dimmed, animate);

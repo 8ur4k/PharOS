@@ -279,7 +279,7 @@ class PharosDockAppItem extends Item {
             else if (wins.length)
                 menu.addAction(_('Show'), () => wins.forEach(w => w.unminimize()));
             if (!this.fixed)
-                menu.addAction(_('Quit'), () => app.request_quit());
+                menu.addAction(_('Quit'), () => this.dock.windows.quit(app));
         } else {
             menu.addAction(_('Open'), () => this._activate(Clutter.BUTTON_PRIMARY));
         }
@@ -582,6 +582,11 @@ export class Dock {
         const sys = Shell.AppSystem.get_default(), favs = AppFavorites.getAppFavorites();
         this._signals.on(sys, 'app-state-changed', () => this.refresh());
         this._signals.on(sys, 'installed-changed', () => this.refresh());
+        // a window without an app counts only from its first picture on
+        this._signals.on(global.window_manager, 'map', (_wm, {meta_window: win}) => {
+            if (Shell.WindowTracker.get_default().get_window_app(win)?.is_window_backed())
+                this.refresh();
+        });
         this._signals.on(favs, 'changed', () => this.refresh());
         this._signals.on(lm, 'monitors-changed', () => this.place());
         this._signals.on(St.ThemeContext.get_for_stage(global.stage), 'notify::scale-factor', () => {

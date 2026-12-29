@@ -13,7 +13,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {CONNECT, listen} from './link.js';
 import {Board} from './mixer.js';
-import {appOf, family, run} from './util.js';
+import {appOf, end, family} from './util.js';
 
 const {CENTER} = Clutter.ActorAlign;
 const {VERTICAL} = Clutter.Orientation;
@@ -39,18 +39,6 @@ function words(style_class) {
     const label = new St.Label({style_class, x_expand: true, y_align: CENTER});
     label.clutter_text.ellipsize = Pango.EllipsizeMode.END;
     return label;
-}
-
-function end({app, pid}) {
-    if (app?.get_app_info().has_key('X-Flatpak')) {
-        run('systemctl', '--user', 'stop', `app-flatpak-${app.get_id().replace(/\.desktop$/, '').replaceAll('-', '\\x2d')}-*.scope`);
-        return;
-    }
-    // the sound is often in the hands of a helper, which would only be started again
-    const line = family(pid), stranger = line.findIndex(({name}) => name !== line[0].name);
-    const main = line.at(stranger < 0 ? -1 : stranger - 1);
-    if (main)
-        run('kill', `${main.pid}`);
 }
 
 export class Recorders {
@@ -198,10 +186,10 @@ export class Recorders {
         if (app?.get_n_windows())
             app.request_quit();
         else
-            end(user);
+            end(app, pid);
         GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, PATIENCE, () => {
             if (!app?.get_n_windows() && family(pid).length)
-                end(user);
+                end(app, pid);
             if (!this._gone)
                 this._draw();
             this._look();

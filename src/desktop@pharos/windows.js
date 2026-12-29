@@ -11,7 +11,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
 import {WindowAttentionHandler} from 'resource:///org/gnome/shell/ui/windowAttentionHandler.js';
 
-import {Signals, findApp, kindOf, visibleWindows} from './util.js';
+import {Signals, findApp, kindOf, quit, visibleWindows} from './util.js';
 
 const FOCUS = '/run/pharos/focus';
 const LETTER = {terminal: 't', files: 'f', browser: 'b', editor: 'b', plain: 'p'};
@@ -126,7 +126,7 @@ export class Windows {
         if (app.get_id() === FILES)
             app.get_windows().forEach(w => w.delete(global.get_current_time()));
         else
-            app.request_quit();
+            quit(app);
     }
 
     zoom(win) {

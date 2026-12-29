@@ -62,6 +62,8 @@ export function run(...argv) {
     }
 }
 
+const PATIENCE = 5000;     // ms an app gets to leave after Quit
+
 let keyboard = null;
 const MODIFIERS = {ctrl: Clutter.KEY_Control_L, shift: Clutter.KEY_Shift_L, alt: Clutter.KEY_Alt_L};
 
@@ -119,6 +121,20 @@ export function family(pid) {
     return line;
 }
 
+// the group of programs the system started this one in; nothing once it has ended
+function unitOf(pid) {
+    try {
+        return new TextDecoder().decode(GLib.file_get_contents(`/proc/${pid}/cgroup`)[1]).trim();
+    } catch {
+        return '';
+    }
+}
+
+function appOfUnit(unit) {
+    const id = /\/app-(?:[^-/]+-)?([^-/@]+)(?:-\d+\.scope|@[^/]*\.service)$/m.exec(unit)?.[1];
+    return id ? findApp(`${id.replace(/\\x(..)/g, (_all, hex) => String.fromCharCode(parseInt(hex, 16)))}.desktop`) : null;
+}
+
 // The app a program belongs to. id: what sound.lua calls it, the name of its desktop file or of the program. Else by its
 // windows, by the unit GNOME started it in (app-gnome-discord-1234.scope), and last by the name it gives itself.
 export function appOf(id, name, pid) {
@@ -128,15 +144,12 @@ export function appOf(id, name, pid) {
     const line = family(pid), tracker = Shell.WindowTracker.get_default();
     for (const {pid: one} of line) {
         const app = tracker.get_app_from_pid(one);
-        if (app)
+        if (app && !app.is_window_backed())
             return app;
     }
-    if (line.length) {
-        const unit = /\/app-(?:[^-/]+-)?([^-/@]+)(?:-\d+\.scope|@[^/]*\.service)$/m.exec(new TextDecoder().decode(GLib.file_get_contents(`/proc/${pid}/cgroup`)[1]))?.[1];
-        const app = unit && findApp(`${unit.replace(/\\x(..)/g, (_all, hex) => String.fromCharCode(parseInt(hex, 16)))}.desktop`);
-        if (app)
-            return app;
-    }
+    const started = appOfUnit(unitOf(pid));
+    if (started)
+        return started;
     const small = id.toLowerCase(), say = name.toLowerCase();
     const info = Shell.AppSystem.get_default().get_installed().find(i =>
         i.should_show() && (i.get_executable()?.split('/').pop().toLowerCase() === small || i.get_display_name().toLowerCase() === say));
@@ -144,6 +157,42 @@ export function appOf(id, name, pid) {
 }
 
 export const visibleWindows = app => app.get_windows().filter(w => !w.skip_taskbar);
+
+// What is left of a window an app has put away: no name and no picture, never on the screen. Discord does that.
+export const isRemnant = win => !win.get_wm_class() && !win.get_buffer_rect().width;
+
+// ends a program of an app that would go on without a window
+export function end(app, pid) {
+    if (app?.get_app_info()?.has_key('X-Flatpak')) {
+        run('systemctl', '--user', 'stop', `app-flatpak-${app.get_id().replace(/\.desktop$/, '').replaceAll('-', '\\x2d')}-*.scope`);
+        return;
+    }
+    // a helper alone would only be started again, so those that started it go too
+    const line = family(pid), unit = unitOf(pid);
+    const own = app && appOfUnit(unit) === app ? line.filter(one => unitOf(one.pid) === unit) : [];
+    const stranger = line.findIndex(({name}) => name !== line[0].name);
+    const pids = (own.length ? own : line.slice(0, stranger < 0 ? undefined : stranger).slice(-1)).map(one => `${one.pid}`);
+    if (pids.length)
+        run('kill', ...pids);
+}
+
+// First the app is asked, so that it can save or put a question; as long as it shows a window it is left alone. Some
+// only hide and go on. GNOME's own and ours finish what they are doing and leave by themselves.
+export function quit(app) {
+    const pids = new Set(app.get_windows().map(w => w.get_pid()));
+    app.request_quit();
+    if (/^org\.(gnome|pharos)\./.test(app.get_id()))
+        return;
+    GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, PATIENCE, () => {
+        const shown = global.display.list_all_windows().filter(w => !isRemnant(w)), tracker = Shell.WindowTracker.get_default();
+        if (shown.some(w => tracker.get_window_app(w) === app))
+            return;
+        for (const pid of pids) {
+            if (!shown.some(w => w.get_pid() === pid))
+                end(app, pid);
+        }
+    });
+}
 
 // Arabic runs from right to left, and so do rows of icons
 export const rtl = () => Clutter.get_default_text_direction() === Clutter.TextDirection.RTL;
