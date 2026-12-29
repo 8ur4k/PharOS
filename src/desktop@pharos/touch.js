@@ -31,13 +31,7 @@ class Touch {
         this._icon = new St.Icon({icon_name: 'auth-fingerprint-symbolic', style_class: 'pharos-touch', visible: false});
         const entry = dialog._passwordEntry;
         entry.get_parent().insert_child_below(this._icon, entry);
-        this._other = dialog.addButton({label: _('Use Password…'), action: () => {
-            this._finger = false;
-            dialog._errorMessageLabel.hide();
-            dialog._infoMessageLabel.hide();
-            dialog._nullMessageLabel.show();
-            dialog._initiateSession();
-        }});
+        this._other = dialog.addButton({label: _('Use Password…'), action: () => this._password()});
         this._other.hide();
         for (const name of ['Request', 'Completed', 'ShowError', 'ShowInfo']) {
             const stock = dialog[`_onSession${name}`];
@@ -56,6 +50,15 @@ class Touch {
         this._touch = touch;
         this._icon.visible = this._other.visible = touch;
         this._dialog._okButton.visible = !touch;
+    }
+
+    _password() {
+        const dialog = this._dialog;
+        this._finger = false;
+        dialog._errorMessageLabel.hide();
+        dialog._infoMessageLabel.hide();
+        dialog._nullMessageLabel.show();
+        dialog._initiateSession();
     }
 
     async Request(stock, session, ...args) {
@@ -92,8 +95,9 @@ class Touch {
     // after three wrong touches, or half a minute without one, the password it is
     Completed(stock, session, gained) {
         if (this._touch && !gained)
-            this._finger = false;
-        stock(session, gained);
+            this._password();
+        else
+            stock(session, gained);
     }
 }
 

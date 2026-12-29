@@ -28,7 +28,7 @@ class ChipError(Exception):
 
 
 def awake():
-    """the SMC tells whether the chip has heard wake.py"""
+    """the SMC tells whether the chip has heard pharos-wake"""
     with open('/dev/smc', 'r+b', buffering=0) as f:
         said = bytearray(struct.pack('<II32x', int.from_bytes(b'EFMS'), 1))
         fcntl.ioctl(f, 3 << 30 | len(said) << 16 | ord('S') << 8 | 1, said)

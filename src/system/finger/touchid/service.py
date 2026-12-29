@@ -1,16 +1,18 @@
 """Touch ID for the computer: speaks on the bus as net.reactivated.Fprint, as fprintd does for other readers, so whatever
 asks for a finger (lock screen, password dialog, sudo, Settings) needs to know nothing of a T2. Two signals are
 new: "Progress", after each touch how much of the finger the chip has, from 0 to 1, and "Known", the account and the name of
-a finger that is refused because it is there already. It runs while somebody needs
-the reader and ends half a minute later. The chip compares the fingers; here only their names are known."""
+a finger that is refused because it is there already. Opening the account in the chip takes a second, so it stays open and
+the service with it; without one the service ends after half a minute.
+The chip compares the fingers; here only their names are known."""
 import json
 import os
 import pwd
+import signal
 import subprocess
 import sys
 import threading
 
-from gi.repository import Gio, GLib
+from gi.repository import Gio, GLib, GLibUnix
 
 from chip import Account, Chip, ChipError
 from reader import LINK, OURS, Reader, ReaderError
@@ -145,6 +147,7 @@ class Service:
         self._bus.signal_subscribe('org.freedesktop.login1', 'org.freedesktop.login1.Manager', 'PrepareForSleep',
                                    '/org/freedesktop/login1', None, Gio.DBusSignalFlags.NONE, self._sleeps)
         Gio.bus_own_name_on_connection(self._bus, NAME, Gio.BusNameOwnerFlags.NONE, None, lambda *_: self._loop.quit())
+        GLibUnix.signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, self._loop.quit)
         self._rest()
 
     def run(self):
@@ -178,7 +181,7 @@ class Service:
             call.return_value(said)
         except Refused as e:
             call.return_dbus_error(e.name, str(e))
-        except (ChipError, ReaderError, OSError, subprocess.CalledProcessError) as e:
+        except (ChipError, ReaderError, OSError, subprocess.CalledProcessError, GLib.Error) as e:
             print(f'{method}: {e}', file=sys.stderr, flush=True)
             call.return_dbus_error(f'{NAME}.Error.Internal', 'The reader does not answer')
 
@@ -186,13 +189,27 @@ class Service:
         self._bus.emit_signal(None, DEVICE, f'{NAME}.Device', name, GLib.Variant(form, what))
 
     def _rest(self, begin=True):
-        """ends the program once nobody has needed it for a while"""
+        """ends the program once nobody has needed it for a while and no account is open"""
         if self._end:
             GLib.source_remove(self._end)
-        self._end = GLib.timeout_add_seconds(30, self._loop.quit) if begin else 0
+        self._end = GLib.timeout_add_seconds(30, self._loop.quit) if begin and not self._session else 0
 
     def _sleeps(self, _bus, _sender, _path, _face, _name, args):
-        self._slept |= not args.unpack()[0]
+        if args.unpack()[0]:
+            self._slept = True
+        else:
+            threading.Thread(target=self._wakes, daemon=True).start()
+
+    def _wakes(self):
+        """ready again before somebody asks for a finger"""
+        with self._lock:
+            if self._holder or not self._session:
+                return
+            try:
+                self._open()
+            except (ChipError, ReaderError, OSError, subprocess.CalledProcessError) as e:
+                print(f'after sleep: {e}', file=sys.stderr, flush=True)
+            self._rest()
 
     def _allowed(self, sender, *actions):
         for action in actions:
@@ -363,6 +380,7 @@ class Service:
             raise Refused('InvalidFingername', 'No such finger')
         if finger in self._names.get(self._user, {}):
             raise Refused('FingerAlreadyEnrolled', 'This finger is there already')
+        self._close()       # a proof of now, not of this morning
         self._open()
         self._start('Enroll', self._enroll, finger)
 

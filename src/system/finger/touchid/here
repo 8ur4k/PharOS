@@ -1,0 +1,4 @@
+#!/usr/bin/sh
+# Is this a Mac with Touch ID behind a T2?
+read -r name < /sys/class/dmi/id/product_name || exit 1
+case $name in MacBookPro15,*|MacBookPro16,*|MacBookAir8,*|MacBookAir9,*) ;; *) exit 1;; esac

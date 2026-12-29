@@ -200,9 +200,11 @@ if [ -e "$sys/finger/pharos-finger.$(uname -m).so" ]; then
 else echo "WARNING: no pictures of fingerprints for $(uname -m)"; fi
 install -m644 "$sys/finger/polkit-1" /etc/pam.d/polkit-1
 if rpm -q --quiet t2linux-release; then
-  # Touch ID; at each start the generator looks whether this Mac has it
+  # Touch ID; at each start the generator looks whether this Mac has it. The boot screen makes the initial system anew.
   fresh "$sys/finger/touchid" $base/touchid
-  mv $base/touchid/pharos-{touchid,wake}.service $units/
+  mv $base/touchid/pharos-touchid.service $units/
+  dracut=/usr/lib/dracut/modules.d/90pharos-wake; rm -rf $dracut; mkdir $dracut
+  mv $base/touchid/{module-setup.sh,pharos-wake,pharos-wake.sh} $dracut/; rm $base/touchid/wake.c
   install -Dm755 $base/touchid/generator /usr/lib/systemd/system-generators/pharos-touchid; rm $base/touchid/generator
 fi
 
@@ -262,7 +264,7 @@ sed -i '/^[[:space:]]*\(Automatic\|Timed\)Login/d' /etc/gdm/custom.conf
 # last of all: a version that was only installed in part is offered again
 install -m644 "$src/version" $base/version; $lib/refresh
 if running; then
-  restorecon -R $data /usr/local/bin /usr/share/locale $exts $base $lib $units $user /usr/share/plymouth/themes /usr/share/icons /usr/share/pixmaps /usr/share/backgrounds /usr/share/applications /usr/share/dbus-1 /usr/share/polkit-1 /usr/lib/udev/rules.d /etc/dconf /etc/os-release /etc/pam.d /usr/lib/systemd/system-generators
+  restorecon -R $data /usr/local/bin /usr/share/locale $exts $base $lib $units $user /usr/share/plymouth/themes /usr/share/icons /usr/share/pixmaps /usr/share/backgrounds /usr/share/applications /usr/share/dbus-1 /usr/share/polkit-1 /usr/lib/udev/rules.d /etc/dconf /etc/os-release /etc/pam.d /usr/lib/systemd/system-generators /usr/lib/dracut/modules.d
   udevadm control --reload; udevadm trigger --sysname-match=rfkill
   systemctl daemon-reload; systemctl restart pharos-keys.service || echo "WARNING: the key daemon did not start"
   systemctl start pharos-dpi.socket; systemctl try-restart pharos-dpi.service || echo "WARNING: DPI Bypass did not start"

@@ -1,7 +1,3 @@
 #!/usr/bin/sh
 # At every start: a Mac with Touch ID behind a T2 gets our service in the place of fprintd.
-read -r name < /sys/class/dmi/id/product_name || exit 0
-case $name in MacBookPro15,*|MacBookPro16,*|MacBookAir8,*|MacBookAir9,*) ;; *) exit 0;; esac
-ln -s /etc/systemd/system/pharos-touchid.service "$2/fprintd.service"
-mkdir "$2/sysinit.target.wants"
-ln -s /etc/systemd/system/pharos-wake.service "$2/sysinit.target.wants/"
+! /usr/share/pharos/touchid/here || ln -s /etc/systemd/system/pharos-touchid.service "$2/fprintd.service"
