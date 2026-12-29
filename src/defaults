@@ -95,6 +95,7 @@ show-image-thumbnails='always'
 
 [org/gnome/shell]
 enabled-extensions=['desktop@pharos', 'login@pharos']
+favorite-apps=['google-chrome.desktop', 'org.gnome.Calendar.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.Calculator.desktop']
 
 [org/gnome/desktop/background]
 picture-uri='file:///usr/share/backgrounds/pharos/pharos-light.jpg'

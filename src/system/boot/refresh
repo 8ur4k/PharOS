@@ -54,18 +54,6 @@ if [ ! -e $own/.stamp ] || [ $from -nt $own/.stamp ] || [ $from -ot $own/.stamp 
   touch -r $from $own/.stamp; echo "names of apps refreshed"
 fi
 
-# A virtual machine stands still while Firefox takes the graphics card, the same reason as in "environment".
-line='pref("gfx.webrender.software", true);'
-for f in /usr/lib64/firefox/browser/defaults/preferences/{00,zz}-pharos.js; do
-  [ -e $f ] || continue
-  if systemd-detect-virt --quiet --vm; then grep -qxF "$line" $f || echo "$line" >> $f
-  else grep -vxF "$line" $f > $f.new; cmp -s $f $f.new && rm $f.new || mv $f.new $f; fi
-done
-
-# "About Firefox" names the distribution
-f=/usr/lib64/firefox/distribution/distribution.ini
-! grep -qs ' for Fedora$' $f || sed -i 's/ for Fedora$//' $f
-
 # Settings > About reads the logo from a fixed file
 for f in $(grep -aoE '/usr/share/[A-Za-z0-9/_.-]*logo[A-Za-z0-9_.-]*\.(svg|png)' /usr/bin/gnome-control-center 2>/dev/null | sort -u); do
   r=$(readlink -f "$f") && [ -f "$r" ] || continue

@@ -31,7 +31,7 @@ The name comes from the Pharos, the lighthouse of Alexandria.
 - **Heat map** of the inside of the computer, every part in its place from green to red, on models whose inside is known; elsewhere the temperatures as a list.
 - **Software Update** in Settings > General: new versions of PharOS and of the system underneath, checked and installed together.
 - **Boot, login and lock screens**: the name, standing still, until everything is loaded, then the lighthouse, whose beam opens the finished desktop.
-- **Matching parts**: icon theme, GTK 3 and 4 styles, Firefox style and terminal palette.
+- **Matching parts**: icon theme, GTK 3 and 4 styles and terminal palette.
 
 <p align="center"><img src="docs/images/icons.png" alt="Twelve icons from the PharOS icon theme"></p>
 
@@ -65,7 +65,7 @@ This is a personal project at an early stage.
 3. Start the computer from the drive. On a PC press the key of its start menu right after switching it on (<kbd>Esc</kbd> on ASUS laptops, often <kbd>F12</kbd> elsewhere) and choose the drive; if the screen stays black, start again and take *Troubleshooting*, *basic graphics mode*. On a Mac hold <kbd>Option</kbd> while it starts and choose **EFI Boot**; a Mac with a T2 chip first needs *No Security* and *Allow booting from external media* in [Startup Security Utility](https://support.apple.com/102522).
 4. Look around, then open **Install PharOS**.
 
-The disc has a browser and the everyday apps. An office suite would not fit; LibreOffice is one click away in **Software**.
+The disc has the everyday apps. Google Chrome is the browser; PharOS fetches it from Google during the installation, or as soon as there is internet, because it may not be on the disc. An office suite would not fit; LibreOffice is one click away in **Software**.
 
 On a T2 Mac the Wi-Fi firmware belongs to Apple and is not on the disc. PharOS takes it from macOS when it starts from the USB drive, so do not erase macOS beforehand. If macOS is gone already, see the [t2linux guide](https://wiki.t2linux.org/guides/wifi-bluetooth/).
 
@@ -107,8 +107,9 @@ The version is in `src/version`. `release.sh` signs and publishes a release. A f
 | `src/system/connect/` | PharOS Connect, a system service |
 | `src/system/replay/` | Replay Buffer and the Video Editor |
 | `src/system/privacy/` | Screen Privacy, a library inside GNOME Shell |
+| `src/system/browser/` | Brings Google Chrome in place of Firefox |
 | `src/system/apps/` | Library that rearranges Settings and Files |
-| `src/firefox/`, `src/gtk-*`, `src/icons/` | Styles and icon theme |
+| `src/gtk-*`, `src/icons/` | Styles and icon theme |
 | `scss/` | Shell styles, on top of GNOME Shell's own Sass |
 | `po/` | Translations |
 | `languages.py`, `shortcuts.py` | Check of all languages, list of shortcuts for Settings |

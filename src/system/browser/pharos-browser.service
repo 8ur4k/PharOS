@@ -1,0 +1,21 @@
+[Unit]
+Description=Put Google Chrome in the place of Firefox
+Wants=network-online.target
+After=network-online.target
+# the installation disc keeps Firefox, its installer runs in it
+ConditionKernelCommandLine=!rd.live.image
+
+[Service]
+# the start of the computer does not wait for it
+Type=exec
+ExecStart=/usr/local/libexec/pharos/browser
+# only the script hears of a shutdown; it knows what must not be cut off
+KillMode=mixed
+# without the internet, or while Firefox is open, later
+Restart=on-failure
+RestartSec=60
+RestartSteps=5
+RestartMaxDelaySec=600
+
+[Install]
+WantedBy=multi-user.target

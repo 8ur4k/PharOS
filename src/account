@@ -52,13 +52,22 @@ fi
 [ -e "$conf/gtk-3.0/gtk.css" ] || link $base/gtk-3.0/gtk.css "$conf/gtk-3.0/gtk.css"
 link $base/terminal/PharOS.palette "$data/org.gnome.Ptyxis/palettes/PharOS.palette"
 
-# Firefox makes its folder when it is opened for the first time, so it is dressed at the next login
+# up to 0.10 Firefox wore a style of ours
 for profile in "$conf"/mozilla/firefox/*.default* "$HOME"/.mozilla/firefox/*.default*; do
-  [ -d "$profile" ] || continue
   for pair in userChrome.css:pharos.css userContent.css:pharos-pages.css; do
     css="$profile/chrome/${pair%%:*}"; name=${pair##*:}
-    link $base/firefox/$name "$profile/chrome/$name"
-    grep -qsF "url(\"$name\")" "$css" || { { echo "@import url(\"$name\");"; [ ! -e "$css" ] || cat "$css"; } > "$css.new" && mv -f "$css.new" "$css"; }
+    [ -L "$profile/chrome/$name" ] || continue
+    rm "$profile/chrome/$name"; sed -i "/^@import url(\"$name\");$/d" "$css"; [ -s "$css" ] || rm -f "$css"
   done
 done
+
+# Chrome takes the place of Firefox in the dock, also while it is still on its way; a Firefox of somebody's own stays
+if [ -e /etc/systemd/system/multi-user.target.wants/pharos-browser.service ] ||
+    ! ls {/usr/share,/var/lib/flatpak/exports/share,"$data/flatpak/exports/share"}/applications/org.mozilla.firefox.desktop 2>/dev/null | grep -q .; then
+  docked=$(dconf read /org/gnome/shell/favorite-apps)
+  case "$docked" in
+    *google-chrome.desktop*) ;;
+    *org.mozilla.firefox.desktop*) dconf write /org/gnome/shell/favorite-apps "${docked/org.mozilla.firefox.desktop/google-chrome.desktop}" ;;
+  esac
+fi
 exit 0
