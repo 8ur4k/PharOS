@@ -149,6 +149,7 @@ class Service:
         Gio.bus_own_name_on_connection(self._bus, NAME, Gio.BusNameOwnerFlags.NONE, None, lambda *_: self._loop.quit())
         GLibUnix.signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, self._loop.quit)
         self._rest()
+        self._prepare()
 
     def run(self):
         self._loop.run()
@@ -198,18 +199,21 @@ class Service:
         if args.unpack()[0]:
             self._slept = True
         else:
-            threading.Thread(target=self._wakes, daemon=True).start()
+            self._prepare()
 
-    def _wakes(self):
-        """ready again before somebody asks for a finger"""
-        with self._lock:
-            if self._holder or not self._session:
-                return
-            try:
-                self._open()
-            except (ChipError, ReaderError, OSError, subprocess.CalledProcessError) as e:
-                print(f'after sleep: {e}', file=sys.stderr, flush=True)
-            self._rest()
+    def _prepare(self):
+        """opens the account before somebody asks for a finger, so that no touch has to wait for it"""
+        def work():
+            with self._lock:
+                if self._holder or not self._names or (self._session and not self._slept):
+                    return
+                self._rest(False)
+                try:
+                    self._open()
+                except (ChipError, ReaderError, OSError, subprocess.CalledProcessError) as e:
+                    print(f'preparing: {e}', file=sys.stderr, flush=True)
+                self._rest()
+        threading.Thread(target=work, daemon=True).start()
 
     def _allowed(self, sender, *actions):
         for action in actions:
@@ -277,6 +281,7 @@ class Service:
         self._halt()
         Gio.bus_unwatch_name(self._watch)
         self._holder = self._user = self._watch = None
+        self._prepare()     # adding and removing close it
 
     def _open(self):
         """the chip forgets the conversation while the computer sleeps"""
