@@ -179,7 +179,9 @@ class Service:
                 finally:
                     if not self._holder:
                         self._rest()
-            call.return_value(said)
+                call.return_value(said)
+                if method == 'VerifyStart':     # PAM throws away what comes before the answer, and then nobody is asked for a finger
+                    self._look_out(*args)
         except Refused as e:
             call.return_dbus_error(e.name, str(e))
         except (ChipError, ReaderError, OSError, subprocess.CalledProcessError, GLib.Error) as e:
@@ -300,9 +302,11 @@ class Service:
             except (ChipError, OSError) as e:
                 print(f'closing: {e}', file=sys.stderr, flush=True)
 
-    def _start(self, kind, work, *args):
+    def _idle(self):
         if self._work:
             raise Refused('AlreadyInUse', 'The reader is at work')
+
+    def _start(self, kind, work, *args):
         self._stop.clear()
         self._kind = kind
         self._work = threading.Thread(target=self._do, args=(work, *args), daemon=True)
@@ -339,15 +343,22 @@ class Service:
         self._say(f'{self._kind}Status', '(sb)', f'{self._kind.lower()}-{what}', over)
 
     # ---- looking for a finger
-    def _VerifyStart(self, sender, finger):
-        self._held(sender)
+    def _wanted(self, finger):
         had = self._had(self._user)
         if finger in had:
             had = {finger: had[finger]}
         elif finger != 'any':
             raise Refused('NoEnrolledPrints', 'This finger is not known')
-        self._start('Verify', self._verify, {bytes.fromhex(f): name for name, f in had.items()})
+        return {bytes.fromhex(f): name for name, f in had.items()}
+
+    def _VerifyStart(self, sender, finger):
+        self._held(sender)
+        self._idle()
+        self._wanted(finger)
+
+    def _look_out(self, finger):
         self._say('VerifyFingerSelected', '(s)', finger)
+        self._start('Verify', self._verify, self._wanted(finger))
 
     def _VerifyStop(self, sender):
         self._end_of(sender, 'Verify')
@@ -385,6 +396,7 @@ class Service:
             raise Refused('InvalidFingername', 'No such finger')
         if finger in self._names.get(self._user, {}):
             raise Refused('FingerAlreadyEnrolled', 'This finger is there already')
+        self._idle()
         self._close()       # a proof of now, not of this morning
         self._open()
         self._start('Enroll', self._enroll, finger)
@@ -468,16 +480,14 @@ class Service:
         self._held(sender)
         if finger not in FINGERS:
             raise Refused('InvalidFingername', 'No such finger')
-        if self._work:
-            raise Refused('AlreadyInUse', 'The reader is at work')
+        self._idle()
         if finger not in self._had(self._user):
             raise Refused('NoEnrolledPrints', 'This finger is not known')
         self._remove(self._user, [finger])
 
     def _DeleteEnrolledFingers2(self, sender):
         self._held(sender)
-        if self._work:
-            raise Refused('AlreadyInUse', 'The reader is at work')
+        self._idle()
         self._remove(self._user, list(self._had(self._user)))
 
     def _DeleteEnrolledFingers(self, _sender, user):
