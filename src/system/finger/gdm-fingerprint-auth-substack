@@ -1,0 +1,7 @@
+#%PAM-1.0
+# The lock screen listens for a finger as long as it asks for one; the order of the system would end after half a minute.
+auth       required     pam_env.so
+auth       [success=done default=bad]   pam_fprintd.so timeout=-1
+auth       required     pam_deny.so
+password   include      fingerprint-auth
+password   required     pam_deny.so

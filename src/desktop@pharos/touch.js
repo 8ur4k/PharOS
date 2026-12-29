@@ -8,6 +8,7 @@ import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js'
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const FPRINT = 'net.reactivated.Fprint';
+const TRIES = 3;        // of pam_fprintd
 const call = async (path, face, method, args = null) =>
     (await Gio.DBus.system.call(FPRINT, path, face, method, args, null, Gio.DBusCallFlags.NONE, -1, null)).recursiveUnpack()[0];
 
@@ -28,6 +29,7 @@ class Touch {
         if (change)     // fprintd asks in English
             dialog.contentLayout.get_first_child().description = _('Enter your password to change your fingerprints.');
         this._finger = !change && enrolled();
+        this._wrong = 0;
         this._icon = new St.Icon({icon_name: 'auth-fingerprint-symbolic', style_class: 'pharos-touch', visible: false});
         const entry = dialog._passwordEntry;
         entry.get_parent().insert_child_below(this._icon, entry);
@@ -72,6 +74,7 @@ class Touch {
         }
         dialog._passwordEntry.hide();
         dialog._onSessionShowInfo(session);
+        this._since = GLib.get_monotonic_time();
         session.response('');
     }
 
@@ -89,15 +92,20 @@ class Touch {
     }
 
     ShowError(stock, session, text) {
+        if (this._touch)
+            this._wrong++;
         stock(session, this._touch ? _('Not recognized. Try once more.') : text);
     }
 
-    // after three wrong touches, or half a minute without one, the password it is
+    // PAM listens for half a minute only; the dialog goes on listening as long as it is there. After three wrong touches,
+    // or when the reader gives up at once, the password it is.
     Completed(stock, session, gained) {
-        if (this._touch && !gained)
-            this._password();
-        else
+        if (!this._touch || gained)
             stock(session, gained);
+        else if (this._wrong < TRIES && GLib.get_monotonic_time() - this._since > 5 * GLib.USEC_PER_SEC)
+            this._dialog._initiateSession();
+        else
+            this._password();
     }
 }
 

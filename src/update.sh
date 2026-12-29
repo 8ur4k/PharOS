@@ -198,7 +198,7 @@ if [ -e "$sys/finger/pharos-finger.$(uname -m).so" ]; then
   install -m755 "$sys/finger/pharos-finger.$(uname -m).so" $lib/pharos-finger.new; mv -f $lib/pharos-finger.new $lib/pharos-finger.so
   install -Dm644 "$sys/finger/90-pharos.conf" $units/fprintd.service.d/90-pharos.conf
 else echo "WARNING: no pictures of fingerprints for $(uname -m)"; fi
-install -m644 "$sys/finger/polkit-1" /etc/pam.d/polkit-1
+install -m644 "$sys/finger/polkit-1" "$sys/finger/gdm-fingerprint-auth-substack" /etc/pam.d/
 if rpm -q --quiet t2linux-release; then
   # Touch ID; at each start the generator looks whether this Mac has it. The boot screen makes the initial system anew.
   fresh "$sys/finger/touchid" $base/touchid
