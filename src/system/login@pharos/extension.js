@@ -11,7 +11,8 @@ import {followLight} from './ambient.js';
 import {stayAwake} from './awake.js';
 import {answerTouch} from './finger.js';
 import {Card, Clock, clockBox, places, sizeUp} from './front.js';
-import {Curtain, bridged, heard, quiet, say, state} from './opening.js';
+import {Curtain, bridged, heard, quiet, say, sayPointer, state} from './opening.js';
+import {frameKeys} from './keys.js';
 import {openPrivacy} from './privacy.js';
 import {Shore} from './scene.js';
 import {keepWallpaper} from './wall.js';
@@ -25,6 +26,7 @@ function arrange(dialog, m) {
     dialog.insert_child_above(bin, dialog._backgroundGroup);
     dialog._clock._time.hide();
     dialog._clock._date.hide();
+    dialog._clock._hint.hide();       // "Click or press a key": everybody knows
     dialog._clock.y_align = Clutter.ActorAlign.START;
     dialog._stack.translation_x = off;
     dialog._notificationsBox.translation_x = off;
@@ -43,6 +45,7 @@ function plain(dialog) {
     dialog._pharosClock = null;
     dialog._clock._time.show();
     dialog._clock._date.show();
+    dialog._clock._hint.show();
     dialog._stack.translation_x = dialog._stack.translation_y = 0;
     dialog._notificationsBox.translation_x = 0;
 }
@@ -50,6 +53,7 @@ function plain(dialog) {
 export default class PharOS extends Extension {
     enable() {
         this._inject = new InjectionManager();
+        this._plainKeys = frameKeys();
         this._lockScreen();
         if (!Main.sessionMode.isGreeter) {
             this.privacy = openPrivacy(this._inject);
@@ -94,6 +98,8 @@ export default class PharOS extends Extension {
         Main.layoutManager.uiGroup.remove_style_class_name('pharos-stage');
         this._inject.clear();
         this._inject = null;
+        this._plainKeys();
+        this._plainKeys = null;
         this.privacy?.destroy();
         this.privacy = null;
         this._awake?.();
@@ -232,6 +238,7 @@ export default class PharOS extends Extension {
         const back = () => {
             curtain?.destroy();
             curtain = wall = null;
+            global.backend.get_cursor_tracker().disconnectObject(self);
         };
         this._inject.overrideMethod(Proto, '_startSession', () => function (service) {
             self._quietReader();
@@ -249,6 +256,11 @@ export default class PharOS extends Extension {
             // back. The wallpaper loads until then.
             wall ??= curtain.wall(this._user?.get_uid());
             say('s');
+            // the pointer stays where it is when the desktop takes over
+            const tracker = global.backend.get_cursor_tracker();
+            tracker.disconnectObject(self);
+            tracker.connectObject('position-invalidated', sayPointer, self);
+            sayPointer();
             start();
         });
         this._inject.overrideMethod(Proto, '_loginScreenSessionActivated', original => function () {

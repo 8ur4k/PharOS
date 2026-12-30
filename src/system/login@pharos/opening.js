@@ -15,7 +15,7 @@ import {Beam, Pass} from './scene.js';
 import {wallpaper} from './wall.js';
 
 // Between the login screen and the desktop (see boot/bridge): s = a session starts, u = the desktop
-// shell is up, b = the light has uncovered the wallpaper, h = it had the screen for a moment, r = it is ready.
+// shell is up, b = the light has uncovered the wallpaper, h = it had the screen for a moment, r = it is ready, numbers = the pointer.
 const TALK = '/run/pharos/state', GLASS = 'desktop@pharos', ACTIVE = 1, FADE = 250;
 
 const wait = ms => new Promise(ok => GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, ms, ok));
@@ -33,6 +33,16 @@ export const say = what => {
 const paint = () => {
     const {width, height} = global.stage;
     global.stage.paint_to_content(new Mtk.Rectangle({x: 0, y: 0, width, height}), 1, null, Clutter.PaintFlag.NO_CURSORS);
+};
+
+// The pointer of the login screen, as parts of the whole width and height, and how the desktop puts its own there.
+export const sayPointer = () => {
+    const [x, y] = global.get_pointer();
+    say(` ${(x / global.stage.width).toFixed(5)},${(y / global.stage.height).toFixed(5)}`);
+};
+const placePointer = () => {
+    const [x, y] = heard().match(/[\d.]+,[\d.]+/g).at(-1).split(',');
+    global.stage.context.get_backend().get_default_seat().warp_pointer(Math.round(x * global.stage.width), Math.round(y * global.stage.height));
 };
 
 // Lies over everything, on every monitor.
@@ -198,6 +208,7 @@ async function settle(me) {
         }
         return had && !active;
     }, 6000);
+    placePointer();
     say('u');
     return gone;
 }
@@ -205,6 +216,7 @@ async function settle(me) {
 // asks for the screen and waits for it
 function ask(me) {
     const given = session(me, active => active, 3000);
+    placePointer();
     say('r');
     return given;
 }

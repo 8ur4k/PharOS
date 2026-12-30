@@ -35,7 +35,6 @@ stage { color: $ink; }
   .system-status-icon { icon-size: 15px; padding: 0; margin: 0 3px; }
   .pharos-bar-logo { icon-size: 17px; margin: 0 2px; }
   .pharos-bar-app { font-weight: 700; }
-  .pharos-keys StLabel { border: 1.5px solid; border-radius: 4px; padding: 1px 4px; font-size: 10.5px; font-weight: 700; }
   .panel-status-indicators-box, .panel-status-menu-box { spacing: 2px; }
 }
 @mixin bar($letters, $veil) {

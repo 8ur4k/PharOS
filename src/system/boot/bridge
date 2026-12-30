@@ -8,7 +8,7 @@ the bridge makes one only when the light has passed; it sets out after GDM's own
 If anything goes wrong the desktop gets the screen without waiting.
 
 /run/pharos/state: s = a session starts, b = the light has uncovered the wallpaper, u = the shell of the desktop is up,
-h = it had the screen for a moment, r = the desktop is ready (login@pharos/opening.js).
+h = it had the screen for a moment, r = the desktop is ready, numbers = where the pointer is (login@pharos/opening.js).
 """
 import fcntl, glob, os, select, time
 

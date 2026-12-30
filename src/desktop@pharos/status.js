@@ -34,15 +34,6 @@ export class Status {
         this._settings = settings;
         this._moved = [];            // signs taken out of the control centre's button
         this._bar = new Map();       // the buttons that stand in the bar, by the names of their controls
-        // the language of the keyboard in capitals and a frame, as on a Mac
-        this._keys = Main.panel.statusArea.keyboard;
-        this._keys._container.add_style_class_name('pharos-keys');
-        this._keys._container.connectObject('child-added', (_b, label) => {
-            const raise = () => (label.text = label.text.toUpperCase());
-            label.connect('notify::text', raise);
-            raise();
-        }, this);
-        this._keys._keymapChanged();
         quick._indicators.add_child(glyph);
         // the shell makes these parts a little after the start, all of them in one go
         quick._indicators.connectObject('child-added', (_b, child) => child !== glyph && this._soon(), this);
@@ -297,9 +288,6 @@ export class Status {
             this._laters.remove(this._later);
         this._control?.destroy();
         [...this._bar.keys()].forEach(id => this._remove(id));
-        this._keys._container.disconnectObject(this);
-        this._keys._container.remove_style_class_name('pharos-keys');
-        this._keys._keymapChanged();
         for (const part of this._moved) {
             part.get_parent().remove_child(part);
             box.add_child(part);

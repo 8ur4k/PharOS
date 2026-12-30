@@ -4609,13 +4609,6 @@ stage {
 #panel.pharos-bar .pharos-bar-app {
   font-weight: 700;
 }
-#panel.pharos-bar .pharos-keys StLabel {
-  border: 1.5px solid;
-  border-radius: 4px;
-  padding: 1px 4px;
-  font-size: 10.5px;
-  font-weight: 700;
-}
 #panel.pharos-bar .panel-status-indicators-box, #panel.pharos-bar .panel-status-menu-box {
   spacing: 2px;
 }
