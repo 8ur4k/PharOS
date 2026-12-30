@@ -13,10 +13,11 @@ export function reachable(path) {
     }
 }
 
-// PharOS Connect: its socket, and a file that is there while it is on. Returns what ends the watching.
+// PharOS Connect: its socket, and a file that is there while it is on ("on"), another one while a visitor has gone home and
+// left our pointer behind ("left"). Returns what ends the watching.
 export const CONNECT = '/run/pharos-connect.sock';
-export function whileConnecting(begin, end) {
-    const file = Gio.File.new_for_path('/run/pharos-connect/on'), look = () => file.query_exists(null) ? begin() : end();
+export function whileConnecting(begin, end, what = 'on') {
+    const file = Gio.File.new_for_path(`/run/pharos-connect/${what}`), look = () => file.query_exists(null) ? begin() : end();
     const monitor = file.monitor_file(Gio.FileMonitorFlags.NONE, null);
     monitor.connect('changed', look);
     look();

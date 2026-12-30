@@ -54,7 +54,7 @@ const warp = (x, y) => global.stage.context.get_backend().get_default_seat().war
 const upright = side => side === 'left' || side === 'right';
 const size = () => [global.stage.width, global.stage.height];
 // whether this computer's own mouse moved last, not that of another one
-const ours = () => global.backend.get_last_input_device()?.name !== 'PharOS Connect pointer';
+const ours = () => !global.backend.get_last_input_device()?.name.startsWith('PharOS Connect');
 const encode = words => new TextEncoder().encode(words);
 const path = (...parts) => GLib.build_filenamev(parts);
 
@@ -454,7 +454,7 @@ export class Connect {
         this._home();
         this._free();
         this._guest = null;
-        this._appear();
+        this._alone();
         this._signals.clear();
         this._signals = null;
         this._peers = [];
@@ -770,34 +770,23 @@ export class Connect {
 
     // ---- the mouse of the other one is here
     _comeIn(id) {
-        this._appear();
+        this._alone();
         this._guest = id;
         this._owed.delete(id);
         // when somebody moves the mouse of this computer meanwhile, the other one goes on from there
-        this._whenOurs(() => this._say(`at ${global.get_pointer().slice(0, 2).join(' ')}`));
+        global.backend.get_cursor_tracker().connectObject('position-invalidated',
+            () => ours() && this._say(`at ${global.get_pointer().slice(0, 2).join(' ')}`), this);
     }
 
-    // Its pointer goes home. Ours would be left at the edge, so it hides until somebody here moves it.
+    // Its pointer goes home. What is left of it at the edge login@pharos hides (pointer.js), on every screen.
     _goOut() {
         this._guest = null;
         this._hand.leave();
-        global.backend.get_cursor_tracker().disconnectObject(this);
-        if (this._grab)
-            return;
-        this._hidden = true;
-        global.backend.get_cursor_tracker().inhibit_cursor_visibility();
-        this._whenOurs(() => this._appear());
+        this._alone();
     }
 
-    _appear() {
+    _alone() {
         global.backend.get_cursor_tracker().disconnectObject(this);
-        if (this._hidden)
-            global.backend.get_cursor_tracker().uninhibit_cursor_visibility();
-        this._hidden = false;
-    }
-
-    _whenOurs(moved) {
-        global.backend.get_cursor_tracker().connectObject('position-invalidated', () => ours() && moved(), this);
     }
 
     // it pushes against the way home with the button held: are there files in its hand?

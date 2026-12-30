@@ -13,6 +13,7 @@ import {answerTouch} from './finger.js';
 import {Card, Clock, clockBox, places, sizeUp} from './front.js';
 import {Curtain, bridged, heard, quiet, say, sayPointer, state} from './opening.js';
 import {frameKeys} from './keys.js';
+import {hidePointer} from './pointer.js';
 import {openPrivacy} from './privacy.js';
 import {Shore} from './scene.js';
 import {keepWallpaper} from './wall.js';
@@ -54,6 +55,7 @@ export default class PharOS extends Extension {
     enable() {
         this._inject = new InjectionManager();
         this._plainKeys = frameKeys();
+        this._showPointer = hidePointer();
         this._lockScreen();
         if (!Main.sessionMode.isGreeter) {
             this.privacy = openPrivacy(this._inject);
@@ -100,6 +102,8 @@ export default class PharOS extends Extension {
         this._inject = null;
         this._plainKeys();
         this._plainKeys = null;
+        this._showPointer();
+        this._showPointer = null;
         this.privacy?.destroy();
         this.privacy = null;
         this._awake?.();

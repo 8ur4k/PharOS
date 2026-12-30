@@ -48,6 +48,7 @@
 
 #define SOCKET "/run/pharos-connect.sock"
 #define ON "/run/pharos-connect/on"
+#define LEFT_BEHIND "/run/pharos-connect/left"
 #define HOME "/var/lib/pharos-connect"
 #define PORT 47815
 #define PROLOGUE "pharos-connect-1"
@@ -588,6 +589,7 @@ static void guest_gone(void) {
     for (int c = 1; c < 248; c++) press_key(c, 0);
     for (int b = 0; b < 5; b++) press_button(b, 0);
     guest = NULL; rest_x = rest_y = 0;
+    close(open(LEFT_BEHIND, O_WRONLY | O_CREAT | O_CLOEXEC, 0644));
     say("out\n");
 }
 static double clamp(double v, double most) { return v < 0 ? 0 : v > most ? most : v; }
@@ -596,6 +598,7 @@ static void guest_comes(Peer *p, int side, int place) {
     guest_gone();
     if (host) { host = NULL; say("back %s %d\n", SIDE[side], place); }
     guest = p;
+    unlink(LEFT_BEHIND);
     char id[65];
     hex(id, p->id, 32);
     say("in %s %s %d\n", id, SIDE[side], place);
@@ -837,9 +840,10 @@ static void line_ready(Line *l, int events) {
             put(&l->in, part, n);
             if (l->in.n > 4 * sizeof part) break;
         }
+        const int ended = !n || (n < 0 && errno != EAGAIN);     /* what is heard may change errno */
         l->heard = now();
         heard(l);
-        if (!n || (n < 0 && errno != EAGAIN)) l->over = 1;
+        if (ended) l->over = 1;
     }
     if (l->client) push_client(l->client);
 }
@@ -954,6 +958,7 @@ static void word(Client *c, char *text) {
         }
         if (!to) { say("back %s -1\n", w[1]); return; }
         guest_gone();
+        unlink(LEFT_BEHIND);
         char name[65];
         host = to; sender = c; to->line->heard = now(); *in_hand = let_go = 0;
         send_text(to->line, ENTER, "%s %d", SIDE[side ^ 1], theirs(to, a - to->offset));
@@ -1253,6 +1258,7 @@ static void turn(void) {
     }
     unlink(ON);
     for (int i = 0; i < peers; i++) unlink_peer(&peer[i]);
+    unlink(LEFT_BEHIND);
     for (Line *l = lines; l; l = l->next) l->over = 1;
     sweep();
     nears = 0; search_at = 0;
