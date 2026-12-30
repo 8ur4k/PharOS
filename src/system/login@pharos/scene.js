@@ -12,11 +12,8 @@ const GLOW = 90;         // how far the lamp shines when it does not shine at us
 const GOLD = [255 / 255, 206 / 255, 122 / 255];
 const IMG = Gio.File.new_for_uri(import.meta.url).get_parent().get_child('img');
 
-// One turn of the light, in ms. In the first half it passes in front, from left to right, in the
-// second half behind the tower, back to the left. Nothing of it shows from HIDDEN on, for a sixth
-// of the turn: whatever could make the picture stand still for a moment is done then (see
-// boot/bridge, which knows these numbers too).
-const PERIOD = 3600, HIDDEN = 0.671;
+// One turn of the light, in ms. In the first half it passes in front, from left to right; behind the tower it goes out.
+const PERIOD = 3600;
 // The left one of the two beams in the resting picture is where the light sets out from, and how long
 // it takes to get up to speed.
 const REST = -0.0264, START = 700;
@@ -112,13 +109,10 @@ function plan({width: W, height: H}) {
 
 // The picture of the login and lock screens.
 export class Shore {
-    // behind: the turning light, which stands between the sky and the tower
-    constructor(monitor, behind = null) {
+    constructor(monitor) {
         const {k, piece, box} = plan(monitor);
         this.actor = box('pharosShore');
         this.actor.add_child(piece('shore.jpg', 0, 0, 1440, 900));
-        if (behind)
-            this.actor.add_child(behind);
         const sky = box(null, HILL * k);
         this._tower = piece('tower-lit.png', 720, 0, 580, 606);
         this._down = HILL * k;
@@ -144,79 +138,52 @@ export class Shore {
     }
 }
 
-// The login screen with its light turning. It turns until it may open the screen, and the next time
-// it passes in front, whatever lies under the picture appears behind the beam.
+// The login screen, whose light rests until it may open the screen. Then it passes in front once, and
+// whatever lies under the picture appears behind the beam.
 export class Beam {
-    // origin: the moment a turn began, or nothing as long as the light rests. Two programs with the
-    // same origin show the same picture.
-    constructor(monitor, origin) {
+    constructor(monitor) {
         const {k, lamp, box} = plan(monitor);
         this._k = k;
         this._lamp = lamp;
         this.actor = box('pharosBeam');
         this.actor.reactive = true;
-        const light = (width = monitor.width, height = monitor.height) => {
+        const light = (width, height) => {
             const a = new Clutter.Actor({width, height, visible: false});
             a.shine = new Light();
             a.add_effect(a.shine);
             return a;
         };
-        // the beam behind the tower and in front of it, never both; the glow around the lamp is small
-        // and always there
-        this._far = light();
-        this._near = light();
+        // the glow around the lamp is small, and always there while the light moves
+        this._beam = light(monitor.width, monitor.height);
         this._glow = light(2 * GLOW * k, 2 * GLOW * k);
         this._glow.set_position(...lamp.map(v => v - GLOW * k));
-        this._shore = new Shore(monitor, this._far);
+        this._shore = new Shore(monitor);
         this.scene = this._shore.actor;
         this._veil = new Veil({enabled: false});
         this.scene.add_effect(this._veil);
         this.actor.add_child(this.scene);
         this.actor.add_child(this._glow);
-        this.actor.add_child(this._near);
-        this._pass = null;      // which turn opens the screen
+        this.actor.add_child(this._beam);
         this._clock = new Clutter.Timeline({actor: this.actor, duration: 1000, repeat_count: -1});
         this._clock.connect('new-frame', () => this._frame());
-        this.actor.connect('notify::mapped', () => this._run());
         this.actor.connect('destroy', () => this._clock.stop());
-        if (origin !== null) {
-            this._pause();
-            this.turn(origin);
-        }
-    }
-
-    turn(origin) {
-        this._origin = origin;
-        this._run();
-    }
-
-    _run() {
-        if (this.actor.mapped && this._origin !== undefined)
-            this._clock.start();
-        else
-            this._clock.stop();
     }
 
     open(done) {
         this._done = done;
-    }
-
-    // whether part of what lies under it can be seen already
-    get passing() {
-        return this._pass !== null;
+        this._clock.start();
     }
 
     _frame() {
-        const at = now(), since = at - this._origin - REST * PERIOD + START / 2;
-        // It sets out slowly; from START on it keeps to the beat of its origin.
-        const way = since < START ? REST * PERIOD + Math.max(0, since) ** 2 / (2 * START) : at - this._origin;
-        const turn = Math.floor(way / PERIOD), speed = soft(since / START);
+        // The second frame comes once the first is on the screen, which takes a while when the screen has just changed hands.
+        this._since = this._since === undefined ? null : this._since ?? now();
+        if (this._since === null)
+            return;
+        // It sets out slowly; from START on it keeps its pace.
+        const since = Math.max(0, now() - this._since), speed = soft(since / START);
+        const th = 2 * PI * (REST + (since < START ? since ** 2 / (2 * START) : since - START / 2) / PERIOD);
+        const left = 1 - (th - PI) / PI * PERIOD / 1200;
         this._shore.rest(1 - speed);
-        // only a pass that can be shown from its beginning opens the screen
-        if (this._done && !this.passing && way / PERIOD - turn < 0.03)
-            this._pass = turn;
-        const th = (way / PERIOD - (this._pass ?? turn)) * 2 * PI;
-        const left = this.passing ? 1 - (th - PI) / PI * PERIOD / 1200 : 1;
         if (left > 0) {
             this._draw(th, Math.min(1, left) * speed);
         } else {
@@ -227,46 +194,30 @@ export class Beam {
 
     // th: where the light is, 0 = left, PI = right. strength: of the beam, 0 to 1.
     _draw(th, strength) {
-        const opening = this.passing, sin = Math.sin(th), a = Math.min(th, PI) * 1.1 - 0.16;
-        // behind the tower it is hidden by it, and seen from the back it is weaker
-        const bright = strength * soft((0.88 + sin) / 0.35), front = opening || sin >= 0;
-        this._near.visible = front;
-        this._far.visible = !front && bright > 0;
+        const sin = Math.sin(th), a = Math.min(th, PI) * 1.1 - 0.16;
+        // seen from the back it is weaker
+        const bright = strength * soft((0.88 + sin) / 0.35), toUs = Math.max(0, sin);
+        this._beam.show();
         this._glow.show();
-        this._veil.enabled = opening;
-        if (opening)
-            this._veil.put(this._lamp, {ph_a: [a]});
-        const {dir, spread, reach} = project(th), toUs = Math.max(0, sin);
+        this._veil.enabled = true;
+        this._veil.put(this._lamp, {ph_a: [a]});
+        const {dir, spread, reach} = project(th);
         const shine = (light, lamp, beam, mix) => light.shine.put(lamp, {
             ph_a: [a], ph_k: [this._k], ph_gold: GOLD, ph_reach: [reach * this._k],
             ph_beam: [...dir, spread, 0.75 * beam], ph_mix: mix,
         });
         shine(this._glow, [GLOW * this._k, GLOW * this._k], 0, [0, strength, 0]);
-        if (front || bright) {
-            shine(front ? this._near : this._far, this._lamp, bright, [
-                opening && th < PI ? Math.min(1, th * 4) * Math.min(1, (PI - th) * 1.6) : 0,
-                strength * toUs ** 4, (opening ? 1 : 0.3) * toUs ** 14]);
-        }
+        shine(this._beam, this._lamp, bright, [
+            th < PI ? Math.max(0, Math.min(1, th * 4)) * Math.min(1, (PI - th) * 1.6) : 0,
+            strength * toUs ** 4, toUs ** 14]);
     }
 
     // One frame of the opening by hand, so that its shaders are ready before anybody looks.
     rehearse(paint) {
-        this._pass = 0;
         this._draw(PI / 2, 1);
         paint();
-        this._pass = null;
-        this._pause();
-    }
-
-    // What a program shows that has only just got the screen: the light behind the tower.
-    _pause() {
-        this._shore.rest(0);
-        this._draw(1.5 * PI, 1);
+        this._beam.hide();
+        this._glow.hide();
+        this._veil.enabled = false;
     }
 }
-
-// The origin of a light that sets out from its rest right now.
-export const setOut = () => Math.round(now() - REST * PERIOD + START / 2);
-
-// how long it takes until the tower hides the light
-export const untilHidden = origin => (((HIDDEN - (now() - origin) / PERIOD) % 1) + 1) % 1 * PERIOD;

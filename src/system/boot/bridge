@@ -1,19 +1,18 @@
 #!/usr/bin/python3 -IS
-"""The PharOS bridge: after a login the light goes on turning until the desktop is ready.
+"""The PharOS bridge: after a login the picture of the login screen stays until the desktop is ready.
 
 The desktop starts on a virtual terminal of its own, and GDM switches there at once, long before
-there is anything to see. The bridge goes back to the login screen, where the light turns, and
-hands over the screen when the desktop says that it is ready. A change of terminals can stop the
-picture for a moment, so each one happens while the tower hides the light and nothing moves; at
-the first one, which GDM makes, the light has not set out yet.
+there is anything to see. The bridge goes back to the login screen and hands over the screen when
+the desktop says that it is ready. A change of terminals can stop the picture for a moment, so
+nothing moves in it until then; the light sets out in the desktop and opens it.
 If anything goes wrong the desktop gets the screen without waiting.
 
-/run/pharos/state: s = a session starts, o<ms>; = when the login screen began to turn its light, u = the shell of the
-desktop is up, r = the desktop is ready (login@pharos/opening.js).
+/run/pharos/state: s = a session starts, u = the shell of the desktop is up, h = it had the screen for a moment,
+r = the desktop is ready (login@pharos/opening.js).
 """
-import fcntl, glob, os, re, select, time
+import fcntl, glob, os, select, time
 
-RUN, PERIOD, HIDDEN = '/run/pharos', 3.6, 0.671      # one turn of the light and where the tower hides it: login@pharos/scene.js
+RUN = '/run/pharos'
 VT_ACTIVATE = 0x5606
 now = time.monotonic
 
@@ -70,12 +69,6 @@ class Bridge:
             self.poll.poll(5)
         return False
 
-    def hidden(self):
-        """Waits until the light is behind the tower."""
-        began = re.search(r'o(\d+);', read(RUN + '/state'))
-        if began:
-            self.until(lambda: 0 <= (now() - int(began[1]) / 1000) / PERIOD % 1 - HIDDEN < 0.11, PERIOD)
-
     def carry(self, vt, back):
         """back keeps the screen while the session on vt gets ready."""
         self.go(back)
@@ -89,12 +82,10 @@ class Bridge:
 
         if hold(lambda: said('u'), 20):
             # let the shell have its session for a moment; it has not drawn anything yet
-            self.hidden()
             self.go(vt)
-            self.until(lambda: owner(vt).get('ACTIVE') == '1', 1.5)
+            self.until(lambda: said('h'), 1.5)
             self.go(back)
-            if hold(lambda: said('r'), 20):
-                self.hidden()
+            hold(lambda: said('r'), 20)
         if owner(vt) and self.active() == back:
             self.go(vt)
         open(RUN + '/state', 'w').close()

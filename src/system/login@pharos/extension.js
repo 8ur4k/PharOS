@@ -13,7 +13,7 @@ import {answerTouch} from './finger.js';
 import {Card, Clock, clockBox, places, sizeUp} from './front.js';
 import {Curtain, bridged, heard, quiet, say, state} from './opening.js';
 import {openPrivacy} from './privacy.js';
-import {Shore, setOut} from './scene.js';
+import {Shore} from './scene.js';
 
 // Same places as on the login screen; the hint and the password take turns.
 function arrange(dialog, m) {
@@ -213,25 +213,20 @@ export default class PharOS extends Extension {
         await until(() => asked, 5);
     }
 
-    // The questions fade from the login screen, and its light turns until the desktop takes over.
+    // The questions fade from the login screen, and its picture stays until the desktop takes over.
     _farewell(Proto, dialog) {
         const self = this;
-        let curtain = null, watch = 0, turning = false;
+        let curtain = null, watch = 0;
         const back = () => {
             curtain?.destroy();
             curtain = null;
-            turning = false;
         };
         this._inject.overrideMethod(Proto, '_startSession', () => function (service) {
             self._quietReader();
             curtain = new Curtain();
             curtain.beam(() => {
-                // The new session takes the screen for a moment, and the picture stops. The light
-                // rests until it is back.
                 if (bridged())
                     say('s');
-                else
-                    curtain.turn(setOut());
                 this._greeter.call_start_session_when_ready(service, true, null).catch(e => {
                     logError(e);
                     back();
@@ -239,14 +234,8 @@ export default class PharOS extends Extension {
             });
         });
         this._inject.overrideMethod(Proto, '_loginScreenSessionActivated', original => function () {
-            // the screen comes back here for a while, only to keep the light turning
+            // the screen comes back here for a while, only to keep the picture
             if (curtain && bridged() && heard()) {
-                if (!turning) {
-                    const origin = setOut();
-                    turning = true;
-                    say(`o${origin};`);
-                    curtain.turn(origin);
-                }
                 watch ||= GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
                     if (heard())
                         return GLib.SOURCE_CONTINUE;

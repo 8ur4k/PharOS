@@ -1,5 +1,5 @@
 // What covers the screen until everything under it is ready: first black, which follows
-// the name on the boot screen, then the login screen, at last the same picture with its light turning, until the desktop is complete and the light opens it.
+// the name on the boot screen, then the login screen, at last the same picture without its questions, until the desktop is complete and the light opens it.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -10,10 +10,10 @@ import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js'
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {Front} from './front.js';
-import {Beam, setOut, untilHidden} from './scene.js';
+import {Beam} from './scene.js';
 
-// Between the login screen and the desktop (see boot/bridge): s = a session starts, o<ms>; = the
-// light has been turning since then, u = the desktop shell is up, r = it is ready.
+// Between the login screen and the desktop (see boot/bridge): s = a session starts, u = the desktop
+// shell is up, h = it had the screen for a moment, r = it is ready.
 const TALK = '/run/pharos/state', GLASS = 'desktop@pharos', ACTIVE = 1, FADE = 250;
 
 const wait = ms => new Promise(ok => GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, ms, ok));
@@ -34,11 +34,10 @@ export class Curtain {
         this.actor = new Clutter.Actor({name: 'pharosOpening'});
         this._layers = [];
         this._beams = [];
-        this.origin = null;
         global.stage.add_child(this.actor);
         // the pictures are cut to the monitors, so another monitor needs others
         Main.layoutManager.connectObject('monitors-changed', () => {
-            if (this._beams.some(b => b.passing))
+            if (this._opening)
                 this.destroy();
             else
                 this._layers.forEach(l => this._fill(l));
@@ -95,11 +94,11 @@ export class Curtain {
         });
     }
 
-    // The login screen without its questions, its light ready to turn. It comes up over whatever
+    // The login screen without its questions, its light at rest. It comes up over whatever
     // there was; then() runs once nothing else can be seen.
     beam(then = null) {
         const layer = this.add(m => {
-            const beam = new Beam(m, this.origin);
+            const beam = new Beam(m);
             if (m.index === Main.layoutManager.primaryIndex)
                 beam.scene.add_child(Front(m));
             this._beams[m.index] = beam;
@@ -107,8 +106,6 @@ export class Curtain {
                 if (this._beams[m.index] === beam)
                     delete this._beams[m.index];
             });
-            if (this._opening)
-                beam.open(() => this.destroy());
             return beam.actor;
         });
         if (!then)
@@ -124,26 +121,17 @@ export class Curtain {
         });
     }
 
-    turn(origin) {
-        this.origin = origin;
-        this._beams.forEach(b => b.turn(origin));
-    }
-
-    // the next pass of the light opens the screen
+    // the light sets out and opens the screen
     open() {
         this._opening = true;
         this._beams.forEach(b => b.open(() => this.destroy()));
     }
 
-    // Straight on to the opening, with the first pass of the light. under(): puts the desktop in its
-    // place; nothing moves until that is done.
+    // Straight on to the opening. under(): puts the desktop in its place; nothing moves until that is done.
     openOver(under = null) {
         this.beam(() => {
             under?.();
-            GLib.idle_add_once(GLib.PRIORITY_LOW, () => {
-                this.turn(setOut());
-                this.open();
-            });
+            GLib.idle_add_once(GLib.PRIORITY_LOW, () => this.open());
         });
     }
 
@@ -156,7 +144,7 @@ export class Curtain {
             return;
         }
         for (const m of Main.layoutManager.monitors) {
-            const beam = new Beam(m, null);
+            const beam = new Beam(m);
             beam.actor.set_position(m.x, m.y);
             this.actor.insert_child_at_index(beam.actor, 0);
             beam.rehearse(paint);
@@ -182,22 +170,35 @@ export async function quiet(end) {
     }
 }
 
+// resolves as soon as test(whether the session has the screen) is true, or with false when it takes too long
+function session(me, test, ms) {
+    let id = 0;
+    const seen = new Promise(ok => {
+        id = me.connect('g-properties-changed', () => test(me.Active) && ok(true));
+    });
+    return Promise.race([seen, wait(ms).then(() => false)]).finally(() => me.disconnect(id));
+}
+
 // The shell was started without the screen, and only knows how to do without it after having
 // had it: the bridge gives it the session for a moment. Nothing has been drawn yet.
 async function settle(me) {
-    let had = false, id = 0;
-    const gone = new Promise(ok => {
-        id = me.connect('g-properties-changed', () => {
-            if (me.Active)
-                had = true;
-            else if (had)
-                ok(true);
-        });
-    });
+    let had = false;
+    const gone = session(me, active => {
+        if (active && !had) {
+            had = true;
+            say('h');
+        }
+        return had && !active;
+    }, 6000);
     say('u');
-    const fine = await Promise.race([gone, wait(6000).then(() => false)]);
-    me.disconnect(id);
-    return fine;
+    return gone;
+}
+
+// asks for the screen and waits for it
+function ask(me) {
+    const given = session(me, active => active, 3000);
+    say('r');
+    return given;
 }
 
 // the curtain of the login screen, for extension.js to open
@@ -216,12 +217,10 @@ export async function open(layout) {
     const alone = me.get_cached_property('Service')?.unpack() === 'gdm-autologin';
     const unseen = !me.Active && bridged() && await settle(me);
     const curtain = new Curtain();
-    if (alone) {
+    if (alone)
         curtain.dark();
-    } else {
-        curtain.turn(Number(/o(\d+);/.exec(bridged() ? heard() : '')?.[1] ?? setOut()));
+    else
         curtain.beam();
-    }
 
     // straight to the desktop, already in place under the curtain
     const mode = Main.sessionMode, had = mode.hasOverview;
@@ -237,9 +236,8 @@ export async function open(layout) {
             ok();
         });
     });
-    prepare(up, curtain, unseen).catch(e => logError(e, 'PharOS')).finally(() => {
-        if (unseen)
-            say('r');
+    const failed = e => logError(e, 'PharOS');
+    prepare(up, curtain).catch(failed).then(() => unseen && ask(me)).catch(failed).finally(() => {
         if (alone)
             curtain.openOver();
         else
@@ -249,14 +247,13 @@ export async function open(layout) {
 
 // Everything heavy happens here, where nobody can see it: the desktop with all its parts, the
 // layout, the pictures and the shaders of the first frames.
-async function prepare(up, curtain, unseen) {
+async function prepare(up, curtain) {
     await up;
     const end = now() + 12000;
     const wanted = global.settings.get_strv('enabled-extensions').includes(GLASS) && !global.settings.get_boolean('disable-user-extensions');
     const desktop = () => Main.extensionManager.lookup(GLASS);
     while (wanted && now() < end && !(desktop()?.state === ACTIVE && desktop().stateObj.complete))
         await wait(50);
-    await quiet(end);
     // if this ever brings the shell down, the next start does without it
     const mark = GLib.build_filenamev([GLib.get_user_cache_dir(), 'pharos-rehearsal']);
     if (GLib.file_test(mark, GLib.FileTest.EXISTS)) {
@@ -264,9 +261,6 @@ async function prepare(up, curtain, unseen) {
         console.warn('PharOS: the last rehearsal did not finish, skipping it');
         return;
     }
-    // it keeps the graphics busy for a moment, also those of the login screen that shows the light
-    if (unseen)
-        await wait(untilHidden(curtain.origin));
     GLib.file_set_contents(mark, '1');
     Main.layoutManager.uiGroup.get_allocation_box();
     // the glass takes its measures before each frame; without them there is nothing to draw
