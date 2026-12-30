@@ -18,7 +18,7 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import {Flyout} from './flyout.js';
 import {emptyTrash} from './menubar.js';
-import {EASE, Signals, findApp, meets, openUri, openWith, rtl, visibleWindows} from './util.js';
+import {EASE, Signals, afterQuit, findApp, leaving, meets, openUri, openWith, rtl, visibleWindows} from './util.js';
 import {FILES} from './windows.js';
 
 const EDGE_GAP = 7;
@@ -207,7 +207,7 @@ class PharosDockAppItem extends Item {
     }
 
     sync() {
-        this.dot.visible = (this.fixed || this.app.state !== Shell.AppState.STOPPED) && this.dock.settings.get_boolean('dock-dots');
+        this.dot.visible = (this.fixed || this.app.state !== Shell.AppState.STOPPED || leaving.has(this.app)) && this.dock.settings.get_boolean('dock-dots');
     }
 
     // files dropped on an app open in it
@@ -238,7 +238,7 @@ class PharosDockAppItem extends Item {
                 this.app.activate();
             else
                 this.app.open_new_window(-1);
-            this.bounce(() => this.app.state === Shell.AppState.STARTING);
+            this.bounce(() => this.app.state === Shell.AppState.STARTING || leaving.has(this.app));
         } else {
             const wins = visibleWindows(this.app);
             this.dock.windows.show(this.app);
@@ -264,8 +264,13 @@ class PharosDockAppItem extends Item {
         if (running && app.can_open_new_window())
             menu.addAction(_('New Window'), () => app.open_new_window(-1));
         for (const a of info?.list_actions() ?? []) {
-            if (a !== 'new-window')
-                menu.addAction(info.get_action_name(a), (e) => info.launch_action(a, global.create_app_launch_context(e?.get_time?.() ?? 0, -1)));
+            if (a === 'new-window')
+                continue;
+            menu.addAction(info.get_action_name(a), e => {
+                const open = () => info.launch_action(a, global.create_app_launch_context(e?.get_time?.() ?? 0, -1));
+                if (!afterQuit(app, open))
+                    open();
+            });
         }
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
@@ -706,8 +711,8 @@ export class Dock {
 
     _order() {
         const apps = [...this._apps.values()].sort((a, b) => a.rank - b.rank);
-        const leaving = this._items().filter(i => i._leaving);
-        for (const l of leaving)
+        const fading = this._items().filter(i => i._leaving);
+        for (const l of fading)
             apps.splice(Math.min(l.rank ?? 99, apps.length), 0, l);
         const [first, last] = this._ends();
         return [...first, ...apps, ...last];
@@ -771,7 +776,7 @@ export class Dock {
         if (this.dragging)
             return;
         const favs = AppFavorites.getAppFavorites().getFavorites().filter(a => a.get_id() !== FILES);
-        const running = Shell.AppSystem.get_default().get_running().filter(a => a.get_id() !== FILES && !favs.includes(a) && this._settled(a));
+        const running = [...new Set([...Shell.AppSystem.get_default().get_running(), ...leaving.keys()])].filter(a => a.get_id() !== FILES && !favs.includes(a) && this._settled(a));
         const known = [...this._apps.keys()];
         running.sort((a, b) => (known.indexOf(a.get_id()) + 1 || 999) - (known.indexOf(b.get_id()) + 1 || 999));
         const want = [...favs, ...running];

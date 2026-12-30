@@ -47,6 +47,8 @@ export function openUri(uri) {
 }
 
 export function openWith(app, files) {
+    if (afterQuit(app, () => openWith(app, files)))
+        return;
     try {
         app.get_app_info().launch(files, launchContext());
     } catch (e) {
@@ -63,6 +65,10 @@ export function run(...argv) {
 }
 
 const PATIENCE = 5000;     // ms an app gets to leave after Quit
+const LOOK = 200;          // ms between two looks whether it is gone
+
+// apps that were told to quit and whose programs still run -> what opens them again once they are gone
+export const leaving = new Map();
 
 let keyboard = null;
 const MODIFIERS = {ctrl: Clutter.KEY_Control_L, shift: Clutter.KEY_Shift_L, alt: Clutter.KEY_Alt_L};
@@ -179,19 +185,37 @@ export function end(app, pid) {
 // First the app is asked, so that it can save or put a question; as long as it shows a window it is left alone. Some
 // only hide and go on. GNOME's own and ours finish what they are doing and leave by themselves.
 export function quit(app) {
-    const pids = new Set(app.get_windows().map(w => w.get_pid()));
+    const pids = [...new Set(app.get_windows().map(w => w.get_pid()))], tracker = Shell.WindowTracker.get_default();
     app.request_quit();
-    if (/^org\.(gnome|pharos)\./.test(app.get_id()))
+    if (leaving.has(app) || /^org\.(gnome|pharos)\./.test(app.get_id()))
         return;
-    GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, PATIENCE, () => {
-        const shown = global.display.list_all_windows().filter(w => !isRemnant(w)), tracker = Shell.WindowTracker.get_default();
-        if (shown.some(w => tracker.get_window_app(w) === app))
-            return;
-        for (const pid of pids) {
-            if (!shown.some(w => w.get_pid() === pid))
-                end(app, pid);
-        }
+    leaving.set(app, null);
+    let waited = 0;
+    GLib.timeout_add(GLib.PRIORITY_DEFAULT, LOOK, () => {
+        waited += LOOK;
+        const shown = global.display.list_all_windows().filter(w => !isRemnant(w));
+        const stays = shown.some(w => tracker.get_window_app(w) === app);
+        // one program can show the windows of several apps
+        const left = pids.filter(pid => family(pid).length && (stays || !shown.some(w => w.get_pid() === pid)));
+        if (waited === PATIENCE && !stays)
+            left.forEach(pid => end(app, pid));
+        if (left.length && waited < (stays ? PATIENCE : 2 * PATIENCE))
+            return GLib.SOURCE_CONTINUE;
+        const open = leaving.get(app);
+        leaving.delete(app);
+        if (!stays)
+            open?.();
+        Shell.AppSystem.get_default().emit('app-state-changed', app);
+        return GLib.SOURCE_REMOVE;
     });
+}
+
+// Opened again while it is still leaving, an app would only show what it has just put away. So that waits.
+export function afterQuit(app, open) {
+    const waits = leaving.has(app);
+    if (waits)
+        leaving.set(app, open);
+    return waits;
 }
 
 // Arabic runs from right to left, and so do rows of icons

@@ -26,7 +26,7 @@ import {Plates} from './plates.js';
 import {Shortcuts} from './shortcuts.js';
 import {Spotlight} from './spotlight.js';
 import {Touches} from './touch.js';
-import {Signals, dropKeyboard, isRemnant, ownPicture, privacy, run} from './util.js';
+import {Signals, afterQuit, dropKeyboard, isRemnant, ownPicture, privacy, run} from './util.js';
 import {Windows} from './windows.js';
 
 const APPS = 'toggle-application-view';
@@ -155,6 +155,18 @@ export default class PharosDesktop extends Extension {
         // one that comes while the overview is open has no name and picture yet either
         this._inject.overrideMethod(Workspace.prototype, '_isOverviewWindow', original => function (win) {
             return original.call(this, win) && (this.mapped || !isRemnant(win));
+        });
+
+        // an app that is still leaving opens anew once it is gone; until then a window with a question can be brought forward
+        this._inject.overrideMethod(Shell.App.prototype, 'activate', original => function () {
+            const open = () => original.call(this);
+            if (!afterQuit(this, open) || this.get_n_windows())
+                open();
+        });
+        this._inject.overrideMethod(Shell.App.prototype, 'open_new_window', original => function (workspace) {
+            const open = () => original.call(this, workspace);
+            if (!afterQuit(this, open))
+                open();
         });
 
         this._settings = this.getSettings();

@@ -13,7 +13,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {CONNECT, listen} from './link.js';
 import {Board} from './mixer.js';
-import {appOf, end, family} from './util.js';
+import {appOf, end, family, quit} from './util.js';
 
 const {CENTER} = Clutter.ActorAlign;
 const {VERTICAL} = Clutter.Orientation;
@@ -184,7 +184,7 @@ export class Recorders {
             return;
         }
         if (app?.get_n_windows())
-            app.request_quit();
+            quit(app);
         else
             end(app, pid);
         GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, PATIENCE, () => {
