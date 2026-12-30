@@ -5371,12 +5371,6 @@ stage {
   text-align: center;
 }
 
-.pharos-touch {
-  icon-size: 56px;
-  margin: 6px 0;
-  color: #9a25e0;
-}
-
 .pharos-notice {
   width: 350px;
   padding: 14px;
@@ -5869,6 +5863,70 @@ stage {
 .modal-dialog .modal-dialog-button:default:hover, .modal-dialog .modal-dialog-button:default:focus {
   background-gradient-start: #e63aae;
   background-gradient-end: #9a4bff;
+}
+
+.pharos-ask {
+  width: 290px;
+  padding: 22px 18px 18px;
+  spacing: 14px;
+}
+.pharos-ask .modal-dialog-content-box {
+  padding-top: 0;
+  spacing: 12px;
+}
+.pharos-ask .modal-dialog-button-box {
+  padding-top: 0;
+}
+.pharos-ask .modal-dialog-button {
+  padding: 8px 14px;
+  font-size: 13.5px;
+}
+.pharos-ask .modal-dialog-button:default {
+  color: #fff !important;
+}
+.pharos-ask .modal-dialog-button:default:insensitive {
+  color: rgba(54, 24, 92, 0.68) !important;
+  background-gradient-direction: none;
+  background-color: rgba(112, 48, 190, 0.12);
+}
+.pharos-ask .message-dialog-content {
+  spacing: 6px;
+}
+.pharos-ask .message-dialog-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.pharos-ask .message-dialog-description {
+  font-size: 13px;
+  color: rgba(54, 24, 92, 0.68);
+}
+.pharos-ask .polkit-dialog-user-layout {
+  margin-bottom: 0;
+}
+.pharos-ask .polkit-dialog-user-label, .pharos-ask .polkit-dialog-user-root-label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.pharos-ask .prompt-dialog-password-entry {
+  width: 264px;
+  padding: 8px 12px;
+}
+.pharos-ask .prompt-dialog-info-label, .pharos-ask .prompt-dialog-error-label, .pharos-ask .prompt-dialog-null-label {
+  padding: 0;
+  margin: 2px 0;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: transparent;
+}
+.pharos-ask .prompt-dialog-info-label {
+  color: #24103d;
+}
+.pharos-ask .prompt-dialog-error-label {
+  color: #d70015;
+}
+
+.pharos-ask-sign {
+  icon-size: 68px;
 }
 
 #overviewGroup {

@@ -166,7 +166,6 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
 .pharos-offer-box { spacing: 6px; }
 .pharos-offer-name { font-size: 12px; color: $ink; text-align: center; }
 // a card of our own below the menu bar
-.pharos-touch { icon-size: 56px; margin: 6px 0; color: $ph_accent; }
 .pharos-notice { width: 350px; padding: 14px; spacing: 12px; border-radius: 24px; color: $ink; }
 .pharos-notice-top { spacing: 12px; }
 .pharos-connect-sign { spacing: 6px; }
@@ -256,6 +255,20 @@ $tile: if($dark, $card, rgba(150,90,220,.11)); $tile_h: if($dark, $card_h, rgba(
   color: $ink; box-shadow: 0 24px 60px 0 rgba(20,4,40,if($dark,.55,.22)); }
 .modal-dialog .modal-dialog-button { @include plate; border-radius: 999px; background-color: w(.12);
   &:hover, &:focus { background-color: w(.20); } &:default { @include glow; &:hover, &:focus { @include glow-hover; } } }
+.pharos-ask { width: 290px; padding: 22px 18px 18px; spacing: 14px;
+  .modal-dialog-content-box { padding-top: 0; spacing: 12px; }
+  .modal-dialog-button-box { padding-top: 0; }
+  .modal-dialog-button { padding: 8px 14px; font-size: 13.5px; &:default { color: #fff !important; } &:default:insensitive { color: $dim !important; background-gradient-direction: none; background-color: w(.12); } }
+  .message-dialog-content { spacing: 6px; }
+  .message-dialog-title { font-size: 16px; font-weight: 700; }
+  .message-dialog-description { font-size: 13px; color: $dim; }
+  .polkit-dialog-user-layout { margin-bottom: 0; }
+  .polkit-dialog-user-label, .polkit-dialog-user-root-label { font-size: 13.5px; font-weight: 600; }
+  .prompt-dialog-password-entry { width: 264px; padding: 8px 12px; }
+  .prompt-dialog-info-label, .prompt-dialog-error-label, .prompt-dialog-null-label { padding: 0; margin: 2px 0; font-size: 13px; font-weight: 600; background-color: transparent; }
+  .prompt-dialog-info-label { color: $ink; }
+  .prompt-dialog-error-label { color: $needed; } }
+.pharos-ask-sign { icon-size: 68px; }
 
 // --- overview
 #overviewGroup { background-color: if($dark, #0d0518, #efe2fb); }
