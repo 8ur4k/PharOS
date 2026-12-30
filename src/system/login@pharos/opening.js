@@ -1,5 +1,5 @@
 // What covers the screen until everything under it is ready: first black, which follows
-// the name on the boot screen, then the login screen, at last the same picture without its questions, until the desktop is complete and the light opens it.
+// the name on the boot screen, then the login screen, at last the same picture without its questions, whose light goes round once and opens the desktop.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -10,10 +10,10 @@ import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js'
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {Front} from './front.js';
-import {Beam} from './scene.js';
+import {Beam, Turn} from './scene.js';
 
 // Between the login screen and the desktop (see boot/bridge): s = a session starts, u = the desktop
-// shell is up, h = it had the screen for a moment, r = it is ready.
+// shell is up, b = the light is behind the tower, h = it had the screen for a moment, r = it is ready.
 const TALK = '/run/pharos/state', GLASS = 'desktop@pharos', ACTIVE = 1, FADE = 250;
 
 const wait = ms => new Promise(ok => GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, ms, ok));
@@ -34,6 +34,7 @@ export class Curtain {
         this.actor = new Clutter.Actor({name: 'pharosOpening'});
         this._layers = [];
         this._beams = [];
+        this._turn = new Turn(this.actor, () => this._beams);
         global.stage.add_child(this.actor);
         // the pictures are cut to the monitors, so another monitor needs others
         Main.layoutManager.connectObject('monitors-changed', () => {
@@ -41,6 +42,7 @@ export class Curtain {
                 this.destroy();
             else
                 this._layers.forEach(l => this._fill(l));
+            this._turn.draw();
         }, this.actor);
         this.actor.connect('destroy', () => {
             this.gone = true;
@@ -121,10 +123,20 @@ export class Curtain {
         });
     }
 
-    // the light sets out and opens the screen
+    // the light goes behind the tower
+    leave(done) {
+        this._turn.leave(done);
+    }
+
+    // it is there already
+    hide() {
+        this._turn.hide();
+    }
+
+    // it passes in front of us and opens the screen
     open() {
         this._opening = true;
-        this._beams.forEach(b => b.open(() => this.destroy()));
+        this._turn.open(() => this.destroy());
     }
 
     // Straight on to the opening. under(): puts the desktop in its place; nothing moves until that is done.
@@ -141,6 +153,7 @@ export class Curtain {
         const paint = () => global.stage.paint_to_content(new Mtk.Rectangle({x: 0, y: 0, width, height}), 1, null, Clutter.PaintFlag.NO_CURSORS);
         if (this._beams.length) {
             this._beams.forEach(b => b.rehearse(paint));
+            this._turn.draw();
             return;
         }
         for (const m of Main.layoutManager.monitors) {
@@ -221,6 +234,8 @@ export async function open(layout) {
         curtain.dark();
     else
         curtain.beam();
+    if (unseen && heard().includes('b'))
+        curtain.hide();
 
     // straight to the desktop, already in place under the curtain
     const mode = Main.sessionMode, had = mode.hasOverview;

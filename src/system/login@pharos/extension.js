@@ -213,7 +213,7 @@ export default class PharOS extends Extension {
         await until(() => asked, 5);
     }
 
-    // The questions fade from the login screen, and its picture stays until the desktop takes over.
+    // The questions fade from the login screen, and its light goes behind the tower, where it waits until the desktop takes over.
     _farewell(Proto, dialog) {
         const self = this;
         let curtain = null, watch = 0;
@@ -225,8 +225,10 @@ export default class PharOS extends Extension {
             self._quietReader();
             curtain = new Curtain();
             curtain.beam(() => {
-                if (bridged())
+                if (bridged()) {
                     say('s');
+                    curtain.leave(() => say('b'));
+                }
                 this._greeter.call_start_session_when_ready(service, true, null).catch(e => {
                     logError(e);
                     back();
