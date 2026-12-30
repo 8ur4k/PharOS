@@ -18,6 +18,8 @@ export function hidePointer() {
             return;
         left = hidden = true;
         tracker.inhibit_cursor_visibility();
+        // while nothing else moves, Mutter does not always tell the graphics card
+        global.stage.queue_redraw();
         let place = null;
         tracker.connectObject('position-invalidated', () => {
             const mouse = global.backend.get_last_input_device(), at = global.get_pointer().slice(0, 2).join();
