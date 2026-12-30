@@ -13,8 +13,10 @@ CacheDirectory=pharos
 CacheDirectoryMode=1777
 ExecStartPre=/bin/sh -c ': > /run/pharos/state; chmod 666 /run/pharos/state; : > /run/pharos/bridge; chcon -R -t xdm_var_run_t /run/pharos'
 ExecStart=/usr/local/libexec/pharos/bridge
+Restart=on-failure
 ExecStopPost=/bin/rm -f /run/pharos/bridge
-CapabilityBoundingSet=CAP_SYS_TTY_CONFIG
+# the terminals; to see that GDM waits for one, and to borrow the graphics card of the desktop; to move the pointer with it
+CapabilityBoundingSet=CAP_SYS_TTY_CONFIG CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_SYS_ADMIN
 # No NoNewPrivileges here: SELinux would keep the service out of its own domain and away from the screen
 ProtectHome=yes
 

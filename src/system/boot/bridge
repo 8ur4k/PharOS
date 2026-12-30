@@ -1,19 +1,26 @@
 #!/usr/bin/python3 -IS
 """The PharOS bridge: after a login the light of the login screen uncovers the wallpaper while the desktop loads.
 
-The desktop starts on a virtual terminal of its own, and GDM switches there at once, long before
-there is anything to see. The bridge goes back to the login screen and hands over the screen when
-the desktop says that it is ready. A change of terminals can stop the picture for a moment, so
-the bridge makes one only when the light has passed; it sets out after GDM's own.
+The desktop starts on a virtual terminal of its own, and GDM wants to switch there at once, long before there is anything
+to see. Each change of terminals stops picture and pointer for a moment, so the bridge locks them while a session starts,
+and hands over the screen once, when the desktop is ready and the light has passed. GDM waits for its change; a short stop
+of that process (LEADER) ends the waiting, and it goes on as if there had been one.
+Whoever only returns to a session that is there already gets it at once. Should GDM have been quicker than the lock, the
+bridge returns to the login screen after its change.
 If anything goes wrong the desktop gets the screen without waiting.
 
-/run/pharos/state: s = a session starts, b = the light has uncovered the wallpaper, u = the shell of the desktop is up,
-h = it had the screen for a moment, r = the desktop is ready, numbers = where the pointer is (login@pharos/opening.js).
+/run/pharos/state: s = a session starts, l = the terminals are locked, b = the light has uncovered the wallpaper,
+r = the desktop is ready, h = it has the screen, numbers = where the pointer is: x, y, width and height of all, pixels in a unit (login@pharos/opening.js).
 """
-import fcntl, glob, os, select, time
+import ctypes, fcntl, glob, os, re, select, signal, struct, time, traceback
 
 RUN = '/run/pharos'
-VT_ACTIVATE = 0x5606
+STATE = RUN + '/state'
+VT_ACTIVATE, VT_WAITACTIVE, VT_LOCKSWITCH, VT_UNLOCKSWITCH = 0x5606, 0x5607, 0x560B, 0x560C
+SET_MASTER, CURSOR, PICTURE, FORGET = 0x641E, 0xC01C64A3, 0xC01C64AD, 0x40086409
+MODIFIED = 2
+NEAR = 10       # units
+PIDFD_GETFD, KCMP = 438, 312 if os.uname().machine == 'x86_64' else 272
 now = time.monotonic
 
 
@@ -26,23 +33,185 @@ def read(path):
 
 
 def said(what):
-    return what in read(RUN + '/state')
+    return what in read(STATE)
 
 
-def owner(vt):
-    """The session on a terminal, as logind describes it."""
+def sessions():
+    """Those with a terminal, as logind describes them."""
     for f in glob.glob('/run/systemd/sessions/*'):
         if not f.endswith('.ref'):
             kv = dict(l.split('=', 1) for l in read(f).splitlines() if '=' in l)
-            if kv.get('VTNR') == str(vt) and kv.get('CLASS') in ('user', 'greeter'):
-                return kv
-    return {}
+            if kv.get('VTNR', '0') != '0' and kv.get('CLASS') in ('user', 'greeter'):
+                yield kv
 
 
-def fresh(vt):
+def owner(vt):
+    return next((s for s in sessions() if s['VTNR'] == str(vt)), {})
+
+
+def newest():
+    """The session that has just been opened, if there is one."""
+    return max(filter(fresh, sessions()), key=lambda s: int(s['REALTIME']), default=None)
+
+
+def fresh(s):
     """Was this session opened just now? (leave manual terminal switches alone)"""
-    s = owner(vt)
     return s.get('CLASS') == 'user' and time.time() - int(s.get('REALTIME', '0')) / 1e6 < 15
+
+
+def fields(first, count, *types):
+    """What a C structure at this address begins with."""
+    class Fields(ctypes.Structure):
+        _fields_ = [(str(i), t) for i, t in enumerate(types)]
+    return [getattr(ctypes.cast(first, ctypes.POINTER(Fields))[0], str(i)) for i in range(count)]
+
+
+class Cursor:
+    """The pointer as the graphics card shows it: a small picture with a place of its own."""
+    def __init__(self, card):
+        self.card = os.open(card, os.O_RDWR | os.O_CLOEXEC)
+        self.drm = ctypes.CDLL('libdrm.so.2')
+        for f in 'drmModeGetPlaneResources', 'drmModeObjectGetProperties', 'drmModeGetProperty':
+            getattr(self.drm, f).restype = ctypes.c_void_p
+        for cap in 2, 3, 6:     # all planes, with their places, and in a virtual machine the one of the pointer
+            self.drm.drmSetClientCap(self.card, ctypes.c_uint64(cap), ctypes.c_uint64(1))
+        self.names = {}
+        count, planes = fields(self.drm.drmModeGetPlaneResources(self.card), 2, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32))
+        self.plane = None
+        for p in planes[:count]:
+            self.plane = p
+            now = self.look()
+            if now['type'] == 2 and now['FB_ID']:
+                return
+        self.plane = None
+
+    def look(self):
+        all = self.drm.drmModeObjectGetProperties(self.card, self.plane, 0xeeeeeeee)
+        count, ids, values = fields(all, 3, ctypes.c_uint32, ctypes.POINTER(ctypes.c_uint32), ctypes.POINTER(ctypes.c_uint64))
+        now = {self.name(ids[i]): values[i] for i in range(count)}
+        self.drm.drmModeFreeObjectProperties(ctypes.c_void_p(all))
+        return now
+
+    @staticmethod
+    def place(look):
+        return tuple(ctypes.c_int32(look[a]).value for a in ('CRTC_X', 'CRTC_Y'))
+
+    def name(self, id):
+        if id not in self.names:
+            self.names[id] = ctypes.string_at(self.drm.drmModeGetProperty(self.card, id) + 8, 32).split(b'\0')[0].decode()
+        return self.names[id]
+
+
+class Mice:
+    """The movements of all mice and touchpads of this computer, as Mutter would hear them."""
+    def __init__(self):
+        self.li = li = ctypes.CDLL('libinput.so.10')
+        for f in 'libinput_path_create_context', 'libinput_path_add_device', 'libinput_get_event', 'libinput_event_get_pointer_event':
+            getattr(li, f).restype = ctypes.c_void_p
+        for f in 'dx', 'dy', 'absolute_x_transformed', 'absolute_y_transformed':
+            getattr(li, 'libinput_event_pointer_get_' + f).restype = ctypes.c_double
+        opener = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_void_p)
+        closer = ctypes.CFUNCTYPE(None, ctypes.c_int, ctypes.c_void_p)
+        self.how = (ctypes.c_void_p * 2)()
+        self.kept = opener(lambda path, flags, _: os.open(path, flags | os.O_CLOEXEC)), closer(lambda fd, _: os.close(fd))
+        for i, f in enumerate(self.kept):
+            self.how[i] = ctypes.cast(f, ctypes.c_void_p)
+        self.all = ctypes.c_void_p(li.libinput_path_create_context(self.how, None))
+        for f in glob.glob('/sys/class/input/event*/dev'):
+            about = read('/run/udev/data/c' + read(f).strip())
+            if 'E:ID_INPUT_MOUSE=1' in about or 'E:ID_INPUT_TOUCHPAD=1' in about or 'E:ID_INPUT_POINTINGSTICK=1' in about:
+                li.libinput_path_add_device(self.all, f'/dev/input/{f.split("/")[4]}'.encode())
+        self.fd = li.libinput_get_fd(self.all)
+
+    def move(self, x, y, width, height):
+        """Where a pointer from there has gone since the last time."""
+        li = self.li
+        li.libinput_dispatch(self.all)
+        while event := li.libinput_get_event(self.all):
+            event = ctypes.c_void_p(event)
+            kind = li.libinput_event_get_type(event)
+            if kind in (400, 401):
+                p = ctypes.c_void_p(li.libinput_event_get_pointer_event(event))
+                if kind == 400:
+                    x += li.libinput_event_pointer_get_dx(p)
+                    y += li.libinput_event_pointer_get_dy(p)
+                else:
+                    x = li.libinput_event_pointer_get_absolute_x_transformed(p, int(width))
+                    y = li.libinput_event_pointer_get_absolute_y_transformed(p, int(height))
+                x, y = min(max(x, 0), width - 1), min(max(y, 0), height - 1)
+            li.libinput_event_destroy(event)
+        return x, y
+
+
+def held(uid):
+    """The graphics cards of the desktop: logind has opened them for it, and gives it the picture through them."""
+    def cards(name, uid):
+        for pid in (int(f.split('/')[2]) for f in glob.glob('/proc/[0-9]*/comm') if read(f) == name + '\n' and os.stat(f).st_uid == uid):
+            for f in glob.glob(f'/proc/{pid}/fd/*'):
+                if (card := os.path.realpath(f)).startswith('/dev/dri/card'):
+                    yield pid, int(f.split('/')[-1]), card
+    libc = ctypes.CDLL(None)
+    given = list(cards('systemd-logind', 0))
+    for pid, fd, card in cards('gnome-shell', uid):
+        if any(libc.syscall(KCMP, pid, other, 0, fd, theirs) == 0 for other, theirs, _ in given):
+            yield card, libc.syscall(PIDFD_GETFD, os.pidfd_open(pid), fd, 0)
+
+
+def ferry(uid, ready, crossing):
+    """While the screen changes hands neither the login screen nor the desktop moves the pointer, for as long as udev and
+    Mutter look at all devices. This does it meanwhile, in the name of the desktop, until that moves the pointer itself."""
+    for card, screen in held(uid):
+        cursor = Cursor(card)
+        if cursor.plane:
+            break
+    else:
+        return
+    mice = Mice()
+    mice.move(0, 0, 1, 1)
+    ready()
+    wait = select.poll()
+    wait.register(mice.fd, select.POLLIN)
+    end = now() + 4
+    while not crossing() and now() < end:
+        wait.poll(2)
+        mice.move(0, 0, 1, 1)
+    place = re.findall(r'[\d.]+,[\d.]+,[\d.]+,[\d.]+,[\d.]+', read(STATE))
+    if not place:
+        return
+    x0, y0, width, height, scale = map(float, place[-1].split(','))
+    x, y, mine, found, words, last = x0, y0, False, False, 0, cursor.look()
+    left, top = cursor.place(last)
+    monitor = last['CRTC_ID']
+    while now() < end:
+        wait.poll(4 if mine else 1)
+        before = x, y
+        x, y = mice.move(x, y, width, height)
+        if not mine:
+            try:
+                fcntl.ioctl(screen, SET_MASTER)
+            except OSError:
+                continue        # still the login screen's
+            mine, before = True, None
+            _, wide, high, *_, handle = struct.unpack('7I', fcntl.ioctl(screen, PICTURE, struct.pack('7I', last['FB_ID'], *[0] * 6)))
+        to = round(left + (x - x0) * scale), round(top + (y - y0) * scale)
+        shown = cursor.look()
+        gone = not shown['FB_ID']       # the first picture of the desktop may come without a pointer
+        moved = not gone and cursor.place(shown) != cursor.place(last)
+        if moved and max(abs(a - b) for a, b in zip(cursor.place(shown), to)) < NEAR * scale:
+            # That was the desktop, and it knows where the pointer is. But its first pictures are slow and can take it away
+            # again, so it has to move it some times before it does that alone.
+            words += 1
+            if words == 4:
+                found, end = True, now() + 0.5
+        if gone or not found and (moved or (x, y) != before):
+            fcntl.ioctl(screen, CURSOR, struct.pack('IIiiIII', 3 if gone else 2, monitor, *to, wide, high, handle))
+            shown = cursor.look()
+        if not found and (x, y) != before:
+            with open(STATE, 'a') as f:
+                f.write(f' {x:.2f},{y:.2f},{width:.0f},{height:.0f},{scale}')
+        last = shown
+    if mine:
+        fcntl.ioctl(screen, FORGET, struct.pack('II', handle, 0))
 
 
 class Bridge:
@@ -51,6 +220,14 @@ class Bridge:
         self.act = open('/sys/class/tty/tty0/active')
         self.poll = select.poll()
         self.poll.register(self.act, select.POLLPRI | select.POLLERR)
+        libc = ctypes.CDLL(None)
+        self.news = libc.inotify_init1(os.O_NONBLOCK | os.O_CLOEXEC)
+        libc.inotify_add_watch(self.news, STATE.encode(), MODIFIED)
+        # should the last one have ended in between
+        self.unlock()
+        new = newest()
+        if new and owner(self.active()).get('CLASS') == 'greeter':
+            self.go(int(new['VTNR']))
 
     def active(self):
         self.act.seek(0)
@@ -60,18 +237,53 @@ class Bridge:
         fcntl.ioctl(self.vt0, VT_ACTIVATE, vt)
         self.until(lambda: self.active() == vt, 1)
 
+    def lock(self):
+        fcntl.ioctl(self.vt0, VT_LOCKSWITCH)
+
+    def unlock(self):
+        fcntl.ioctl(self.vt0, VT_UNLOCKSWITCH)
+
     def until(self, test, seconds):
         end = now() + seconds
         while now() < end:
             if test():
                 return True
             self.active()       # read, or the next wait would end at once
-            self.poll.poll(5)
+            self.poll.poll(20)
         return False
+
+    def stay(self, new, back):
+        """The login screen keeps the screen from the beginning."""
+        self.lock()
+        try:
+            with open(STATE, 'w') as f:
+                f.write('sl')
+            if self.until(lambda: f' {VT_WAITACTIVE:#x} ' in read(f'/proc/{new["LEADER"]}/syscall'), 5):
+                for s in signal.SIGSTOP, signal.SIGCONT:
+                    os.kill(int(new['LEADER']), s)
+                self.carry(int(new['VTNR']), back)
+        finally:
+            self.unlock()
+
+    def ferry(self, uid, back):
+        """A process of its own: whatever happens to it, the desktop comes."""
+        there, here = os.pipe()
+        child = os.fork()
+        if not child:
+            try:
+                ferry(uid, lambda: os.write(here, b'.'), lambda: self.active() != back)
+            except Exception:
+                traceback.print_exc()
+            os._exit(0)
+        os.close(here)
+        select.select([there], [], [], 1)
+        os.close(there)
+        return child
 
     def carry(self, vt, back):
         """back keeps the screen while the session on vt gets ready."""
-        self.go(back)
+        if self.active() != back:
+            self.go(back)
 
         def hold(test, seconds):
             def step():
@@ -80,23 +292,29 @@ class Bridge:
                 return test() or self.active() != back or not owner(vt)
             return self.until(step, seconds) and test()
 
-        if hold(lambda: said('u'), 20):
-            hold(lambda: said('b'), 4)
-            # let the shell have its session for a moment; it has not drawn anything yet
-            self.go(vt)
-            self.until(lambda: said('h'), 1.5)
-            self.go(back)
-            hold(lambda: said('r'), 20)
+        hold(lambda: said('r'), 30) and hold(lambda: said('b'), 4)
         if owner(vt) and self.active() == back:
+            ferry = self.ferry(int(owner(vt).get('UID', 0)), back)
+            self.unlock()
             self.go(vt)
-        open(RUN + '/state', 'w').close()
+            self.until(lambda: said('h') or not owner(vt), 5)
+            os.waitpid(ferry, 0)
+        open(STATE, 'w').close()
 
     def run(self):
+        wait = select.poll()
+        wait.register(self.act, select.POLLPRI | select.POLLERR)
+        wait.register(self.news, select.POLLIN)
         while True:
             before = self.active()
-            self.poll.poll()
+            if any(fd == self.news for fd, _ in wait.poll()):
+                os.read(self.news, 65536)
+                new = said('s') and not said('l') and owner(before).get('CLASS') == 'greeter' and newest()
+                if new:
+                    self.stay(new, before)
+                continue
             vt = self.active()
-            if vt != before and owner(before).get('CLASS') == 'greeter' and self.until(lambda: fresh(vt), 0.4):
+            if vt != before and owner(before).get('CLASS') == 'greeter' and self.until(lambda: fresh(owner(vt)), 0.4):
                 self.carry(vt, before)
 
 

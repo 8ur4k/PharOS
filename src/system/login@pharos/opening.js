@@ -7,16 +7,15 @@ import Mtk from 'gi://Mtk';
 import St from 'gi://St';
 
 import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js';
-import * as Background from 'resource:///org/gnome/shell/ui/background.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {Front} from './front.js';
 import {Beam, Pass} from './scene.js';
 import {wallpaper} from './wall.js';
 
-// Between the login screen and the desktop (see boot/bridge): s = a session starts, u = the desktop
-// shell is up, b = the light has uncovered the wallpaper, h = it had the screen for a moment, r = it is ready, numbers = the pointer.
-const TALK = '/run/pharos/state', GLASS = 'desktop@pharos', ACTIVE = 1, FADE = 250;
+// Between the login screen and the desktop (see boot/bridge): s = a session starts, l = the screen
+// stays here meanwhile, b = the light has uncovered the wallpaper, r = the desktop is ready, h = it has the screen, numbers = the pointer.
+const TALK = '/run/pharos/state', PAUSE = '/usr/local/libexec/pharos/pause', GLASS = 'desktop@pharos', ACTIVE = 1, FADE = 250;
 
 const wait = ms => new Promise(ok => GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, ms, ok));
 const read = path => new TextDecoder().decode(GLib.file_get_contents(path)[1]);
@@ -30,19 +29,41 @@ export const say = what => {
     out.close(null);
 };
 
+// the next picture is on its way to the screen
+const painted = () => new Promise(ok => {
+    global.stage.queue_redraw();
+    const id = global.stage.connect('after-paint', () => {
+        global.stage.disconnect(id);
+        GLib.idle_add_once(GLib.PRIORITY_DEFAULT, ok);
+    });
+});
 const paint = () => {
     const {width, height} = global.stage;
     global.stage.paint_to_content(new Mtk.Rectangle({x: 0, y: 0, width, height}), 1, null, Clutter.PaintFlag.NO_CURSORS);
 };
 
-// The pointer of the login screen, as parts of the whole width and height, and how the desktop puts its own there.
+// A session starts: does the bridge keep the screen here? It answers at once.
+export async function stay() {
+    say('s');
+    for (let i = 0; i < 30 && !heard().includes('l'); i++)
+        await wait(10);
+    return heard().includes('l');
+}
+
+// The pointer of the login screen, with the whole width and height and the pixels in a unit, and how the desktop puts its
+// own there. A hidden one is not told.
 export const sayPointer = () => {
+    if (!global.backend.get_cursor_tracker().get_pointer_visible())
+        return;
     const [x, y] = global.get_pointer();
-    say(` ${(x / global.stage.width).toFixed(5)},${(y / global.stage.height).toFixed(5)}`);
+    say(` ${[x, y, global.stage.width, global.stage.height, global.display.get_monitor_scale(global.display.get_current_monitor())]}`);
 };
-const placePointer = () => {
-    const [x, y] = heard().match(/[\d.]+,[\d.]+/g).at(-1).split(',');
-    global.stage.context.get_backend().get_default_seat().warp_pointer(Math.round(x * global.stage.width), Math.round(y * global.stage.height));
+const placePointer = (said, put) => {
+    const place = said.match(/[\d.,]{9,}/g)?.at(-1);
+    if (!place)
+        return;
+    const [x, y, width, height] = place.split(',');
+    put(Math.round(x / width * global.stage.width), Math.round(y / height * global.stage.height));
 };
 
 // Lies over everything, on every monitor.
@@ -141,10 +162,16 @@ export class Curtain {
         });
     }
 
-    // The wallpaper of an account, unseen: only what has been drawn once is ready to be shown without a stop.
-    wall(uid) {
+    // The wallpaper of an account, unseen: only what has been drawn once is ready to be shown without a stop. Reactive it
+    // keeps clicks from what lies under it, and the pointer over it is the usual one; without its word there is none.
+    wall(uid, reactive = false) {
         const style = wallpaper(uid);
-        const layer = this.add(m => new St.Widget({style, width: m.width, height: m.height}));
+        const layer = this.add(m => {
+            const picture = new St.Widget({style, reactive, width: m.width, height: m.height});
+            if (reactive)
+                picture.set_cursor_type(Clutter.CursorType.DEFAULT);
+            return picture;
+        });
         layer.box.opacity = 0;
         return layer;
     }
@@ -188,37 +215,56 @@ export async function quiet(end) {
     }
 }
 
-// resolves as soon as test(whether the session has the screen) is true, or with false when it takes too long
-function session(me, test, ms) {
-    let id = 0;
-    const seen = new Promise(ok => {
-        id = me.connect('g-properties-changed', () => test(me.Active) && ok(true));
-    });
-    return Promise.race([seen, wait(ms).then(() => false)]).finally(() => me.disconnect(id));
+// Nothing in the shell itself takes long any more: it answers every 10 ms.
+async function calm(end) {
+    let last = now();
+    for (let quick = 0; quick < 15 && last < end;) {
+        await wait(10);
+        quick = now() - last < 20 ? quick + 1 : 0;
+        last = now();
+    }
 }
 
-// The shell was started without the screen, and only knows how to do without it after having
-// had it: the bridge gives it the session for a moment. Nothing has been drawn yet.
-async function settle(me) {
-    let had = false;
-    const gone = session(me, active => {
-        if (active && !had) {
-            had = true;
-            say('h');
-        }
-        return had && !active;
-    }, 6000);
-    placePointer();
-    say('u');
-    return gone;
-}
-
-// asks for the screen and waits for it
-function ask(me) {
-    const given = session(me, active => active, 3000);
-    placePointer();
-    say('r');
-    return given;
+// Started without the screen: everything loads behind the login screen, whose pointer ours follows, and the bridge hands
+// over once. The answer: what brings the desktop its screen, and tells whether the light has uncovered the wallpaper by then.
+function behind(me) {
+    Gio.io_modules_scan_all_in_directory(PAUSE);
+    // Mutter shows a pointer only once a mouse has moved
+    const mouse = global.stage.context.get_backend().get_default_seat().create_virtual_device(Clutter.InputDeviceType.POINTER_DEVICE);
+    // and gives it to the graphics card only once, so not before there is one
+    const tracker = global.backend.get_cursor_tracker();
+    tracker.inhibit_cursor_visibility();
+    let lit = false;
+    const listen = () => {
+        const said = heard();
+        if (!said)
+            talk.cancel();      // the bridge is through
+        lit ||= said.includes('b');
+        placePointer(said, (x, y) => mouse.notify_absolute_motion(GLib.get_monotonic_time(), x, y));
+    };
+    const talk = Gio.File.new_for_path(TALK).monitor_file(Gio.FileMonitorFlags.NONE, null);
+    talk.set_rate_limit(0);
+    talk.connect('changed', listen);
+    listen();
+    return async () => {
+        let id = 0;
+        const given = new Promise(ok => {
+            const look = () => {
+                if (!me.Active)
+                    return;
+                listen();
+                ok();
+            };
+            id = me.connect('g-properties-changed', look);
+            look();             // the bridge does not wait for ever
+        });
+        say('r');
+        await Promise.race([given, wait(8000)]);
+        me.disconnect(id);
+        tracker.uninhibit_cursor_visibility();
+        say('h');
+        return lit;
+    };
 }
 
 // the curtain of the login screen, for extension.js to open
@@ -235,17 +281,14 @@ export async function open(layout) {
     const me = await LoginManager.getLoginManager().getCurrentSessionProxy();
     // the installation disc: there is nobody to greet
     const alone = me.get_cached_property('Service')?.unpack() === 'gdm-autologin';
-    const unseen = !me.Active && bridged() && await settle(me);
     const curtain = new Curtain();
-    // what can be seen by now: the wallpaper, from which the rest of the desktop comes out
-    const wall = unseen && heard().includes('b') && curtain.add(m => {
-        const a = new Clutter.Actor({width: m.width, height: m.height, reactive: true});
-        const manager = new Background.BackgroundManager({container: a, monitorIndex: m.index, controlPosition: false});
-        a.connect('destroy', () => manager.destroy());
-        return a;
-    });
+    const take = !me.Active && bridged() && behind(me);
+    // what is seen first when the screen comes: the wallpaper of the login screen, from which the desktop comes out
+    const wall = take && curtain.wall(new Gio.Credentials().get_unix_user(), true);
+    if (wall)
+        wall.box.opacity = 255;
     const dark = alone && curtain.dark();
-    if (!wall && !alone)
+    if (!take && !alone)
         curtain.beam();
 
     // straight to the desktop, already in place under the curtain
@@ -263,13 +306,31 @@ export async function open(layout) {
         });
     });
     const failed = e => logError(e, 'PharOS');
-    prepare(up, curtain).catch(failed).then(() => unseen && ask(me)).catch(failed).finally(() => {
-        if (wall)
-            curtain.fade(wall, 350, () => curtain.destroy());
-        else if (alone)
+    prepare(up, curtain).catch(failed).then(async () => {
+        if (take) {
+            // The first picture is the wallpaper alone: it comes at once, and the pointer with it. What lies under it may take its time.
+            const desktop = Main.layoutManager.uiGroup;
+            desktop.opacity = 0;
+            await calm(now() + 3000);
+            const lit = await take();
+            await painted();
+            desktop.opacity = 255;
+            await painted();
+            if (lit) {
+                curtain.fade(wall, 350, () => curtain.destroy());
+                return;
+            }
+            curtain.beam();
+            curtain.drop(wall);
+        }
+        if (alone)
             curtain.openOver(() => curtain.drop(dark));
         else
             curtain.open();
+    }).catch(e => {
+        failed(e);
+        Main.layoutManager.uiGroup.opacity = 255;
+        curtain.destroy();
     });
 }
 

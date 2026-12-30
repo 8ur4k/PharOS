@@ -12,7 +12,7 @@ import {followLight} from './ambient.js';
 import {stayAwake} from './awake.js';
 import {answerTouch} from './finger.js';
 import {Card, Clock, clockBox, places, sizeUp} from './front.js';
-import {Curtain, bridged, heard, quiet, say, sayPointer, state} from './opening.js';
+import {Curtain, bridged, heard, quiet, say, sayPointer, state, stay} from './opening.js';
 import {frameKeys} from './keys.js';
 import {hidePointer} from './pointer.js';
 import {openPrivacy} from './privacy.js';
@@ -269,19 +269,25 @@ export default class PharOS extends Extension {
                 curtain.beam(start);
                 return;
             }
-            // The new session takes the screen for a moment, and the picture stops: the light sets out when it is
-            // back. The wallpaper loads until then.
+            // The light sets out at once. If the new session takes the screen for a moment all the same, the picture
+            // stops, and it does when the screen is back.
             wall ??= curtain.wall(this._user?.get_uid());
-            say('s');
             // the pointer stays where it is when the desktop takes over
             const tracker = global.backend.get_cursor_tracker();
             tracker.disconnectObject(self);
             tracker.connectObject('position-invalidated', sayPointer, self);
-            sayPointer();
-            start();
+            stay().then(kept => {
+                sayPointer();
+                start();
+                if (kept)
+                    this._loginScreenSessionActivated();
+            }).catch(e => {
+                logError(e, 'PharOS');
+                back();
+            });
         });
         this._inject.overrideMethod(Proto, '_loginScreenSessionActivated', original => function () {
-            // the screen comes back here for a while, only for the light
+            // the screen is here for a while, only for the light
             if (curtain && bridged() && heard()) {
                 if (wall) {
                     curtain.warm(wall);

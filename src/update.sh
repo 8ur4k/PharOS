@@ -132,6 +132,8 @@ gtk-update-icon-cache -q -f /usr/share/icons/hicolor
 mkdir -p $base/logo $data/applications; install -m644 "$sys"/logo/pharos-logo-text* $base/logo/
 install -m644 "$sys/boot/curtain.js" "$sys/boot/welcome.css" $base/
 for f in refresh prepare preload bridge; do install -m755 "$sys/boot/$f" $lib/$f; done
+# the shell takes every library in this folder whose name begins with lib
+mkdir -p $lib/pause; install -m755 "$sys/boot/pause.$(uname -m).so" $lib/pause/new; mv -f $lib/pause/new $lib/pause/libpharos-pause.so
 mkdir -p $user/{org.gnome.Shell@{gdm,user},gnome-initial-setup}.service.d
 printf '[Service]\nEnvironment=G_RESOURCE_OVERLAYS=/org/gnome/initial-setup/gis-welcome-page.css=%s/welcome.css\n' $base > $user/gnome-initial-setup.service.d/90-pharos.conf
 # its session never ends by itself, and a restart soon afterwards would wait 45 seconds for it
