@@ -1,4 +1,150 @@
 {
+ "0.11.1": {
+  "en": [
+   "The offer to add your finger at the first login now also appears on computers where it was missing.",
+   "An app you quit keeps its dot in the Dock until it has really closed. Open it again before that and it waits, then starts afresh.",
+   "After your password the light of the lighthouse opens your wallpaper in a single pass, and the desktop is there sooner.",
+   "The pointer stays where it is while the desktop appears, the keyboard language looks the same on the lock screen as on the desktop, and the hint on the lock screen is gone."
+  ],
+  "ar": [
+   "يظهر الآن عرض إضافة إصبعك عند تسجيل الدخول الأول على أجهزة الكمبيوتر التي كان غائبًا عنها أيضًا.",
+   "يحتفظ التطبيق الذي تنهيه بنقطته في الـ Dock حتى يُغلق فعلًا. إذا فتحته مجددًا قبل ذلك، فإنه ينتظر ثم يبدأ من جديد.",
+   "بعد إدخال كلمة السر يكشف ضوء المنارة عن خلفية الشاشة بمرور واحد، ويظهر سطح المكتب أسرع.",
+   "يبقى المؤشر في مكانه أثناء ظهور سطح المكتب، وتظهر لغة لوحة المفاتيح على شاشة القفل كما تظهر على سطح المكتب، واختفى التلميح من شاشة القفل."
+  ],
+  "cs": [
+   "Nabídka přidat prst při prvním přihlášení se nyní zobrazí i na počítačích, kde chyběla.",
+   "Aplikace, kterou ukončíte, má v Docku tečku, dokud se opravdu nezavře. Otevřete-li ji znovu dříve, počká a pak se spustí nanovo.",
+   "Po zadání hesla světlo majáku jediným přejezdem odkryje tapetu a plocha je k dispozici dříve.",
+   "Ukazatel zůstává na místě, když se objevuje plocha, jazyk klávesnice vypadá na zamčené obrazovce stejně jako na ploše a nápověda na zamčené obrazovce zmizela."
+  ],
+  "da": [
+   "Tilbuddet om at tilføje din finger ved det første login vises nu også på computere, hvor det manglede.",
+   "En app, du slutter, beholder sin prik i Dock, indtil den virkelig er lukket. Åbner du den igen inden da, venter den og starter derefter forfra.",
+   "Efter din adgangskode afslører fyrtårnets lys din baggrund i én bevægelse, og skrivebordet er hurtigere klar.",
+   "Markøren bliver, hvor den er, mens skrivebordet kommer frem, tastatursproget ser ens ud på låseskærmen og skrivebordet, og tippet på låseskærmen er væk."
+  ],
+  "de": [
+   "Das Angebot, bei der ersten Anmeldung deinen Finger hinzuzufügen, erscheint jetzt auch auf Computern, auf denen es fehlte.",
+   "Eine App, die du beendest, behält ihren Punkt im Dock, bis sie wirklich geschlossen ist. Öffnest du sie vorher wieder, wartet sie und startet dann neu.",
+   "Nach deinem Passwort gibt das Licht des Leuchtturms in einem einzigen Zug dein Hintergrundbild frei, und der Schreibtisch ist schneller da.",
+   "Der Zeiger bleibt an seinem Platz, während der Schreibtisch erscheint, die Tastatursprache sieht im Sperrbildschirm aus wie auf dem Schreibtisch, und der Hinweis im Sperrbildschirm ist weg."
+  ],
+  "el": [
+   "Η πρόταση να προσθέσετε το δάχτυλό σας στην πρώτη σύνδεση εμφανίζεται πλέον και στους υπολογιστές όπου έλειπε.",
+   "Μια εφαρμογή που τερματίζετε διατηρεί την κουκκίδα της στο Dock μέχρι να κλείσει πραγματικά. Αν την ανοίξετε ξανά νωρίτερα, περιμένει και μετά ξεκινά από την αρχή.",
+   "Μετά το συνθηματικό σας, το φως του φάρου αποκαλύπτει την ταπετσαρία σας με ένα μόνο πέρασμα και το γραφείο εμφανίζεται πιο γρήγορα.",
+   "Ο δείκτης μένει στη θέση του όσο εμφανίζεται το γραφείο, η γλώσσα του πληκτρολογίου φαίνεται στην οθόνη κλειδώματος όπως και στο γραφείο, και η υπόδειξη στην οθόνη κλειδώματος αφαιρέθηκε."
+  ],
+  "es": [
+   "La propuesta de añadir tu dedo en el primer inicio de sesión ya aparece también en los ordenadores donde faltaba.",
+   "Una app de la que sales conserva su punto en el Dock hasta que se cierra de verdad. Si la abres antes, espera y luego se inicia de nuevo.",
+   "Tras la contraseña, la luz del faro descubre tu fondo de pantalla en una sola pasada y el escritorio aparece antes.",
+   "El puntero se queda en su sitio mientras aparece el escritorio, el idioma del teclado se ve igual en la pantalla de bloqueo que en el escritorio y la indicación de la pantalla de bloqueo ha desaparecido."
+  ],
+  "fi": [
+   "Ehdotus sormen lisäämisestä ensimmäisen kirjautumisen yhteydessä näkyy nyt myös tietokoneissa, joissa se jäi puuttumaan.",
+   "Lopetettu appi säilyttää pisteensä Dockissa, kunnes se on todella sulkeutunut. Jos avaat sen uudelleen ennen sitä, se odottaa ja käynnistyy sitten alusta.",
+   "Salasanan jälkeen majakan valo paljastaa taustakuvasi yhdellä pyyhkäisyllä, ja työpöytä on valmiina nopeammin.",
+   "Osoitin pysyy paikallaan työpöydän tullessa näkyviin, näppäimistön kieli näyttää lukitulla näytöllä samalta kuin työpöydällä, ja lukitun näytön vihje on poistettu."
+  ],
+  "fr": [
+   "La proposition d’ajouter votre doigt à la première ouverture de session apparaît désormais aussi sur les ordinateurs où elle manquait.",
+   "Une app que vous quittez garde son point dans le Dock jusqu’à sa fermeture réelle. Si vous la rouvrez avant, elle attend, puis redémarre à neuf.",
+   "Après votre mot de passe, la lumière du phare dévoile votre fond d’écran en un seul passage, et le bureau apparaît plus vite.",
+   "Le pointeur reste à sa place pendant que le bureau apparaît, la langue du clavier a le même aspect sur l’écran verrouillé que sur le bureau, et l’indication de l’écran verrouillé a disparu."
+  ],
+  "hu": [
+   "Az ujj hozzáadásának felajánlása az első bejelentkezéskor már azokon a számítógépeken is megjelenik, ahol eddig elmaradt.",
+   "A kilépésre utasított app pontja addig marad a Dockban, amíg az app valóban be nem zárul. Ha előbb nyitja meg újra, megvárja ezt, majd elölről indul.",
+   "A jelszó megadása után a világítótorony fénye egyetlen mozdulattal feltárja a háttérképet, és az íróasztal hamarabb megjelenik.",
+   "A mutató a helyén marad, amíg az íróasztal megjelenik, a billentyűzet nyelve a zárolási képernyőn is úgy néz ki, mint az íróasztalon, és eltűnt a zárolási képernyő tippje."
+  ],
+  "it": [
+   "La proposta di aggiungere il dito al primo login ora appare anche sui computer in cui mancava.",
+   "Un’app da cui esci mantiene il suo punto nel Dock finché non è davvero chiusa. Se la riapri prima, aspetta e poi si avvia da capo.",
+   "Dopo la password la luce del faro svela lo sfondo in un solo passaggio e la scrivania è pronta prima.",
+   "Il puntatore resta al suo posto mentre appare la scrivania, la lingua della tastiera ha lo stesso aspetto sulla schermata di blocco e sulla scrivania, e il suggerimento sulla schermata di blocco non c’è più."
+  ],
+  "ja": [
+   "最初のログイン時に指の追加を案内する画面が、一部のコンピュータで表示されない問題を修正しました。",
+   "終了したアプリは、完全に閉じるまでDockに点が残ります。その前にもう一度開くと、閉じるのを待ってから新しく起動します。",
+   "パスワードを入力すると、灯台の光がひと振りで壁紙を映し出し、デスクトップがこれまでより早く表示されます。",
+   "デスクトップが表示されるときにポインタが動かなくなりました。キーボードの言語はロック画面でもデスクトップと同じ見た目になり、ロック画面のヒントはなくなりました。"
+  ],
+  "ko": [
+   "일부 컴퓨터에서 첫 로그인 때 손가락 추가 안내가 나타나지 않던 문제를 해결했습니다.",
+   "종료한 앱은 완전히 닫힐 때까지 Dock에 점이 남아 있습니다. 그 전에 다시 열면 닫히기를 기다렸다가 새로 시작합니다.",
+   "암호를 입력하면 등대의 빛이 한 번 지나가며 배경화면을 드러내고, 데스크탑이 더 빨리 나타납니다.",
+   "데스크탑이 나타나는 동안 포인터가 제자리에 머무르고, 키보드 언어가 잠금 화면에서도 데스크탑과 똑같이 보이며, 잠금 화면의 안내 문구가 사라졌습니다."
+  ],
+  "nb": [
+   "Tilbudet om å legge til fingeren ved første pålogging vises nå også på datamaskiner der det manglet.",
+   "En app du avslutter, beholder prikken i Dock til den virkelig er lukket. Åpner du den igjen før det, venter den og starter så på nytt.",
+   "Etter passordet avdekker lyset fra fyret bakgrunnsbildet i ett sveip, og skrivebordet er raskere på plass.",
+   "Pekeren blir der den er mens skrivebordet kommer til syne, tastaturspråket ser likt ut på låst skjerm og skrivebordet, og hintet på låst skjerm er borte."
+  ],
+  "nl": [
+   "Het voorstel om je vinger toe te voegen bij de eerste keer inloggen verschijnt nu ook op computers waar het ontbrak.",
+   "Een app die je stopt, houdt zijn stip in het Dock totdat hij echt gesloten is. Open je hem eerder opnieuw, dan wacht hij en start hij daarna opnieuw.",
+   "Na je wachtwoord onthult het licht van de vuurtoren in één beweging je achtergrond, en het bureaublad is er sneller.",
+   "De aanwijzer blijft op zijn plek terwijl het bureaublad verschijnt, de toetsenbordtaal ziet er op het toegangsscherm hetzelfde uit als op het bureaublad, en de hint op het toegangsscherm is weg."
+  ],
+  "pl": [
+   "Propozycja dodania palca przy pierwszym logowaniu pojawia się teraz także na komputerach, na których jej brakowało.",
+   "Aplikacja, którą kończysz, zachowuje kropkę w Docku, dopóki naprawdę się nie zamknie. Jeśli otworzysz ją wcześniej, poczeka i uruchomi się od nowa.",
+   "Po wpisaniu hasła światło latarni jednym ruchem odsłania tapetę, a biurko pojawia się szybciej.",
+   "Wskaźnik pozostaje na swoim miejscu, gdy pojawia się biurko, język klawiatury wygląda na ekranie blokady tak samo jak na biurku, a podpowiedź na ekranie blokady zniknęła."
+  ],
+  "pt": [
+   "A proposta de adicionar o dedo no primeiro início de sessão aparece agora também nos computadores onde faltava.",
+   "Uma app da qual sai mantém o seu ponto na Dock até fechar realmente. Se a abrir antes disso, ela espera e depois arranca de novo.",
+   "Depois da palavra-passe, a luz do farol revela o seu fundo de ecrã numa única passagem e a secretária aparece mais depressa.",
+   "O cursor fica no lugar enquanto a secretária aparece, o idioma do teclado tem o mesmo aspeto no ecrã bloqueado e na secretária, e a sugestão no ecrã bloqueado desapareceu."
+  ],
+  "pt_BR": [
+   "A sugestão de adicionar o dedo no primeiro início de sessão agora aparece também nos computadores em que faltava.",
+   "Um app encerrado mantém seu ponto no Dock até fechar de verdade. Se você o abrir antes disso, ele espera e depois inicia do zero.",
+   "Depois da senha, a luz do farol revela a sua imagem de fundo em uma única passagem, e a mesa aparece mais rápido.",
+   "O cursor fica no lugar enquanto a mesa aparece, o idioma do teclado tem a mesma aparência na tela bloqueada e na mesa, e a dica na tela bloqueada sumiu."
+  ],
+  "ru": [
+   "Предложение добавить палец при первом входе теперь появляется и на тех компьютерах, где его не было.",
+   "Точка завершаемого приложения остается в Dock, пока оно действительно не закроется. Если открыть его раньше, оно дождется закрытия и запустится заново.",
+   "После ввода пароля свет маяка одним движением открывает обои, и рабочий стол появляется быстрее.",
+   "Указатель остаётся на месте, пока появляется рабочий стол, язык клавиатуры на заблокированном экране выглядит так же, как на рабочем столе, а подсказка на заблокированном экране убрана."
+  ],
+  "sv": [
+   "Erbjudandet att lägga till ditt finger vid den första inloggningen visas nu även på datorer där det uteblev.",
+   "En app som du avslutar behåller sin punkt i Dock tills den verkligen har stängts. Öppnar du den igen innan dess väntar den och startar sedan på nytt.",
+   "Efter lösenordet avslöjar fyrens ljus din bakgrundsbild i ett enda svep, och skrivbordet är framme snabbare.",
+   "Pekaren stannar där den är medan skrivbordet visas, tangentbordsspråket ser likadant ut på låsskärmen som på skrivbordet, och tipset på låsskärmen är borta."
+  ],
+  "tr": [
+   "İlk girişte parmağınızı eklemeyi öneren pencere bazı bilgisayarlarda çıkmıyordu, artık çıkıyor.",
+   "Çıktığınız uygulamanın Dock’taki noktası, uygulama gerçekten kapanana kadar kalır. Daha önce yeniden açarsanız kapanmasını bekler, sonra baştan başlar.",
+   "Parolanızdan sonra fenerin ışığı duvar kâğıdınızı tek geçişte açar, masaüstü de daha çabuk gelir.",
+   "Masaüstü gelirken imleç yerinde kalır, klavye dili kilit ekranında da masaüstündeki gibi görünür, kilit ekranındaki ipucu yazısı da kalktı."
+  ],
+  "uk": [
+   "Пропозиція додати палець під час першого входу тепер зʼявляється й на тих компʼютерах, де її бракувало.",
+   "Крапка програми, яку ви завершуєте, лишається в Dock, доки програма справді не закриється. Якщо відкрити її раніше, вона дочекається закриття й запуститься заново.",
+   "Після введення пароля світло маяка одним рухом відкриває шпалери, і робочий стіл зʼявляється швидше.",
+   "Вказівник залишається на місці, поки зʼявляється робочий стіл, мова клавіатури на замкненому екрані виглядає так само, як на робочому столі, а підказку на замкненому екрані прибрано."
+  ],
+  "zh_CN": [
+   "修复了部分电脑在首次登录时不显示添加手指提示的问题。",
+   "退出的 App 会在程序坞中保留圆点，直到真正关闭。如果在此之前再次打开，它会等待关闭完成，然后重新启动。",
+   "输入密码后，灯塔的光一次扫过便会显现墙纸，桌面也会更快出现。",
+   "桌面出现时指针保持在原位，键盘语言在锁定屏幕上的样式与桌面一致，锁定屏幕上的提示也已移除。"
+  ],
+  "zh_TW": [
+   "修正了部分電腦在首次登入時不顯示加入手指提示的問題。",
+   "結束的 App 會在 Dock 中保留圓點，直到真正關閉為止。若在此之前再次打開，它會等待關閉完成，然後重新啟動。",
+   "輸入密碼後，燈塔的光一次掃過便會顯現背景圖片，桌面也會更快出現。",
+   "桌面出現時指標會保持在原位，鍵盤語言在鎖定畫面上的樣式與桌面一致，鎖定畫面上的提示也已移除。"
+  ]
+ },
  "0.11.0": {
   "en": [
    "Fingerprint: on computers with a reader you can add your finger at the first login, or later in Settings. Its own print is drawn while you do, and shows what is still missing.",

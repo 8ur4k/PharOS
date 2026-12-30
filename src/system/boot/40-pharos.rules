@@ -5,6 +5,7 @@ polkit.addRule(function (action, subject) {
         'org.freedesktop.color-manager.modify-device', 'org.freedesktop.color-manager.modify-profile',
         'org.freedesktop.color-manager.delete-device', 'org.freedesktop.color-manager.delete-profile',
         'net.hadess.SensorProxy.claim-sensor', 'org.debian.pcsc-lite.access_pcsc',
+        'net.reactivated.fprint.device.verify' /* are there fingerprints, or is one to be offered (finger.js) */,
         'org.freedesktop.udisks2.filesystem-mount' /* a stick that is there from the start */,
         'org.freedesktop.Flatpak.appstream-update', 'org.freedesktop.Flatpak.metadata-update',
         'org.freedesktop.Flatpak.update-remote' /* Software renews its lists */].indexOf(action.id) >= 0)
