@@ -1,76 +1,100 @@
 {
  "0.11.2": {
   "en": [
-   "PharOS Connect: when the mouse goes back to the other computer, no second pointer stays behind here any more, not even at the login screen, on the lock screen or while the desktop loads."
+   "PharOS Connect: when the mouse goes back to the other computer, no second pointer stays behind here any more, not even at the login screen, on the lock screen or while the desktop loads.",
+   "On the lock screen, moving the mouse is now enough: the password field appears and your finger is accepted, without a click first."
   ],
   "ar": [
-   "PharOS Connect: عندما يعود الماوس إلى الكمبيوتر الآخر، لا يبقى هنا مؤشر ثانٍ بعد الآن، ولا حتى في شاشة تسجيل الدخول أو شاشة القفل أو أثناء تحميل سطح المكتب."
+   "PharOS Connect: عندما يعود الماوس إلى الكمبيوتر الآخر، لا يبقى هنا مؤشر ثانٍ بعد الآن، ولا حتى في شاشة تسجيل الدخول أو شاشة القفل أو أثناء تحميل سطح المكتب.",
+   "في شاشة القفل يكفي الآن تحريك الماوس: يظهر حقل كلمة السر ويُقبل إصبعك دون الحاجة إلى النقر أولًا."
   ],
   "cs": [
-   "PharOS Connect: když se myš vrátí na druhý počítač, nezůstane tu už druhý ukazatel, ani na přihlašovací nebo zamčené obrazovce či během načítání plochy."
+   "PharOS Connect: když se myš vrátí na druhý počítač, nezůstane tu už druhý ukazatel, ani na přihlašovací nebo zamčené obrazovce či během načítání plochy.",
+   "Na zamčené obrazovce teď stačí pohnout myší: objeví se pole pro heslo a váš prst je přijat bez předchozího kliknutí."
   ],
   "da": [
-   "PharOS Connect: Når musen går tilbage til den anden computer, bliver der ikke længere en ekstra markør tilbage her, heller ikke på loginskærmen, låseskærmen, eller mens skrivebordet indlæses."
+   "PharOS Connect: Når musen går tilbage til den anden computer, bliver der ikke længere en ekstra markør tilbage her, heller ikke på loginskærmen, låseskærmen, eller mens skrivebordet indlæses.",
+   "På låseskærmen er det nu nok at bevæge musen: Adgangskodefeltet vises, og din finger accepteres uden at klikke først."
   ],
   "de": [
-   "PharOS Connect: Wenn die Maus zum anderen Computer zurückkehrt, bleibt hier kein zweiter Zeiger mehr stehen, auch nicht im Anmeldefenster, im Sperrbildschirm oder während der Schreibtisch lädt."
+   "PharOS Connect: Wenn die Maus zum anderen Computer zurückkehrt, bleibt hier kein zweiter Zeiger mehr stehen, auch nicht im Anmeldefenster, im Sperrbildschirm oder während der Schreibtisch lädt.",
+   "Im Sperrbildschirm genügt es jetzt, die Maus zu bewegen: Das Passwortfeld erscheint und dein Finger wird erkannt, ohne vorher zu klicken."
   ],
   "el": [
-   "PharOS Connect: όταν το ποντίκι επιστρέφει στον άλλο υπολογιστή, δεν μένει πλέον εδώ δεύτερος δείκτης, ούτε στην οθόνη σύνδεσης, στην οθόνη κλειδώματος ή όσο φορτώνει το γραφείο."
+   "PharOS Connect: όταν το ποντίκι επιστρέφει στον άλλο υπολογιστή, δεν μένει πλέον εδώ δεύτερος δείκτης, ούτε στην οθόνη σύνδεσης, στην οθόνη κλειδώματος ή όσο φορτώνει το γραφείο.",
+   "Στην οθόνη κλειδώματος αρκεί πλέον να μετακινήσετε το ποντίκι: εμφανίζεται το πεδίο συνθηματικού και το δάχτυλό σας γίνεται δεκτό, χωρίς να κάνετε πρώτα κλικ."
   ],
   "es": [
-   "PharOS Connect: cuando el ratón vuelve al otro ordenador, ya no se queda aquí un segundo puntero, ni en la pantalla de inicio de sesión, ni en la de bloqueo, ni mientras se carga el escritorio."
+   "PharOS Connect: cuando el ratón vuelve al otro ordenador, ya no se queda aquí un segundo puntero, ni en la pantalla de inicio de sesión, ni en la de bloqueo, ni mientras se carga el escritorio.",
+   "En la pantalla de bloqueo ahora basta con mover el ratón: aparece el campo de contraseña y se acepta tu dedo, sin hacer clic antes."
   ],
   "fi": [
-   "PharOS Connect: kun hiiri palaa toiselle tietokoneelle, tänne ei enää jää toista osoitinta, ei edes kirjautumisikkunaan, lukitulle näytölle tai työpöydän latautuessa."
+   "PharOS Connect: kun hiiri palaa toiselle tietokoneelle, tänne ei enää jää toista osoitinta, ei edes kirjautumisikkunaan, lukitulle näytölle tai työpöydän latautuessa.",
+   "Lukitulla näytöllä riittää nyt hiiren liikuttaminen: salasanakenttä tulee näkyviin ja sormesi hyväksytään ilman klikkausta."
   ],
   "fr": [
-   "PharOS Connect : lorsque la souris retourne sur l’autre ordinateur, aucun second pointeur ne reste ici, même dans la fenêtre d’ouverture de session, sur l’écran verrouillé ou pendant le chargement du bureau."
+   "PharOS Connect : lorsque la souris retourne sur l’autre ordinateur, aucun second pointeur ne reste ici, même dans la fenêtre d’ouverture de session, sur l’écran verrouillé ou pendant le chargement du bureau.",
+   "Sur l’écran verrouillé, il suffit désormais de bouger la souris : le champ du mot de passe apparaît et votre doigt est accepté, sans cliquer d’abord."
   ],
   "hu": [
-   "PharOS Connect: amikor az egér visszatér a másik számítógépre, itt már nem marad második mutató, a bejelentkezési és a zárolási képernyőn, valamint az íróasztal betöltése közben sem."
+   "PharOS Connect: amikor az egér visszatér a másik számítógépre, itt már nem marad második mutató, a bejelentkezési és a zárolási képernyőn, valamint az íróasztal betöltése közben sem.",
+   "A zárolási képernyőn már elég megmozdítani az egeret: megjelenik a jelszómező, és az ujját is elfogadja, előzetes kattintás nélkül."
   ],
   "it": [
-   "PharOS Connect: quando il mouse torna all’altro computer, qui non rimane più un secondo puntatore, nemmeno nella finestra di login, nella schermata di blocco o mentre la scrivania si carica."
+   "PharOS Connect: quando il mouse torna all’altro computer, qui non rimane più un secondo puntatore, nemmeno nella finestra di login, nella schermata di blocco o mentre la scrivania si carica.",
+   "Nella schermata di blocco ora basta muovere il mouse: appare il campo della password e il dito viene accettato, senza prima fare clic."
   ],
   "ja": [
-   "PharOS Connect：マウスがもう一方のコンピュータに戻ったあと、こちらに2つ目のポインタが残らなくなりました。ログイン画面、ロック画面、デスクトップの読み込み中も同様です。"
+   "PharOS Connect：マウスがもう一方のコンピュータに戻ったあと、こちらに2つ目のポインタが残らなくなりました。ログイン画面、ロック画面、デスクトップの読み込み中も同様です。",
+   "ロック画面では、マウスを動かすだけでパスワード欄が表示され、クリックしなくても指紋が使えるようになりました。"
   ],
   "ko": [
-   "PharOS Connect: 마우스가 다른 컴퓨터로 돌아가면 이제 여기에 두 번째 포인터가 남지 않습니다. 로그인 화면, 잠금 화면, 데스크탑을 불러오는 동안에도 마찬가지입니다."
+   "PharOS Connect: 마우스가 다른 컴퓨터로 돌아가면 이제 여기에 두 번째 포인터가 남지 않습니다. 로그인 화면, 잠금 화면, 데스크탑을 불러오는 동안에도 마찬가지입니다.",
+   "이제 잠금 화면에서 마우스를 움직이기만 하면 암호 필드가 나타나고, 먼저 클릭하지 않아도 지문이 인식됩니다."
   ],
   "nb": [
-   "PharOS Connect: Når musen går tilbake til den andre datamaskinen, blir det ikke lenger stående en ekstra peker her, heller ikke i påloggingsvinduet, på låst skjerm eller mens skrivebordet lastes inn."
+   "PharOS Connect: Når musen går tilbake til den andre datamaskinen, blir det ikke lenger stående en ekstra peker her, heller ikke i påloggingsvinduet, på låst skjerm eller mens skrivebordet lastes inn.",
+   "På låst skjerm er det nå nok å bevege musen: Passordfeltet vises, og fingeren din godtas uten at du klikker først."
   ],
   "nl": [
-   "PharOS Connect: als de muis teruggaat naar de andere computer, blijft hier geen tweede aanwijzer meer achter, ook niet in het inlogvenster, op het toegangsscherm of terwijl het bureaublad wordt geladen."
+   "PharOS Connect: als de muis teruggaat naar de andere computer, blijft hier geen tweede aanwijzer meer achter, ook niet in het inlogvenster, op het toegangsscherm of terwijl het bureaublad wordt geladen.",
+   "Op het toegangsscherm hoef je nu alleen de muis te bewegen: het wachtwoordveld verschijnt en je vinger wordt geaccepteerd, zonder eerst te klikken."
   ],
   "pl": [
-   "PharOS Connect: gdy mysz wraca na drugi komputer, nie zostaje tu już drugi wskaźnik, także w oknie logowania, na ekranie blokady ani podczas ładowania biurka."
+   "PharOS Connect: gdy mysz wraca na drugi komputer, nie zostaje tu już drugi wskaźnik, także w oknie logowania, na ekranie blokady ani podczas ładowania biurka.",
+   "Na ekranie blokady wystarczy teraz poruszyć myszą: pojawia się pole hasła, a palec jest rozpoznawany bez wcześniejszego kliknięcia."
   ],
   "pt": [
-   "PharOS Connect: quando o rato volta para o outro computador, já não fica aqui um segundo cursor, nem na janela de início de sessão, no ecrã bloqueado ou enquanto a secretária é carregada."
+   "PharOS Connect: quando o rato volta para o outro computador, já não fica aqui um segundo cursor, nem na janela de início de sessão, no ecrã bloqueado ou enquanto a secretária é carregada.",
+   "No ecrã bloqueado basta agora mover o rato: o campo da palavra-passe aparece e o seu dedo é aceite, sem clicar primeiro."
   ],
   "pt_BR": [
-   "PharOS Connect: quando o mouse volta para o outro computador, nenhum segundo cursor permanece aqui, nem na janela de início de sessão, na tela bloqueada ou enquanto a mesa é carregada."
+   "PharOS Connect: quando o mouse volta para o outro computador, nenhum segundo cursor permanece aqui, nem na janela de início de sessão, na tela bloqueada ou enquanto a mesa é carregada.",
+   "Na tela bloqueada, agora basta mover o mouse: o campo de senha aparece e o seu dedo é aceito, sem clicar antes."
   ],
   "ru": [
-   "PharOS Connect: когда мышь возвращается на другой компьютер, здесь больше не остаётся второй указатель — ни в окне входа, ни на заблокированном экране, ни во время загрузки рабочего стола."
+   "PharOS Connect: когда мышь возвращается на другой компьютер, здесь больше не остаётся второй указатель — ни в окне входа, ни на заблокированном экране, ни во время загрузки рабочего стола.",
+   "На заблокированном экране теперь достаточно подвигать мышью: появляется поле пароля, и палец принимается без предварительного щелчка."
   ],
   "sv": [
-   "PharOS Connect: när musen går tillbaka till den andra datorn blir ingen andra pekare kvar här längre, inte heller i inloggningsfönstret, på låsskärmen eller medan skrivbordet läses in."
+   "PharOS Connect: när musen går tillbaka till den andra datorn blir ingen andra pekare kvar här längre, inte heller i inloggningsfönstret, på låsskärmen eller medan skrivbordet läses in.",
+   "På låsskärmen räcker det nu att röra musen: lösenordsfältet visas och ditt finger godtas utan att du klickar först."
   ],
   "tr": [
-   "PharOS Connect: Fare öteki bilgisayara dönünce burada artık ikinci bir imleç kalmaz; giriş ekranında, kilit ekranında ve masaüstü yüklenirken de."
+   "PharOS Connect: Fare öteki bilgisayara dönünce burada artık ikinci bir imleç kalmaz; giriş ekranında, kilit ekranında ve masaüstü yüklenirken de.",
+   "Kilit ekranında artık fareyi oynatmak yeterli: önce tıklamadan parola alanı gelir ve parmağınız kabul edilir."
   ],
   "uk": [
-   "PharOS Connect: коли миша повертається на інший комп’ютер, тут більше не залишається другий вказівник — ні у вікні входу, ні на замкненому екрані, ні під час завантаження робочого столу."
+   "PharOS Connect: коли миша повертається на інший комп’ютер, тут більше не залишається другий вказівник — ні у вікні входу, ні на замкненому екрані, ні під час завантаження робочого столу.",
+   "На замкненому екрані тепер достатньо поворушити мишею: зʼявляється поле пароля, і палець приймається без попереднього клацання."
   ],
   "zh_CN": [
-   "PharOS Connect：鼠标回到另一台电脑后，这里不再留下第二个指针，在登录窗口、锁定屏幕以及桌面载入时也是如此。"
+   "PharOS Connect：鼠标回到另一台电脑后，这里不再留下第二个指针，在登录窗口、锁定屏幕以及桌面载入时也是如此。",
+   "在锁定屏幕上，现在只需移动鼠标：密码栏便会出现，指纹也可直接使用，无需先点按。"
   ],
   "zh_TW": [
-   "PharOS Connect：滑鼠回到另一部電腦後，這裡不會再留下第二個指標，在登入視窗、鎖定畫面以及桌面載入時也一樣。"
+   "PharOS Connect：滑鼠回到另一部電腦後，這裡不會再留下第二個指標，在登入視窗、鎖定畫面以及桌面載入時也一樣。",
+   "在鎖定畫面上，現在只需移動滑鼠：密碼欄位便會出現，指紋也可直接使用，無需先按一下。"
   ]
  },
  "0.11.1": {
