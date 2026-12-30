@@ -1,6 +1,7 @@
 import AccountsService from 'gi://AccountsService';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
 
 import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -38,6 +39,18 @@ function arrange(dialog, m) {
     };
     dialog._stack.connectObject('notify::allocation', place, bin);
     place();
+}
+
+// The mouse brings the question for the password, and with it the finger, as a key or a click does.
+function askOnMotion(dialog) {
+    const motion = new Clutter.MotionController();
+    motion.connect('motion', () => {
+        motion.enabled = false;
+        dialog._showPrompt();
+    });
+    dialog.add_action(motion);
+    // it listens only while the clock stands there alone
+    dialog._promptBox.bind_property('visible', motion, 'enabled', GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.INVERT_BOOLEAN);
 }
 
 // back to the stock lock screen
@@ -336,6 +349,10 @@ export default class PharOS extends Extension {
             this._pharos = [];
             original.call(this);
             this.add_style_class_name('pharos');
+        });
+        this._inject.overrideMethod(UnlockDialog.prototype, 'open', original => function () {
+            askOnMotion(this);
+            return original.call(this);
         });
         // back from a dark screen: the lighthouse rises
         this._inject.overrideMethod(ScreenShield.prototype, '_onUserBecameActive', original => function () {
