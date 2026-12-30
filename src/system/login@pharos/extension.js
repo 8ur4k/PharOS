@@ -64,11 +64,19 @@ function plain(dialog) {
     dialog._notificationsBox.translation_x = 0;
 }
 
+// A picture that comes late in the middle of a repeated movement makes the clock of Mutter 51 run over, and the movement
+// never ends. Only the shake after a wrong password or finger repeats, and the lock waits for its end before it opens.
+const shake = original => async function ({repeatCount = 0, autoReverse, ...way}) {
+    for (let i = 0; i <= repeatCount; i++)
+        await original.call(this, autoReverse && i % 2 ? {...way, translation_x: -way.translation_x} : way);
+};
+
 export default class PharOS extends Extension {
     enable() {
         this._inject = new InjectionManager();
         this._plainKeys = frameKeys();
         this._showPointer = hidePointer();
+        this._inject.overrideMethod(Clutter.Actor.prototype, 'easeAsync', shake);
         this._lockScreen();
         if (!Main.sessionMode.isGreeter) {
             this.privacy = openPrivacy(this._inject);
