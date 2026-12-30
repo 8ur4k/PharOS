@@ -1,5 +1,5 @@
 // What covers the screen until everything under it is ready: first black, which follows
-// the name on the boot screen, then the login screen, at last the same picture without its questions, whose light goes round once and opens the desktop.
+// the name on the boot screen, then the login screen, at last the wallpaper, which the light of that picture uncovers, until the desktop is complete.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -7,13 +7,14 @@ import Mtk from 'gi://Mtk';
 import St from 'gi://St';
 
 import * as LoginManager from 'resource:///org/gnome/shell/misc/loginManager.js';
+import * as Background from 'resource:///org/gnome/shell/ui/background.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {Front} from './front.js';
-import {Beam, Turn} from './scene.js';
+import {Beam, Pass} from './scene.js';
 
 // Between the login screen and the desktop (see boot/bridge): s = a session starts, u = the desktop
-// shell is up, b = the light is behind the tower, h = it had the screen for a moment, r = it is ready.
+// shell is up, b = the light has uncovered the wallpaper, h = it had the screen for a moment, r = it is ready.
 const TALK = '/run/pharos/state', GLASS = 'desktop@pharos', ACTIVE = 1, FADE = 250;
 
 const wait = ms => new Promise(ok => GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, ms, ok));
@@ -34,15 +35,10 @@ export class Curtain {
         this.actor = new Clutter.Actor({name: 'pharosOpening'});
         this._layers = [];
         this._beams = [];
-        this._turn = new Turn(this.actor, () => this._beams);
         global.stage.add_child(this.actor);
         // the pictures are cut to the monitors, so another monitor needs others
         Main.layoutManager.connectObject('monitors-changed', () => {
-            if (this._opening)
-                this.destroy();
-            else
-                this._layers.forEach(l => this._fill(l));
-            this._turn.draw();
+            this._layers.forEach(l => this._fill(l));
         }, this.actor);
         this.actor.connect('destroy', () => {
             this.gone = true;
@@ -69,13 +65,9 @@ export class Curtain {
         }
     }
 
-    // everything below a layer has done its work
-    _only(layer) {
-        for (const l of this._layers) {
-            if (l !== layer)
-                l.box.destroy();
-        }
-        this._layers = [layer];
+    drop(layer) {
+        this._layers = this._layers.filter(l => l !== layer);
+        layer.box.destroy();
     }
 
     // The name on the boot screen is not shown a second time: the screen goes dark for a moment when it changes hands.
@@ -89,8 +81,7 @@ export class Curtain {
         layer.box.ease({
             opacity: 0, duration: 700, mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
             onComplete: () => {
-                this._layers = this._layers.filter(l => l !== layer);
-                layer.box.destroy();
+                this.drop(layer);
                 then();
             },
         });
@@ -111,38 +102,25 @@ export class Curtain {
             return beam.actor;
         });
         if (!then)
-            return;
+            return layer;
         // as one picture: where it is the same as what lies under it, nothing changes
         layer.box.set({opacity: 0, offscreen_redirect: Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY});
         layer.box.ease({
             opacity: 255, duration: FADE, mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
-            onComplete: () => {
-                this._only(layer);
-                then();
-            },
+            onComplete: then,
         });
+        return layer;
     }
 
-    // the light goes behind the tower
-    leave(done) {
-        this._turn.leave(done);
-    }
-
-    // it is there already
-    hide() {
-        this._turn.hide();
-    }
-
-    // it passes in front of us and opens the screen
-    open() {
-        this._opening = true;
-        this._turn.open(() => this.destroy());
+    // the light sets out and opens the screen
+    open(done = () => this.destroy()) {
+        new Pass(this.actor, () => this._beams, done);
     }
 
     // Straight on to the opening. under(): puts the desktop in its place; nothing moves until that is done.
-    openOver(under = null) {
+    openOver(under) {
         this.beam(() => {
-            under?.();
+            under();
             GLib.idle_add_once(GLib.PRIORITY_LOW, () => this.open());
         });
     }
@@ -153,7 +131,6 @@ export class Curtain {
         const paint = () => global.stage.paint_to_content(new Mtk.Rectangle({x: 0, y: 0, width, height}), 1, null, Clutter.PaintFlag.NO_CURSORS);
         if (this._beams.length) {
             this._beams.forEach(b => b.rehearse(paint));
-            this._turn.draw();
             return;
         }
         for (const m of Main.layoutManager.monitors) {
@@ -230,12 +207,16 @@ export async function open(layout) {
     const alone = me.get_cached_property('Service')?.unpack() === 'gdm-autologin';
     const unseen = !me.Active && bridged() && await settle(me);
     const curtain = new Curtain();
-    if (alone)
-        curtain.dark();
-    else
+    // what can be seen by now: the wallpaper, from which the rest of the desktop comes out
+    const wall = unseen && heard().includes('b') && curtain.add(m => {
+        const a = new Clutter.Actor({width: m.width, height: m.height, reactive: true});
+        const manager = new Background.BackgroundManager({container: a, monitorIndex: m.index, controlPosition: false});
+        a.connect('destroy', () => manager.destroy());
+        return a;
+    });
+    const dark = alone && curtain.dark();
+    if (!wall && !alone)
         curtain.beam();
-    if (unseen && heard().includes('b'))
-        curtain.hide();
 
     // straight to the desktop, already in place under the curtain
     const mode = Main.sessionMode, had = mode.hasOverview;
@@ -253,8 +234,10 @@ export async function open(layout) {
     });
     const failed = e => logError(e, 'PharOS');
     prepare(up, curtain).catch(failed).then(() => unseen && ask(me)).catch(failed).finally(() => {
-        if (alone)
-            curtain.openOver();
+        if (wall)
+            curtain.fade(wall, () => curtain.destroy());
+        else if (alone)
+            curtain.openOver(() => curtain.drop(dark));
         else
             curtain.open();
     });

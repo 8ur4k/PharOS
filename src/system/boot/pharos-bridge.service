@@ -1,5 +1,5 @@
 [Unit]
-Description=PharOS bridge: keeps the light of the login screen turning until the desktop is ready
+Description=PharOS bridge: the light of the login screen uncovers the wallpaper while the desktop loads
 After=systemd-tmpfiles-setup.service
 Before=gdm.service
 ConditionPathExists=/sys/class/tty/tty0/active
@@ -8,6 +8,9 @@ ConditionPathExists=/sys/class/tty/tty0/active
 Type=exec
 RuntimeDirectory=pharos
 RuntimeDirectoryPreserve=yes
+# each account keeps its wallpaper here for the login screen (login@pharos/wall.js)
+CacheDirectory=pharos
+CacheDirectoryMode=1777
 ExecStartPre=/bin/sh -c ': > /run/pharos/state; chmod 666 /run/pharos/state; : > /run/pharos/bridge; chcon -R -t xdm_var_run_t /run/pharos'
 ExecStart=/usr/local/libexec/pharos/bridge
 ExecStopPost=/bin/rm -f /run/pharos/bridge

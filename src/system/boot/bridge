@@ -1,13 +1,13 @@
 #!/usr/bin/python3 -IS
-"""The PharOS bridge: after a login the picture of the login screen stays until the desktop is ready.
+"""The PharOS bridge: after a login the light of the login screen uncovers the wallpaper while the desktop loads.
 
 The desktop starts on a virtual terminal of its own, and GDM switches there at once, long before
 there is anything to see. The bridge goes back to the login screen and hands over the screen when
 the desktop says that it is ready. A change of terminals can stop the picture for a moment, so
-the bridge makes one only while the tower hides the light; at GDM's own it is only setting out.
+the bridge makes one only when the light has passed; it sets out after GDM's own.
 If anything goes wrong the desktop gets the screen without waiting.
 
-/run/pharos/state: s = a session starts, b = the light is behind the tower, u = the shell of the desktop is up,
+/run/pharos/state: s = a session starts, b = the light has uncovered the wallpaper, u = the shell of the desktop is up,
 h = it had the screen for a moment, r = the desktop is ready (login@pharos/opening.js).
 """
 import fcntl, glob, os, select, time

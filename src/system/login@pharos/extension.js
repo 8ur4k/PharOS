@@ -1,6 +1,7 @@
 import AccountsService from 'gi://AccountsService';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import St from 'gi://St';
 
 import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -14,6 +15,7 @@ import {Card, Clock, clockBox, places, sizeUp} from './front.js';
 import {Curtain, bridged, heard, quiet, say, state} from './opening.js';
 import {openPrivacy} from './privacy.js';
 import {Shore} from './scene.js';
+import {keepWallpaper, wallpaper} from './wall.js';
 
 // Same places as on the login screen; the hint and the password take turns.
 function arrange(dialog, m) {
@@ -54,6 +56,7 @@ export default class PharOS extends Extension {
             this.privacy = openPrivacy(this._inject);
             this._awake = stayAwake();
             this._ambient = followLight();
+            this._wallpaper = keepWallpaper();
         }
         // menus outside the lighthouse belong to it only while it is on screen
         const dress = () => {
@@ -98,6 +101,8 @@ export default class PharOS extends Extension {
         this._awake = null;
         this._ambient?.();
         this._ambient = null;
+        this._wallpaper?.();
+        this._wallpaper = null;
         if (this._dialog)
             this._leaveGreeter();
     }
@@ -213,31 +218,44 @@ export default class PharOS extends Extension {
         await until(() => asked, 5);
     }
 
-    // The questions fade from the login screen, and its light goes behind the tower, where it waits until the desktop takes over.
+    // The questions fade from the login screen, and its light uncovers the wallpaper, which stays until the desktop takes over.
     _farewell(Proto, dialog) {
         const self = this;
-        let curtain = null, watch = 0;
+        let curtain = null, wall = null, watch = 0;
         const back = () => {
             curtain?.destroy();
-            curtain = null;
+            curtain = wall = null;
         };
         this._inject.overrideMethod(Proto, '_startSession', () => function (service) {
             self._quietReader();
             curtain = new Curtain();
-            curtain.beam(() => {
-                if (bridged()) {
-                    say('s');
-                    curtain.leave(() => say('b'));
-                }
-                this._greeter.call_start_session_when_ready(service, true, null).catch(e => {
-                    logError(e);
-                    back();
-                });
+            const start = () => this._greeter.call_start_session_when_ready(service, true, null).catch(e => {
+                logError(e);
+                back();
             });
+            if (!bridged()) {
+                curtain.beam(start);
+                return;
+            }
+            // The new session takes the screen for a moment, and the picture stops: the light sets out when it is
+            // back. The wallpaper loads until then.
+            const style = wallpaper(this._user?.get_uid());
+            wall = curtain.add(m => new St.Widget({style, width: m.width, height: m.height}));
+            wall.box.opacity = 0;
+            say('s');
+            start();
         });
         this._inject.overrideMethod(Proto, '_loginScreenSessionActivated', original => function () {
-            // the screen comes back here for a while, only to keep the picture
+            // the screen comes back here for a while, only for the light
             if (curtain && bridged() && heard()) {
+                if (wall) {
+                    const under = wall, beam = curtain.beam(() => (under.box.opacity = 255));
+                    wall = null;
+                    curtain.open(() => {
+                        curtain.drop(beam);
+                        say('b');
+                    });
+                }
                 watch ||= GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
                     if (heard())
                         return GLib.SOURCE_CONTINUE;
