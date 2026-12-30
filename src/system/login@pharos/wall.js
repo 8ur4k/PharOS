@@ -8,16 +8,20 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 const OURS = '/usr/share/backgrounds/pharos/pharos-dark.jpg';
 const kept = uid => Gio.File.new_for_path(`/var/cache/pharos/${uid}`);      // the folder: boot/pharos-bridge.service
 
-// how it looks on the login screen; nobody but its owner can have put it there
+// How it looks on the login screen; nobody but its owner can have put it there. A link is read, not followed:
+// the kernel lets nobody follow the links of others in a folder that is open to all.
 export function wallpaper(uid) {
-    let path = OURS;
+    let file = Gio.File.new_for_path(OURS);
     try {
-        if (kept(uid).query_info('unix::uid', Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, null).get_attribute_uint32('unix::uid') === uid)
-            path = kept(uid).get_path();
+        const there = kept(uid).query_info('unix::uid,standard::symlink-target', Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS, null);
+        if (there.get_attribute_uint32('unix::uid') === uid) {
+            const target = there.get_symlink_target();
+            file = target ? Gio.File.new_for_path(target) : kept(uid);
+        }
     } catch {
         // not logged in since there was such a folder
     }
-    return `background-color: #000; background-image: url("${path}"); background-size: cover; background-position: center;`;
+    return `background-color: #000; background-image: url("${file.get_uri()}"); background-size: cover; background-position: center;`;
 }
 
 function keep(uri) {

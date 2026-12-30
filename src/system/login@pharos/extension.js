@@ -1,7 +1,6 @@
 import AccountsService from 'gi://AccountsService';
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
-import St from 'gi://St';
 
 import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -15,7 +14,7 @@ import {Card, Clock, clockBox, places, sizeUp} from './front.js';
 import {Curtain, bridged, heard, quiet, say, state} from './opening.js';
 import {openPrivacy} from './privacy.js';
 import {Shore} from './scene.js';
-import {keepWallpaper, wallpaper} from './wall.js';
+import {keepWallpaper} from './wall.js';
 
 // Same places as on the login screen; the hint and the password take turns.
 function arrange(dialog, m) {
@@ -117,8 +116,9 @@ export default class PharOS extends Extension {
         this._quietReader();
         this._clock.destroy();
         this._card?.destroy();
+        this._ahead?.curtain.destroy();
         this._shores.forEach(s => s.actor.destroy());
-        this._clock = this._card = this._shores = null;
+        this._clock = this._card = this._shores = this._ahead = null;
         delete dialog._getFixedTopActorAllocation;
         delete dialog._getCenterActorAllocation;
         dialog.remove_style_class_name('pharos');
@@ -174,12 +174,18 @@ export default class PharOS extends Extension {
         this._quietReader = answerTouch(dialog);
         this._farewell(Proto, dialog);
 
-        await this._people(dialog);
+        const user = await this._people(dialog);
+        // of the only person the wallpaper is loaded by now, for the light to set out at once
+        if (user && bridged()) {
+            const curtain = new Curtain();
+            this._ahead = {curtain, wall: curtain.wall(user.get_uid())};
+        }
         // the dark goes once nothing is left to load
         await quiet(GLib.get_monotonic_time() / 1000 + 5000);
         state.curtain?.rehearse();
+        this._ahead?.curtain.warm(this._ahead.wall);
         this._shores?.forEach(s => s.rise());
-        state.curtain?.fade(state.dark, () => state.curtain.destroy());
+        state.curtain?.fade(state.dark, 700, () => state.curtain.destroy());
     }
 
     // One person on this computer: go straight to their password, or to a button if they have none.
@@ -191,7 +197,7 @@ export default class PharOS extends Extension {
         };
         await until(() => dialog._userListLoaded && dialog._userSelectionBox.visible && items().every(i => i.user.is_loaded), 5);
         if (items().length !== 1)
-            return;
+            return null;
         const [item] = items();
         // the list leaves unseen, so its farewell copy must not be seen either
         const choose = () => {
@@ -209,13 +215,14 @@ export default class PharOS extends Extension {
             // should they be asked something after all, the question takes the place of the button
             prompt.connectObject('prompted', () => card.hide(), 'reset', () => card.show(), this);
             card.button.grab_key_focus();
-            return;
+            return item.user;
         }
         let asked = false;
         prompt.connectObject('prompted', () => (asked = true), this);
         prompt.cancelButton.set({opacity: 0, reactive: false});
         choose();
         await until(() => asked, 5);
+        return item.user;
     }
 
     // The questions fade from the login screen, and its light uncovers the wallpaper, which stays until the desktop takes over.
@@ -228,7 +235,8 @@ export default class PharOS extends Extension {
         };
         this._inject.overrideMethod(Proto, '_startSession', () => function (service) {
             self._quietReader();
-            curtain = new Curtain();
+            ({curtain, wall} = self._ahead ?? {curtain: new Curtain()});
+            self._ahead = null;
             const start = () => this._greeter.call_start_session_when_ready(service, true, null).catch(e => {
                 logError(e);
                 back();
@@ -239,9 +247,7 @@ export default class PharOS extends Extension {
             }
             // The new session takes the screen for a moment, and the picture stops: the light sets out when it is
             // back. The wallpaper loads until then.
-            const style = wallpaper(this._user?.get_uid());
-            wall = curtain.add(m => new St.Widget({style, width: m.width, height: m.height}));
-            wall.box.opacity = 0;
+            wall ??= curtain.wall(this._user?.get_uid());
             say('s');
             start();
         });
@@ -249,6 +255,7 @@ export default class PharOS extends Extension {
             // the screen comes back here for a while, only for the light
             if (curtain && bridged() && heard()) {
                 if (wall) {
+                    curtain.warm(wall);
                     const under = wall, beam = curtain.beam(() => (under.box.opacity = 255));
                     wall = null;
                     curtain.open(() => {

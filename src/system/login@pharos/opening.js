@@ -12,6 +12,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {Front} from './front.js';
 import {Beam, Pass} from './scene.js';
+import {wallpaper} from './wall.js';
 
 // Between the login screen and the desktop (see boot/bridge): s = a session starts, u = the desktop
 // shell is up, b = the light has uncovered the wallpaper, h = it had the screen for a moment, r = it is ready.
@@ -27,6 +28,11 @@ export const say = what => {
     const out = Gio.File.new_for_path(TALK).append_to(Gio.FileCreateFlags.NONE, null);
     out.write_all(new TextEncoder().encode(what), null);
     out.close(null);
+};
+
+const paint = () => {
+    const {width, height} = global.stage;
+    global.stage.paint_to_content(new Mtk.Rectangle({x: 0, y: 0, width, height}), 1, null, Clutter.PaintFlag.NO_CURSORS);
 };
 
 // Lies over everything, on every monitor.
@@ -75,11 +81,11 @@ export class Curtain {
         return this.add(m => new St.Widget({style: 'background-color: #000;', reactive: true, width: m.width, height: m.height}));
     }
 
-    // the dark goes, from above whatever has come since
-    fade(layer, then) {
+    // the dark or the wallpaper goes, from above whatever has come since
+    fade(layer, duration, then) {
         this.actor.set_child_above_sibling(layer.box, null);
         layer.box.ease({
-            opacity: 0, duration: 700, mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
+            opacity: 0, duration, mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
             onComplete: () => {
                 this.drop(layer);
                 then();
@@ -125,10 +131,22 @@ export class Curtain {
         });
     }
 
+    // The wallpaper of an account, unseen: only what has been drawn once is ready to be shown without a stop.
+    wall(uid) {
+        const style = wallpaper(uid);
+        const layer = this.add(m => new St.Widget({style, width: m.width, height: m.height}));
+        layer.box.opacity = 0;
+        return layer;
+    }
+
+    warm(layer) {
+        layer.box.opacity = 255;
+        paint();
+        layer.box.opacity = 0;
+    }
+
     // the shaders and pictures of the light are made ready before anybody looks
     rehearse() {
-        const {width, height} = global.stage;
-        const paint = () => global.stage.paint_to_content(new Mtk.Rectangle({x: 0, y: 0, width, height}), 1, null, Clutter.PaintFlag.NO_CURSORS);
         if (this._beams.length) {
             this._beams.forEach(b => b.rehearse(paint));
             return;
@@ -235,7 +253,7 @@ export async function open(layout) {
     const failed = e => logError(e, 'PharOS');
     prepare(up, curtain).catch(failed).then(() => unseen && ask(me)).catch(failed).finally(() => {
         if (wall)
-            curtain.fade(wall, () => curtain.destroy());
+            curtain.fade(wall, 350, () => curtain.destroy());
         else if (alone)
             curtain.openOver(() => curtain.drop(dark));
         else
