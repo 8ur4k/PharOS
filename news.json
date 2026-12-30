@@ -1,4 +1,78 @@
 {
+ "0.11.3": {
+  "en": [
+   "PharOS Connect: the place you gave the other computer’s screen is kept, whichever of the two is switched off and on again. It is forgotten only when you forget or block that computer."
+  ],
+  "ar": [
+   "PharOS Connect: يبقى المكان الذي حددته لشاشة الكمبيوتر الآخر محفوظًا، أيًا كان الكمبيوتر الذي يُطفأ ثم يُشغّل من جديد. ولا يُنسى إلا عند نسيان ذلك الكمبيوتر أو حظره."
+  ],
+  "cs": [
+   "PharOS Connect: místo, které jste určili obrazovce druhého počítače, zůstane zachováno, ať už vypnete a znovu zapnete kterýkoli z nich. Zapomene se, jen když daný počítač začnete ignorovat nebo zablokujete."
+  ],
+  "da": [
+   "PharOS Connect: Den plads, du har givet den anden computers skærm, bevares, uanset hvilken af de to der slukkes og tændes igen. Den glemmes kun, når du glemmer eller blokerer computeren."
+  ],
+  "de": [
+   "PharOS Connect: Der Platz, den du dem Bildschirm des anderen Computers gegeben hast, bleibt erhalten, egal welcher der beiden aus- und wieder eingeschaltet wird. Er wird nur vergessen, wenn du diesen Computer ignorierst oder blockierst."
+  ],
+  "el": [
+   "PharOS Connect: η θέση που δώσατε στην οθόνη του άλλου υπολογιστή διατηρείται, όποιος από τους δύο κι αν σβήσει και ανάψει ξανά. Διαγράφεται μόνο όταν διαγράψετε ή αποκλείσετε αυτόν τον υπολογιστή."
+  ],
+  "es": [
+   "PharOS Connect: el lugar que diste a la pantalla del otro ordenador se conserva, sea cual sea el que se apague y se vuelva a encender. Solo se olvida cuando omites o bloqueas ese ordenador."
+  ],
+  "fi": [
+   "PharOS Connect: paikka, jonka annoit toisen tietokoneen näytölle, säilyy, sammutettiinpa ja käynnistettiinpä kumpi tahansa niistä uudelleen. Se unohdetaan vain, kun unohdat tai estät kyseisen tietokoneen."
+  ],
+  "fr": [
+   "PharOS Connect : l’emplacement que vous avez donné à l’écran de l’autre ordinateur est conservé, quel que soit celui des deux que l’on éteint et rallume. Il n’est oublié que si vous oubliez ou bloquez cet ordinateur."
+  ],
+  "hu": [
+   "PharOS Connect: a másik számítógép képernyőjének megadott hely megmarad, bármelyiket kapcsolja is ki és be újra a kettő közül. Csak akkor vész el, ha elfelejti vagy blokkolja azt a számítógépet."
+  ],
+  "it": [
+   "PharOS Connect: la posizione che hai dato allo schermo dell’altro computer viene mantenuta, qualunque dei due venga spento e riacceso. Viene dimenticata solo quando dimentichi o blocchi quel computer."
+  ],
+  "ja": [
+   "PharOS Connect：もう一方のコンピュータの画面に決めた位置は、どちらの電源を切って入れ直しても保たれます。そのコンピュータの登録を解除するかブロックしたときだけ消去されます。"
+  ],
+  "ko": [
+   "PharOS Connect: 다른 컴퓨터의 화면에 지정한 위치는 둘 중 어느 쪽을 껐다 켜도 유지됩니다. 해당 컴퓨터를 지우거나 차단할 때만 삭제됩니다."
+  ],
+  "nb": [
+   "PharOS Connect: Plassen du har gitt skjermen til den andre maskinen, beholdes uansett hvilken av de to som slås av og på igjen. Den glemmes bare når du glemmer eller blokkerer maskinen."
+  ],
+  "nl": [
+   "PharOS Connect: de plaats die je het scherm van de andere computer hebt gegeven, blijft bewaard, welke van de twee er ook wordt uit- en weer ingeschakeld. Die wordt alleen vergeten als je die computer vergeet of blokkeert."
+  ],
+  "pl": [
+   "PharOS Connect: miejsce nadane ekranowi drugiego komputera zostaje zachowane bez względu na to, który z nich zostanie wyłączony i ponownie włączony. Znika tylko wtedy, gdy zapomnisz lub zablokujesz ten komputer."
+  ],
+  "pt": [
+   "PharOS Connect: o lugar que deu ao ecrã do outro computador é mantido, seja qual for o que se desliga e volta a ligar. Só é esquecido quando esquece ou bloqueia esse computador."
+  ],
+  "pt_BR": [
+   "PharOS Connect: o lugar que você deu à tela do outro computador é mantido, seja qual for o que é desligado e ligado novamente. Ele só é esquecido quando você esquece ou bloqueia esse computador."
+  ],
+  "ru": [
+   "PharOS Connect: место, которое Вы задали экрану другого компьютера, сохраняется, какой бы из двух ни выключили и включили снова. Оно удаляется, только если забыть или заблокировать этот компьютер."
+  ],
+  "sv": [
+   "PharOS Connect: platsen du har gett den andra datorns skärm behålls, oavsett vilken av de två som stängs av och slås på igen. Den glöms bara när du glömmer eller blockerar datorn."
+  ],
+  "tr": [
+   "PharOS Connect: diğer bilgisayarın ekranına verdiğiniz yer, ikisinden hangisi kapatılıp açılırsa açılsın korunur. Yalnızca o bilgisayarı unuttuğunuzda veya engellediğinizde silinir."
+  ],
+  "uk": [
+   "PharOS Connect: місце, яке ви визначили для екрана іншого компʼютера, зберігається, хоч який із двох вимкнути й увімкнути знову. Воно видаляється, лише якщо забути або заблокувати цей компʼютер."
+  ],
+  "zh_CN": [
+   "PharOS Connect：您为另一台电脑的屏幕安排的位置会一直保留，无论关闭并重新打开的是哪一台。只有忽略或阻止该电脑时才会清除。"
+  ],
+  "zh_TW": [
+   "PharOS Connect：您為另一部電腦的螢幕安排的位置會一直保留，無論關閉再重新開啟的是哪一部。只有忘記或封鎖該電腦時才會清除。"
+  ]
+ },
  "0.11.2": {
   "en": [
    "PharOS Connect: when the mouse goes back to the other computer, no second pointer stays behind here any more, not even at the login screen, on the lock screen or while the desktop loads.",

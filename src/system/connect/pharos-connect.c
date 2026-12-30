@@ -263,6 +263,8 @@ typedef struct {
     int side, offset;           /* where it stands: beside which edge, and how far its beginning lies after ours */
     int w, h, density;          /* its screen, in its own pixels; how many of them are a metre, 0: unknown */
     int turns;                  /* how often somebody switched whether real sizes count, see SIZE */
+    int fresh;                  /* has only just been accepted and has no place of its own yet */
+    int untold;                 /* was given another place here while it was away: it hears of it when it comes */
     struct in_addr at;          /* where it was last */
     u64 session;                /* not 0: linked, the pointer goes over the edge without resistance */
     int leads;                  /* it has linked us, so its loudspeaker and microphone are meant to be ours too */
@@ -319,7 +321,7 @@ static void save(void) {
     for (int i = 0; i < peers; i++) {
         hex(id, peer[i].id, 32);
         fprintf(f, "peer %s %s %s %d %d %d %s %s\n", id, peer[i].kind, SIDE[peer[i].side], peer[i].offset, peer[i].w, peer[i].h, inet_ntoa(peer[i].at), peer[i].name);
-        fprintf(f, "size %s %d %d\n", id, peer[i].density, peer[i].turns);
+        fprintf(f, "size %s %d %d %d\n", id, peer[i].density, peer[i].turns, peer[i].untold);
     }
     for (int i = 0; i < blocks; i++) { hex(id, blocked[i].id, 32); fprintf(f, "block %s %s %s\n", id, blocked[i].kind, blocked[i].name); }
     if (fclose(f) || rename(HOME "/new", HOME "/settings")) perror("settings");
@@ -339,7 +341,7 @@ static void load(void) {
         int at = 0;
         text[strcspn(text, "\n")] = 0;
         sscanf(text, "on %d", &on); sscanf(text, "clip %d", &clip); sscanf(text, "awake %d", &awake); sscanf(text, "gives %d", &gives); sscanf(text, "camera %d", &camera); sscanf(text, "follow %d", &follow); sscanf(text, "screen %d %d", &width, &height); sscanf(text, "density %d", &density);
-        if (peers) sscanf(text, "size %*s %d %d", &peer[peers - 1].density, &peer[peers - 1].turns);     /* of the one in the line above */
+        if (peers) sscanf(text, "size %*s %d %d %d", &peer[peers - 1].density, &peer[peers - 1].turns, &peer[peers - 1].untold);     /* of the one in the line above */
         Peer *p = &peer[peers];
         if (peers < (int)COUNT(peer) && sscanf(text, "peer %64s %11s %7s %d %d %d %15s %n", id, p->kind, side, &p->offset, &p->w, &p->h, ip, &at) == 7 && at && unhex(p->id, id, 32) && side_of(side) >= 0) {
             p->side = side_of(side); inet_aton(ip, &p->at); tidy(p->name, sizeof p->name, text + at);
@@ -376,6 +378,8 @@ static int metre(const Peer *p) { return p->turns & 1 ? 0 : density; }
 static double scale(const Peer *p) { return metre(p) && p->density ? (double)density / p->density : 1; }
 static int long_side(const Peer *p, int side) { return rounded((side < TOP ? p->h : p->w) * scale(p)); }
 static int theirs(const Peer *p, int place) { return rounded(place / scale(p)); }
+/* the measure along the edge: half of the difference, so that both stand in the middle of each other */
+static int centred(const Peer *p, int side) { return ((side < TOP ? height : width) - long_side(p, side)) / 2; }
 /* everything there is to know, with a dot at its end */
 static void tell(Client *c) {
     char text[512], id[65];
@@ -659,7 +663,8 @@ static void greet(const Peer *p) {
 /* It takes more or less room than before, so it stays around the same middle. */
 static void refit(Peer *p, int before) { p->offset += (before - long_side(p, p->side)) / 2; }
 /* Both have reckoned by themselves then; that nothing is left between them, one of the two has the last word. */
-static void settle(const Peer *p) { if (online(p) && memcmp(my_id, p->id, 32) < 0) send_text(p->line, PLACE, "%s %d", SIDE[p->side ^ 1], theirs(p, -p->offset)); }
+static void send_place(const Peer *p) { send_text(p->line, PLACE, "%s %d", SIDE[p->side ^ 1], theirs(p, -p->offset)); }
+static void settle(const Peer *p) { if (online(p) && memcmp(my_id, p->id, 32) < 0) send_place(p); }
 /* Whether real sizes count between the two has been switched, here or there. The other one has to know our size before our
  * place, which has the last word. */
 static void measure(Peer *p, int its_density, int turns) {
@@ -685,7 +690,7 @@ static void accept_peer(Line *l) {
     if (!p) {
         if (peers == COUNT(peer)) { l->over = 1; return; }
         p = &peer[peers++];
-        *p = (Peer){.side = LEFT, .w = 1920, .h = 1080, .turns = p > peer && peer->turns & 1};      /* as with the others */
+        *p = (Peer){.side = LEFT, .w = 1920, .h = 1080, .fresh = 1, .turns = p > peer && peer->turns & 1};      /* as with the others */
         memcpy(p->id, l->noise.rs, 32);
     }
     strcpy(p->name, l->name); strcpy(p->kind, l->kind);
@@ -765,8 +770,11 @@ static void message(Line *l, int what, char *text, size_t n) {
         save(); tell_all();
         break;
     case SIZE:
-        if (sscanf(text, "%d %d", &a, &b) < 1 || a < 0 || a > 100000 || (a == p->density && b <= p->turns)) break;
-        measure(p, a, b > p->turns ? b : p->turns);
+        if (sscanf(text, "%d %d", &a, &b) < 1 || a < 0 || a > 100000 || (a == p->density && b <= p->turns && !p->fresh && !p->untold)) break;
+        if (a != p->density || b > p->turns) measure(p, a, b > p->turns ? b : p->turns);
+        if (p->fresh) p->offset = centred(p, p->side);
+        if (p->untold) send_place(p);
+        p->fresh = p->untold = 0;
         save(); tell_all();
         break;
     case ENTER: if (p->session && sscanf(text, "%7s %d", side, &a) == 2 && side_of(side) >= 0) guest_comes(p, side_of(side), a); break;
@@ -779,11 +787,11 @@ static void message(Line *l, int what, char *text, size_t n) {
     case PUSH: if (sscanf(text, "%7s %d %d", side, &a, &b) == 3 && side_of(side) >= 0) say("pushed %s %d %d\n", side, a, b); break;
     case LINK:
         if (sscanf(text, "%16llx %7s %d", &session, side, &a) != 3 || !session || side_of(side) < 0) break;
-        p->session = session; p->side = side_of(side); p->offset = a; p->leads = 1;
+        p->session = session; p->side = side_of(side); p->offset = a; p->leads = 1; p->untold = 0;
         save(); tell_all();
         break;
     case UNLINK: unlink_peer(p); tell_all(); break;
-    case PLACE: if (sscanf(text, "%7s %d", side, &a) == 2 && side_of(side) >= 0) { p->side = side_of(side); p->offset = a; save(); tell_all(); } break;
+    case PLACE: if (sscanf(text, "%7s %d", side, &a) == 2 && side_of(side) >= 0) { p->side = side_of(side); p->offset = a; p->untold = 0; save(); tell_all(); } break;
     case PICTURE:
         if (!p->session || strpbrk(text, "\r\n")) break;
         for (Client *c = clients; c; c = c->next) if (c->hears && !c->raw) { say_to(c, "picture "); say_to(c, text); say_to(c, "\n"); }
@@ -849,20 +857,26 @@ static void line_ready(Line *l, int events) {
 }
 
 /* ---- words from the desktop */
+static int stands(const Peer *p, int side, int place) { return p->side == side && place >= p->offset && place < p->offset + long_side(p, side); }
 static Peer *beside(int side, int place) {
-    for (int i = 0; i < peers; i++) if (peer[i].session && online(&peer[i]) && peer[i].side == side && place >= peer[i].offset && place < peer[i].offset + long_side(&peer[i], side)) return &peer[i];
+    for (int i = 0; i < peers; i++) if (peer[i].session && online(&peer[i]) && stands(&peer[i], side, place)) return &peer[i];
     return NULL;
 }
-/* Which one is meant when somebody pushes against this edge: the one that stands there, else any that is free. Nothing in a
- * computer can tell left from right; the edge does. */
-static Peer *meant(int side) {
-    Peer *any = NULL;
-    for (int i = peers - 1; i >= 0; i--) if (online(&peer[i]) && !peer[i].session && (!any || any->side != side || peer[i].side == side)) any = &peer[i];
-    return any;
+/* Which one is meant when somebody pushes against this edge: the one that stands right there, else one beside this edge, else
+ * any that is free. Nothing in a computer can tell left from right; the edge does. */
+static Peer *meant(int side, int place) {
+    Peer *best = NULL;
+    for (int i = 0, most = -1; i < peers; i++) {
+        const int fits = (peer[i].side == side) + stands(&peer[i], side, place);
+        if (online(&peer[i]) && !peer[i].session && fits > most) { best = &peer[i]; most = fits; }
+    }
+    return best;
 }
-/* the measure along the edge: half of the difference, so that both stand in the middle of each other */
-static int centred(const Peer *p, int side) { return ((side < TOP ? height : width) - long_side(p, side)) / 2; }
-static void stand(Peer *p, int side, int offset) { p->side = side; p->offset = offset; save(); }
+/* Where it was arranged once it stays, whichever of the two was switched off since; only at another edge, or where our screen
+ * no longer reaches it, it begins in the middle. */
+static int kept(const Peer *p, int side) {
+    return p->side == side && p->offset < (side < TOP ? height : width) && p->offset + long_side(p, side) > 0 ? p->offset : centred(p, side);
+}
 
 static char in_hand[33];        /* the files that went over with our pointer */
 static int let_go;              /* maybe before they were on their way */
@@ -944,15 +958,15 @@ static void word(Client *c, char *text) {
         }
         density = is; save(); tell_all();
     } else if (!strcmp(verb, "push") && side >= 0) {        /* side place strength */
-        Peer *to = b ? meant(side) : pushed && online(pushed) ? pushed : NULL;
+        Peer *to = b ? meant(side, a) : pushed && online(pushed) ? pushed : NULL;
         if (pushed && to != pushed && online(pushed)) send_text(pushed->line, PUSH, "%s 0 0", SIDE[side ^ 1]);
         pushed = b ? to : NULL;
-        if (to) send_text(to->line, PUSH, "%s %d %d", SIDE[side ^ 1], theirs(to, a - centred(to, side)), b);
+        if (to) send_text(to->line, PUSH, "%s %d %d", SIDE[side ^ 1], theirs(to, a - kept(to, side)), b);
     } else if (!strcmp(verb, "cross") && side >= 0) {       /* side place */
         Peer *to = beside(side, a);
-        if (!to && (to = meant(side))) {
+        if (!to && (to = meant(side, a))) {
             chance(&to->session, sizeof to->session); to->leads = 0;
-            stand(to, side, centred(to, side));
+            to->offset = kept(to, side); to->side = side; to->untold = 0; save();
             send_text(to->line, LINK, "%016llx %s %d", (unsigned long long)to->session, SIDE[side ^ 1], theirs(to, -to->offset));
             tell_all();
         }
@@ -1000,8 +1014,8 @@ static void word(Client *c, char *text) {
         save(); search(); tell_all();
     } else if (!p) return;
     else if (!strcmp(verb, "place") && side_of(w[2]) >= 0) {        /* id side offset */
-        stand(p, side_of(w[2]), b);
-        if (online(p)) send_text(p->line, PLACE, "%s %d", SIDE[p->side ^ 1], theirs(p, -b));
+        p->side = side_of(w[2]); p->offset = b; p->untold = !online(p); save();
+        if (online(p)) send_place(p);
         tell_all();
     } else if (!strcmp(verb, "mark") && side_of(w[2]) >= 0) {       /* id side offset: it would stand there; lines on both screens show where they meet */
         const int s = side_of(w[2]), from = b > 0 ? b : 0, ours = s < TOP ? height : width, end = b + long_side(p, s), to = end < ours ? end : ours;
@@ -1011,7 +1025,7 @@ static void word(Client *c, char *text) {
         send_text(p->line, MARK, "%s %d %d %d", SIDE[s ^ 1], theirs(p, lie[0] - b), theirs(p, lie[1] - b), theirs(p, lie[2] - b));
     } else if (!strcmp(verb, "unlink")) { if (online(p)) send_raw(p->line, UNLINK, NULL, 0); unlink_peer(p); tell_all(); }
     else if (!strcmp(verb, "link") && online(p) && !p->session) {
-        chance(&p->session, sizeof p->session); p->leads = 0;
+        chance(&p->session, sizeof p->session); p->leads = p->untold = 0;
         send_text(p->line, LINK, "%016llx %s %d", (unsigned long long)p->session, SIDE[p->side ^ 1], theirs(p, -p->offset));
         tell_all();
     } else if (!strcmp(verb, "forget") || !strcmp(verb, "block")) {
