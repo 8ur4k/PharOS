@@ -3,122 +3,146 @@
   "en": [
    "PharOS Connect: when the mouse goes back to the other computer, no second pointer stays behind here any more, not even at the login screen, on the lock screen or while the desktop loads.",
    "On the lock screen, moving the mouse is now enough: the password field appears and your finger is accepted, without a click first.",
-   "The first login now runs without a stop: the light sets out as soon as you enter your password, and the pointer keeps moving until the desktop is there."
+   "The first login now runs without a stop: the light sets out as soon as you enter your password, and the pointer keeps moving until the desktop is there.",
+   "After a finger that is not recognized or a wrong password, the lock screen can no longer get stuck and always opens with the right one."
   ],
   "ar": [
    "PharOS Connect: عندما يعود الماوس إلى الكمبيوتر الآخر، لا يبقى هنا مؤشر ثانٍ بعد الآن، ولا حتى في شاشة تسجيل الدخول أو شاشة القفل أو أثناء تحميل سطح المكتب.",
    "في شاشة القفل يكفي الآن تحريك الماوس: يظهر حقل كلمة السر ويُقبل إصبعك دون الحاجة إلى النقر أولًا.",
-   "أصبح تسجيل الدخول الأول يجري دون توقف: ينطلق الضوء فور إدخال كلمة السر، ويستمر المؤشر في الحركة حتى يظهر سطح المكتب."
+   "أصبح تسجيل الدخول الأول يجري دون توقف: ينطلق الضوء فور إدخال كلمة السر، ويستمر المؤشر في الحركة حتى يظهر سطح المكتب.",
+   "بعد إصبع لم يتم التعرف عليه أو كلمة سر خاطئة، لم تعد شاشة القفل تعلق، وتُفتح دائمًا بالإصبع أو كلمة السر الصحيحة."
   ],
   "cs": [
    "PharOS Connect: když se myš vrátí na druhý počítač, nezůstane tu už druhý ukazatel, ani na přihlašovací nebo zamčené obrazovce či během načítání plochy.",
    "Na zamčené obrazovce teď stačí pohnout myší: objeví se pole pro heslo a váš prst je přijat bez předchozího kliknutí.",
-   "První přihlášení teď probíhá bez zastavení: světlo vyrazí hned po zadání hesla a ukazatel se pohybuje, dokud se neobjeví plocha."
+   "První přihlášení teď probíhá bez zastavení: světlo vyrazí hned po zadání hesla a ukazatel se pohybuje, dokud se neobjeví plocha.",
+   "Po nerozpoznaném prstu nebo chybném hesle se zamčená obrazovka už nemůže zaseknout a se správným se vždy odemkne."
   ],
   "da": [
    "PharOS Connect: Når musen går tilbage til den anden computer, bliver der ikke længere en ekstra markør tilbage her, heller ikke på loginskærmen, låseskærmen, eller mens skrivebordet indlæses.",
    "På låseskærmen er det nu nok at bevæge musen: Adgangskodefeltet vises, og din finger accepteres uden at klikke først.",
-   "Det første login forløber nu uden stop: Lyset sætter i gang, så snart du har skrevet din adgangskode, og markøren kan bevæges hele vejen, til skrivebordet er der."
+   "Det første login forløber nu uden stop: Lyset sætter i gang, så snart du har skrevet din adgangskode, og markøren kan bevæges hele vejen, til skrivebordet er der.",
+   "Efter en finger, der ikke genkendes, eller en forkert adgangskode kan låseskærmen ikke længere sætte sig fast, og den åbner altid med den rigtige."
   ],
   "de": [
    "PharOS Connect: Wenn die Maus zum anderen Computer zurückkehrt, bleibt hier kein zweiter Zeiger mehr stehen, auch nicht im Anmeldefenster, im Sperrbildschirm oder während der Schreibtisch lädt.",
    "Im Sperrbildschirm genügt es jetzt, die Maus zu bewegen: Das Passwortfeld erscheint und dein Finger wird erkannt, ohne vorher zu klicken.",
-   "Die erste Anmeldung läuft jetzt ohne Unterbrechung: Das Licht setzt sich in Bewegung, sobald du dein Passwort eingegeben hast, und der Zeiger bleibt beweglich, bis der Schreibtisch da ist."
+   "Die erste Anmeldung läuft jetzt ohne Unterbrechung: Das Licht setzt sich in Bewegung, sobald du dein Passwort eingegeben hast, und der Zeiger bleibt beweglich, bis der Schreibtisch da ist.",
+   "Nach einem nicht erkannten Finger oder einem falschen Passwort kann der Sperrbildschirm nicht mehr hängen bleiben und öffnet sich immer mit dem richtigen."
   ],
   "el": [
    "PharOS Connect: όταν το ποντίκι επιστρέφει στον άλλο υπολογιστή, δεν μένει πλέον εδώ δεύτερος δείκτης, ούτε στην οθόνη σύνδεσης, στην οθόνη κλειδώματος ή όσο φορτώνει το γραφείο.",
    "Στην οθόνη κλειδώματος αρκεί πλέον να μετακινήσετε το ποντίκι: εμφανίζεται το πεδίο συνθηματικού και το δάχτυλό σας γίνεται δεκτό, χωρίς να κάνετε πρώτα κλικ.",
-   "Η πρώτη σύνδεση γίνεται πλέον χωρίς διακοπή: το φως ξεκινά μόλις εισαγάγετε το συνθηματικό σας και ο δείκτης κινείται συνεχώς μέχρι να εμφανιστεί το γραφείο."
+   "Η πρώτη σύνδεση γίνεται πλέον χωρίς διακοπή: το φως ξεκινά μόλις εισαγάγετε το συνθηματικό σας και ο δείκτης κινείται συνεχώς μέχρι να εμφανιστεί το γραφείο.",
+   "Μετά από δάχτυλο που δεν αναγνωρίστηκε ή λανθασμένο συνθηματικό, η οθόνη κλειδώματος δεν κολλά πλέον και ανοίγει πάντα με το σωστό."
   ],
   "es": [
    "PharOS Connect: cuando el ratón vuelve al otro ordenador, ya no se queda aquí un segundo puntero, ni en la pantalla de inicio de sesión, ni en la de bloqueo, ni mientras se carga el escritorio.",
    "En la pantalla de bloqueo ahora basta con mover el ratón: aparece el campo de contraseña y se acepta tu dedo, sin hacer clic antes.",
-   "El primer inicio de sesión transcurre ahora sin pausas: la luz se pone en marcha en cuanto introduces la contraseña y el puntero sigue moviéndose hasta que aparece el escritorio."
+   "El primer inicio de sesión transcurre ahora sin pausas: la luz se pone en marcha en cuanto introduces la contraseña y el puntero sigue moviéndose hasta que aparece el escritorio.",
+   "Tras un dedo no reconocido o una contraseña incorrecta, la pantalla de bloqueo ya no puede quedarse atascada y siempre se abre con lo correcto."
   ],
   "fi": [
    "PharOS Connect: kun hiiri palaa toiselle tietokoneelle, tänne ei enää jää toista osoitinta, ei edes kirjautumisikkunaan, lukitulle näytölle tai työpöydän latautuessa.",
    "Lukitulla näytöllä riittää nyt hiiren liikuttaminen: salasanakenttä tulee näkyviin ja sormesi hyväksytään ilman klikkausta.",
-   "Ensimmäinen kirjautuminen sujuu nyt pysähdyksittä: valo lähtee liikkeelle heti, kun olet syöttänyt salasanan, ja osoitin liikkuu koko ajan, kunnes työpöytä on esillä."
+   "Ensimmäinen kirjautuminen sujuu nyt pysähdyksittä: valo lähtee liikkeelle heti, kun olet syöttänyt salasanan, ja osoitin liikkuu koko ajan, kunnes työpöytä on esillä.",
+   "Tunnistamattoman sormen tai väärän salasanan jälkeen lukittu näyttö ei enää voi jumiutua, vaan avautuu aina oikealla."
   ],
   "fr": [
    "PharOS Connect : lorsque la souris retourne sur l’autre ordinateur, aucun second pointeur ne reste ici, même dans la fenêtre d’ouverture de session, sur l’écran verrouillé ou pendant le chargement du bureau.",
    "Sur l’écran verrouillé, il suffit désormais de bouger la souris : le champ du mot de passe apparaît et votre doigt est accepté, sans cliquer d’abord.",
-   "La première ouverture de session se déroule désormais sans interruption : la lumière se met en route dès que vous avez saisi votre mot de passe, et le pointeur reste mobile jusqu’à l’apparition du bureau."
+   "La première ouverture de session se déroule désormais sans interruption : la lumière se met en route dès que vous avez saisi votre mot de passe, et le pointeur reste mobile jusqu’à l’apparition du bureau.",
+   "Après un doigt non reconnu ou un mot de passe incorrect, l’écran verrouillé ne peut plus rester bloqué et s’ouvre toujours avec le bon."
   ],
   "hu": [
    "PharOS Connect: amikor az egér visszatér a másik számítógépre, itt már nem marad második mutató, a bejelentkezési és a zárolási képernyőn, valamint az íróasztal betöltése közben sem.",
    "A zárolási képernyőn már elég megmozdítani az egeret: megjelenik a jelszómező, és az ujját is elfogadja, előzetes kattintás nélkül.",
-   "Az első bejelentkezés mostantól megállás nélkül zajlik: a fény a jelszó megadása után azonnal elindul, és a mutató végig mozgatható, amíg meg nem jelenik az íróasztal."
+   "Az első bejelentkezés mostantól megállás nélkül zajlik: a fény a jelszó megadása után azonnal elindul, és a mutató végig mozgatható, amíg meg nem jelenik az íróasztal.",
+   "Fel nem ismert ujj vagy hibás jelszó után a zárolási képernyő már nem akadhat el, és a helyessel mindig feloldódik."
   ],
   "it": [
    "PharOS Connect: quando il mouse torna all’altro computer, qui non rimane più un secondo puntatore, nemmeno nella finestra di login, nella schermata di blocco o mentre la scrivania si carica.",
    "Nella schermata di blocco ora basta muovere il mouse: appare il campo della password e il dito viene accettato, senza prima fare clic.",
-   "Il primo accesso ora avviene senza interruzioni: la luce parte appena inserisci la password e il puntatore continua a muoversi finché non appare la scrivania."
+   "Il primo accesso ora avviene senza interruzioni: la luce parte appena inserisci la password e il puntatore continua a muoversi finché non appare la scrivania.",
+   "Dopo un dito non riconosciuto o una password errata, la schermata di blocco non può più restare bloccata e si apre sempre con quelli giusti."
   ],
   "ja": [
    "PharOS Connect：マウスがもう一方のコンピュータに戻ったあと、こちらに2つ目のポインタが残らなくなりました。ログイン画面、ロック画面、デスクトップの読み込み中も同様です。",
    "ロック画面では、マウスを動かすだけでパスワード欄が表示され、クリックしなくても指紋が使えるようになりました。",
-   "最初のログインが途中で止まらなくなりました。パスワードを入力するとすぐに光が動き出し、デスクトップが表示されるまでポインタを動かし続けられます。"
+   "最初のログインが途中で止まらなくなりました。パスワードを入力するとすぐに光が動き出し、デスクトップが表示されるまでポインタを動かし続けられます。",
+   "指紋が認識されなかったときやパスワードを間違えたあとに、ロック画面が固まることがなくなり、正しい指紋やパスワードで必ず開くようになりました。"
   ],
   "ko": [
    "PharOS Connect: 마우스가 다른 컴퓨터로 돌아가면 이제 여기에 두 번째 포인터가 남지 않습니다. 로그인 화면, 잠금 화면, 데스크탑을 불러오는 동안에도 마찬가지입니다.",
    "이제 잠금 화면에서 마우스를 움직이기만 하면 암호 필드가 나타나고, 먼저 클릭하지 않아도 지문이 인식됩니다.",
-   "이제 첫 로그인이 멈춤 없이 진행됩니다. 암호를 입력하면 곧바로 빛이 움직이기 시작하고, 데스크탑이 나타날 때까지 포인터가 계속 움직입니다."
+   "이제 첫 로그인이 멈춤 없이 진행됩니다. 암호를 입력하면 곧바로 빛이 움직이기 시작하고, 데스크탑이 나타날 때까지 포인터가 계속 움직입니다.",
+   "지문이 인식되지 않거나 암호가 틀린 뒤에도 잠금 화면이 더 이상 멈추지 않으며, 올바른 지문이나 암호로 항상 열립니다."
   ],
   "nb": [
    "PharOS Connect: Når musen går tilbake til den andre datamaskinen, blir det ikke lenger stående en ekstra peker her, heller ikke i påloggingsvinduet, på låst skjerm eller mens skrivebordet lastes inn.",
    "På låst skjerm er det nå nok å bevege musen: Passordfeltet vises, og fingeren din godtas uten at du klikker først.",
-   "Den første påloggingen går nå uten stopp: Lyset setter i gang så snart du har skrevet inn passordet, og pekeren kan beveges helt til skrivebordet er på plass."
+   "Den første påloggingen går nå uten stopp: Lyset setter i gang så snart du har skrevet inn passordet, og pekeren kan beveges helt til skrivebordet er på plass.",
+   "Etter en finger som ikke gjenkjennes, eller et feil passord kan ikke låst skjerm lenger henge seg opp, og den åpnes alltid med det riktige."
   ],
   "nl": [
    "PharOS Connect: als de muis teruggaat naar de andere computer, blijft hier geen tweede aanwijzer meer achter, ook niet in het inlogvenster, op het toegangsscherm of terwijl het bureaublad wordt geladen.",
    "Op het toegangsscherm hoef je nu alleen de muis te bewegen: het wachtwoordveld verschijnt en je vinger wordt geaccepteerd, zonder eerst te klikken.",
-   "De eerste keer inloggen verloopt nu zonder haperingen: het licht gaat op weg zodra je je wachtwoord hebt ingevoerd en de aanwijzer blijft bewegen tot het bureaublad er is."
+   "De eerste keer inloggen verloopt nu zonder haperingen: het licht gaat op weg zodra je je wachtwoord hebt ingevoerd en de aanwijzer blijft bewegen tot het bureaublad er is.",
+   "Na een niet-herkende vinger of een verkeerd wachtwoord kan het toegangsscherm niet meer blijven hangen en gaat het altijd open met de juiste."
   ],
   "pl": [
    "PharOS Connect: gdy mysz wraca na drugi komputer, nie zostaje tu już drugi wskaźnik, także w oknie logowania, na ekranie blokady ani podczas ładowania biurka.",
    "Na ekranie blokady wystarczy teraz poruszyć myszą: pojawia się pole hasła, a palec jest rozpoznawany bez wcześniejszego kliknięcia.",
-   "Pierwsze logowanie przebiega teraz bez zatrzymań: światło rusza zaraz po wpisaniu hasła, a wskaźnik porusza się aż do pojawienia się biurka."
+   "Pierwsze logowanie przebiega teraz bez zatrzymań: światło rusza zaraz po wpisaniu hasła, a wskaźnik porusza się aż do pojawienia się biurka.",
+   "Po nierozpoznanym palcu lub błędnym haśle ekran blokady nie może się już zawiesić i zawsze otwiera się po podaniu właściwego."
   ],
   "pt": [
    "PharOS Connect: quando o rato volta para o outro computador, já não fica aqui um segundo cursor, nem na janela de início de sessão, no ecrã bloqueado ou enquanto a secretária é carregada.",
    "No ecrã bloqueado basta agora mover o rato: o campo da palavra-passe aparece e o seu dedo é aceite, sem clicar primeiro.",
-   "O primeiro início de sessão decorre agora sem paragens: a luz arranca assim que introduz a palavra-passe e o cursor continua a mover-se até a secretária aparecer."
+   "O primeiro início de sessão decorre agora sem paragens: a luz arranca assim que introduz a palavra-passe e o cursor continua a mover-se até a secretária aparecer.",
+   "Depois de um dedo não reconhecido ou de uma palavra-passe errada, o ecrã bloqueado já não pode ficar preso e abre sempre com o dado certo."
   ],
   "pt_BR": [
    "PharOS Connect: quando o mouse volta para o outro computador, nenhum segundo cursor permanece aqui, nem na janela de início de sessão, na tela bloqueada ou enquanto a mesa é carregada.",
    "Na tela bloqueada, agora basta mover o mouse: o campo de senha aparece e o seu dedo é aceito, sem clicar antes.",
-   "O primeiro início de sessão agora acontece sem pausas: a luz parte assim que você digita a senha, e o cursor continua se movendo até a mesa aparecer."
+   "O primeiro início de sessão agora acontece sem pausas: a luz parte assim que você digita a senha, e o cursor continua se movendo até a mesa aparecer.",
+   "Depois de um dedo não reconhecido ou de uma senha incorreta, a tela bloqueada não trava mais e sempre abre com o dado certo."
   ],
   "ru": [
    "PharOS Connect: когда мышь возвращается на другой компьютер, здесь больше не остаётся второй указатель — ни в окне входа, ни на заблокированном экране, ни во время загрузки рабочего стола.",
    "На заблокированном экране теперь достаточно подвигать мышью: появляется поле пароля, и палец принимается без предварительного щелчка.",
-   "Первый вход теперь проходит без остановок: свет приходит в движение сразу после ввода пароля, а указатель продолжает двигаться, пока не появится рабочий стол."
+   "Первый вход теперь проходит без остановок: свет приходит в движение сразу после ввода пароля, а указатель продолжает двигаться, пока не появится рабочий стол.",
+   "После нераспознанного пальца или неверного пароля заблокированный экран больше не может зависнуть и всегда открывается с правильными данными."
   ],
   "sv": [
    "PharOS Connect: när musen går tillbaka till den andra datorn blir ingen andra pekare kvar här längre, inte heller i inloggningsfönstret, på låsskärmen eller medan skrivbordet läses in.",
    "På låsskärmen räcker det nu att röra musen: lösenordsfältet visas och ditt finger godtas utan att du klickar först.",
-   "Den första inloggningen sker nu utan stopp: ljuset sätter igång så snart du har skrivit ditt lösenord, och pekaren går att röra ända tills skrivbordet visas."
+   "Den första inloggningen sker nu utan stopp: ljuset sätter igång så snart du har skrivit ditt lösenord, och pekaren går att röra ända tills skrivbordet visas.",
+   "Efter ett finger som inte känns igen eller ett fel lösenord kan låsskärmen inte längre fastna, utan öppnas alltid med rätt finger eller lösenord."
   ],
   "tr": [
    "PharOS Connect: Fare öteki bilgisayara dönünce burada artık ikinci bir imleç kalmaz; giriş ekranında, kilit ekranında ve masaüstü yüklenirken de.",
    "Kilit ekranında artık fareyi oynatmak yeterli: önce tıklamadan parola alanı gelir ve parmağınız kabul edilir.",
-   "İlk giriş artık hiç duraksamıyor: parolanızı girer girmez ışık yola çıkar, imleç de masaüstü gelene kadar hareket etmeye devam eder."
+   "İlk giriş artık hiç duraksamıyor: parolanızı girer girmez ışık yola çıkar, imleç de masaüstü gelene kadar hareket etmeye devam eder.",
+   "Tanınmayan bir parmaktan veya yanlış paroladan sonra kilit ekranı artık takılı kalmıyor, doğrusuyla her zaman açılıyor."
   ],
   "uk": [
    "PharOS Connect: коли миша повертається на інший комп’ютер, тут більше не залишається другий вказівник — ні у вікні входу, ні на замкненому екрані, ні під час завантаження робочого столу.",
    "На замкненому екрані тепер достатньо поворушити мишею: зʼявляється поле пароля, і палець приймається без попереднього клацання.",
-   "Перший вхід тепер відбувається без зупинок: світло рушає одразу після введення пароля, а вказівник рухається, доки не зʼявиться робочий стіл."
+   "Перший вхід тепер відбувається без зупинок: світло рушає одразу після введення пароля, а вказівник рухається, доки не зʼявиться робочий стіл.",
+   "Після нерозпізнаного пальця або неправильного пароля замкнений екран більше не може зависнути й завжди відкривається з правильними даними."
   ],
   "zh_CN": [
    "PharOS Connect：鼠标回到另一台电脑后，这里不再留下第二个指针，在登录窗口、锁定屏幕以及桌面载入时也是如此。",
    "在锁定屏幕上，现在只需移动鼠标：密码栏便会出现，指纹也可直接使用，无需先点按。",
-   "首次登录现在不再停顿：输入密码后光束立即开始移动，指针也能一直移动，直到桌面出现。"
+   "首次登录现在不再停顿：输入密码后光束立即开始移动，指针也能一直移动，直到桌面出现。",
+   "指纹未能识别或密码输错后，锁定屏幕不会再卡住，使用正确的指纹或密码始终可以打开。"
   ],
   "zh_TW": [
    "PharOS Connect：滑鼠回到另一部電腦後，這裡不會再留下第二個指標，在登入視窗、鎖定畫面以及桌面載入時也一樣。",
    "在鎖定畫面上，現在只需移動滑鼠：密碼欄位便會出現，指紋也可直接使用，無需先按一下。",
-   "首次登入現在不再停頓：輸入密碼後光束立即開始移動，指標也能一直移動，直到桌面出現。"
+   "首次登入現在不再停頓：輸入密碼後光束立即開始移動，指標也能一直移動，直到桌面出現。",
+   "指紋未能辨識或密碼輸錯後，鎖定畫面不會再卡住，使用正確的指紋或密碼一定可以打開。"
   ]
  },
  "0.11.1": {
